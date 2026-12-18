@@ -11,15 +11,15 @@ const g=9.80665;
 const css=`
 .rc-grp{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:18px 0 -10px}
 .rc-intro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px;align-items:stretch}.rc-intro .rc-box+.rc-box{margin-top:0}.rc-intro p{text-align:left}
-.rc-anim{background:var(--soft);border-radius:12px}
+.rc-anim{background:var(--soft);border-radius:4px}
 @media (max-width:860px){.rc-intro{grid-template-columns:1fr}}
 .rc-hero{padding-block:clamp(28px,4vw,56px) 8px}
 .rc-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 6px}
-.rc-tabs a{color:var(--ink);display:grid;gap:2px;text-decoration:none;padding:10px 14px;border:1px solid var(--rule);border-radius:12px;background:var(--bg);min-width:150px}
+.rc-tabs a{color:var(--ink);display:grid;gap:2px;text-decoration:none;padding:10px 14px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);min-width:150px}
 .rc-tabs a b{font-weight:500}.rc-tabs a span{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
 .rc-tabs a.on{color:var(--ink);background:var(--soft);border-color:var(--ink);box-shadow:inset 0 -3px 0 var(--red)}
 .rc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:start}
-.rc-box{border:1px solid var(--rule);border-radius:16px;padding:18px 20px;background:var(--bg)}
+.rc-box{border:1px solid var(--rule);border-radius:4px;padding:18px 20px;background:var(--bg)}
 .rc-box+.rc-box{margin-top:16px}
 .rc-box h3{font-size:17px;margin-bottom:10px}
 .rc-f{font-size:clamp(22px,2.6vw,30px);letter-spacing:.01em;margin:4px 0 10px;font-variant-numeric:tabular-nums}
@@ -28,18 +28,18 @@ const css=`
 .rc-fld label{font-size:15px;line-height:1.3}
 .rc-fld.sl{grid-template-columns:1fr}.rc,.rc p,.rc li{text-align:left;hyphens:manual}
 .rc-fld small{grid-column:1/-1;color:var(--mute);font-size:13px;line-height:1.35}
-.rc-fld input,.rc-fld select,.rc-sel{width:100%;font:inherit;font-variant-numeric:tabular-nums;padding:7px 9px;border:1px solid var(--rule);border-radius:8px;background:var(--soft);color:var(--ink)}
+.rc-fld input,.rc-fld select,.rc-sel{width:100%;font:inherit;font-variant-numeric:tabular-nums;padding:7px 9px;border:1px solid var(--rule);border-radius:3px;background:var(--soft);color:var(--ink)}
 .rc-fld input:focus,.rc-fld select:focus{outline:2px solid var(--red-l);outline-offset:0}
 .rc-fld input.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--soft))}
 .rc-u{color:var(--mute);font-size:13px}
 .rc-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .rc-row .btn{min-height:40px;font-size:15px;padding:0 16px}
 .rc-res{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:4px 0 12px}
-.rc-res div{background:var(--soft);border-radius:12px;padding:10px 12px}
+.rc-res div{background:var(--soft);border-radius:4px;padding:10px 12px}
 .rc-res span{display:block;font-size:13px;color:var(--mute)}
 .rc-res b{font-size:24px;font-weight:500;font-variant-numeric:tabular-nums}
 .rc-res i{font-style:normal;font-size:14px;color:var(--mute);margin-left:4px}
-.rc-ok,.rc-no,.rc-warn{display:flex;gap:10px;align-items:baseline;padding:10px 14px;border-radius:12px;margin:6px 0 12px;font-weight:500}
+.rc-ok,.rc-no,.rc-warn{display:flex;gap:10px;align-items:baseline;padding:10px 14px;border-radius:4px;margin:6px 0 12px;font-weight:500}
 .rc-ok{background:color-mix(in srgb,#2e7d4f 14%,var(--bg));color:light-dark(#1f5c39,#8fd3aa)}
 .rc-no{background:color-mix(in srgb,var(--red) 14%,var(--bg));color:var(--red-t)}
 .rc-warn{background:color-mix(in srgb,#c99a12 16%,var(--bg));color:light-dark(#6d5300,#f1cf6b)}
@@ -50,11 +50,11 @@ const css=`
 .rc-svg text{font:13px "Golos Text",sans-serif;fill:var(--ink)}
 .rc-svg .m{fill:var(--mute)}
 .rc-err{color:var(--red-t);font-size:14px;margin:6px 0 0}
-.rc-ai textarea{width:100%;min-height:150px;font:14px/1.45 "Golos Text",sans-serif;padding:10px;border:1px solid var(--rule);border-radius:10px;background:var(--soft);color:var(--ink)}
+.rc-ai textarea{width:100%;min-height:150px;font:14px/1.45 "Golos Text",sans-serif;padding:10px;border:1px solid var(--rule);border-radius:4px;background:var(--soft);color:var(--ink)}
 .rc-ai summary{cursor:pointer;font-weight:500}
 .rc-note{font-size:14px;color:var(--mute)}
 .rc-links{display:flex;gap:8px;flex-wrap:wrap}
-.rc-links a{font-size:14px;padding:6px 12px;border-radius:999px;background:var(--soft);text-decoration:none}
+.rc-links a{font-size:14px;padding:6px 12px;border-radius:4px;background:var(--soft);text-decoration:none}
 @media (max-width:860px){.rc{grid-template-columns:1fr}.rc-tabs a{min-width:0;flex:1 1 140px}}
 `;
 document.head.insertAdjacentHTML('beforeend',`<style id="rc-css">${css}</style>`);

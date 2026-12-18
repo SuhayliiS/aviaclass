@@ -31,7 +31,7 @@
   window.UCH={
     match:h=>!!find(h)||h==='karta-sayta',
     render(h){
-      if(h==='karta-sayta') return shell('<a href="#home">Главная</a> / Схема сайта','Схема сайта','Все разделы главного меню, их страницы и переходы. Схему можно скачать в SVG и перетащить в Figma.',`<p><a class="btn" href="img/skhema-sayta.svg" download="Схема сайта.svg">Скачать SVG</a></p><div style="overflow:auto;border:1px solid var(--rule);border-radius:10px;background:#f6f3ec"><img src="img/skhema-sayta.svg" alt="Схема сайта" data-zoom style="display:block;min-width:1100px;width:100%;height:auto;margin:0"></div>`);
+      if(h==='karta-sayta') return shell('<a href="#home">Главная</a> / Схема сайта','Схема сайта','Все разделы главного меню, их страницы и переходы. Схему можно скачать в SVG и перетащить в Figma.',`<p><a class="btn" href="img/skhema-sayta.svg" download="Схема сайта.svg">Скачать SVG</a></p><div style="overflow:auto;border:1px solid var(--rule);border-radius:4px;background:#f6f3ec"><img src="img/skhema-sayta.svg" alt="Схема сайта" data-zoom style="display:block;min-width:1100px;width:100%;height:auto;margin:0"></div>`);
       const f=find(h);
       if(!U){const hh=location.hash;load().then(()=>{if(location.hash===hh||(!location.hash&&hh===''))window.route&&route()});return shell('<a href="#kurs">Конструкция</a>','Учебник кафедры','','<p class="mute">Загружаем учебник…</p>')}
       if(!f.ch) return index();
@@ -90,8 +90,8 @@
               ['#katalog-vertolety','heli','Вертолёты','Винтокрылые машины в энциклопедии'],
               ['#katalog-dvigateli','eng','Двигатели','Поршневые, турбореактивные, ракетные'],
               ['#kurs','konstr','Конструкция','Курс, учебник кафедры, узлы и схемы']];
-  const dirsHTML=()=>`<section class="band dirs" id="dirs"><div class="wrap"><div class="sec-h"><div><span class="k">НАПРАВЛЕНИЯ</span><h2>С чего начать</h2></div></div>
-    <div class="dgrid">${DIRS.map(([h,i,t,p])=>`<a class="dtile" href="${h}"><svg viewBox="0 0 56 56" aria-hidden="true">${IC[i]}</svg><b>${t}</b><span>${p}</span><i aria-hidden="true">→</i></a>`).join('')}</div></div></section>`;
+  const dirsHTML=()=>`<section class="band dirs" id="dirs"><div class="wrap"><div class="sec-h"><div><h2>С чего начать</h2></div></div>
+    <div class="dgrid">${DIRS.map(([h,i,t,p])=>`<a class="dtile" href="${h}"><svg viewBox="0 0 56 56" aria-hidden="true">${IC[i]}</svg><b>${t}</b><span>${p}</span></a>`).join('')}</div></div></section>`;
   // аудиогид-диалог
   function chat(ag){
     if(ag.dataset.chat) return; ag.dataset.chat=1;
@@ -119,13 +119,13 @@
   .dirs{padding-top:40px;padding-bottom:40px}
   .dgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
   @media(max-width:900px){.dgrid{grid-template-columns:repeat(2,1fr)}}
-  .dtile{position:relative;display:flex;flex-direction:column;gap:6px;padding:20px 18px 22px;border:1px solid var(--rule,#d5dbe3);border-radius:10px;text-decoration:none;color:var(--ink,#1d1d1b);background:var(--bg,#fff);transition:transform .2s,box-shadow .2s,border-color .2s}
+  .dtile{position:relative;display:flex;flex-direction:column;gap:6px;padding:20px 18px 22px;border:1px solid var(--rule,#d5dbe3);border-radius:4px;text-decoration:none;color:var(--ink,#1d1d1b);background:var(--bg,#fff);transition:transform .2s,box-shadow .2s,border-color .2s}
   .dtile:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.08);border-color:var(--blue,#2C609C)}
   .dtile svg{width:46px;height:46px;fill:none;stroke:var(--blue,#2C609C);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-bottom:6px}
   .dtile b{font-size:19px}.dtile span{color:var(--mute,#667);font-size:14px;line-height:1.4}
   .dtile i{position:absolute;right:16px;top:18px;font-style:normal;color:var(--red,#c8102e);font-size:20px}
   .agc{display:flex;flex-direction:column;gap:10px;margin:14px 0;max-width:640px}
-  .agm{padding:10px 14px;border-radius:14px;line-height:1.45;max-width:88%;font-size:15px;text-align:left}
+  .agm{padding:10px 14px;border-radius:4px;line-height:1.45;max-width:88%;font-size:15px;text-align:left}
   .agm.bot{background:var(--soft,#eef2f7);border-top-left-radius:4px;align-self:flex-start}
   .agm.me{background:var(--blue,#2C609C);color:#fff;border-top-right-radius:4px;align-self:flex-end}
   .aga{display:flex;gap:8px;flex-wrap:wrap}`;
@@ -142,4 +142,4 @@
    w.insertAdjacentHTML('afterbegin',`<figure class="kcover"><img src="${P[m[1]]}" alt="${CAP[m[1]]}" data-zoom><figcaption>${CAP[m[1]]} · фото с дипломного сайта «Виртуальный кабинет конструкции самолётов»</figcaption></figure>`)};
   if(P)go();else fetch('img/kurs-tilda-glavy.json').then(r=>r.json()).then(x=>{P=x;go()})};
  new MutationObserver(()=>{clearTimeout(t);t=setTimeout(put,80)}).observe(app,{childList:true});put();
- const st=document.createElement('style');st.textContent='.kcover{margin:0 0 24px}.kcover img{display:block;width:100%;max-height:380px;object-fit:cover;border-radius:12px;cursor:zoom-in}.kcover figcaption{font-size:13px;color:var(--mute);margin-top:6px}';document.head.appendChild(st)})();
+ const st=document.createElement('style');st.textContent='.kcover{margin:0 0 24px}.kcover img{display:block;width:100%;max-height:380px;object-fit:cover;border-radius:4px;cursor:zoom-in}.kcover figcaption{font-size:13px;color:var(--mute);margin-top:6px}';document.head.appendChild(st)})();
