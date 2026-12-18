@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Виртуальный кабинет конструкции самолётов</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="vendor/fonts/golos-1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="vendor/golos.css">
+<meta name="description" content="Виртуальный кабинет конструкции самолётов: 3D-модели, чертежи, плакаты, история авиации и тесты самолётного класса Самарского университета.">
+<meta property="og:title" content="Виртуальный кабинет конструкции самолётов">
+<meta property="og:description" content="3D-модели, чертежи, плакаты и история авиации самолётного класса.">
+<meta property="og:image" content="img/il-28.jpg">
+<style>.rvrel{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}.rvrelc{display:flex;flex-direction:column;gap:6px;padding:14px 16px;border:1px solid var(--rule);border-radius:14px;background:var(--soft);color:inherit;text-decoration:none;text-align:left;transition:border-color .2s,transform .2s}.rvrelc:hover{border-color:var(--blue);transform:translateY(-2px)}.rvrelc .rvk{margin:0 4px 0 0}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  учебный кабинет кафедры: спокойно, точно, с атмосферой ангара и музея
+   IDEA   продолжение диплома в Тильде и макета «Университет»: тёмно-синий экран с самолётом, разделы-плитки, синие полосы таймлайна
+   PICTURE вырезанные 4K-рендеры «Форсажа» над тёмным синим, 3D-модель с подписями агрегатов, три вида, фото
+   COLOUR  синий var(--blue) из макета, глубокий var(--hero) для обложки, белый; красная звезда плакатов как единственный акцент
+   TYPE    "Golos Text" (геометрия Тильды) для заголовков, "Golos Text" для имён самолётов и цифр, Golos Text для текста
+   LAYOUT  обложка во весь экран, плитки «Конструкция», лента самолётов, история, QR; страница самолёта с 4 вкладками */
+:root{
+/* палитра A «Чертёж»: тёплая бумага, графит, оксидный красный */
+--bg:light-dark(#f6f3ec,#171715);--ink:light-dark(#1c1b19,#ece8df);--mute:light-dark(#66625a,#a7a196);--rule:light-dark(#dcd5c7,#34322d);--soft:light-dark(#ede8dc,#22211e);
+--hero:#22231f;--hero2:#2d2e29;--on-hero-m:#c9c3b6;--blue:light-dark(#1c1b19,#ece8df);--blue-t:light-dark(#1c1b19,#ece8df);--blue-t2:#ece8df;--red:#b5401d;--red-l:#e9997c;--red-t:light-dark(#a2391a,#e9997c);--deep:var(--hero)}
+:root[data-pal=b]{
+/* палитра B «Алюминий»: белый, графит, ультрамарин */
+--bg:light-dark(#ffffff,#121417);--ink:light-dark(#16181b,#e9ebee);--mute:light-dark(#5c636c,#9aa2ad);--rule:light-dark(#e3e5e8,#2a2e34);--soft:light-dark(#f2f3f5,#1b1e22);
+--hero:#16181c;--hero2:#22252b;--on-hero-m:#b7bec8;--blue:light-dark(#2340c8,#8ea2ff);--blue-t:light-dark(#2340c8,#8ea2ff);--blue-t2:#8ea2ff;--red:#2340c8;--red-l:#8ea2ff;--red-t:light-dark(#2340c8,#8ea2ff)}
+:root[data-pal=c]{
+/* палитра C «Хаки ВВС»: песок, тёмная олива, сигнальный оранжевый */
+--bg:light-dark(#f3f1ea,#161814);--ink:light-dark(#1e211b,#e8e7df);--mute:light-dark(#62665a,#a3a796);--rule:light-dark(#d9d8cb,#30342b);--soft:light-dark(#e8e6da,#20231d);
+--hero:#2c3326;--hero2:#384131;--on-hero-m:#c6c9b6;--blue:light-dark(#2c3326,#e8e7df);--blue-t:light-dark(#2c3326,#e8e7df);--blue-t2:#e8e7df;--red:#d0601f;--red-l:#f0a06e;--red-t:light-dark(#b4501a,#f0a06e)}
+:root{color-scheme:light dark}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Golos Text";font-weight:500;margin:0 0 14px;text-wrap:balance}
+h1{font-size:clamp(36px,5.4vw,56px);line-height:1.05}
+h2{font-size:clamp(28px,3.4vw,40px);line-height:1.1}
+h3{font-size:20px;line-height:1.25;margin-bottom:6px}
+.ac,.num{font-family:"Golos Text",sans-serif;font-weight:400}
+p{margin:0 0 12px;max-width:68ch}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.band{padding-block:clamp(36px,5vw,72px)}
+.mute{color:var(--mute)}.small{font-size:14px}
+.proto{background:var(--deep);color:var(--on-hero-m);font-size:13px;text-align:center;padding:6px 12px}
+/* шапка */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--deep) 94%,transparent);backdrop-filter:blur(10px);color:#fff}
+.bar{display:flex;align-items:center;gap:18px;min-height:64px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:500 17px/1.1 "Golos Text"}
+.logo small{display:block;font:400 12px Golos Text;color:var(--on-hero-m)}
+.star{width:24px;height:24px;flex:none}
+nav{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto}
+nav a{text-decoration:none;padding:10px 12px;border-radius:8px;font:500 15px "Golos Text";color:var(--on-hero-m)}
+nav a:hover{background:rgba(255,255,255,.08)}nav a.on{color:#fff;box-shadow:inset 0 -2px 0 var(--red)}
+:focus-visible{outline:3px solid var(--red-l);outline-offset:2px}
+/* обложка */
+.cover{position:relative;color:#fff;background:var(--hero);overflow:hidden}
+.cover::before{content:"";position:absolute;inset:0;background:none;mask:linear-gradient(#000,transparent 85%)}
+.cover .wrap{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:center;min-height:min(86vh,760px);padding-block:48px}
+.kicker{font:500 14px "Golos Text";letter-spacing:.12em;color:var(--on-hero-m);margin-bottom:14px}
+.cover p{color:var(--on-hero-m)}
+.fly{width:118%;margin-left:-6%;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45));animation:fly 7s ease-in-out infinite}
+@keyframes fly{0%,100%{transform:translate(0,0) rotate(-1deg)}50%{transform:translate(-10px,-14px) rotate(.4deg)}}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;text-decoration:none;font:500 16px "Golos Text";border:1px solid currentColor;background:none;color:inherit;cursor:pointer}
+.btn.main{background:#fff;color:var(--deep);border-color:#fff}
+.btn.blue{background:var(--blue);color:var(--bg);border-color:var(--blue)}
+.down{position:absolute;left:50%;bottom:18px;width:28px;height:28px;margin-left:-14px;border-right:2px solid var(--on-hero-m);border-bottom:2px solid var(--on-hero-m);transform:rotate(45deg);opacity:.7}
+/* плитки конструкции (как в Тильде) */
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tile{display:grid;align-content:start;gap:8px;padding:24px;border-radius:16px;background:var(--soft);text-decoration:none;border:1px solid transparent;transition:border-color .2s,transform .2s}
+.tile:hover{border-color:var(--blue);transform:translateY(-3px)}
+.tile .n{font:500 14px "Golos Text";color:var(--blue)}
+.tile p{font-size:15px;color:var(--mute);margin:0}
+/* ленты карточек */
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,1fr);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.row>*{scroll-snap-align:start}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{display:grid;grid-template-rows:auto 1fr;text-decoration:none;border-radius:16px;overflow:hidden;background:var(--bg);border:1px solid var(--rule);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(15,39,71,.14)}
+.card .pic{aspect-ratio:16/9;display:grid;place-items:center;overflow:hidden;background:linear-gradient(#f4f7fa,#e6edf4)}
+.card .pic img{width:92%;height:auto;max-height:90%;object-fit:contain;transition:transform .4s}
+.card:hover .pic img{transform:scale(1.05) translateX(-2%)}
+.card .pic.scheme{background:#fff}.card .pic.scheme img{width:100%;height:100%;object-fit:contain;padding:8px}
+.card .txt{padding:14px 16px 16px}
+.card .ac{font-size:20px;display:block;margin-bottom:2px}
+.tag{font-size:13px;color:var(--mute)}
+.pn{font:600 13px "Golos Text";color:var(--blue);letter-spacing:.04em}
+.noimg{color:#8495a8;font-size:13px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}
+.chip{min-height:42px;padding:0 16px;border-radius:99px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font:500 15px "Golos Text";cursor:pointer}
+.chip.on{background:var(--blue);color:var(--bg);border-color:var(--blue)}
+input.search{width:100%;max-width:380px;min-height:46px;font:16px "Golos Text";padding:0 16px;border-radius:99px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);margin-bottom:14px}
+/* история */
+.hist{background:var(--blue);color:var(--bg)}
+.hist p{color:#d8e5f4}
+.tlx{list-style:none;margin:24px 0 0;padding:0;border-left:2px solid rgba(255,255,255,.35)}
+.tlx li{display:grid;grid-template-columns:9em minmax(0,1fr);gap:20px;padding:0 0 26px 22px;position:relative}
+.tlx li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:#fff}
+.tlx .d{font:500 22px "Golos Text"}
+.tlx a{color:#fff}
+/* страница самолёта */
+.ac-cover{background:var(--hero);color:#fff}
+.ac-cover .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px;align-items:center;padding-block:36px 0}
+.ac-cover h1{font-family:"Golos Text";font-weight:400;font-size:clamp(40px,6vw,64px)}
+.ac-cover p{color:var(--on-hero-m)}
+.ac-cover img.fly{width:100%;margin:0;animation-duration:9s}
+.ac-cover .wrap.tw{display:block;padding-block:0}
+.crumbs{font-size:14px;color:var(--on-hero-m);margin-bottom:10px}.crumbs a{text-decoration:none}
+.tabs{display:flex;gap:4px;overflow-x:auto;margin-top:20px}
+.tab{flex:none;padding:14px 18px;text-decoration:none;font:500 16px "Golos Text";color:var(--on-hero-m);border-radius:12px 12px 0 0}
+.tab.on{background:var(--bg);color:var(--ink)}
+.specs{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin:0 0 28px}
+.specs div{background:var(--soft);border-radius:14px;padding:16px}
+.specs .num{font-size:clamp(17px,1.9vw,22px);display:block;color:var(--blue);line-height:1.2;overflow-wrap:anywhere}
+.specs span{font-size:13px;color:var(--mute)}
+.two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(20px,4vw,48px);align-items:start}
+.aside{border-radius:16px;background:var(--soft);padding:20px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:8.5em 1fr;gap:10px;padding:9px 0;border-top:1px solid var(--rule)}
+.tl li:first-child{border-top:0}.tl b{font:500 17px "Golos Text"}
+.note{font-size:14px;color:var(--mute);border-left:3px solid var(--red);padding:4px 0 4px 12px;margin:16px 0}
+.draw{background:#fff;border-radius:16px;border:1px solid var(--rule);padding:clamp(8px,2vw,24px)}
+.draw img{display:block;width:100%;height:auto}
+.vw{position:relative;border-radius:18px;overflow:hidden;background:var(--vbg,var(--hero));color:#fff;isolation:isolate}
+.vw[data-bg="light"]{--vbg:var(--soft);color:var(--hero)}
+.vw[data-bg="sky"]{--vbg:linear-gradient(#5d8cc4,#c9dcf0 70%,#e9eef3)}
+.vw[data-bg="dark"]{--vbg:var(--hero)}
+.vw model-viewer{width:100%;height:min(72vh,640px);--poster-color:transparent;display:block;--progress-bar-color:var(--red)}
+.vw:fullscreen model-viewer{height:100vh}
+.vw:fullscreen{border-radius:0}
+.vtop{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;padding:14px 16px;pointer-events:none;z-index:2}
+.vtop h3{margin:0;font:400 20px "Golos Text";letter-spacing:.02em}.vtop small{display:block;font:400 13px 'Golos Text';opacity:.75;margin-top:2px}
+.vbtn{pointer-events:auto;min-width:40px;height:40px;border:0;border-radius:10px;background:rgba(11,22,38,.62);color:#fff;font:500 14px "Golos Text";cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 10px;backdrop-filter:blur(6px)}
+.vbtn:hover,.vbtn[aria-pressed="true"]{background:var(--red)}
+.vbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.vbar{position:absolute;left:0;right:0;bottom:0;display:flex;gap:6px;align-items:center;padding:12px 14px;z-index:2;flex-wrap:wrap;background:linear-gradient(transparent,rgba(0,0,0,.35))}
+.vbar .sp{flex:1}
+.vtour{display:flex;align-items:center;gap:6px;font:500 14px "Golos Text"}
+.hs{width:30px;height:30px;border-radius:50%;border:2px solid #fff;background:rgba(213,43,30,.92);color:#fff;font:600 14px "Golos Text";cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.35);padding:0;transition:transform .2s}
+.hs:hover,.hs.on{transform:scale(1.18);background:#fff;color:var(--red)}
+.hs:not([data-visible]){opacity:.35}
+.vw.nolbl .hs{display:none}
+.vcard{position:absolute;right:16px;top:64px;width:min(340px,calc(100% - 32px));background:rgba(255,255,255,.96);color:var(--hero);border-radius:14px;padding:14px 16px 12px;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:3;font-size:15px;line-height:1.45}
+.vcard b{display:block;font:500 18px "Golos Text";margin-bottom:4px}.vcard .n{color:var(--red);font:400 13px "Golos Text"}
+.vcard .x{position:absolute;right:8px;top:6px;border:0;background:none;font-size:22px;cursor:pointer;color:#678}
+.vset{position:absolute;right:14px;bottom:66px;width:250px;background:rgba(11,22,38,.92);border-radius:14px;padding:12px 14px;z-index:3;backdrop-filter:blur(8px);font-size:14px;color:#fff}
+.vset h4{margin:10px 0 6px;font:500 12px "Golos Text";letter-spacing:.08em;text-transform:uppercase;opacity:.65}.vset h4:first-child{margin-top:0}
+.vset .seg{display:flex;flex-wrap:wrap;gap:4px}
+.vset .seg button{flex:1 0 auto;border:0;border-radius:8px;padding:7px 8px;background:rgba(255,255,255,.1);color:#fff;font:500 13px "Golos Text";cursor:pointer}
+.vset .seg button.on{background:var(--red)}
+.vhelp{font-size:13px;opacity:.8;margin-top:10px}
+.mvinfo{min-height:1.5em;margin-top:12px}
+@media (max-width:640px){.vbtn .t{display:none}.vcard{top:auto;bottom:70px;right:8px;left:8px;width:auto}}
+.dwrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(20px,4vw,48px);align-items:start;margin-top:24px}
+.dart{max-width:760px}.dart p{margin:0 0 12px;line-height:1.6}.dart .dli{padding-left:18px;position:relative}.dart .dli::before{content:"";position:absolute;left:4px;top:.65em;width:6px;height:6px;border-radius:50%;background:var(--red)}
+.dh{font:500 22px "Golos Text";margin:30px 0 10px;scroll-margin-top:90px}
+.dfig{margin:16px 0 20px;background:#fff;border:1px solid var(--rule);border-radius:14px;padding:10px}.dfig img{display:block;max-width:100%;max-height:520px;margin:0 auto;cursor:zoom-in}
+.dtoc{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto}.dtoc nav{display:flex;flex-direction:column}.dtoc button{all:unset;cursor:pointer;padding:5px 0;font-size:14px;color:var(--blue);border-top:1px solid var(--rule)}.dtoc button:hover{color:var(--red)}
+.zoom{position:fixed;inset:0;background:rgba(5,12,24,.9);display:flex;align-items:center;justify-content:center;z-index:100;cursor:zoom-out}.zoom img{max-width:94vw;max-height:92vh;background:#fff;border-radius:8px}
+@media (max-width:900px){.dwrap{grid-template-columns:1fr}.dtoc{position:static;max-height:none;order:-1}}
+.gal{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(280px,78%);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory}
+.gal figure{margin:0;scroll-snap-align:start}
+.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;display:block;background:var(--soft)}
+.gal figcaption{font-size:14px;margin-top:8px}.gal figcaption span{display:block;font-size:12px;color:var(--mute)}
+.galnav{display:flex;gap:8px;justify-content:flex-end;margin-bottom:10px}
+.galnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}
+.qr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.qr a{border-radius:14px;padding:18px;text-decoration:none;display:grid;gap:4px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18)}
+.qr code{font-size:13px;color:var(--on-hero-m)}
+.course{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.ch{border-radius:16px;background:var(--soft);padding:22px}
+.ch ol{margin:10px 0 0;padding-left:20px;color:var(--mute);font-size:15px}
+footer{background:var(--deep);color:var(--on-hero-m);margin-top:0}
+.foot{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between;align-items:center;padding-block:30px;font-size:14px}
+.rise{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}.rise.in{opacity:1;transform:none}
+@media(max-width:900px){.cover .wrap,.ac-cover .wrap,.two{grid-template-columns:minmax(0,1fr)}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.fly{width:100%;margin:0}}
+@media(max-width:600px){.tiles,.qr{grid-template-columns:minmax(0,1fr)}nav{margin-left:0;width:100%}nav a{padding:8px 9px;font-size:14px}.tlx li,.tl li{grid-template-columns:minmax(0,1fr);gap:2px}.cover .wrap{min-height:auto}}
+@media(prefers-reduced-motion:reduce){.fly{animation:none}.rise{opacity:1;transform:none;transition:none}.card,.tile,.card .pic img{transition:none}}
+/* ===== v3: главная «вау» ===== */
+.prog{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(var(--p,0));background:var(--red);z-index:60;pointer-events:none}
+.hero{position:relative;color:#fff;background:var(--hero);overflow:hidden;min-height:calc(100vh - 90px)}
+.hero::before{content:"";position:absolute;inset:0;background:none;mask:radial-gradient(90% 80% at 70% 45%,#000 30%,transparent 85%)}
+.hero .bp{position:absolute;right:-4%;top:50%;width:min(1100px,78vw);transform:translateY(-50%);opacity:.32;pointer-events:none}
+.hero .bp svg{width:100%;height:auto;display:block}
+.ac-cover{position:relative;overflow:hidden}.ac-cover .bp{position:absolute;right:-2%;top:46%;width:min(1000px,72vw);transform:translateY(-50%);opacity:.22;pointer-events:none}.ac-cover .bp svg{width:100%;height:auto}.ac-cover .wrap{position:relative}
+.hero .bp path,.ac-cover .bp path{fill:none!important;stroke:#cfe2ff!important;stroke-width:1.4!important;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 5s cubic-bezier(.6,.1,.3,1) forwards}
+.hero .bp text,.ac-cover .bp text{display:none}
+@keyframes draw{to{stroke-dashoffset:0}}
+.hero .in{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:center;min-height:calc(100vh - 90px);padding-block:40px 90px}
+.hero h1{font-size:clamp(40px,6vw,76px);line-height:1;letter-spacing:-.01em}
+.hero h1 .ln{display:block;overflow:hidden}.hero h1 .ln>span{display:inline-block;transform:translateY(105%);animation:up .9s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 .ln:nth-child(2)>span{animation-delay:.12s}.hero h1 .ln:nth-child(3)>span{animation-delay:.24s}
+@keyframes up{to{transform:none}}
+.hero .lead{color:var(--on-hero-m);font-size:18px;opacity:0;animation:fade .8s .5s forwards}
+.hero .btns{opacity:0;animation:fade .8s .7s forwards}
+@keyframes fade{to{opacity:1}}
+.hmv{position:relative;height:min(64vh,620px)}
+.hmv model-viewer{width:100%;height:100%;--poster-color:transparent;--progress-bar-height:0px}
+.hmv .nm{position:absolute;left:8%;bottom:4%;font:400 clamp(40px,7vw,96px)/1 "Golos Text";color:rgba(255,255,255,.08);letter-spacing:.02em;pointer-events:none;transition:opacity .4s}
+.hcut{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .25s;filter:drop-shadow(0 30px 40px rgba(0,0,0,.35))}
+.h3d{position:absolute;right:0;top:2%;z-index:2;border:1px solid #fff;background:#fff;color:var(--deep);border-radius:99px;padding:8px 16px;font:600 14px "Golos Text";cursor:pointer;min-height:40px}
+.h3d:hover{background:var(--red,var(--red));border-color:var(--red,var(--red));color:#fff}
+.hpick{position:absolute;right:0;bottom:2%;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.hpick button{border:1px solid rgba(255,255,255,.3);background:rgba(8,22,41,.45);color:var(--on-hero-m);border-radius:99px;padding:6px 12px;font:500 13px "Golos Text";cursor:pointer;backdrop-filter:blur(6px)}
+.hpick button.on,.hpick button:hover{background:#fff;color:var(--deep);border-color:#fff}
+.hint{position:absolute;right:0;top:4%;font-size:13px;color:var(--on-hero-m);display:flex;gap:6px;align-items:center}
+.stats{position:absolute;left:0;right:0;bottom:0;border-top:1px solid rgba(255,255,255,.12);background:rgba(5,14,28,.35);backdrop-filter:blur(8px)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding-block:14px}
+.stats b{display:block;font:400 clamp(26px,3vw,38px)/1 "Golos Text"}.stats span{font-size:13px;color:var(--on-hero-m)}
+.marq{overflow:hidden;background:var(--deep);color:#7f9cc1;border-block:1px solid #1f3a5f;white-space:nowrap}
+.marq div{display:inline-block;padding:12px 0;animation:marq 40s linear infinite;font:400 18px "Golos Text";letter-spacing:.06em}
+.marq span{margin:0 26px}.marq span::after{content:"★";color:var(--red);margin-left:52px;font-size:12px;vertical-align:3px}
+@keyframes marq{to{transform:translateX(-50%)}}
+.tile{position:relative;overflow:hidden;background:var(--soft);isolation:isolate}
+.tile::after{content:"";position:absolute;inset:auto -30% -60% auto;width:70%;aspect-ratio:1;border-radius:50%;background:none;z-index:-1;transition:transform .5s}
+.tile:hover::after{transform:scale(1.6)}
+.tile svg.ico{width:54px;height:54px;stroke:var(--blue);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:6px}
+.tile .go{font:500 14px "Golos Text";color:var(--blue);margin-top:6px}.tile:hover .go{color:var(--red)}
+.card{transform-style:preserve-3d;will-change:transform}
+.card .pic{background:var(--soft)}
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.sec-h .k{font:500 13px "Golos Text";letter-spacing:.14em;color:var(--red);display:block;margin-bottom:6px}
+.tlx{position:relative;border-left:0}
+.tlx::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:rgba(255,255,255,.25)}
+.tlx::after{content:"";position:absolute;left:0;top:0;width:2px;height:calc(var(--tp,0)*100%);background:#fff;box-shadow:0 0 12px #fff}
+.tlx li{opacity:.35;transition:opacity .5s,transform .5s;transform:translateX(10px)}.tlx li.on{opacity:1;transform:none}
+.tlx li img{width:150px;height:auto;margin-top:6px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))}
+.qr a{transition:transform .2s,background .2s}.qr a:hover{transform:translateY(-3px)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
+@media(max-width:900px){.hero .in{grid-template-columns:minmax(0,1fr);padding-bottom:120px}.hmv{height:46vh}.stats .wrap{grid-template-columns:repeat(2,1fr)}.hero .bp{width:130vw;right:-30%;opacity:.18}}
+@media(prefers-reduced-motion:reduce){.ac-cover{position:relative;overflow:hidden}.ac-cover .bp{position:absolute;right:-2%;top:46%;width:min(1000px,72vw);transform:translateY(-50%);opacity:.22;pointer-events:none}.ac-cover .bp svg{width:100%;height:auto}.ac-cover .wrap{position:relative}
+.hero .bp path,.ac-cover .bp path{animation:none;stroke-dashoffset:0}.hero h1 .ln>span{animation:none;transform:none}.hero .lead,.hero .btns{animation:none;opacity:1}.marq div{animation:none}.tlx li{opacity:1;transform:none}}
+.unitbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:0 0 12px}.unitbar .chip{min-height:34px;padding:0 12px;font-size:14px;text-decoration:none;display:inline-flex;align-items:center}
+.zhero{background:var(--soft);padding-bottom:8px}.zhero+.band{padding-top:8px}.chip.on .mute{color:#cfe0f5}.zc{margin:34px 0 12px;font-size:28px}.zgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}.zcard{padding:18px 20px;border:1px solid var(--rule);border-radius:14px;background:var(--bg);border-top:4px solid var(--blue)}.zcard.zk-vert{border-top-color:#0a8f6a}.zcard.zk-dv{border-top-color:var(--red)}.zcard h3{margin:6px 0 6px;font-size:20px;line-height:1.2}.zcard .zp{margin:10px 0}.zcard p{margin:6px 0}.zsrcs{columns:2 420px;column-gap:48px;font-size:14px;line-height:1.5}.zsrcs li.hl{background:#fff3c4}.zsrcs a{word-break:break-all}.zsrcs li{break-inside:avoid;margin:0 0 6px;overflow-wrap:anywhere}
+@media(max-width:600px){.zgrid{grid-template-columns:minmax(0,1fr)}}
+.mcard{padding:18px 20px;border:1px solid var(--rule);border-radius:14px;background:var(--bg)}.mcard h3{margin:6px 0;font-size:20px;line-height:1.2}.mcard h3 a{color:inherit;text-decoration:none}.mlinks{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}.mlinks .btn{padding:8px 14px;font-size:14px}.mlist li{margin:8px 0}
+.ag{margin-top:26px}.agn{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--rule);display:grid;place-items:center;font-weight:600}
+.agl{list-style:none;padding:0;margin:12px 0;counter-reset:a}.agl li{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--rule)}.agl p{margin:4px 0 0;color:var(--mute);font-size:15px}.agb{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--blue);color:var(--bg);font-size:15px;cursor:pointer}.agb.on{background:var(--red)}
+.srcband{background:var(--soft);border-top:1px solid var(--rule)}.srcband h2{margin-top:0}.srcdl{display:grid;grid-template-columns:220px minmax(0,1fr);gap:8px 24px;margin:16px 0 0}.srcdl dt{font:600 15px "Golos Text";padding-top:2px}.srcdl dd{margin:0}.srcdl ul{margin:0;padding-left:18px}.srcdl li{margin:4px 0;font-size:15px;overflow-wrap:anywhere}
+@media(max-width:600px){.srcdl{grid-template-columns:minmax(0,1fr)}.srcdl dt{margin-top:10px}}
+.dia{margin:18px 0 28px}.dia img{width:100%;height:auto;background:#fff;border:1px solid var(--rule);border-radius:10px;cursor:zoom-in;display:block}.dia figcaption{font-size:15px;color:var(--mute);margin-top:8px}.dia figcaption b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
+.diagrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:8px 28px}
+.diab h2{margin-top:8px}
+.lvbar{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}.lvbar .chip{display:inline-flex;align-items:center;text-decoration:none}.lvbar .chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin:22px 0 28px}.ttile{display:grid;grid-template-columns:44px 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;padding:14px;border:1px solid var(--rule);border-radius:14px;text-decoration:none;color:var(--ink);background:var(--bg);transition:transform .15s,border-color .15s}.ttile:hover{transform:translateY(-2px);border-color:var(--blue)}.ttile .tn{grid-row:span 2;width:44px;height:44px;border-radius:50%;background:var(--soft);color:var(--blue);display:grid;place-items:center;font:600 18px "Golos Text"}.ttile b{font:600 17px "Golos Text"}.ttile.on{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue) inset}.ttile.on .tn,.ttile.big .tn{background:var(--blue);color:var(--bg)}.ttile.big{background:var(--hero);color:#fff;border:0}.ttile.big .small{color:#cfe0f5}
+.cpicks{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:18px 0 22px}.cpick{position:relative;display:flex;flex-direction:column;gap:6px;align-items:flex-start;padding:8px;border:1px solid var(--rule);border-radius:12px;background:var(--bg);color:var(--ink);font:500 14px "Golos Text";cursor:pointer;text-align:left;transition:border-color .15s,box-shadow .15s}.cpick .cph{display:grid;place-items:center;font-size:28px;color:var(--mute)}.cpick img,.cpick .cph{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;background:var(--soft)}.cpick i{position:absolute;top:12px;right:12px;width:26px;height:26px;border-radius:50%;background:var(--bg);border:1px solid var(--rule);display:grid;place-items:center;font-style:normal}.cpick.on{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue) inset}.cpick.on i{background:var(--blue);color:var(--bg);border-color:var(--blue)}.cpick:focus-visible{outline:2px solid var(--red)}
+.cmpbar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin:6px 0 10px}.ctog{display:flex;gap:8px;align-items:center;font:500 15px "Golos Text";cursor:pointer}.ctog input{width:20px;height:20px;accent-color:var(--blue)}
+.cmp tbody th{position:sticky;left:0;background:var(--bg);z-index:1}.cmp tr.cg th{position:static;background:var(--soft);font:600 15px "Golos Text";color:var(--ink);padding:10px 12px}.chd{position:relative}.cx{position:absolute;top:0;right:0;width:32px;height:32px;border-radius:50%;border:1px solid var(--rule);background:var(--bg);color:var(--mute);font-size:18px;cursor:pointer}.cmp td:not(.n){font:400 15px "Golos Text",system-ui;color:var(--ink)}
+.cmpw{overflow-x:auto}.cmp{border-collapse:collapse;width:100%;min-width:560px}.cmp th,.cmp td{padding:10px 12px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:bottom}
+.cmp thead th{font-weight:400}.cmp thead img{display:block;width:180px;max-width:100%;height:auto}.cmp thead a{text-decoration:none}.cmp .ac{font-size:20px}
+.cmp tbody th{font:500 14px "Golos Text";color:var(--mute);width:28%}.cmp td{font:400 17px "Golos Text";color:var(--blue)}.cmp td.best{color:var(--red)}.cmp td.best::after{content:" ★";font-size:12px}
+.srch{position:fixed;inset:0;background:rgba(5,12,24,.6);backdrop-filter:blur(4px);z-index:90;display:flex;justify-content:center;align-items:flex-start;padding:10vh 16px}.srch[hidden]{display:none}
+.sbox{width:min(640px,100%);background:var(--bg);color:var(--ink);border-radius:16px;padding:16px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.sbox input{width:100%;font:18px "Golos Text";padding:12px 14px;border-radius:10px;border:1px solid var(--rule);background:var(--soft);color:var(--ink)}
+#sres{max-height:55vh;overflow:auto;margin:10px 0}#sres a{display:block;padding:9px 10px;border-radius:8px;text-decoration:none}#sres a:hover{background:var(--soft)}#sres a span{display:block}
+.sbtn{border:0;background:rgba(255,255,255,.1);color:#fff;border-radius:8px;min-height:40px;padding:0 12px;font:500 14px "Golos Text";cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.tour{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:32px}.tour a{display:block;padding:16px 18px;border-radius:14px;background:var(--soft);text-decoration:none;font:500 18px "Golos Text"}.tour a span{display:block}.tour a:hover{outline:2px solid var(--blue)}
+.lab{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px;background:var(--soft);border-radius:18px;padding:20px;margin:10px 0 30px}
+.lab label{display:block;font:500 14px "Golos Text";margin:10px 0}.lab input[type=range]{width:100%;accent-color:var(--red)}.lab select{font:15px "Golos Text";padding:6px 8px;border-radius:8px;margin-left:6px}
+.labsvg{width:100%;height:auto;color:var(--ink)}#lplane,#lY,#tY{transition:all .25s}.lres{font-size:15px}
+@media(max-width:800px){.lab{grid-template-columns:1fr}.tour{grid-template-columns:1fr}}
+.okbg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin-top:24px}.okbc{display:block;padding:22px;border:1px solid var(--rule);border-radius:14px;background:var(--bg);color:var(--ink);text-decoration:none;transition:transform .2s,box-shadow .2s}.okbc:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(15,39,71,.12)}.okbc h3{margin:0 0 8px}.okbc .small{color:var(--blue,var(--blue))}.okbt p{max-width:72ch;line-height:1.65}.okbbox{margin-top:30px;padding:20px 24px;border-radius:14px;background:var(--soft);border:1px solid var(--on-hero-m)}.okbbox h3{margin:0 0 8px}
+.gsrch{position:sticky;top:64px;z-index:5;background:var(--bg);padding:12px 0 4px}.gsrch input{width:100%;max-width:520px;min-height:46px;padding:0 16px;border:1px solid var(--rule);border-radius:12px;font:400 16px Inter,system-ui;margin-bottom:12px}.gloss{columns:2 420px;column-gap:40px;margin:16px 0 0}.gi{break-inside:avoid;padding:12px 0;border-bottom:1px solid var(--rule)}.gi dt{font:600 17px "Golos Text"}.gi .en{font:400 14px Inter,system-ui;color:var(--mute);margin-left:6px}.gi dd{margin:4px 0 0;line-height:1.55}.gi dd a{margin-left:4px}.terms dl{margin:0}.terms .gi{padding:8px 0}
+.plinks{columns:2 380px;padding-left:18px;line-height:1.6}.plinks li{break-inside:avoid;margin:0 0 8px}
+.kon{background:var(--soft);border:1px solid var(--on-hero-m);border-left:4px solid var(--blue,var(--blue));border-radius:14px;padding:22px 26px;margin:0 0 30px}
+.kon-tag{display:inline-block;font:600 12px/1 "Golos Text";letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--blue,var(--blue));padding:6px 10px;border-radius:999px;margin-bottom:6px}
+.kon ul{margin:8px 0 14px;padding-left:20px}.kon li{margin:5px 0;line-height:1.55}
+.quiz{margin-top:22px;background:var(--hero);color:#e8eef7;border-radius:12px;padding:18px 22px}.quiz h3{color:#fff;margin:0 0 8px}.quiz li{margin:6px 0}
+.kon-src{margin-top:14px}.diph{margin-top:36px;padding-top:18px;border-top:1px solid var(--on-hero-m)}
+@media(max-width:640px){.kon{padding:16px 16px;border-radius:10px}.quiz{padding:14px 16px}}
+@media(max-width:700px){.bar{gap:6px 10px;min-height:0;padding-top:8px;padding-bottom:6px;flex-wrap:wrap}
+ .bar .logo{flex:1;min-width:0}.sbtn{order:2;min-height:36px;padding:0 10px}
+ #nav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -4px;-webkit-mask:linear-gradient(90deg,#000 88%,transparent)}
+ #nav::-webkit-scrollbar{display:none}#nav a{white-space:nowrap;flex:none}
+ .proto{font-size:11.5px;padding:4px 10px}
+ .dtoc .aside h3{cursor:pointer;margin:0;display:flex;justify-content:space-between;align-items:center}
+ .dtoc .aside h3::after{content:'▾';font-size:14px;transition:transform .2s}
+ .dtoc:not(.open) nav,.dtoc:not(.open) .aside>p{display:none}.dtoc.open .aside h3::after{transform:rotate(180deg)}
+ .dtoc.open nav{max-height:50vh;overflow:auto;margin-top:8px}}
+.dart [id]{scroll-margin-top:96px}
+.vt input[type=number]{width:100%;margin-top:4px;padding:8px 10px;border:1px solid var(--rule);border-radius:8px;font:500 16px "Golos Text";background:var(--bg);color:var(--ink)}
+.vtres{display:flex;flex-direction:column;gap:12px}.vtf{background:var(--soft);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}.vtf .big{font:600 22px "Golos Text";color:var(--blue)}
+.part{border:1px solid var(--rule);border-radius:14px;margin:12px 0;background:var(--bg);overflow:hidden}.part summary{cursor:pointer;padding:16px 18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;list-style:none}.part summary::-webkit-details-marker{display:none}
+.part summary .pt{font:600 19px "Golos Text";margin-right:auto}.part summary::after{content:'▾';color:var(--blue);transition:transform .2s}.part[open] summary::after{transform:rotate(180deg)}.part>p,.part .pdip{padding:0 18px}.part .pdip{border-top:1px solid var(--rule);margin-top:10px;padding-top:6px;padding-bottom:12px}.part h4{font:600 16px "Golos Text";margin:16px 0 6px}
+.uhero{background:var(--hero);color:var(--ink);position:relative;overflow:hidden}.uhero::before{content:"";position:absolute;inset:0;background-image:none;background-size:32px 32px;pointer-events:none}.uhero .wrap{position:relative}.uhero h1{color:#fff;margin:6px 0 10px}.uhero .lead{color:var(--on-hero-m)}.uhero a{color:var(--on-hero-m)}.uhero .crumbs{color:var(--mute);font-size:14px}.uhero .crumbs a{color:var(--on-hero-m)}.ueb{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--red-l);font-weight:600}
+.ustats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px;max-width:760px}.ustats div{border:1px solid #ffffff2a;border-radius:12px;padding:12px 14px;background:#ffffff0d}.ustats b{display:block;font:700 32px/1 "Golos Text";color:#fff}.ustats span{font-size:13px;color:#b9c8da}
+.ubar{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.ubar .search{max-width:340px;margin:0}.usys{margin-top:34px}.ushead{display:flex;flex-wrap:wrap;align-items:baseline;gap:14px;border-bottom:2px solid var(--rule);padding-bottom:8px;margin-bottom:16px}.ushead h2{margin:0;font-size:26px}.ushead a{margin-left:auto}
+.ugrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}.ucard{display:flex;flex-direction:column;border:1px solid var(--rule);border-radius:14px;overflow:hidden;background:var(--bg);color:inherit;text-decoration:none;transition:transform .25s,box-shadow .25s,border-color .25s}.ucard:hover{transform:translateY(-4px);box-shadow:0 14px 30px -12px #0f274766;border-color:var(--blue)}
+.uth{aspect-ratio:4/3;background:#fff url(img/uzly-th.jpg) no-repeat;border-bottom:1px solid var(--rule);transition:transform .4s}.ucard:hover .uth{transform:scale(1.04)}.uth.uph{display:flex}.uth.uph img{width:100%;height:100%;object-fit:cover}.ub{padding:12px 14px 14px}.ub h3{margin:4px 0 6px;font-size:17px;line-height:1.25}.ut{font-size:13px;color:var(--mute)}.usm{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.uptop{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}.upnav{display:flex;gap:8px}.upnav a{border:1px solid #ffffff40;border-radius:999px;padding:8px 16px;color:#fff;text-decoration:none;font-weight:600}.upnav a:hover{background:#ffffff1f}
+.ustage{margin:0;border:1px solid var(--rule);border-radius:16px;background:#fff;background-image:none;background-size:24px 24px;padding:18px;min-height:320px;display:flex;flex-direction:column;justify-content:center}.ustage img{width:100%;max-height:72vh;object-fit:contain;cursor:zoom-in}.ustage figcaption{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--ink);margin-top:10px;border-top:1px dashed #c9d5e3;padding-top:8px}.ustage figcaption .mute{color:var(--mute)}
+.uthumbs{display:flex;gap:10px;overflow-x:auto;padding:12px 2px}.uthumbs button{flex:0 0 150px;border:2px solid var(--rule);border-radius:10px;background:#fff;padding:6px;cursor:pointer;text-align:left;color:var(--ink)}.uthumbs button.on{border-color:var(--red)}.uthumbs img{width:100%;height:86px;object-fit:contain;display:block}.uthumbs span{display:block;font-size:12px;line-height:1.25;margin-top:4px}
+.uphoto{margin-top:10px}.uphoto summary{cursor:pointer;color:var(--blue);font-weight:600}.uphoto img{width:100%;max-width:560px;margin-top:10px;border-radius:10px}.udl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0}.udl dt{color:var(--mute)}.udl dd{margin:0;font-weight:600}
+@media (max-width:700px){.ustats{grid-template-columns:repeat(2,1fr)}.ustats b{font-size:26px}.ugrid{grid-template-columns:repeat(2,1fr);gap:10px}.ub h3{font-size:15px}.ushead a{margin-left:0}.ustage{padding:10px;min-height:200px}}
+.kband{display:flex;flex-wrap:wrap;gap:10px}.kband a{border:1px solid var(--rule);border-radius:999px;padding:8px 14px;text-decoration:none;font-weight:600}.kband a:hover{border-color:var(--blue)}.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:20px}.kcard{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border:1px solid var(--rule);border-radius:14px;color:inherit;text-decoration:none;border-top:4px solid var(--blue);transition:transform .2s,box-shadow .2s}.kcard:hover{transform:translateY(-3px);box-shadow:0 12px 26px -12px #0f274766}.kcard.kru{border-top-color:var(--red)}.kcard h3{margin:0;font-size:20px}.kn{font:700 30px/1 "Golos Text";color:var(--blue)}.kru .kn{color:var(--red)}.kt,.ky{font-size:13px;color:var(--mute)}.kex{font-size:13px;margin-top:4px}
+.khero{background:var(--hero);color:var(--ink)}.khero h1{color:#fff}.khero .crumbs,.khero .crumbs a{color:var(--on-hero-m)}.khero .ustats button{font:inherit;text-align:left;cursor:pointer}.khero .ustats button:hover{background:#ffffff22}.khero .ustats button,.khero .ustats div{border:1px solid #ffffff2a;border-radius:12px;padding:12px 14px;background:#ffffff0d;color:inherit;text-decoration:none}.khero .ustats{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));max-width:none}
+.kbars{display:flex;align-items:flex-end;gap:6px;height:200px;padding-top:22px;box-sizing:border-box;margin:10px 0 20px;overflow-x:auto}.kbars>div{flex:1 0 34px;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end}.kb{display:block;width:100%;background:var(--hero);border-radius:6px 6px 0 0;position:relative;min-height:3px}.kb i{position:absolute;top:-18px;left:0;right:0;text-align:center;font-style:normal;font-size:12px;color:var(--mute)}.kbars small{font-size:11px;color:var(--mute);margin-top:4px;white-space:nowrap}
+.spgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}.sptile{display:flex;flex-direction:column;gap:6px;padding:22px 24px;border:1px solid var(--rule);border-radius:16px;color:inherit;text-decoration:none;background:var(--soft);transition:transform .2s,box-shadow .2s,border-color .2s}.sptile:hover{transform:translateY(-4px);box-shadow:0 14px 30px -12px #0f274766;border-color:var(--blue)}.sptile h2{margin:4px 0;font-size:24px}.sptile p{margin:0}.spi{font-size:30px}
+.spsec{margin-top:34px}.spcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}.spcard{display:flex;flex-direction:column;gap:6px;padding:16px 18px;border:1px solid var(--rule);border-left:4px solid var(--blue);border-radius:12px;color:inherit;text-decoration:none;transition:border-color .2s,transform .2s}.spcard:hover{border-color:var(--blue);transform:translateY(-2px)}.spcard h3{margin:0;font-size:18px}.spcard p{margin:0;font-size:14px;color:var(--mute)}.spcard .small{color:var(--blue);font-weight:600;margin-top:auto}.sptoc{margin-top:18px}.uhero .sptoc .chip{background:#ffffff14;color:#fff;border-color:#ffffff40}
+.sptext p{font-size:17px;line-height:1.65;max-width:42em}.fn a{font-size:12px;text-decoration:none;margin-left:2px}.splist{list-style:none;padding:0;margin:0}.splist li{padding:5px 0;border-bottom:1px solid var(--rule)}.splist li.on a{font-weight:700;color:var(--red)}.tblw{overflow-x:auto}.tbl{border-collapse:collapse;width:100%;font-size:14px}.tbl th,.tbl td{border-bottom:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top}.tbl th{background:var(--soft)}
+.lb{position:fixed;inset:0;z-index:200;background:rgba(4,10,20,.94);display:flex;align-items:center;justify-content:center}.lb figure{margin:0;display:flex;flex-direction:column;align-items:center;max-width:96vw}.lb img{max-width:96vw;max-height:84vh;object-fit:contain;border-radius:6px;background:#fff}
+.lb figcaption{color:#dfe7f1;font-size:14px;margin-top:10px;text-align:center}.lb figcaption span{display:block;color:#8ea3bd;font-size:12px}
+.lb button{position:absolute;border:0;background:rgba(255,255,255,.12);color:#fff;width:48px;height:48px;border-radius:50%;font-size:26px;cursor:pointer}.lb button:hover{background:rgba(255,255,255,.25)}.lbx{top:14px;right:14px;font-size:20px!important}.lbp{left:14px;top:50%;transform:translateY(-50%)}.lbn{right:14px;top:50%;transform:translateY(-50%)}
+.gal img{cursor:zoom-in}
+.part .chip{text-decoration:none;font-size:13px;padding:6px 12px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}.dgrid figure{margin:0;background:#fff;border:1px solid var(--rule);border-radius:12px;padding:10px;display:flex;flex-direction:column}.dgrid img{width:100%;height:220px;object-fit:contain;cursor:zoom-in}.dgrid figcaption{font-size:13px;margin-top:6px;color:#33404f;display:flex;justify-content:space-between;gap:8px}.draw img{cursor:zoom-in}
+.srcs{margin-top:14px;font-size:14px}.srcs summary{cursor:pointer;color:var(--blue)}.srcs li{margin:4px 0;word-break:break-word}
+.filters{margin:14px 0 6px}.filters summary{cursor:pointer;font-weight:600;margin-bottom:6px}.frow{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin:6px 0}.flab{font-size:13px;color:var(--mute);min-width:150px}.frow .chips{margin:0}.grph{margin-top:30px}
+.fr{border-left:3px solid;padding:8px 12px;border-radius:6px}.fr.fact{border-color:var(--blue);background:#2c609c12}.fr.rec{border-color:#c9822b;background:#c9822b14}.frl{display:inline-block;font:600 11px/1 "Golos Text";text-transform:uppercase;letter-spacing:.06em;margin-right:8px;padding:3px 7px;border-radius:4px;color:var(--bg);background:var(--blue)}.fr.rec .frl{background:#c9822b}
+.qz{margin:28px 0;padding:20px;border-radius:14px;background:var(--soft)}.qq{margin:18px 0;padding-top:14px;border-top:1px solid var(--soft)}.qq:first-of-type{border-top:0}.qn{margin:0 0 8px}.qo{display:grid;gap:6px}.qo button{display:flex;gap:10px;align-items:flex-start;text-align:left;font:inherit;padding:9px 12px;border:1px solid #cdd7e6;border-radius:8px;background:#fff;cursor:pointer;transition:.15s}.qo button:hover:not(:disabled){border-color:var(--blue);background:var(--soft)}.qo button span{font-weight:600;color:var(--blue);min-width:1.2em}.qo button.ok{border-color:#1e8a4c;background:#e5f5ec}.qo button.bad{border-color:var(--red);background:#fbe9e7}.qo button:disabled{cursor:default;color:inherit;opacity:1}.qe{margin:8px 0 0;padding:8px 12px;border-radius:8px;background:#fff;font-size:.95em}.qq.right .qe::before{content:"Верно. ";font-weight:600;color:#1e8a4c}.qq.wrong .qe::before{content:"Неверно. ";font-weight:600;color:var(--red)}.qres{margin-top:16px;font-weight:600;font-size:1.1em}.qreset{margin-top:10px;font:inherit;padding:8px 16px;border:0;border-radius:8px;background:var(--blue);color:var(--bg);cursor:pointer}
+
+/* энциклопедия */
+.lead{font-size:clamp(17px,1.6vw,19px);max-width:62em}
+.crumbs{font-size:14px;color:var(--mute);margin:0 0 8px}.crumbs a{color:var(--blue)}
+.esrch{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 26px}.esrch input,.kbar input{flex:1 1 260px;min-height:48px;font:16px "Golos Text";padding:0 18px;border-radius:99px;border:1px solid var(--rule);background:var(--bg);color:var(--ink)}
+.kbar{display:flex;margin:14px 0}.kbar input{max-width:640px}
+.etiles{grid-template-columns:repeat(4,minmax(0,1fr))}.etiles h3{margin:0;font-size:19px}
+.egrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}.egrid.sm{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.ecard{display:flex;flex-direction:column;gap:3px;padding:14px 16px;border-radius:14px;border:1px solid var(--rule);background:var(--bg);text-decoration:none;color:var(--ink);transition:border-color .2s,transform .2s;min-width:0}
+.ecard:hover{border-color:var(--blue);transform:translateY(-2px)}
+.ecard b{font:500 17px/1.25 "Golos Text";overflow-wrap:anywhere}.ecard .et{font-size:12px;color:var(--blue);font-weight:600;letter-spacing:.02em}.ecard .er{font-size:13px;color:var(--mute)}
+.ecard img{width:100%;height:70px;object-fit:contain;margin-bottom:4px}
+.eth{display:block;width:100%;aspect-ratio:4/3;background-color:var(--rule);background-size:800% 600%;background-repeat:no-repeat;border-radius:9px;margin-bottom:4px}
+.ehead:has(.eph){grid-template-columns:minmax(0,4fr) minmax(0,7fr)}.eph{margin:0;max-width:340px}.eph .eth{border-radius:12px}.eph figcaption{font-size:12px;color:var(--mute);margin-top:6px;overflow-wrap:anywhere}
+.etag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.02em;color:var(--blue);border:1px solid color-mix(in srgb,var(--blue) 35%,transparent);border-radius:99px;padding:1px 8px;vertical-align:2px}
+.ctw{overflow-x:auto;margin:18px 0 10px;-webkit-overflow-scrolling:touch}.ctab{border-collapse:collapse;min-width:100%;font-size:15px}.ctab th,.ctab td{padding:10px 12px;border-bottom:1px solid var(--line,var(--soft));text-align:left;vertical-align:top}.ctab thead th{font-family:"Golos Text";font-size:17px;min-width:150px}.ctab tbody th{font-weight:500;color:#5b6676;white-space:nowrap}.cbar{display:block;height:5px;background:#e8eef6;border-radius:3px;margin-top:6px}.cbar i{display:block;height:100%;background:var(--blue);border-radius:3px}.tile p{margin:6px 0 0}#cres{margin-top:10px}#cres .chip{text-decoration:none}
+.mul{list-style:none;padding:0;margin:0}.mul li{padding:8px 0;border-bottom:1px solid var(--line,var(--soft))}
+.eart{border-top:1px solid var(--rule);padding:10px 0}.eart summary{cursor:pointer;font:500 18px/1.3 "Golos Text";color:var(--ink)}.eart p{margin:10px 0 0;line-height:1.6}
+.ecard.cls{border-color:color-mix(in srgb,var(--red) 45%,var(--rule))}
+.badge{align-self:flex-start;margin-top:4px;font-size:11px;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red);font-weight:600}
+.et{font-size:13px;color:var(--blue);font-weight:600}
+.ksel{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;margin:10px 0 16px}.ksel label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}
+.ksel select{min-height:42px;border-radius:12px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font:15px "Golos Text";padding:0 10px;max-width:280px}
+.chip .cn{font-size:12px;opacity:.65;margin-left:2px}
+.ehead{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:center;margin-bottom:12px}.ehead:has(img){grid-template-columns:minmax(0,4fr) minmax(0,7fr)}.ehead img{width:100%;max-height:220px;object-fit:contain}
+.ehead h1{margin:4px 0 10px}
+.efacts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0 0 16px;padding:18px 20px;border-radius:16px;border:1px solid var(--rule);font-size:15px}.efacts dt{color:var(--mute)}.efacts dd{margin:0;overflow-wrap:anywhere}
+.efacts .spn{grid-column:1/-1;font-size:12px;color:var(--mute)}
+.esrc ul{padding-left:18px;font-size:14px;margin:8px 0}.esrc li{margin:6px 0;overflow-wrap:anywhere}
+.ewiki .wq{border-left:3px solid var(--blue);padding:2px 0 2px 16px}.ewiki .wq p{margin:0 0 10px}
+.erel{margin:22px 0}.erel h3{margin:0 0 8px;font-size:18px}.erel p{margin:0;line-height:1.75}
+.evl{list-style:none;margin:0;padding:0}.evl li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;padding:10px 0;border-top:1px solid var(--rule)}.evl .d{font:500 15px "Golos Text";color:var(--blue)}.evl p{margin:4px 0}.evl .evt{font-weight:600;color:inherit;text-decoration:none;border-bottom:1px solid var(--rule)}.evl .evt:hover{color:var(--blue);border-color:var(--blue)}.evl .evt::after{content:" →";color:var(--blue);opacity:.5}.evhero{background:var(--soft)}.evhero h1{margin:6px 0 10px}.evnav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:36px}.evnav a{display:flex;flex-direction:column;gap:4px;border:1px solid var(--rule);border-radius:12px;padding:12px 14px;color:inherit;text-decoration:none}.evnav a:hover{border-color:var(--blue)}
+.disp{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:99px;background:#f5c518;color:#3a2c00;vertical-align:middle}
+.ktl{list-style:none;margin:20px 0 0;padding:0}.ktl>li{display:grid;grid-template-columns:70px minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid var(--rule)}.ky{font:600 20px "Golos Text";color:var(--blue)}
+.kff{margin:4px 0;line-height:1.8}.kff a.cls{font-weight:600;color:var(--red)}
+.kdec{margin:16px 0;flex-wrap:wrap}
+.kac{margin:6px 0}.kac summary{cursor:pointer;font-size:14px;color:var(--mute)}.acl li{grid-template-columns:150px minmax(0,1fr);padding:6px 0;font-size:15px}
+@media(max-width:900px){.etiles{grid-template-columns:repeat(2,minmax(0,1fr))}.ehead:has(img),.ehead:has(.eph){grid-template-columns:minmax(0,1fr)}}
+.hnav{margin:14px 0 8px}.hff{margin:14px 0 6px}.hff summary{cursor:pointer;font:500 15px "Golos Text";color:var(--blue)}.hffl{list-style:none;padding:0;margin:8px 0;font-size:15px}.hffl li{padding:5px 0;border-top:1px solid var(--rule)}.hffl b{display:inline-block;min-width:3.2em;color:var(--blue)}.hffl a.cls{font-weight:600;color:var(--red)}.hnav .chip{white-space:nowrap}.hera{padding:28px 0 8px;border-top:2px solid var(--rule);scroll-margin-top:110px}.hhead{display:flex;gap:16px;align-items:flex-start}.hnum{flex:0 0 auto;width:44px;height:44px;border-radius:50%;background:var(--blue);color:var(--bg);font:600 20px "Golos Text";display:grid;place-items:center}.hhead h2{margin:2px 0 2px}.hera h3{margin-top:22px}
+@media(max-width:600px){.cpicks{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.cpick{padding:5px;font-size:12px}.cpick i{top:8px;right:8px;width:22px;height:22px}.evl li{grid-template-columns:minmax(0,1fr);gap:2px}.ktl>li{grid-template-columns:minmax(0,1fr);gap:4px}.egrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.ksel select{max-width:100%}.ksel label{flex:1 1 140px}}
+
+/* === design agent patches === */
+/* ===== design patches v1 (агент design) — вставить в самый конец <style> ===== */
+
+/* P1. Единая тёмная «обложка» для всех разделов: .phero (создаёт autoHero), а также светлые .zhero/.evhero */
+.phero,.zhero,.evhero{position:relative;overflow:hidden;color:var(--ink);
+  background:var(--hero)}
+.phero::before,.zhero::before,.evhero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:none;background-size:32px 32px;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 55%);mask:linear-gradient(90deg,transparent,#000 55%)}
+.phero .wrap,.zhero .wrap,.evhero .wrap{position:relative}
+.phero{padding-block:clamp(36px,5vw,64px) clamp(30px,4vw,52px)}
+.zhero{padding-bottom:clamp(30px,4vw,52px)}.zhero+.band{padding-top:clamp(28px,3vw,44px)}
+.evhero{padding-bottom:clamp(30px,4vw,52px)}
+.phero h1,.zhero h1,.evhero h1{color:#fff}
+.phero h1::before,.zhero h1::before,.evhero h1::before{content:"";display:block;width:56px;height:4px;border-radius:2px;background:var(--red);margin:0 0 18px}
+.phero .crumbs+h1::before,.evhero .crumbs~h1::before{margin-top:4px}
+.phero p,.phero .lead,.zhero .lead,.zhero p,.evhero p,.evhero .lead{color:var(--on-hero-m)}
+.phero .mute,.zhero .mute,.evhero .mute{color:#a9bdd6}
+.phero a,.zhero a,.evhero a{color:#fff;text-decoration-color:#ffffff66}
+.phero .crumbs,.zhero .crumbs,.evhero .crumbs{color:var(--mute)}
+.phero .crumbs a,.zhero .crumbs a,.evhero .crumbs a{color:var(--on-hero-m);text-decoration:none}
+.evhero .et,.evhero .small b,.evhero [class*=kick]{color:var(--red-l)}
+.phero .kband a{border-color:#ffffff40;color:#fff;background:#ffffff0d}.phero .kband a:hover{background:#ffffff1f;border-color:#fff}
+.zhero .chip,.phero .chip{background:#ffffff0d;border-color:#ffffff3a;color:#fff}
+.zhero .chip.on,.phero .chip.on{background:#fff;color:var(--deep);border-color:#fff}.zhero .chip.on .mute{color:var(--blue)}
+.zhero .note,.phero .note{color:var(--on-hero-m);border-left-color:var(--red)}
+.phero+.band{padding-top:clamp(28px,3vw,44px)}
+
+/* P2. Хлебные крошки на тёмной обложке самолёта читаются */
+.ac-cover .crumbs,.ac-cover .crumbs{color:#b9cde6}.ac-cover .crumbs a{color:var(--on-hero-m);text-decoration:none}.ac-cover .crumbs a:hover{color:#fff}
+
+/* P3. Текст в «пилюлях» по центру по вертикали (a.chip, .kband, .part .chip, .hnav) */
+.chip{display:inline-flex;align-items:center;justify-content:center;gap:4px;line-height:1.2;text-decoration:none}
+.part .chip{min-height:34px;padding:0 12px}
+.kband a{display:inline-flex;align-items:center;min-height:42px;line-height:1.2}
+
+/* P4. Фильтры: метка слева, кнопки справа одной колонкой; компактные кнопки */
+.frow{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 16px;align-items:start;margin:8px 0}
+.flab{min-width:0;padding-top:8px}
+.filters .chip{min-height:36px;padding:0 13px;font-size:14px}
+.filters .chips{gap:6px}
+@media(max-width:700px){.frow{grid-template-columns:minmax(0,1fr);gap:4px}.flab{padding-top:0}
+  .filters .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px;-webkit-mask:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 28px),transparent)}
+  .filters .chips::-webkit-scrollbar{display:none}.filters .chip{flex:none}}
+
+/* P5. Плитки: вместо «пятна» — чёткая линия-акцент; цифра крупно ("Golos Text") */
+.tile{border:1px solid var(--rule)}
+.tile::after{inset:auto 0 0 0;width:auto;height:3px;aspect-ratio:auto;border-radius:0;background:var(--red);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s}
+.tile:hover::after{transform:scaleX(1)}
+.etiles .n{font:400 clamp(22px,2.2vw,30px)/1.05 "Golos Text";color:var(--blue);letter-spacing:.01em}
+.etiles .tile{min-height:132px;align-content:start;gap:10px}
+
+/* P6. Цифры характеристик: ровная сетка 4×N на десктопе, 2 колонки на телефоне */
+.specs{grid-template-columns:repeat(4,minmax(0,1fr))}
+.specs div{border:1px solid var(--rule);position:relative;overflow:hidden}
+.specs div::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 2px 2px 0;background:var(--blue)}
+@media(max-width:900px){.specs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.specs div{padding:12px 14px}}
+
+/* P7. Карточки без рендера: фото (см. шаблон) или имя самолёта на «чертёжной» подложке */
+.card .pic img.ph{width:100%;height:100%;max-height:none;object-fit:cover}
+.card:hover .pic img.ph{transform:scale(1.04)}
+.noimg{font:400 clamp(22px,2.4vw,30px)/1 "Golos Text";color:color-mix(in srgb,var(--blue) 55%,transparent);letter-spacing:.02em}
+.card .pic:has(.noimg){background:var(--soft)}
+.ac-cover img.acph{display:block;width:100%;max-height:340px;object-fit:cover;border-radius:16px;box-shadow:0 24px 50px rgba(0,0,0,.4);margin-block:8px 28px}
+
+/* P8. Тёмная тема: блоки с жёстко заданным светлым фоном */
+.kon{background:var(--soft);border-color:var(--rule)}
+.okbbox{background:var(--soft);border-color:var(--rule)}
+.qz{background:var(--soft)}.qq{border-top-color:var(--rule)}
+.qo button{background:var(--bg);color:var(--ink);border-color:var(--rule)}
+.qo button:hover:not(:disabled){background:color-mix(in srgb,var(--blue) 10%,var(--bg))}
+.ctab tbody th{color:var(--mute)}.cbar{background:var(--rule)}
+.card .pic,.cpick img{background-color:#eef3f8}
+
+/* P9. Короткие страницы: подвал прижат к низу экрана */
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}#app{flex:1 0 auto}
+
+/* P10. Мобильная навигация: видно, что меню прокручивается */
+@media(max-width:700px){
+  #nav{-webkit-mask:linear-gradient(90deg,#000 78%,transparent);mask:linear-gradient(90deg,#000 78%,transparent);scroll-padding-inline:24px}
+  .proto{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tabs{-webkit-mask:linear-gradient(90deg,#000 82%,transparent);mask:linear-gradient(90deg,#000 82%,transparent);scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{padding:12px 14px}
+}
+
+/* P11. Статистика в обложках: ровные ячейки, длинные значения не ломают сетку */
+.ustats,.khero .ustats{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));max-width:1040px}
+.ustats b{white-space:nowrap;font-size:clamp(22px,2.4vw,30px)}
+.khero .ustats b{font-family:"Golos Text";font-weight:400}
+.ustats div,.khero .ustats button{display:flex;flex-direction:column;justify-content:flex-end;gap:4px}
+@media(max-width:700px){.ustats,.khero .ustats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* P12. Тесты: выровненные плитки, итоговый тест читается */
+.ttile{min-height:92px;align-content:center}
+.ttile b{line-height:1.2}
+.ttile.big b{font-size:18px}.ttile.big .small{font-size:14px;line-height:1.35}
+
+/* P13. Плакаты узлов: одинаковая белая подложка вместо серых полей */
+.uth.uph{background:#fff}.uth.uph img{object-fit:contain;padding:8px}
+
+/* P14. Заголовки секций на страницах: красная риска, как в обложке */
+.ushead h2::before,.sec-h h2::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--red);margin-right:12px;vertical-align:.18em}
+
+/* P15. Ссылки в тексте спокойнее (подчёркивание тоньше, ближе к цвету бренда) */
+.sptext a,.dart a,.ewiki a,.erel a,.lead a,.two p a{text-decoration-thickness:1px;text-underline-offset:.18em;text-decoration-color:color-mix(in srgb,var(--blue) 55%,transparent)}
+.sptext a:hover,.dart a:hover,.ewiki a:hover,.erel a:hover,.lead a:hover,.two p a:hover{color:var(--blue);text-decoration-color:currentColor}
+
+/* === mobile/a11y agent patches === */
+/* patches.css — mobile / a11y drop-in fixes (QA agent "mobile-a11y", 2026-12-07).
+   Paste at the END of the <style> block in index.html (or load after it).
+   Every block was injected with puppeteer at 360/390/768 px, light and dark scheme. */
+
+/* ---------- P1. Dark theme: light-only boxes become unreadable (ink var(--ink) on var(--soft) ≈ 1.1:1) ---------- */
+.qz{background:light-dark(var(--soft),var(--soft))}
+.qq{border-top-color:light-dark(var(--soft),var(--rule))}
+.qo button{background:light-dark(#fff,var(--bg));color:var(--ink);border-color:light-dark(#cdd7e6,#2a4466)}
+.qo button span{color:light-dark(var(--blue),var(--blue-t2))}
+.qo button:hover:not(:disabled){background:light-dark(var(--soft),#1a3150)}
+.qo button.ok{background:light-dark(#e5f5ec,#123a26)}
+.qo button.bad{background:light-dark(#fbe9e7,#3e1a18)}
+.qe{background:light-dark(#fff,var(--bg))}
+.qq.right .qe::before{color:light-dark(#1e8a4c,#5fd394)}
+.qq.wrong .qe::before{color:light-dark(var(--red),var(--red-l))}
+.okbbox{background:light-dark(var(--soft),var(--soft));border-color:light-dark(var(--on-hero-m),var(--rule))}
+.kon{background:var(--soft);border-color:light-dark(var(--on-hero-m),var(--rule))}
+.dfig figcaption,.dgrid figure figcaption{color:var(--mute)}   /* caption sits on the always-white .dfig/.dgrid card */
+.ctab tbody th{color:var(--mute)}
+
+/* ---------- P2. Global `nav a` (header link style var(--on-hero-m)) leaks into nav.tour → 1.15:1 in light theme ---------- */
+nav.tour a{color:var(--ink)}
+nav.tour a span{color:var(--mute)}
+
+/* ---------- P3. Brand blue / red used as TEXT on dark backgrounds: 2.4–3.5:1 → ≥6.7:1 ---------- */
+
+.tile .n,.pn,.specs .num,.dtoc button,.tile .go,.ttile .tn,.cmp td,.okbc .small,.vtf .big,.part summary::after,
+.uphoto summary,.kn,.spcard .small,.srcs summary,.crumbs a,.ecard .et,.etag,.et,.evl .d,.evl .evt:hover,
+.evl .evt::after,.ky,.hff summary,.hffl b{color:var(--blue-t)}
+.vcard .n,.dtoc button:hover,.tile:hover .go,.sec-h .k,.cmp td.best,.kru .kn,.splist li.on a,.kff a.cls,.hffl a.cls{color:var(--red-t)}
+.ac-cover .crumbs a{color:var(--on-hero-m)}                 /* was var(--blue) on the dark-blue aircraft cover ≈ 2:1 (both themes) */
+.badge{color:light-dark(#b3231a,var(--red-l))}             /* light: 4.02 → 5.3:1 on its pink pill */
+.hist .sec-h .k{color:#ffd2cc!important}   /* inline style="color:var(--red-l)" on var(--blue) = 3.8:1 → 4.7:1 */
+
+/* ---------- P4. Focus ring var(--red-l) is 1.7:1 on white (WCAG 2.4.7/1.4.11) ---------- */
+:focus-visible{outline:3px solid light-dark(#b3231a,var(--red-l));outline-offset:2px}
+header :focus-visible,.hero :focus-visible,.cover :focus-visible,.ac-cover :focus-visible,.quiz :focus-visible,
+.lb :focus-visible,.vw :focus-visible,.khero :focus-visible,.uhero :focus-visible,.zhero :focus-visible{outline-color:var(--red-l)}
+model-viewer:focus-visible{outline:3px solid var(--red-l);outline-offset:-3px}
+
+/* ---------- P5. Tablet header 701–1279 px is 94–196 px tall (nav wraps to 2 rows + search on 3rd) ---------- */
+@media (min-width:701px) and (max-width:1279px){
+  .bar{gap:4px 16px;min-height:0;padding-top:8px;padding-bottom:4px}
+  .bar .logo{flex:1}
+  .sbtn{order:2}
+  #nav{order:3;width:100%;margin:0 -6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  #nav::-webkit-scrollbar{display:none}
+  #nav a{white-space:nowrap;flex:none;padding:10px}
+}
+
+/* ---------- P6. Sticky header hides scroll targets (sp-elementy sections at all widths) ---------- */
+html{scroll-padding-top:104px}
+.hera,.dh,.dart [id]{scroll-margin-top:0}    /* avoid double offset with the old per-element values */
+@media (max-width:700px){html{scroll-padding-top:124px}}   /* mobile header = 108 px (117 px at 320) */
+@media (min-width:1280px){html{scroll-padding-top:80px}}
+
+/* ---------- P7. Tap targets < 40 px on phones ---------- */
+@media (max-width:700px){
+  #nav a{display:inline-flex;align-items:center;min-height:44px}
+  .sbtn{min-height:44px;padding:0 14px}
+  .crumbs a,.ushead a,.ushead a.small{display:inline-block;padding-block:11px;margin-block:-8px}
+  .filters>summary,.eart>summary,.kac>summary,.hff>summary,.uphoto>summary,.srcs>summary{padding-block:10px}
+  .kon-tag{padding:10px 14px}
+  .cx{width:40px;height:40px}
+  .evl .small a,.zcard .small a{display:inline-block;padding-block:6px}
+}
+.hpick button{min-height:40px;padding:8px 14px}
+@media (max-width:900px){.dtoc button{padding:10px 0}}
+model-viewer .hs{width:36px;height:36px}
+model-viewer .hs::after{content:"";position:absolute;inset:-4px;border-radius:50%}
+
+/* ---------- P8. Home hero: 2-row aircraft picker is covered by the absolutely positioned .stats (≤900 px) ---------- */
+@media (max-width:900px){
+  .hero{min-height:0}
+  .hero .in{min-height:0;padding-bottom:16px}
+  .stats{position:relative}
+  .hpick{left:0;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px}
+  .hpick::-webkit-scrollbar{display:none}
+  .hpick button{flex:none}
+}
+
+/* ---------- P9. Text < 14 px on phones (card meta 12–13 px, banner 11.5 px) ---------- */
+@media (max-width:700px){
+  .ecard .er,.ecard .et,.tag,.ut,.pn,.et,.stats span,.hpick button,.specs span,.dgrid figcaption,.zcard .et,.mcard .et{font-size:14px}
+  .badge,.etag{font-size:12px}
+  .proto{font-size:13px}
+  .logo small{font-size:13px}
+  #gal figcaption span,.cpick span{font-size:13px}
+}
+
+/* ---------- P10. Long Russian words spill out of 2-column tiles at 360 px (/podborki, /enc) ---------- */
+.tile,.ecard{overflow-wrap:break-word}
+@media (max-width:420px){
+  .tiles .tile{padding:16px}
+  .tiles .tile p{hyphens:auto}
+  .tiles .tile h3{font-size:18px;text-wrap:wrap;hyphens:auto}   /* balance+hyphens gave «Пио-неры» */
+}
+
+/* ---------- P11. Skip link (inserted by patches.js) ---------- */
+.skip{position:absolute;left:8px;top:-60px;z-index:300;background:#fff;color:var(--hero);padding:10px 16px;border-radius:8px;font:500 16px "Golos Text";text-decoration:none}
+.skip:focus{top:8px}
+
+/* ---------- P5b. Fade hint that the tablet nav scrolls (only where it overflows) ---------- */
+@media (min-width:701px) and (max-width:1023px){#nav{-webkit-mask:linear-gradient(90deg,#000 90%,transparent);mask:linear-gradient(90deg,#000 90%,transparent)}}
+
+h1[tabindex="-1"]:focus,[tabindex="-1"]:focus{outline:none}
+
+/* ===== 08.12: единый стиль (один шрифт, палитра, без украшений, выравнивание по ширине) ===== */
+body{font-family:"Golos Text",system-ui,sans-serif}
+h1,h2,h3,h4{font-family:"Golos Text",sans-serif;font-weight:600;letter-spacing:-.01em}
+.kicker,.ueb,.sec-h .k,.k,.vset h4{letter-spacing:0!important;text-transform:none!important}
+.kicker{font-size:15px;color:var(--on-hero-m)}
+.hero h1{font-size:clamp(36px,4.6vw,62px);line-height:1.05}
+.stats{background:var(--hero2);backdrop-filter:none}
+.marq{display:none}
+header{background:var(--hero);backdrop-filter:none}
+@media(min-width:1280px){.bar{flex-wrap:nowrap}#nav{flex-wrap:nowrap}#nav a{padding:10px 8px;white-space:nowrap}}
+#nav a{white-space:nowrap}
+main p,main li,main dd,main figcaption,main blockquote{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+main .chip,main button,main .btn,main .tn,main .stats span{text-align:center}
+.logo span{white-space:nowrap}.sbtn{white-space:nowrap}
+@media(min-width:1280px){.sbt{display:none}.sbtn{width:40px;justify-content:center;padding:0;font-size:18px}}
+.tile,.card,.ttile,.sptile{transform:none!important}
+.hscope{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 6px}.hscope .flab{font-size:14px;color:var(--mute);margin-right:4px}.hkb{display:inline-flex;gap:8px;align-items:center;font-size:14px;color:var(--mute);margin-left:6px}.hkb select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:8px 10px;max-width:260px}
+.hchart{margin:18px 0 10px}.hchart svg{width:100%;height:auto;display:block;background:var(--soft);border-radius:10px}.hchart .hr{fill:var(--red)}.hchart .hz{fill:color-mix(in srgb,var(--ink) 45%,transparent)}.hchart .hcb{cursor:pointer;transition:opacity .2s}.hchart svg:hover .hcb{opacity:.55}.hchart svg .hcb:hover,.hchart .hcb:focus{opacity:1;outline:none}.hchart .hel{stroke:var(--rule);stroke-width:1}.hchart .het{font-size:11px;fill:var(--mute);text-anchor:middle}
+.hchart figcaption{font-size:14px;color:var(--mute);margin-top:8px}.lg{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 8px;vertical-align:0}.lg.lr{background:var(--red);margin-left:0}.lg.lz{background:color-mix(in srgb,var(--ink) 45%,transparent)}
+.hyear{border:1px solid var(--rule);border-radius:10px;padding:14px 18px;margin-top:12px;background:var(--bg)}.hyear h3{margin:0 0 6px}.hyin{animation:hyin .35s ease}@keyframes hyin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.hlegend{margin:6px 0 12px}.hlegend summary{cursor:pointer;font-weight:600}.hlegend dl{display:grid;grid-template-columns:max-content 1fr;gap:8px 14px;margin:10px 0}.hlegend dd{margin:0;text-align:left}
+@media(max-width:640px){.hlegend dl{grid-template-columns:1fr}.hchart .het{font-size:16px}}
+.hchart .hgl{stroke:color-mix(in srgb,var(--ink) 12%,transparent);stroke-width:1}.hchart .hyt{font-size:12px;fill:var(--mute);text-anchor:end}.hchart .hax{stroke:color-mix(in srgb,var(--ink) 50%,transparent)}.hchart .hyl,.hchart .hxl{font-size:12px;fill:var(--mute)}.hchart .hyl{text-anchor:middle}.hchart .hxl{text-anchor:end}.hchart .het{text-anchor:start;font-size:12px}.hchart figcaption .lg{margin:0 4px 0 10px}.hchart figcaption .lg:first-child{margin-left:0}
+@media(max-width:640px){.hchart{overflow-x:auto;-webkit-overflow-scrolling:touch}.hchart svg{min-width:760px}.hchart figcaption{min-width:0}.hkb{flex-wrap:wrap;margin-left:0;width:100%}.hkb select{flex:1;min-width:0}}
+
+.vidgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin:12px 0}
+.vidc,.bookc{display:flex;gap:12px;align-items:center;padding:12px 14px;border:1px solid color-mix(in srgb,var(--ink) 15%,transparent);border-radius:10px;text-decoration:none;color:var(--ink);background:var(--bg);text-align:left;hyphens:none}
+.vidc:hover,.bookc:hover{border-color:var(--red)}
+.vplay{flex:0 0 44px;height:32px;border-radius:8px;background:var(--red);position:relative}
+.vplay:after{content:"";position:absolute;left:18px;top:9px;border:7px solid transparent;border-left:11px solid #fff;border-right:0}
+.vtx{display:flex;flex-direction:column;gap:3px}.vtx b{font-weight:600;line-height:1.3}
+.books{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px}
+.bpdf{flex:0 0 44px;height:32px;border-radius:6px;border:2px solid var(--red);color:var(--red);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.vidb,.bookb{margin:28px 0}
+
+.mh{margin:.2em 0 .3em}.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin:18px 0}
+.mrc{border:1px solid color-mix(in srgb,var(--ink) 15%,transparent);border-radius:12px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column}
+.mpic{position:relative;aspect-ratio:1/1;background:color-mix(in srgb,var(--ink) 6%,var(--bg));display:flex;align-items:center;justify-content:center}
+.mpic .tee{position:absolute;inset:8% 8%;width:84%;height:84%}.mpic .tee path{fill:#f3ead8;stroke:color-mix(in srgb,var(--ink) 25%,transparent);stroke-width:1.5}
+.mpic.navy .tee path{fill:#1f2f4f}.mpic.tee img{position:relative;width:46%;margin-top:4%}.mpic.milk img{width:52%;filter:brightness(0);opacity:.85}
+.mpic.navy img{filter:drop-shadow(0 0 0 #fff)}
+.mpic.stk img{width:62%;padding:14px;background:#fff;border-radius:50%;aspect-ratio:1/1;object-fit:contain;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.mpic.pst img{width:58%;aspect-ratio:1/1.414;object-fit:contain;background:#fff;border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);padding:10px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.mtx{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}.mtx h3{margin:0;font-size:1.05rem}.mtx p{margin:0;text-align:left;hyphens:none}
+.msoon{margin-top:auto;align-self:flex-start;font-size:.8rem;font-weight:600;padding:4px 10px;border-radius:99px;background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red)}
+
+.qm{margin:6px 0 12px;background:#fff;border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);border-radius:10px;padding:10px;display:flex;justify-content:center}
+.qm img{max-width:100%;max-height:340px;object-fit:contain;cursor:zoom-in}
+.qm.qv{background:#26303d}.qm.qs img{max-height:420px}
+.qm3{position:relative;display:block;padding:0;background:color-mix(in srgb,var(--ink) 5%,#fff)}.qm3 model-viewer{width:100%;height:320px}
+.qm3 .hint{position:absolute;left:12px;right:auto;top:auto;bottom:8px;transform:none;font-size:.8rem;opacity:.6;pointer-events:none}
+
+.ucard>.uth{align-self:stretch;width:auto;min-height:0;flex:none}
+</style>
+
+<script>
+/* Artifact CSP blocks fetch() of data: URIs, so embedded glTF buffers/images are turned into blob: URLs before model-viewer loads them */
+const MVC={};
+function b64blob(u){const i=u.indexOf(',');const mt=u.slice(5,u.indexOf(';'))||'application/octet-stream';const b=atob(u.slice(i+1));const a=new Uint8Array(b.length);for(let k=0;k<b.length;k++)a[k]=b.charCodeAt(k);return URL.createObjectURL(new Blob([a],{type:mt}))}
+function mvURL(src){if(/^models\/.+\.json$/.test(src))return Promise.resolve(src.replace(/\.json$/,'.glb'));return MVC[src]||(MVC[src]=fetch(src).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(g=>{(g.buffers||[]).forEach(b=>{if(b.uri&&b.uri.startsWith('data:'))b.uri=b64blob(b.uri)});(g.images||[]).forEach(m=>{if(m.uri&&m.uri.startsWith('data:'))m.uri=b64blob(m.uri)});return URL.createObjectURL(new Blob([JSON.stringify(g)],{type:'model/gltf+json'}))}).catch(e=>{delete MVC[src];throw e}))}
+function mvSet(mv,src){if(!mv||!src)return;mv.dataset.src=src;mvURL(src).then(u=>{if(mv.dataset.src===src)mv.src=u}).catch(()=>{const p=mv.parentElement;if(p&&!p.querySelector('.mverr'))p.insertAdjacentHTML('beforeend','<p class="mverr small mute">3D-модель не загрузилась. Обновите страницу.</p>')})}
+let MVL=null;const mvLoad=()=>MVL||(MVL=import('./vendor/model-viewer.min.js'));
+new MutationObserver(()=>{if(!MVL&&document.querySelector('model-viewer'))mvLoad();document.querySelectorAll('model-viewer[data-src]:not([src])').forEach(mv=>{if(!mv.dataset.ld){mv.dataset.ld=1;mvSet(mv,mv.dataset.src)}})}).observe(document.documentElement,{childList:true,subtree:true});
+</script>
+
+<script>
+/* Пакеты мелких картинок (лимит файлов артефакта): img/sch, img/uzly, img/dia лежат в img/<имя>-pack.json */
+const PX='data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+const PS=u=>/^img\/(sch|uzly|dia)\/[^/]+$/.test(u)?`data-pk="${u}" src="${PX}"`:`src="${u}"`;
+const PKP={},PKU={};
+function pkLoad(n){return PKP[n]||(PKP[n]=fetch(`img/${n}-pack.json`).then(r=>r.json()))}
+function pkURL(u){if(PKU[u])return Promise.resolve(PKU[u]);const m=u.match(/^img\/(sch|uzly|dia)\/(.+)$/);return pkLoad(m[1]).then(P=>{const v=P[m[2]];if(v==null)return PX;let b;if(/\.svg$/.test(u))b=new Blob([v],{type:'image/svg+xml'});else{const s=atob(v),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);b=new Blob([a],{type:/\.png$/.test(u)?'image/png':/\.webp$/.test(u)?'image/webp':'image/jpeg'})}return PKU[u]=URL.createObjectURL(b)})}
+function pkScan(){document.querySelectorAll('img[data-pk]:not([data-pkd])').forEach(i=>{i.dataset.pkd=1;pkURL(i.dataset.pk).then(x=>{i.src=x})})}
+new MutationObserver(pkScan).observe(document.documentElement,{childList:true,subtree:true});
+</script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="logo" href="#home"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path style="fill:var(--red)" d="M12 1.5l3.1 7.1 7.7.7-5.8 5.1 1.7 7.6L12 18.1 5.3 22l1.7-7.6L1.2 9.3l7.7-.7z"/></svg><span>Виртуальный кабинет<small>Самарский университет</small></span></a>
+  <nav id="nav">
+    <a href="#istoriya" data-n="istoriya">История</a>
+    <a href="#samolety" data-n="samolety">Самолёты</a>
+    <a href="#ustroystvo" data-n="kurs">Конструкция</a>
+    <a href="#proizvodstvo" data-n="pie">Производство и эксплуатация</a>
+    <a href="#enc" data-n="enc">Энциклопедия</a>
+    <a href="#testy" data-n="testy">Тесты</a>
+    <a href="#o-klasse" data-n="o-klasse">О классе</a>
+  </nav><button class="sbtn" id="sbtn" aria-label="Поиск по сайту (/)">⌕<span class="sbt"> Поиск</span></button>
+</div></header>
+<main id="app"></main>
+<footer><div class="wrap foot">
+  <span>Самарский университет · кафедра конструкции и проектирования летательных аппаратов</span>
+  <span>Разработка сайта: Ширинбегзода</span>
+</div></footer>
+<script src="data.js"></script>
+<script src="zavody.js"></script>
+<script src="muzei.js"></script>
+<script src="sprav.js"></script>
+<script src="diploma.js"></script>
+<script src="konspekt.js"></script>
+<script src="texts.js"></script>
+<script src="catalog.js"></script>
+<script src="tests.js"></script>
+<script src="tests2.js"></script><script src="tests3.js"></script>
+<script src="enc.js"></script>
+<script src="revers.js"></script>
+<script src="uch.js"></script>
+<script>
+{
+const S=window.SITE, app=document.getElementById('app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const A=s=>S.aircraft.find(a=>a.slug===s), P=n=>S.posters.find(p=>p[0]===n);
+const PH1=['a-20','p-63','mozhaysky'];
+const cut=a=>a.img?`<img src="img/${a.slug}-cut.webp" alt="${esc(a.name)}, вид сбоку" loading="lazy">`:PH1.includes(a.slug)?`<img class="ph" src="img/photo/${a.slug}-c1.jpg" alt="${esc(a.name)}, фото" loading="lazy">`:`<span class="noimg" aria-hidden="true">${esc(a.name)}</span>`;
+const card=a=>`<a class="card" href="#${a.slug}"><div class="pic">${cut(a)}</div><div class="txt"><span class="ac">${esc(a.name)}</span><span class="tag">${esc(a.type)} · ${esc(a.okb)}</span></div></a>`;
+const pcard=p=>`<a class="card" href="#uzly-${p[0]}"><div class="pic scheme"><img ${PS(`img/uzly/${p[0]}.jpg`)} alt="" loading="lazy"></div><div class="txt"><span class="pn">ПЛАКАТ ${p[0]}</span><h3>${esc(p[1])}</h3><span class="tag">${esc(S.systems[p[2]])}${p[3]?' · '+esc(p[3]):''}</span></div></a>`;
+const tl=()=>`<ul class="tlx">${S.timeline.map(([d,t,x,s])=>{const a=A(s);return `<li><span class="d">${esc(d)}</span><div><h3><a href="#${s}">${esc(t)}</a></h3><p>${esc(x)}</p>${a&&a.img?`<img src="img/${s}-cut.webp" alt="" loading="lazy">`:''}</div></li>`}).join('')}</ul>`;
+
+const ICO={silovaya:'<circle cx="28" cy="28" r="18"/><circle cx="28" cy="28" r="4"/><path d="M28 24V10M31.5 30l12 7M24.5 30l-12 7"/>',sistemy:'<path d="M8 16h16v24h24M24 28h16"/><circle cx="8" cy="16" r="3"/><circle cx="48" cy="40" r="3"/><circle cx="40" cy="28" r="3"/>',obshchie:'<path d="M4 34l20-6 6-16 4 1-3 14 18-5 2 3-18 9 6 8-3 2-9-7-17 4z"/>',fyuzelyazh:'<rect x="6" y="20" width="44" height="16" rx="8"/><path d="M14 20v16M24 20v16M34 20v16M44 22v12"/>',krylo:'<path d="M6 32l44-14v6L10 38z"/><path d="M14 30l2 6M24 27l2 6M34 24l2 6M44 21l2 6"/>',operenie:'<path d="M20 44V12l14 20v12zM6 40h36l-4-6H10z"/>',shassi:'<path d="M28 6v24M20 30h16"/><circle cx="20" cy="40" r="7"/><circle cx="36" cy="40" r="7"/><path d="M28 14l-8 8"/>',upravlenie:'<path d="M28 44V20"/><circle cx="28" cy="14" r="6"/><path d="M14 44h28M20 30l8-4 8 4"/>'};
+const HERO=['il-28','mig-15','tu-154','an-24','su-17','su-15','mig-23'];
+const QT=s=>((S.tests||{})[s]||[]).length;
+const qMedia=m=>!m||typeof m!=='object'?'':m.m?`<div class="qm qm3"><model-viewer data-src="${m.m}" alt="3D-модель к вопросу" camera-controls auto-rotate rotation-per-second="18deg" interaction-prompt="none" camera-orbit="35deg 70deg 90%" environment-image="neutral" exposure="1.1" shadow-intensity="0" touch-action="pan-y"></model-viewer><span class="hint">↻ потяните, чтобы повернуть</span></div>`:`<figure class="qm${m.v?' qv':''}${m.p?' qs':''}"><img ${PS(m.i)} alt="Изображение к вопросу" data-zoom loading="lazy"></figure>`;
+function QZ(s){const T=(S.tests||{})[s];if(!T||!T.length)return '';return `<div class="qz" id="quiz" data-qz="${s}"><h3>Проверь себя</h3><p class="small mute">${T.length} вопросов. Выберите ответ, и сразу увидите, верно ли.</p>${T.map(([q,o,a,e,_,m],i)=>`<div class="qq" data-a="${a}"><p class="qn"><b>${i+1}.</b> ${esc(q)}</p>${qMedia(m)}<div class="qo">${o.map((x,j)=>`<button type="button" data-j="${j}"><span>${'АБВГ'[j]}</span>${esc(x)}</button>`).join('')}</div><p class="qe" hidden>${esc(e)}</p></div>`).join('')}<div class="qres" hidden></div><button type="button" class="qreset" hidden>Пройти заново</button></div>`}
+document.addEventListener('click',ev=>{const b=ev.target.closest('.qo button');if(b){const q=b.closest('.qq');if(q.classList.contains('done'))return;q.classList.add('done');const a=+q.dataset.a,j=+b.dataset.j;q.querySelectorAll('.qo button').forEach((x,k)=>{x.disabled=true;if(k===a)x.classList.add('ok')});if(j!==a)b.classList.add('bad');q.classList.add(j===a?'right':'wrong');q.querySelector('.qe').hidden=false;const Z=q.closest('.qz'),all=Z.querySelectorAll('.qq'),dn=Z.querySelectorAll('.qq.done');if(dn.length===all.length){const r=Z.querySelectorAll('.qq.right').length,R=Z.querySelector('.qres');R.hidden=false;R.textContent=`Результат: ${r} из ${all.length}. `+(r>=all.length*.9?'Отлично!':r>=all.length*.7?'Хорошо, но загляните в конспект.':'Стоит перечитать конспект главы.');Z.querySelector('.qreset').hidden=false}return}
+const r=ev.target.closest('.qreset');if(r){const Z=r.closest('.qz');Z.querySelectorAll('.qq').forEach(q=>{q.classList.remove('done','right','wrong');q.querySelector('.qe').hidden=true;q.querySelectorAll('button').forEach(x=>{x.disabled=false;x.classList.remove('ok','bad')})});Z.querySelector('.qres').hidden=true;r.hidden=true;Z.scrollIntoView({behavior:'smooth'})}});
+// раздел «Авиамузеи»
+function muzei(){
+  const M=S.muzei||[];const sam=M.filter(m=>/^Самара/.test(m.c)),ru=M.filter(m=>/Россия/.test(m.c)&&!/^Самара/.test(m.c)),w=M.filter(m=>!/Россия/.test(m.c));
+  const card=m=>`<article class="mcard"><span class="et">${esc(m.c)}</span><h3>${m.w?`<a href="${esc(m.w)}" target="_blank" rel="noopener">${esc(m.n)}</a>`:esc(m.n)}</h3><p>${esc(m.x)}</p><p class="mlinks">${m.w?`<a class="btn" href="${esc(m.w)}" target="_blank" rel="noopener">Сайт музея ↗</a>`:'<span class="mute small">Своего сайта нет, посещение по заявке</span>'}${m.t?`<a class="btn blue" href="${esc(m.t)}" target="_blank" rel="noopener">Виртуальный тур ↗</a>`:m.tn&&!/^нет/.test(m.tn)?`<span class="small mute">Онлайн: ${esc(m.tn)}</span>`:/по записи/.test(m.tn)?'<span class="small mute">Посещение по записи</span>':''}</p></article>`;
+  const sec=(t,L)=>L.length?`<h2 class="zc">${t}</h2><div class="zgrid">${L.map(card).join('')}</div>`:'';
+  return `<section class="band zhero"><div class="wrap"><h1>Авиамузеи</h1><p class="lead">Куда пойти, чтобы увидеть самолёты вживую, и где посмотреть экспозицию онлайн: музеи Самары, России и мира со ссылками на сайты и виртуальные туры.</p>
+  <p class="small mute">Ссылки ведут на сайты музеев и открываются в новой вкладке. Часть сайтов может открываться медленно или быть недоступна из-за ограничений сети. Самолёты из каталога по музеям: <a href="#katalog-muzei">Энциклопедия → музеи</a>.</p></div></section>
+  <section class="band"><div class="wrap">${sec('Самара',sam)}${sec('Россия',ru)}${sec('Мир',w)}
+  <h2 class="zc">360-панорамы самолётов и кабин</h2><ul class="mlist"><li><a href="https://www.airpano.com/" target="_blank" rel="noopener">AirPano</a> — сферические панорамы, в том числе авиационные.</li><li><a href="https://blog.360cities.net/2011/02/07/airplane-cockpits/" target="_blank" rel="noopener">360Cities: кабины самолётов</a> — подборка панорам кабин разных машин.</li><li>Яндекс Карты — панорамы залов многих музеев: найдите музей на карте и откройте режим панорам.</li></ul></div></section>`;
+}
+// раздел «Авиазаводы»
+let ZK='';
+function zLink(t){let h=esc(t);S.aircraft.forEach(a=>{const n=esc(a.name.replace(/^Бостон /,''));const re=new RegExp('(^|[\\s,(])('+n.replace(/[-]/g,'\\-')+')(?=[\\s,;)]|$)','g');h=h.replace(re,`$1<a href="#${a.slug}">$2</a>`)});return h}
+function zavody(){
+  const Z=S.zavody||[];const KN={sam:'Самолёты',vert:'Вертолёты',dv:'Двигатели и агрегаты'};
+  const L=Z.filter(z=>!ZK||(ZK==='samara'?z.c==='Самара':z.k===ZK));
+  const cities=[...new Set(L.map(z=>z.c))];
+  const chip=(v,l,n)=>`<button class="chip${ZK===v?' on':''}" data-zk="${v}">${l} <span class="mute small">${n}</span></button>`;
+  return `<section class="band zhero"><div class="wrap"><h1>Авиазаводы</h1><p class="lead">Заводы, где строили самолёты, вертолёты и двигатели СССР и России: прежние номера и названия, города, главные машины и что с заводом сейчас. Самарские заводы — первыми: на них выпускали Ил-2, Ту-95, Ту-154 и двигатели НК.</p>
+  <div class="chips">${chip('','Все',Z.length)}${chip('samara','Самара',Z.filter(z=>z.c==='Самара').length)}${['sam','vert','dv'].map(k=>chip(k,KN[k],Z.filter(z=>z.k===k).length)).join('')}</div>
+  <p class="note">Черновик справочника: названия, годы основания и годы выпуска машин собраны по открытым источникам и сейчас сверяются. Годы выпуска указаны по данным справочника.</p></div></section>
+  <section class="band"><div class="wrap">${cities.map(c=>`<h2 class="zc">${esc(c)}</h2><div class="zgrid">${L.filter(z=>z.c===c).map(z=>`<article class="zcard zk-${z.k}"><span class="et">${KN[z.k]} · основан ${esc(z.y)}</span><h3>${esc(z.n)}</h3>${z.o?`<p class="small mute">Прежде: ${esc(z.o)}</p>`:''}<p class="zp">${zLink(z.p)}</p><p class="small"><b>Сейчас:</b> ${esc(z.st)}</p><p class="small mute">${z.w?`<a href="https://${esc(z.w)}" target="_blank" rel="noopener">${esc(z.w)} ↗</a> · `:''}<a href="#aviazavody" data-zsrc="${Z.indexOf(z)+1}" class="zsr">источник [${Z.indexOf(z)+1}]</a></p></article>`).join('')}</div>`).join('')}
+  <p class="small mute" style="margin-top:28px">Самолёты класса в списках — ссылки на их страницы. Карточки заводов и ОКБ из каталога: <a href="#katalog-org">Энциклопедия → организации</a>.</p></div></section>
+  <section class="band srcband"><div class="wrap"><h2>Источники</h2><ol class="zsrcs">${Z.map((z,i)=>`<li id="zsrc-${i+1}"><b>${esc(z.n)}</b> — ${/^https?:/.test(z.s)?`<a href="${esc(z.s)}" target="_blank" rel="noopener">${esc(z.s.replace(/^https?:\/\/(www\.)?/,'').slice(0,70))}${z.s.length>78?'…':''}</a>`:esc(z.s)}</li>`).join('')}</ol></div></section>`;
+}
+
+// ---------- справочник: устройство, системы, производство, эксплуатация, аэродромы ----------
+const SPK=['elementy','sistemy','proizvodstvo','ekspluatatsiya','aerodromy'];
+const SPI={elementy:'✈',sistemy:'⚙',proizvodstvo:'🏭',ekspluatatsiya:'🔧',aerodromy:'🛫'};
+const spItems=sl=>{const d=(S.sprav||{})[sl];if(!d)return[];const r=[];d.sec.forEach((s,si)=>s.items.forEach(it=>r.push({...it,si,sec:s.t})));return r};
+const spCh=t=>{const m={'Фюзеляж':'fyuzelyazh','Крыло':'krylo','Оперение':'operenie','Шасси':'shassi','Силовая установка':'silovaya','Системы управления':'upravlenie'};const k=Object.keys(m).find(x=>t.startsWith(x));return k&&S.course.find(c=>c.slug===m[k])};
+const spFirst=it=>{const x=it.p[0][0];const i=x.search(/[.!?](\s|$)/);return i>0&&i<220?x.slice(0,i+1):x.slice(0,200)+'…'};
+function spSrc(s){if(s.startsWith('site:')){const a=A(s.slice(5));return a?`Описание самолёта ${esc(a.name)} на этом сайте (<a href="#${a.slug}">открыть</a>)`:''}
+  const u=s.match(/https?:\/\/[^\s)»]+/);if(u)return esc(s.replace(u[0],'').replace(/\s[—-]\s*$/,'').trim())+` <a href="${esc(u[0])}" target="_blank" rel="noopener">${esc(u[0].replace(/^https?:\/\/(www\.)?/,'').slice(0,60))} ↗</a>`;
+  const w=s.match(/^(.+?)\s+[—-]\s+(Википедия|РУВИКИ)$/);if(w)return `<a href="https://${w[2]==='Википедия'?'ru.wikipedia.org/wiki/':'ru.ruwiki.ru/wiki/'}${encodeURIComponent(w[1].replace(/[«»]/g,'').replace(/ /g,'_'))}" target="_blank" rel="noopener">${w[2]}, «${esc(w[1].replace(/[«»]/g,''))}» ↗</a>`;
+  return esc(s)}
+const DIA=[["krylo-nabor", "Силовой набор кессона крыла", "krylo", "Отсек крыла с частично снятой обшивкой: передний и задний лонжероны (пояса и стенка), нервюры с отверстиями облегчения, стрингеры на верхней и нижней панелях. Лонжероны вместе с подкреплёнными стрингерами панелями обшивки образуют замкнутый кессон, который воспринимает изгиб и кручение; нервюры задают профиль и передают нагрузку с обшивки на лонжероны."], ["krylo-skhemy", "Силовые схемы крыла: лонжеронная, кессонная, моноблочная", "krylo", "Поперечные сечения крыла трёх силовых схем. В лонжеронной схеме изгиб воспринимают мощные пояса лонжеронов, а тонкая обшивка работает в основном на кручение; в кессонной — замкнутый кессон из стенок лонжеронов и подкреплённых стрингерами панелей; в моноблочной (частный случай кессонной) изгиб почти целиком несут мощные панели обшивки с продольным набором."], ["krylo-mekhanizatsiya", "Механизация крыла: предкрылок и выдвижной закрылок", "krylo", "Профиль крыла с предкрылком на передней кромке и выдвижным закрылком на задней; пунктиром показано убранное положение. При выпуске закрылок уходит назад по рельсу и отклоняется вниз, увеличивая кривизну профиля и площадь крыла; через профилированные щели воздух с нижней поверхности выдувается на верхнюю и затягивает срыв потока."], ["krylo-nagruzki", "Крыло как балка: нагрузки и эпюры Q и M", "krylo", "Половина крыла рассматривается как консольная балка, заделанная в фюзеляже. Распределённая подъёмная сила, близкая к эллиптической, создаёт перерезывающую силу Q и изгибающий момент M, которые нарастают от законцовки к корню. Масса двигателя на пилоне под крылом даёт скачок на эпюре Q и уменьшает изгибающий момент в корне (разгрузка крыла)."], ["fyuzelyazh-nabor", "Силовой набор фюзеляжа (полумонокок)", "fyuzelyazh", "Отсек фюзеляжа балочно-стрингерной схемы (полумонокок) с частично снятой обшивкой. Поперечный набор — нормальные и силовые шпангоуты, продольный — частые стрингеры и усиленные лонжероны (бимсы) по краю пола; обшивка образует контур и вместе со стрингерами работает на изгиб, кручение и сдвиг. Вырезы иллюминаторов окантованы, чтобы обвести усилия вокруг выреза."], ["fyuzelyazh-skhemy", "Силовые схемы фюзеляжа: ферменная, монокок, полумонокок", "fyuzelyazh", "Сравнение силовых схем фюзеляжа; акцентом выделены элементы, которые несут основную нагрузку. В ферменной схеме всё воспринимает пространственная ферма из лонжеронов, стоек и раскосов, а обшивка лишь образует контур; в монококе нагрузки несёт толстая или трёхслойная обшивка со шпангоутами; в полумонококе нагрузка распределена между обшивкой и частым набором стрингеров."], ["operenie", "Оперение: стабилизатор, руль высоты, киль, руль направления, триммеры", "operenie", "Хвостовое оперение нормальной схемы в двух проекциях. К неподвижным стабилизатору и килю шарнирно подвешены руль высоты и руль направления; на виде сбоку показано отклонение руля высоты, на виде сверху — руля направления. Триммеры на задней кромке рулей отклоняются в сторону, противоположную рулю, и снимают длительные усилия с ручки и педалей."], ["operenie-tipy", "Компоновки оперения: обычная, Т-образная, крестообразная, V-образная", "operenie", "Четыре компоновки оперения на видах сбоку и сзади; горизонтальное оперение выделено цветом. Компоновку оперения не следует путать с балансировочной схемой самолёта (нормальная, «утка», «бесхвостка»): например, у Ту-154 нормальная схема и Т-образное оперение. В V-образном оперении две наклонные поверхности совмещают функции ГО и ВО."], ["shassi-skhemy", "Схемы шасси: с передней опорой, с хвостовой опорой, велосипедная", "shassi", "Расположение опор шасси относительно центра масс определяет поведение самолёта на земле. В схеме с передней опорой главные опоры стоят позади центра масс, в схеме с хвостовой опорой — впереди него; в велосипедной схеме основные опоры размещены в фюзеляже одна за другой, а крен на земле ограничивают подкрыльные опоры."], ["shassi-stoika", "Передняя опора шасси: устройство и уборка", "shassi", "Передняя опора в выпущенном положении. Амортизационная стойка шарнирно закреплена в нише фюзеляжа; шток с колесом связан с цилиндром шлиц-шарниром, который не даёт штоку проворачиваться; складывающийся подкос воспринимает продольные силы и в выпущенном положении стоит на замке. Гидроцилиндр поворачивает стойку вперёд в нишу, подкос складывается, створки закрываются."], ["upravlenie", "Механическая проводка управления рулём высоты", "upravlenie", "Жёсткая проводка канала тангажа: отклонение ручки управления через тяги и качалки передаётся на рычаг руля высоты. При движении ручки «на себя» руль высоты отклоняется вверх, «от себя» — вниз. Канал руля направления показан тросовой проводкой: педали, тросы на направляющих роликах и сектор руля."], ["silovaya", "Схема двухконтурного турбореактивного двигателя (ТРДД)", "silovaya", "Продольный разрез ТРДД. Воздух из воздухозаборника сжимается вентилятором; часть его идёт по наружному контуру, остальная — во внутренний: компрессор, камера сгорания, турбина, которая через валы вращает компрессор и вентилятор, и сопло. У одноконтурного ТРД наружного контура нет; у ТРДФ за турбиной стоит форсажная камера."], ["gidrosistema", "Принципиальная схема гидросистемы", "sistemy", "Простейшая гидросистема: насос с приводом от двигателя забирает рабочую жидкость из гидробака и через обратный клапан и фильтр подаёт её в линию нагнетания; гидроаккумулятор сглаживает пульсации и хранит запас энергии сжатого азота, предохранительный клапан ограничивает давление. Кран-распределитель направляет жидкость в одну из полостей гидроцилиндра, из другой полости жидкость уходит по линии слива в бак."], ["toplivnaya", "Принципиальная схема топливной системы", "sistemy", "Схема топливной системы двухдвигательного самолёта в плане. Топливо хранится в баках-кессонах крыла и в баке центроплана; подкачивающие насосы подают его через пожарные (перекрывающие) краны и фильтры к насосам двигателей, кран кольцевания позволяет питать оба двигателя из любой группы баков. Заправка централизованная, под давлением; дренажная система через дренажные баки сообщает баки с атмосферой."]];
+const diaFig=d=>`<figure class="dia"><img ${PS(`img/dia/${d[0]}.svg`)} alt="${esc(d[1])}" data-zoom loading="lazy"><figcaption><b>${esc(d[1])}</b>${esc(d[3])}</figcaption></figure>`;
+function diaBlock(ch){const L=DIA.filter(d=>d[2]===ch);return L.length?`<section class="diab" id="dia"><h2>Схемы${L.length>1?' и анимации':''}</h2>${L.map(diaFig).join('')}</section>`:''}
+function vidBlock(k,h){const L=(S.videos||{})[k]||[];return L.length?`<section class="vidb" id="video"><h2>${h||'Видео'}</h2><div class="vidgrid">${L.map(v=>`<a class="vidc" href="https://www.youtube.com/watch?v=${v[0]}" target="_blank" rel="noopener"><span class="vplay" aria-hidden="true"></span><span class="vtx"><b>${esc(v[1])}</b><span class="small mute">${esc(v[2])} · YouTube ↗</span></span></a>`).join('')}</div><p class="small mute">Ролики сторонних авторов, подобраны как дополнительный материал; открываются на YouTube в новой вкладке.</p></section>`:''}
+function bookBlock(k,h){const L=(S.books||{})[k]||[];return L.length?`<section class="bookb" id="knigi"><h2>${h||'Учебники (PDF)'}</h2><ul class="books">${L.map(b=>`<li><a class="bookc" href="${b[3]}" target="_blank" rel="noopener"><span class="bpdf" aria-hidden="true">PDF</span><span class="vtx"><b>${esc(b[1])}</b><span class="small mute">${esc(b[0])} · ${esc(b[2])} · ${esc(b[4])}</span></span></a></li>`).join('')}</ul><p class="small mute">Файлы открываются из открытого электронного архива Самарского университета (repo.ssau.ru) в новой вкладке.</p></section>`:''}
+const mediaBand=(...x)=>{const t=x.join('');return t?`<section class="band"><div class="wrap">${t}</div></section>`:''};
+const CHN={krylo:'Крыло',fyuzelyazh:'Фюзеляж',operenie:'Оперение',shassi:'Шасси',upravlenie:'Система управления',silovaya:'Силовая установка',sistemy:'Бортовые системы'};
+function skhemy(){const chs=[...new Set(DIA.map(d=>d[2]))];return `<section class="band uhero"><div class="wrap"><span class="ueb">Конструкция</span><h1>Схемы и анимации</h1><p class="lead">Как устроены и как работают основные части самолёта: силовой набор крыла и фюзеляжа, механизация, оперение, шасси, управление, двигатель и системы. Нажмите на схему, чтобы открыть её крупно.</p><nav class="chips sptoc">${chs.map(c=>`<button class="chip" data-to="dc-${c}">${CHN[c]||c}</button>`).join('')}</nav></div></section><section class="band"><div class="wrap">${chs.map(c=>`<h2 class="zc" id="dc-${c}">${CHN[c]||c}</h2><div class="diagrid">${DIA.filter(d=>d[2]===c).map(diaFig).join('')}</div>${vidBlock(c,'Видео')}<p class="small"><a href="#kurs-${c}">Глава курса «${CHN[c]||c}» →</a></p>`).join('')}</div></section>`}
+function pie(){const D=S.sprav||{};const T=[['#sp-proizvodstvo','Производство',D.proizvodstvo&&D.proizvodstvo.lead||'Как самолёт строят: от чертежей и материалов до сборки и испытаний.'],['#aviazavody','Авиазаводы','Заводы, где строили и строят самолёты и вертолёты, с годами и выпущенными машинами.'],['#sp-ekspluatatsiya','Эксплуатация',D.ekspluatatsiya&&D.ekspluatatsiya.lead||'Как самолёт обслуживают, проверяют и ремонтируют в течение службы.'],['#sp-aerodromy','Аэродромы и аэропорты',D.aerodromy&&D.aerodromy.lead||'Как устроены аэродромы, полосы и аэропорты.']];
+ return `<section class="band uhero"><div class="wrap"><span class="ueb">Раздел</span><h1>Производство и эксплуатация</h1><p class="lead">Что происходит с самолётом до и после конструкторского бюро: заводы, технология сборки, обслуживание, аэродромы и аэропорты.</p></div></section><section class="band"><div class="wrap"><div class="spgrid">${T.map(([h,t,l])=>`<a class="sptile" href="${h}"><h2>${t}</h2><p>${esc(l)}</p></a>`).join('')}</div></div></section>`+mediaBand(vidBlock('proizvodstvo','Видео: производство'),vidBlock('ekspluatatsiya','Видео: эксплуатация'),bookBlock('proizvodstvo','Учебники по производству (PDF)'),bookBlock('ekspluatatsiya','Учебники по эксплуатации (PDF)'))}
+function ustroystvo(){
+  const D=S.sprav||{};
+  return `<section class="band uhero"><div class="wrap"><span class="ueb">Справочник</span><h1>Устройство самолёта</h1><p class="lead">Подробно о каждом элементе конструкции и о бортовых системах, со схемами и анимациями. У каждого элемента своя страница, источники указаны внизу.</p>
+  <div class="ustats"><div><b>${SPK.reduce((n,k)=>n+spItems(k).length,0)}</b><span>статей</span></div><div><b>${SPK.filter(k=>D[k]).length}</b><span>разделов</span></div><div><b>${S.course.length}</b><span>глав курса</span></div><div><b>${S.posters.length}</b><span>плакатов</span></div></div></div></section>
+  <section class="band"><div class="wrap"><div class="spgrid">${['elementy','sistemy'].filter(k=>D[k]).map(k=>`<a class="sptile" href="#sp-${k}"><h2>${esc(D[k].t)}</h2><p>${esc(D[k].lead)}</p><span class="small mute">${spItems(k).length} статей · ${D[k].sec.map(s=>esc(s.t)).slice(0,6).join(', ')}</span></a>`).join('')}
+  <a class="sptile" href="#revers"><h2>Реверс-инжиниринг</h2><p>Сканы агрегатов класса, модели СНКБ для 3D-печати и модели, разобранные на детали с подвижными рулями.</p><span class="small mute">${(SITE.revers||{items:[]}).items.length} моделей</span></a>
+  <a class="sptile" href="#skhemy"><h2>Схемы и анимации</h2><p>Как работают крыло, механизация, оперение, шасси, управление, двигатель и системы: подвижные схемы с подписями.</p><span class="small mute">${DIA.length} схем</span></a>
+  <a class="sptile" href="#kurs"><h2>Курс конструкции</h2><p>Главы дипломного кабинета: конспекты, схемы, термины и тесты по каждой части самолёта.</p><span class="small mute">${S.course.length} глав</span></a>
+  <a class="sptile" href="#uzly"><h2>Узлы и системы на плакатах</h2><p>Технические плакаты класса с перерисованными схемами.</p><span class="small mute">${S.posters.length} плакатов</span></a></div></div></section>`;
+}
+function spSection(sl){
+  const d=(S.sprav||{})[sl];if(!d)return notfound();const I=spItems(sl);let k=0;
+  return `<section class="band uhero"><div class="wrap"><div class="crumbs"><a href="#ustroystvo">Устройство самолёта</a> / ${esc(d.t)}</div><span class="ueb">${SPI[sl]} Справочник</span><h1>${esc(d.t)}</h1><p class="lead">${esc(d.lead)}</p>
+  <nav class="chips sptoc">${d.sec.map((s,i)=>`<button class="chip" data-spgo="${i}">${esc(s.t)}</button>`).join('')}</nav></div></section>
+  <section class="band"><div class="wrap">${d.draft?`<p class="note">Тексты раздела собраны по открытым источникам и проходят перекрёстную сверку. Неподтверждённые сведения на сайт не выводятся.</p>`:''}
+  ${d.sec.map((s,si)=>{const ch=spCh(s.t);return `<div class="spsec" id="spsec-${si}"><div class="ushead"><h2>${esc(s.t)}</h2><span class="mute">${s.items.length}</span>${ch?`<a class="small" href="#kurs-${ch.slug}">Глава курса: ${esc(ch.title)} →</a>`:''}</div>${s.lead?`<p>${esc(s.lead)}</p>`:''}<div class="spcards">${s.items.map(it=>{const n=k++;return `<a class="spcard" href="#sp-${sl}-${n}"><h3>${esc(it.t)}</h3><p>${esc(spFirst(it))}</p><span class="small">Читать →</span></a>`}).join('')}</div></div>`}).join('')}
+  ${sl==='aerodromy'&&d.tbl&&d.tbl.length>1?`<h2>Аэропорты СССР и России</h2><div class="tblw"><table class="tbl"><thead><tr>${d.tbl[0].map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${d.tbl.slice(1).map(r=>`<tr>${r.map(c=>`<td>${/^https?:/.test(c)?`<a href="${esc(c)}" target="_blank" rel="noopener">Википедия ↗</a>`:esc(c).replace(/⚠/g,'<span class="disp" title="Сведения в источниках расходятся">уточняется</span>')}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="small mute">«Уточняется» — источники расходятся, значение проверяется.</p><table hidden></table></div>`:''}
+  </div></section>`;
+}
+function spItem(sl,n){
+  const d=(S.sprav||{})[sl], I=spItems(sl), it=I[n]; if(!it)return notfound();
+  const SR=[];const fn=a=>{const r=a.map(s=>{let i=SR.indexOf(s);if(i<0){SR.push(s);i=SR.length-1}return i+1});return r.length?`<sup class="fn">${r.map(i=>`<a href="#sp-${sl}-${n}" data-fn="${i}">[${i}]</a>`).join('')}</sup>`:''};
+  const body=it.p.map(([x,a])=>`<p>${esc(x)}${fn(a)}</p>`).join('');
+  const sib=I.map((x,i)=>[x,i]).filter(([x])=>x.si===it.si);
+  const ch=spCh(it.sec)||spCh(it.t), pv=I[n-1], nx=I[n+1];
+  const ps=ch&&ch.sys?S.posters.filter(p=>p[2]===ch.sys).slice(0,4):[];
+  if(ps.length&&!UZ){const hh=location.hash;uzLoad().then(()=>{if(location.hash===hh)route()})}
+  return `<section class="band uhero"><div class="wrap"><div class="crumbs"><a href="#ustroystvo">Устройство самолёта</a> / <a href="#sp-${sl}">${esc(d.t)}</a> / ${esc(it.sec)}</div><span class="ueb">${esc(it.sec)}</span><h1>${esc(it.t)}</h1></div></section>
+  <section class="band"><div class="wrap"><div class="two"><article class="sptext">${d.draft?`<p class="note">Текст проходит перекрёстную сверку источников.</p>`:''}${body}
+  <nav class="evnav">${pv?`<a href="#sp-${sl}-${n-1}"><span class="small mute">← ${esc(pv.sec)}</span><b>${esc(pv.t)}</b></a>`:'<span></span>'}${nx?`<a href="#sp-${sl}-${n+1}" style="text-align:right"><span class="small mute">${esc(nx.sec)} →</span><b>${esc(nx.t)}</b></a>`:''}</nav></article>
+  <aside class="aside"><h3>${esc(it.sec)}</h3><ul class="splist">${sib.map(([x,i])=>`<li${i===n?' class="on"':''}><a href="#sp-${sl}-${i}">${esc(x.t)}</a></li>`).join('')}</ul>
+  ${ch?`<p class="small" style="margin-top:14px">Глава курса: <a href="#kurs-${ch.slug}">${esc(ch.title)}</a></p>`:''}<p class="small"><a href="#sp-${sl}">Весь раздел «${esc(d.t)}» →</a></p></aside></div>
+  ${ps.length?`<h2 style="margin-top:36px">Плакаты по теме</h2><div class="ugrid usm">${ps.map(ucard).join('')}</div>`:''}</div></section>
+  ${SR.length?`<section class="band srcband"><div class="wrap"><h2>Источники</h2><ol class="zsrcs">${SR.map((s,i)=>`<li id="spfn-${i+1}">${spSrc(s)}</li>`).join('')}</ol></div></section>`:''}`;
+}
+// раздел «Тестирование»
+const LVL=[['nach','Начальный'],['sred','Средний'],['slozh','Сложный']];
+function testy(arg){
+  const T2=S.tests2;if(!T2)return '';const ord=T2.order;
+  let [slug,lv]=(arg||'').split(':');if(arg&&!lv){const m=arg.match(/^(.*)-(nach|sred|slozh)$/);if(m){slug=m[1];lv=m[2]}}
+  lv=lv||'nach';
+  const cnt=k=>LVL.reduce((n,[l])=>n+T2.t[k][l].length,0),all=ord.reduce((n,k)=>n+cnt(k),0);
+  const tiles=`<div class="tgrid">${ord.map((k,i)=>`<a class="ttile${slug===k?' on':''}" href="#testy-${k}-${lv}"><span class="tn">${i+1}</span><b>${esc(T2.t[k].title)}</b><span class="small mute">${cnt(k)} вопросов, 3 уровня</span></a>`).join('')}<a class="ttile big${slug==='itog'?' on':''}" href="#testy-itog-${lv}"><span class="tn">★</span><b>Итоговый тест</b><span class="small mute">20 случайных вопросов из всех глав</span></a></div>`;
+  const lvbar=k=>`<div class="lvbar" role="tablist" aria-label="Уровень">${LVL.map(([l,n])=>`<a role="tab" aria-selected="${l===lv}" class="chip${l===lv?' on':''}" href="#testy-${k}-${l}">${n}</a>`).join('')}</div>`;
+  let body='';
+  if(slug==='itog'){const pool=ord.flatMap(k=>T2.t[k][lv].map(q=>[q[0],q[1],q[2],q[3],T2.t[k].title,q[5]]));for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+    S.tests.__itog=pool.slice(0,20).map(q=>[q[0]+' ('+q[4]+')',q[1],q[2],q[3],'',q[5]]);body=`<h2>Итоговый тест</h2>${lvbar('itog')}`+QZ('__itog')+`<p><a class="btn" href="#testy-itog-${lv}" data-retest="1">Новый набор вопросов</a></p>`}
+  else if(slug&&T2.t[slug]){const key='__'+slug+'_'+lv;S.tests[key]=T2.t[slug][lv];const kc=S.course.find(c=>c.slug===slug);
+    body=`<h2>${esc(T2.t[slug].title)}</h2>${lvbar(slug)}<p class="mute">${lv==='nach'?'Определения и названия частей.':lv==='sred'?'Как работают узлы и почему выбрана та или иная схема.':'Пути нагрузки, компромиссы конструкции, разбор конкретных самолётов.'}${kc?` Перед тестом можно открыть <a href="#kurs-${slug}">главу курса</a>.`:''}</p>`+QZ(key)}
+  return `<section class="band"><div class="wrap"><h1>Тестирование</h1><p class="lead">${all} вопросов с пояснениями по главам курса и самолётам класса. В каждой главе три уровня: начальный, средний и сложный.</p>${tiles}<div id="tbody">${body||'<p class="note">Выберите главу или итоговый тест.</p>'}</div></div></section>`;
+}
+function ptx(t){const m=t.match(/^(Натурн(?:ый аппарат|ая компоновка)|Проект и реконструкция|Реконструкция):\s*/);if(!m)return `<p>${esc(t)}</p>`;const f=/^Натурн/.test(m[1]);return `<p class="fr ${f?'fact':'rec'}"><span class="frl">${f?'Факт':'Реконструкция'}</span>${esc(t.slice(m[0].length))}</p>`}
+function home(){
+  const nA=S.aircraft.length, nP=S.posters.length, nM=Object.keys(S.models).length, nC=S.course.length;
+  const names=S.aircraft.map(a=>`<span>${esc(a.name)}</span>`).join('');
+  return `<section class="hero"><div class="bp" id="bp" aria-hidden="true"></div><div class="wrap in">
+    <div><div class="kicker">Самарский университет · Кафедра конструкции и проектирования летательных аппаратов</div>
+      <h1><span class="ln"><span>Виртуальный</span></span><span class="ln"><span>кабинет</span></span><span class="ln"><span>конструкции самолётов</span></span></h1>
+      <p class="lead">Самолётный класс онлайн: машины и узлы с плакатов аудитории, их 3D-модели, чертежи и главы курса.</p>
+      <div class="btns"><a class="btn main" href="#samolety">Самолёты класса</a><a class="btn" href="#kurs">Курс конструкции</a></div></div>
+    <div class="hmv"><span class="nm" id="hnm">Ил-28</span>
+      <img id="hcut" class="hcut" src="img/il-28-cut.webp" alt="Ил-28, рендер" decoding="async" fetchpriority="high">
+      <button class="h3d" data-h3d type="button">↻ Повернуть в 3D</button>
+      <div class="hpick" role="group" aria-label="Выбор модели">${HERO.map((s,i)=>`<button data-hm="${s}" class="${i?'':'on'}">${esc(A(s).name)}</button>`).join('')}</div></div>
+  </div>
+  <div class="stats"><div class="wrap">${[[nA,'самолётов в классе'],[nP,'технических плакатов'],[nM,'3D-моделей'],[nC,'глав курса']].map(([v,t])=>`<div><b data-count="${v}">0</b><span>${t}</span></div>`).join('')}</div></div></section>
+  <div class="marq" aria-hidden="true"><div>${names}${names}</div></div>
+  <section class="band"><div class="wrap"><div class="sec-h rise"><div><span class="k">КУРС</span><h2>Конструкция самолётов</h2></div><a class="btn blue" href="#kurs">Все главы</a></div>
+    <div class="tiles">${S.course.map((c,i)=>`<a class="tile rise" href="#kurs-${c.slug}"><svg class="ico" viewBox="0 0 56 56" aria-hidden="true">${ICO[c.slug]||''}</svg><span class="n">Глава ${i+1}</span><h3>${esc(c.title)}</h3><p>${esc(c.lead)}</p><span class="go">Читать →</span></a>`).join('')}</div></div></section>
+  <section class="band" style="background:var(--soft)"><div class="wrap"><div class="sec-h rise"><div><span class="k">КОЛЛЕКЦИЯ</span><h2>Самолёты класса</h2><p class="mute">${nA} машин с плакатов аудитории. Листайте вбок.</p></div><a class="btn blue" href="#samolety">Все самолёты</a></div>
+    <div class="row">${S.aircraft.map(card).join('')}</div></div></section>
+  <section class="band hist"><div class="wrap"><div class="sec-h"><div><span class="k" style="color:var(--red-l)">ХРОНОЛОГИЯ</span><h2>История</h2><p>От проекта Можайского до лайнеров, построенных в Куйбышеве.</p></div><a class="btn" href="#istoriya">Вся история</a></div>${tl()}</div></section>`;
+}
+function dedupLead(l,d){if(!l||!d.length)return d;const w=x=>x.split(/\s+/).slice(0,4).join(' ');if(w(l)!==w(d[0]))return d;const r=d[0].replace(/^[^.!?]*[.!?]\s*/,'');return r?[r,...d.slice(1)]:d.slice(1)}
+function loadBP(el,u){fetch(u).then(r=>r.text()).then(t=>{el.innerHTML=t.replace(/<\?xml[^>]*>/,'');el.querySelectorAll('path').forEach((p,i)=>{p.setAttribute('pathLength','1');p.style.animationDelay=(i%40)*0.04+'s'})}).catch(()=>{})}
+function homeInit(){
+  loadBP(document.getElementById('bp'),'img/il-28-3v.svg');
+  const io2=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const b=e.target,n=+b.dataset.count,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1400);b.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f);io2.unobserve(b)}));
+  document.querySelectorAll('[data-count]').forEach(b=>io2.observe(b));
+}
+function hero3D(){const im=document.getElementById('hcut'),b=document.querySelector('[data-h3d]');if(!im)return;const s=(document.querySelector('[data-hm].on')||{dataset:{hm:'il-28'}}).dataset.hm;im.insertAdjacentHTML('afterend',`<model-viewer id="hmv" data-src="${S.models[s].src}" alt="3D-модель: ${esc(A(s).name)}" camera-controls disable-zoom auto-rotate auto-rotate-delay="0" rotation-per-second="12deg" interaction-prompt="none" camera-orbit="30deg 70deg 78%" environment-image="neutral" exposure="1.1" shadow-intensity="0" touch-action="pan-y"></model-viewer><span class="hint">↻ потяните, чтобы повернуть</span>`);im.remove();if(b)b.remove()}
+function heroPick(s){const mv=document.getElementById('hmv');const im=document.getElementById('hcut');if(im){document.querySelectorAll('[data-hm]').forEach(b=>b.classList.toggle('on',b.dataset.hm===s));im.style.opacity=0;setTimeout(()=>{im.src=`img/${s}-cut.webp`;im.alt=A(s).name+', рендер';document.getElementById('hnm').textContent=A(s).name;im.style.opacity=1},250);return}if(!mv)return;document.querySelectorAll('[data-hm]').forEach(b=>b.classList.toggle('on',b.dataset.hm===s));const nm=document.getElementById('hnm');nm.style.opacity=0;mvSet(mv,S.models[s].src);setTimeout(()=>{nm.textContent=A(s).name;nm.style.opacity=1},300)}
+// эффекты на всех страницах
+document.getElementById('sbtn').addEventListener('click',openSearch);
+const prog=document.createElement('div');prog.className='prog';document.body.appendChild(prog);
+function onScroll(){const h=document.documentElement;prog.style.setProperty('--p',h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight));
+  document.querySelectorAll('.tlx').forEach(ul=>{const r=ul.getBoundingClientRect(),v=innerHeight*.7;ul.style.setProperty('--tp',Math.max(0,Math.min(1,(v-r.top)/r.height)));ul.querySelectorAll('li').forEach(li=>li.classList.toggle('on',li.getBoundingClientRect().top<v))})}
+addEventListener('scroll',onScroll,{passive:true});
+const fine=matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(fine){app.addEventListener('pointermove',e=>{const c=e.target.closest('.card');if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(800px) rotateY(${x*8}deg) rotateX(${-y*8}deg) translateY(-4px)`});
+ app.addEventListener('pointerout',e=>{const c=e.target.closest('.card');if(c&&!c.contains(e.relatedTarget))c.style.transform=''})}
+
+// ---------- v3: приёмы с сайтов-аналогов ----------
+let UNITS='si';
+const CONV=[[/км\/ч/,'mph',0.621371],[/(?<![а-я])км(?![а-я\/])/,'mi',0.621371],[/(?<![а-я])м(?![а-я²\/])/,'ft',3.28084],[/(?<![а-я])кг(?![а-я])/,'lb',2.20462],[/(?<![а-я])т(?![а-я])/,'lb',2204.62]];
+function conv(v){ if(UNITS==='si') return v; for(const [re,u,k] of CONV){ if(re.test(v)){ return v.replace(/\d[\d\s ]*(?:,\d+)?/g,m=>{const n=parseFloat(m.replace(/[\s ]/g,'').replace(',','.'));return isNaN(n)?m:Math.round(n*k).toLocaleString('ru-RU')+' '}).replace(re,u).replace(/\s+(?=[–\/])/g,' ').replace(/\s{2,}/g,' ').trim() } } return v }
+function specsHTML(a){ if(!a.specs) return `<p class="note">Характеристики уточняются.</p>`;
+  return `
+  <div class="specs">${a.specs.map(([k,v])=>`<div><span class="num">${esc(conv(v))}</span><span>${esc(k)}</span></div>`).join('')}</div>` }
+function similar(a){ const l=S.aircraft.filter(x=>x.group===a.group&&x.slug!==a.slug).slice(0,4); return l.length?`<h2 style="margin-top:36px">Похожие самолёты</h2><div class="grid">${l.map(card).join('')}</div>`:'' }
+// сравнение
+let CMP=['il-28','mig-15','tu-154'];
+const NUMK=['Макс. скорость','Крейсерская скорость','Практический потолок','Дальность','Макс. взлётная масса','Боевая нагрузка'];
+const numOf=v=>{const m=String(v).replace(/[\s ]/g,'').match(/\d+(?:,\d+)?/);return m?parseFloat(m[0].replace(',','.')):NaN};
+let CMPSEED='';
+let CMPD=false;
+function sravnenie(first,emb){ if(first&&A(first)&&first!==CMPSEED){CMPSEED=first; if(!CMP.includes(first)) CMP=[first,...CMP].slice(0,4)}
+  const L=CMP.map(A).filter(Boolean);
+  const base=[['Тип',a=>a.type],['ОКБ, фирма',a=>(CLS[a.slug]||[])[0]||a.okb],['Страна',a=>(CLS[a.slug]||[])[1]],['Крыло',a=>(CLS[a.slug]||[])[2]],['Оперение',a=>(CLS[a.slug]||[])[3]],['Двигатели',a=>(CLS[a.slug]||[])[4]]];
+  const sp=[...new Set(L.flatMap(a=>(a.specs||[]).map(s=>s[0])))].map(k=>[k,a=>((a.specs||[]).find(s=>s[0]===k)||[])[1],1]);
+  const groups=[['Общие сведения',base],['Лётно-технические характеристики',sp]];
+  const row=([k,get,isSp])=>{const vals=L.map(a=>get(a)||'');if(CMPD&&L.length>1&&new Set(vals).size<2)return '';const nums=vals.map(numOf);const mx=isSp&&NUMK.includes(k)?Math.max(...nums.filter(n=>!isNaN(n))):NaN;
+    return `<tr><th scope="row">${esc(k)}</th>${vals.map((v,i)=>`<td class="${isSp?'n ':''}${nums[i]===mx&&L.length>1?'best':''}">${v?esc(isSp?conv(v):v):'<span class="mute">—</span>'}</td>`).join('')}</tr>`};
+  const body=groups.map(([g,rows])=>{const r=rows.map(row).join('');return r?`<tr class="cg"><th colspan="${L.length+1}">${g}</th></tr>${r}`:''}).join('');
+  const pick=S.aircraft.filter(a=>a.specs).map(a=>`<button class="cpick${CMP.includes(a.slug)?' on':''}" data-cmp="${a.slug}" aria-pressed="${CMP.includes(a.slug)}">${a.img?`<img src="img/${a.slug}-sm.jpg" alt="" loading="lazy">`:['a-20','p-63'].includes(a.slug)?`<img src="img/photo/${a.slug}-c1.jpg" alt="" loading="lazy">`:'<span class="cph">✈</span>'}<span>${esc(a.name)}</span><i>${CMP.includes(a.slug)?'✓':'+'}</i></button>`).join('');
+  const table=L.length?`<div class="cmpbar"><label class="ctog"><input type="checkbox" id="cmpd"${CMPD?' checked':''}> Только различия</label><span class="mute small">${L.length} из 4 · лучшее значение в строке отмечено ★</span>${L.length?'<button class="btn" data-cmpclr="1">Очистить</button>':''}</div>
+   <div class="cmpw"><table class="cmp"><thead><tr><th></th>${L.map(a=>`<th scope="col"><div class="chd"><button class="cx" data-cmp="${a.slug}" aria-label="Убрать ${esc(a.name)}">×</button><a href="#${a.slug}">${a.img?`<img src="img/${a.slug}-cut.webp" alt="">`:''}<span class="ac">${esc(a.name)}</span></a></div></th>`).join('')}</tr></thead><tbody>${body}</tbody></table></div>`:`<p class="note">Выберите самолёты выше: до четырёх машин.</p>`;
+  const head=emb?`<h2>Сравнение с другими самолётами</h2>`:`<section class="band"><div class="wrap"><h1>Сравнение самолётов</h1><p class="lead">Отметьте до четырёх машин класса и сравните их по строкам: тип, схема, двигатели и лётные данные. Значения по модификациям, указанным в карточках.</p>`;
+  return head+`<div class="cpicks">${pick}</div>${table}${emb?'':`<p class="small mute" style="margin-top:20px">Хотите сравнить машины не из класса? <a href="#enc-sravnenie">Сравнение в энциклопедии</a>: любые самолёты и двигатели из каталога.</p></div></section>`}`; }
+
+// Конструкция по частям: тексты и рисунки из глав диплома + аннотации 3D
+const DIP_PARTS={ // [глава, от, до) индексы в SITE.diploma
+ 'a-20':{wing:[['krylo',5,7],['krylo',151,198]],tail:[['operenie',12,15]]},
+ 'mig-15':{wing:[['krylo',8,10],['krylo',241,323]],tail:[['operenie',15,19]]},
+ 'yak-25':{wing:[['krylo',323,326]]},
+ 'yak-26':{wing:[['krylo',11,13]]},
+ 'su-15':{wing:[['krylo',14,16]],tail:[['operenie',20,23]]},
+ 'il-28':{wing:[['krylo',17,19],['krylo',326,339],['operenie',30,35]],tail:[['operenie',23,25]]},
+ 'tu-154':{wing:[['krylo',339,370]],gear:[['shassi',231,338]]},
+ 'p-63':{gear:[['shassi',413,444]]}
+};
+const PARTS=[['nose','Носовая часть и кабина',/нос|фонар|кабин|воздухозаборн|обтекател/i],['fus','Фюзеляж',/фюзеляж/i],['wing','Крыло',/крыл|консол|элерон/i],['tail','Оперение (хвостовая часть)',/киль|стабилизатор|оперен/i],['eng','Силовая установка',/двигател|гондол|винт/i],['gear','Шасси',/шасси|опор/i],['arm','Вооружение и оборудование',/вооруж|пушк|оборудован/i]];
+function dipBlocks(ranges){const D=S.diploma||{};let h='';ranges.forEach(([c,a,b])=>{(D[c]||[]).slice(a,b).forEach(([k,t])=>{
+  if(k==='img') h+=`<figure class="dfig"><img data-src="${t}" data-pack="${c}" alt="Иллюстрация из диплома" data-zoom></figure>`;
+  else if(k==='h'&&!/^(Взлетная масса|Максимальная скорость|Дальность полета|Потолок|Год выпуска|Крейсерская скорость|Число пассажиров|Максимальная бомбовая нагрузка)/.test(t)) h+=`<h4>${esc(t)}</h4>`;
+  else h+=`<p>${esc(t)}</p>`})});return h}
+const SCH={"il-28": [["img/sch/18-1.svg", "Оперение Ил-28", 18], ["img/sch/18-2.svg", "Оперение Ил-28", 18]], "tu-154": [["img/sch/10.svg", "Внутренний предкрылок Ту-154", 10], ["img/sch/24.svg", "Основная опора шасси Ту-154", 24], ["img/sch/25-2.svg", "Передняя опора, разрезы", 25], ["img/sch/25-3.svg", "Передняя опора в нише", 25], ["img/sch/25-1.svg", "Передняя опора шасси, вид спереди", 25]], "yak-26": [["img/sch/21-1.svg", "Як-26 вид сбоку", 21]], "mig-23": [["img/sch/26-1.svg", "Основная опора шасси", 26]]};
+const PARTIMG={'il-28':{tail:['il-28-tail','Хвостовое оперение Ил-28']},'mig-15':{tail:['mig-15-tail','Хвостовое оперение МиГ-15']},'su-15':{tail:['su-15-tail','Хвостовое оперение Су-15']},'tu-154':{tail:['tu-154-tail','Т-образное оперение Ту-154: киль, стабилизатор, рули']}};
+function konstrHTML(a){
+  const m=S.models[a.slug], hs=m?m.hotspots:[], dp=DIP_PARTS[a.slug]||{};
+  const cards=PARTS.map(([k,title,re])=>{
+    const own=hs.map((x,i)=>[x,i]).filter(([x])=>re.test(x[0])&&!(k==='wing'&&/оперен|стабилизатор/i.test(x[0]))&&!(k==='nose'&&/фюзеляж/i.test(x[0])));
+    const pi=(PARTIMG[a.slug]||{})[k]; const dip=(pi?`<figure class="dfig"><img src="img/parts/${pi[0]}.jpg" alt="${esc(pi[1])}" data-zoom><figcaption class="small mute">${esc(pi[1])}</figcaption></figure>`:'')+(dp[k]?dipBlocks(dp[k]):'');
+    const tx=(((S.texts||{})[a.slug]||{}).parts||{})[k]||[];
+    if(!own.length&&!dip&&!tx.length) return '';
+    return `<details class="part"${(dip||tx.length)?'':' open'}><summary><span class="pt">${esc(title)}</span>${own.map(([x,i])=>`<a class="chip" href="#${a.slug}-3d" data-hs="${i}">На 3D: ${esc(x[0])}</a>`).join('')}</summary>
+      ${tx.length?tx.map(ptx).join(''):own.map(([x])=>`<p><b>${esc(x[0])}.</b> ${esc(x[2])}</p>`).join('')}${dip?`<div class="pdip"><p class="small mute">Из дипломного кабинета конструкции самолётов:</p>${dip}</div>`:''}</details>`}).join('');
+  return `<h2>Конструкция по частям</h2><p class="mute">Нажмите на часть, чтобы раскрыть описание; кнопка «На 3D» покажет её на модели.</p>${window.UCH?UCH.planeBlock(a.slug):''}${cards||'<p class="note">Разбор конструкции этого самолёта готовится.</p>'}`;
+}
+// полноэкранный просмотр фото
+function openLB(list,i){let k=i;const o=document.createElement('div');o.className='lb';o.setAttribute('role','dialog');o.setAttribute('aria-label','Просмотр фото');
+  const draw=()=>{const [src,cap,cr]=list[k];o.innerHTML=`<button class="lbx" data-lb="x" aria-label="Закрыть">✕</button>${list.length>1?'<button class="lbp" data-lb="-1" aria-label="Назад">‹</button><button class="lbn" data-lb="1" aria-label="Вперёд">›</button>':''}<figure><img src="${src}" alt="${esc(cap||'')}"><figcaption>${esc(cap||'')}${cr?`<span>${esc(cr)}</span>`:''}<span>${k+1} / ${list.length}</span></figcaption></figure>`};
+  const close=()=>{o.remove();removeEventListener('keydown',key)};
+  const go=d=>{k=(k+d+list.length)%list.length;draw()};
+  const key=e=>{if(e.key==='Escape')close();else if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1)};
+  o.addEventListener('click',e=>{const b=e.target.closest('[data-lb]');if(b){b.dataset.lb==='x'?close():go(+b.dataset.lb);return}if(e.target===o||e.target.tagName==='FIGURE')close()});
+  let x0=null;o.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});o.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(dx<0?1:-1);x0=null});
+  addEventListener('keydown',key);draw();document.body.appendChild(o);o.querySelector('.lbx').focus()}
+// поиск
+function searchIndex(){ const r=[];
+  S.aircraft.forEach(a=>r.push(['Самолёт',a.name+' '+a.type+' '+a.okb,a.name,'#'+a.slug]));
+  S.posters.forEach(p=>r.push(['Плакат '+p[0],p[1]+' '+(p[3]||''),p[1]+(p[3]?' · '+p[3]:''),'#uzly-'+p[0]]));
+  (S.glossary||[]).forEach(([t,d,c,en])=>r.push(['Термин',t+' '+en+' '+d,t,'#slovar']));
+  Object.keys(S.okb||{}).forEach((k,i)=>r.push(['Конструкторы',S.okb[k].t+' '+S.okb[k].p.join(' '),S.okb[k].t,'#okb-'+i]));
+  S.course.forEach(c=>{r.push(['Глава',c.title+' '+c.lead,c.title,'#kurs-'+c.slug]);((S.diploma||{})[c.slug]||[]).forEach(([k,t])=>{if(k==='h')r.push([c.title,t,t,'#kurs-'+c.slug])})});
+  S.timeline.forEach(([d,t,x,s])=>r.push(['История '+d,t+' '+x,t,'#'+s]));
+  r.forEach(x=>x[1]=NRM(x[1])); if(window.ENC&&ENC.d) r.push(...ENC.searchItems()); return r }
+const NRM=s=>String(s||'').toLowerCase().replace(/ё/g,'е').replace(/[\s\-–—«»"'.,()/]/g,'');
+let SIDX=null;
+function openSearch(){ SIDX=SIDX||searchIndex(); let o=document.getElementById('srch'); if(!o){o=document.createElement('div');o.id='srch';o.className='srch';o.innerHTML=`<div class="sbox" role="dialog" aria-label="Поиск"><input id="sq" type="search" placeholder="Самолёт, узел, двигатель, конструктор: «амортизатор», «МиГ», «Туполев»…" autocomplete="off"><div id="sres"></div><p class="mute small">Esc — закрыть</p></div>`;document.body.appendChild(o);
+   o.addEventListener('click',e=>{if(e.target===o||e.target.closest('#sres a'))o.hidden=true});
+   o.querySelector('#sq').addEventListener('input',e=>{const q=NRM(e.target.value);const res=q.length<2?[]:SIDX.filter(x=>x[1].includes(q)).sort((a,b)=>(a[3].startsWith('#e-')?1:0)-(b[3].startsWith('#e-')?1:0)||(NRM(a[2]).startsWith(q)?0:1)-(NRM(b[2]).startsWith(q)?0:1)).slice(0,40);
+     document.getElementById('sres').innerHTML=res.map(([k,,t,h])=>`<a href="${h}"><span class="mute small">${esc(k)}</span>${esc(t)}</a>`).join('')||(q.length>=2?'<p class="mute">Ничего не найдено</p>':'')})}
+  if(window.ENC&&!ENC.d) ENC.load().then(()=>{SIDX=searchIndex();const i=document.getElementById('sq');if(i&&i.value)i.dispatchEvent(new Event('input'))});
+  o.hidden=false; const i=o.querySelector('#sq'); i.value=''; document.getElementById('sres').innerHTML=''; i.focus() }
+addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();openSearch()} if(e.key==='Escape'){const o=document.getElementById('srch');if(o)o.hidden=true}});
+// экскурсия по главам
+function tourNav(c){const i=S.course.indexOf(c),p=S.course[i-1],n=S.course[i+1];return `<nav class="tour" aria-label="Экскурсия по курсу">${p?`<a href="#kurs-${p.slug}"><span class="mute small">← Предыдущая глава</span>${esc(p.title)}</a>`:'<span></span>'}${n?`<a href="#kurs-${n.slug}" style="text-align:right"><span class="mute small">Следующая глава →</span>${esc(n.title)}</a>`:'<span></span>'}</nav>`}
+// интерактивная подъёмная сила (как симуляторы NASA K-12)
+const PRE={'il-28':['Ил-28',18.4,60.8],'mig-15':['МиГ-15бис',5.0,20.6],'tu-154':['Ту-154М',80,201.45]};
+function liftLab(){return `<div class="lab" id="lab"><div><h3>Попробуйте: подъёмная сила крыла</h3><p class="small mute">Y = ½·ρ·V²·S·Cy. Учебная модель: Cy растёт с углом атаки примерно на 0,1 на градус до срыва около 15°.</p>
+ <label>Самолёт <select id="lp">${Object.entries(PRE).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('')}</select></label>
+ <label>Скорость <b id="lvV"></b><input type="range" id="lV" min="150" max="950" value="400"></label>
+ <label>Угол атаки <b id="lvA"></b><input type="range" id="lA" min="0" max="20" value="6"></label>
+ <label>Высота <b id="lvH"></b><input type="range" id="lH" min="0" max="12000" step="500" value="1000"></label></div>
+ <div><svg viewBox="0 0 400 300" class="labsvg" aria-label="Схема сил"><defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+  <line x1="20" y1="150" x2="380" y2="150" stroke="currentColor" stroke-opacity=".15" stroke-dasharray="4 6"/>
+  <g id="lplane"><path d="M110 150q20-12 150-10l40 4q12 4 0 8l-40 4q-130 2-150-6z" fill="var(--on-hero-m)" style="stroke:var(--blue)"/><path d="M180 146l40-6 10 6-10 6-40-6z" style="fill:var(--blue)"/><path d="M118 146l-8-22h12l18 22z" fill="var(--on-hero-m)"/></g>
+  <line id="lY" x1="200" y1="150" x2="200" y2="60" style="stroke:var(--blue)" stroke-width="6" marker-end="url(#ah)" style="color:var(--blue)"/>
+  <line id="lG" x1="200" y1="150" x2="200" y2="240" style="stroke:var(--red)" stroke-width="6" marker-end="url(#ah)" style="color:var(--red)"/>
+  <text id="tY" x="214" y="80" style="fill:var(--blue)" font-size="15">Y</text><text id="tG" x="214" y="235" style="fill:var(--red)" font-size="15">G</text></svg>
+  <p id="lres" class="lres"></p></div></div>`}
+function vtLab(){return `<div class="lab vt" id="vt"><div><h3>Расчёт: нагрузка на вертикальное оперение</h3><p class="small mute">По Нормам прочности самолётов 1941 года, как в расчётной части дипломного кабинета. Скоростной напор у земли q = ρ₀·V²/2, ρ₀ = 0,125 кгс·с²/м⁴.</p>
+ <label>Максимальная скорость, км/ч <input type="number" id="vV" min="50" max="3000" step="10" value="900"></label>
+ <label>или скоростной напор q<sub>max</sub>, кгс/м² <input type="number" id="vQ" min="1" step="1"></label>
+ <label>Площадь вертикального оперения S<sub>во</sub>, м² <input type="number" id="vS" min="0.1" step="0.1" value="4.5"></label>
+ <label>Коэффициент безопасности f <input type="number" id="vF" min="1" max="3" step="0.05" value="1.5"></label></div>
+ <div class="vtres"><div class="vtf"><span class="small mute">Манёвренная нагрузка</span><b>P<sup>э</sup> = ±0,37·q<sub>max</sub>·S<sub>во</sub></b><span id="vR1" class="big"></span><span id="vR1f" class="small"></span></div>
+ <div class="vtf"><span class="small mute">Демпфирующая нагрузка</span><b>P<sup>э</sup> = ±0,19·q<sub>max</sub>·S<sub>во</sub></b><span id="vR2" class="big"></span><span id="vR2f" class="small"></span></div>
+ <p class="small mute">Учебный расчёт: эксплуатационная нагрузка P<sup>э</sup> и расчётная P<sup>р</sup> = f·P<sup>э</sup>. Для проекта пользуйтесь действующими нормами (АП-23, АП-25).</p></div></div>`}
+function vtInit(){const g=id=>document.getElementById(id); if(!g('vt'))return;
+ const fmt=x=>Math.round(x).toLocaleString('ru-RU');
+ const f=e=>{let q=+g('vQ').value; if(e&&e.target.id==='vV'||!q){const V=+g('vV').value/3.6;q=0.125*V*V/2;g('vQ').value=Math.round(q)} else if(e&&e.target.id==='vQ'){g('vV').value=Math.round(Math.sqrt(2*q/0.125)*3.6)}
+  const S=+g('vS').value,F=+g('vF').value;
+  [[0.37,'vR1'],[0.19,'vR2']].forEach(([k,id])=>{const P=k*q*S;g(id).textContent=`±${fmt(P)} кгс (${(P*9.81/1000).toLocaleString('ru-RU',{maximumFractionDigits:1})} кН)`;g(id+'f').textContent=`расчётная Pᵖ = ${fmt(P*F)} кгс (${(P*F*9.81/1000).toLocaleString('ru-RU',{maximumFractionDigits:1})} кН)`})};
+ ['vV','vQ','vS','vF'].forEach(i=>g(i).addEventListener('input',f)); f({target:{id:'vV'}})}
+function liftInit(){const g=id=>document.getElementById(id); if(!g('lab'))return;
+ const f=()=>{const [nm,m,Sw]=PRE[g('lp').value],V=+g('lV').value/3.6,a=+g('lA').value,H=+g('lH').value;
+  const rho=1.225*Math.pow(1-2.2558e-5*H,4.2559),Cy=a<=15?0.1*a:Math.max(0.6,1.5-0.18*(a-15)),Y=0.5*rho*V*V*Sw*Cy/9.81/1000,G=m;
+  g('lvV').textContent=g('lV').value+' км/ч';g('lvA').textContent=a+'°'+(a>15?' (срыв!)':'');g('lvH').textContent=H.toLocaleString('ru-RU')+' м';
+  const k=90/Math.max(G,1),ly=Math.min(130,Y*k);g('lY').setAttribute('y2',150-ly);g('tY').setAttribute('y',150-ly+12);g('lplane').setAttribute('transform',`rotate(${-a} 200 150)`);
+  g('lres').innerHTML=`Подъёмная сила <b>${Y.toFixed(1)} т</b>, вес <b>${G} т</b> (ρ = ${rho.toFixed(3)} кг/м³). `+(Y>G*1.05?'Самолёт набирает высоту или может выполнять манёвр с перегрузкой '+(Y/G).toFixed(1)+'.':Y<G*0.95?'Сил не хватает: самолёт снижается. Увеличьте скорость или угол атаки.':'Горизонтальный полёт: Y ≈ G.')};
+ ['lp','lV','lA','lH'].forEach(i=>g(i).addEventListener('input',f)); f()}
+
+function istoriya(){return `<section class="band hist"><div class="wrap"><h1>История</h1><p>Лента в духе одностраничника из макета «Университет»: даты, события, архивные фотографии. Сейчас в ней только проверенные даты самолётов класса, остальное собирает Gemini.</p>${tl()}</div></section>`}
+
+let flt='all';
+const CLS={ // классификация для фильтров: ОКБ/фирма, страна, крыло, оперение, двигатели
+ 'il-28':['Ильюшин','СССР','прямое','нормальное','реактивные'],'mig-15':['Микоян и Гуревич','СССР','стреловидное','крестообразное','реактивные'],
+ 'tu-154':['Туполев','СССР','стреловидное','Т-образное','реактивные'],'su-17':['Сухой','СССР','изменяемой стреловидности','нормальное, цельноповоротный стабилизатор','реактивные'],
+ 'yak-25':['Яковлев','СССР','стреловидное','крестообразное','реактивные'],'yak-26':['Яковлев','СССР','стреловидное','крестообразное','реактивные'],
+ 'a-20':['Douglas','США','прямое','нормальное','поршневые'],'su-15':['Сухой','СССР','треугольное','нормальное, цельноповоротный стабилизатор','реактивные'],
+ 'mig-23':['Микоян и Гуревич','СССР','изменяемой стреловидности','нормальное, цельноповоротный стабилизатор','реактивные'],'a-27m':['Аэропракт','Россия','прямое','',''],
+ 'p-63':['Bell','США','прямое','нормальное','поршневые'],'an-24':['Антонов','СССР','прямое','нормальное','турбовинтовые'],'mozhaysky':['А. Ф. Можайский','Россия','прямое','','паровые']};
+const FF=[['group','Тип',a=>a.group,k=>S.groups[k]],['okb','ОКБ и фирмы',a=>(CLS[a.slug]||[])[0]],['dec','Годы первого полёта',a=>{const y=yearOf(a);return y?(y<1900?'XIX век':Math.floor(y/10)*10+'-е'):''}],['wing','Крыло',a=>(CLS[a.slug]||[])[2]],['tail','Оперение',a=>((CLS[a.slug]||[])[3]||'').split(',')[0]],['eng','Двигатели',a=>(CLS[a.slug]||[])[4]]];
+let FS={},GRP='none';const decS=(a,b)=>(a==='XIX век'?'0':a).localeCompare(b==='XIX век'?'0':b);
+function yearOf(a){const t=(S.timeline||[]).find(x=>x[3]===a.slug);return t?+(String(t[0]).match(/\d{4}$/)||[0])[0]||null:null}
+const OKBK=()=>Object.keys(S.okb||{});
+function okbOf(slug){const k=(CLS[slug]||[])[0];return k&&(S.okb||{})[k]?k:null}
+function okbList(){return `<section class="band"><div class="wrap"><h1>Конструкторы и фирмы</h1><p class="lead">Кто создал самолёты класса: конструкторские бюро, фирмы и изобретатели.</p><div class="okbg">${OKBK().map((k,i)=>{const o=S.okb[k],ac=S.aircraft.filter(a=>okbOf(a.slug)===k);return `<a class="okbc rise" href="#okb-${i}"><h3>${esc(o.t)}</h3><p class="small mute">${esc(o.p[0].split(/(?<=\.)\s/).slice(0,2).join(' '))}</p><span class="small">${ac.map(a=>esc(a.name)).join(' · ')}</span></a>`}).join('')}</div></div></section>`}
+function okbPage(i){const k=OKBK()[i];if(!k)return notfound();const o=S.okb[k],ac=S.aircraft.filter(a=>okbOf(a.slug)===k);
+  return `<section class="band"><div class="wrap"><div class="crumbs" style="color:var(--mute)"><a href="#konstruktory">Конструкторы и фирмы</a> / ${esc(o.t)}</div><h1>${esc(o.t)}</h1><div class="okbt">${o.p.map(p=>`<p>${esc(p)}</p>`).join('')}</div>${o.src.length?`<p class="small mute">Источники: ${o.src.map(esc).join(' · ')}</p>`:''}${ac.length?`<h2 style="margin-top:28px">Самолёты в классе</h2><div class="grid">${ac.map(card).join('')}</div>`:''}</div></section>`}
+const gItem=([t,d,c,en],CT)=>`<div class="gi" data-c="${c}" data-s="${esc((t+' '+en+' '+d).toLowerCase())}"><dt>${esc(t)}<span class="en">${esc(en)}</span></dt><dd>${esc(d)}${CT?` <a class="small" href="#kurs-${c}">${esc(CT[c]||'')}</a>`:''}</dd></div>`;
+function slovar(){const G=S.glossary||[],CT=Object.fromEntries(S.course.map(c=>[c.slug,c.title]));
+  return `<section class="band"><div class="wrap"><div class="crumbs" style="color:var(--mute)"><a href="#kurs">Конструкция</a> / Словарь</div><h1>Словарь терминов</h1><p class="lead">${G.length} терминов курса «Конструкция самолётов» с английскими эквивалентами.</p>
+  <div class="gsrch"><input id="gq" type="search" placeholder="Найти термин, например «лонжерон» или «flap»" aria-label="Поиск по словарю"><div class="chips">${[['','Все главы'],...S.course.map(c=>[c.slug,c.title])].map(([s,t])=>`<button class="chip${s?'':' on'}" data-gch="${s}">${esc(t)}</button>`).join('')}</div></div>
+  <dl class="gloss" id="gl">${G.map(g=>gItem(g,CT)).join('')}</dl><p class="note" id="gnone" hidden>Ничего не нашлось.</p></div></section>`}
+function glFilter(){const q=(document.getElementById('gq')||{}).value||'',ch=(document.querySelector('[data-gch].on')||{}).dataset?.gch||'';let n=0;
+  document.querySelectorAll('#gl .gi').forEach(e=>{const ok=(!ch||e.dataset.c===ch)&&(!q||e.dataset.s.includes(q.toLowerCase().trim()));e.hidden=!ok;if(ok)n++});const z=document.getElementById('gnone');if(z)z.hidden=n>0}
+function samolety(){
+  const val=(f,a)=>f[2](a)||'';
+  const list=S.aircraft.filter(a=>FF.every(f=>!FS[f[0]]||val(f,a)===FS[f[0]])).sort((x,y)=>(yearOf(x)||9999)-(yearOf(y)||9999));
+  const chips=f=>{const vs=[...new Set(S.aircraft.map(a=>val(f,a)).filter(Boolean))];if(f[0]==='dec')vs.sort(decS);return `<div class="frow"><span class="flab">${f[1]}</span><div class="chips"><button class="chip${!FS[f[0]]?' on':''}" data-ff="${f[0]}" data-fv="">Все</button>${vs.map(v=>`<button class="chip${FS[f[0]]===v?' on':''}" data-ff="${f[0]}" data-fv="${esc(v)}">${esc(f[3]?f[3](v):v)}</button>`).join('')}</div></div>`};
+  let body;
+  if(GRP==='none') body=`<div class="grid">${list.map(card).join('')}</div>`;
+  else {const f=FF.find(x=>x[0]===GRP);const keys=[...new Set(list.map(a=>val(f,a)||'Нет данных'))];if(GRP==='dec')keys.sort(decS);
+    body=keys.map(k=>`<h2 class="grph">${esc(f[3]&&k!=='Нет данных'?f[3](k):k)} <span class="mute small">${list.filter(a=>(val(f,a)||'Нет данных')===k).length}</span></h2><div class="grid">${list.filter(a=>(val(f,a)||'Нет данных')===k).map(card).join('')}</div>`).join('')}
+  return `<section class="band"><div class="wrap"><h1>Самолёты класса</h1><p class="kband"><a href="#strany">Вся техника по странам: СССР, Россия, США и другие страны →</a> <a href="#katalog-samolety">Каталог энциклопедии →</a></p><p class="mute">Выберите машину: на её странице описание, конструкция по частям, 3D-модель, чертежи и фотографии. Самолёты упорядочены по году первого полёта. О тех, кто их создал, — в разделе <a href="#konstruktory">«Конструкторы и фирмы»</a>.</p>
+  <details class="filters" open><summary>Фильтры</summary>${FF.map(chips).join('')}</details>
+  <div class="frow"><span class="flab">Группировать</span><div class="chips">${[['none','Без групп'],['okb','По ОКБ'],['dec','По годам'],['group','По типу'],['wing','По крылу'],['tail','По оперению']].map(([k,v])=>`<button class="chip${GRP===k?' on':''}" data-gby="${k}">${v}</button>`).join('')}</div></div>
+  <p class="small mute">Показано: ${list.length} из ${S.aircraft.length}. <a href="#sravnenie">Сравнить характеристики →</a></p>
+  ${body||'<p class="mute">Нет самолётов с такими признаками.</p>'}</div></section>`;
+}
+
+function aircraft(a,tab){
+  const tabs=[['opisanie','Описание'],['konstr','Конструкция'],['3d','3D-модель'],['chertezhi','Чертежи'],['foto','Фото'],['sravnenie','Сравнение']];
+  const specs=specsHTML(a);
+  let body='';
+  if(tab==='opisanie'){
+    const rel=(a.posters||[]).map(P).filter(Boolean);
+    body=`${specs}<div class="two"><div>${a.lead?`<p><b>${esc(a.lead)}</b></p>`:''}${dedupLead(a.lead,(S.texts||{})[a.slug]?S.texts[a.slug].desc:(a.text||[])).map(t=>`<p>${esc(t)}</p>`).join('')}${(a.text||(S.texts||{})[a.slug])?'':`<p class="mute">Полное описание готовится.</p>`}
+      ${(S.texts||{})[a.slug]?`<p class="small mute">Подробно по частям — на вкладке <a href="#${a.slug}-konstr">«Конструкция»</a>.</p>`:''}${okbOf(a.slug)?`<div class="okbbox"><h3>${esc(S.okb[okbOf(a.slug)].t)}</h3><p>${esc(S.okb[okbOf(a.slug)].p[0])}</p><a href="#okb-${OKBK().indexOf(okbOf(a.slug))}">Подробнее о создателях →</a></div>`:''}
+      ${a.variant?`<p class="note">Характеристики приведены для модификации ${esc(a.variant)}.</p>`:''}</div>
+      <aside class="aside"><h3>Этапы</h3><ul class="tl">${(a.timeline||[['Первый полёт','уточняется']]).map(([k,v])=>`<li><b>${esc(v)}</b><span class="mute">${esc(k)}</span></li>`).join('')}</ul></aside></div>
+      ${similar(a)}`;
+  } else if(tab==='konstr'){ body=konstrHTML(a);
+  } else if(tab==='sravnenie'){ body=sravnenie(a.slug,true);
+  } else if(tab==='3d'){
+    const m=S.models[a.slug];
+    const rr=(window.REV&&REV.related)?REV.related(a.slug):'';
+    body=m?viewerHTML(a,m)+rr
+      :`<div class="aside"><h3>3D-модель готовится</h3><p class="mute">${({"a-20":"Для A-20 выбрана открытая модель со Sketchfab (лицензия CC0); она появится здесь после загрузки.","p-63":"Для P-63 выбрана открытая модель со Sketchfab (лицензия CC0); она появится здесь после загрузки.","a-27m":"Открытой 3D-модели А-27М с подходящей лицензией пока нет."})[a.slug]||`Модель ${esc(a.name)} готовится.`}</p>${(S.drawings||[]).includes(a.slug)?`<a href="#${a.slug}-chertezhi">Пока посмотрите чертежи</a>`:`<a href="#il-28-3d">Посмотреть 3D-модель Ил-28</a>`}</div>`;
+  } else if(tab==='chertezhi'){
+    const has3=(S.drawings||[]).includes(a.slug), sc=SCH[a.slug]||[], dp=DIP_PARTS[a.slug]||{};
+    const dimgs=[];Object.values(dp).forEach(rs=>rs.forEach(([c,x,y])=>((S.diploma||{})[c]||[]).slice(x,y).forEach(([k,t])=>{if(k==='img')dimgs.push([c,t])})));
+    body=(has3?`<h2>Общий вид</h2><div class="draw"><img src="img/${a.slug}-3v.svg" alt="${esc(a.name)}, три вида" data-zoom></div>`:'')
+      +(sc.length?`<h2 style="margin-top:32px">Схемы узлов</h2><p class="mute small">Перерисованы с плакатов самолётного класса.</p><div class="dgrid">${sc.map(([f,t,n])=>`<figure><img ${PS(f)} alt="${esc(t)}" loading="lazy" data-zoom><figcaption>${esc(t)}<a href="#uzly-${n}">Плакат ${n}</a></figcaption></figure>`).join('')}</div>`:'')
+      +(dimgs.length?`<h2 style="margin-top:32px">Схемы из дипломного кабинета</h2><div class="dgrid">${dimgs.map(([c,t])=>`<figure><img data-src="${t}" data-pack="${c}" alt="Схема из диплома" data-zoom></figure>`).join('')}</div>`:'')
+      ||`<p class="note">Чертежей ${esc(a.name)} пока нет.</p>`;
+  } else {
+    const ph=S.photos[a.slug]||[];
+    body=ph.length?`<div class="galnav"><button data-g="-1" aria-label="Назад">‹</button><button data-g="1" aria-label="Вперёд">›</button></div><div class="gal" id="gal">${ph.map(([f,c,cr,u])=>`<figure><img src="img/photo/${f}" alt="${esc(c)}" loading="lazy" data-ph="${ph.findIndex(x=>x[0]===f)}" tabindex="0" role="button"><figcaption>${esc(c)}<span>${esc(cr)}${u?` · <a href="${u}" target="_blank" rel="noopener">источник</a>`:''}</span></figcaption></figure>`).join('')}</div>`
+      :`<p class="note">Фотографий ${esc(a.name)} со свободной лицензией пока не нашлось.</p>`;
+    const pl=(S.photolinks||{})[a.slug]||[]; if(pl.length) body+=`<h2 style="margin-top:32px">Ещё фото по ссылкам</h2><p class="mute small">Эти снимки защищены авторским правом, поэтому мы не копируем их на сайт. Откройте их на сайте-источнике.</p><ul class="plinks">${pl.map(([c,au,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(c)}</a><span class="mute small"> · ${esc(au)} · ${esc(new URL(u).hostname.replace(/^www\./,''))}</span></li>`).join('')}</ul>`;
+  }
+  return `<section class="ac-cover">${(S.drawings||[]).includes(a.slug)?`<div class="bp" data-bp="${a.slug}" aria-hidden="true"></div>`:''}<div class="wrap"><div><div class="crumbs"><a href="#samolety">Самолёты класса</a> / ${esc(a.name)}</div><h1>${esc(a.name)}</h1><p>${esc(a.type)}<br>${esc(a.okb)}</p></div>
+    <div>${a.img?`<img class="fly" src="img/${a.slug}-cut.webp" alt="${esc(a.name)}, вид сбоку">`:PH1.includes(a.slug)?`<img class="acph" src="img/photo/${a.slug}-c1.jpg" alt="${esc(a.name)}, фото">`:''}</div></div>
+    <div class="wrap tw"><div class="tabs" role="tablist">${tabs.map(([k,v])=>`<a class="tab${k===tab?' on':''}" role="tab" aria-selected="${k===tab}" href="#${a.slug}-${k}">${v}</a>`).join('')}</div></div></section>
+  <section class="band"><div class="wrap">${body}</div></section>${srcBlock(a)}`;
+}
+function srcBlock(a){
+  const L=[];const lk=x=>esc(x).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');
+  ((S.texts||{})[a.slug]?.src||[]).forEach(x=>L.push(['Текст и характеристики',lk(x)]));
+  const m=(S.models||{})[a.slug];if(m)L.push(['3D-модель',m.credit||esc(m.note||'Учебная модель сайта.')]);
+  const ph=(S.photos||{})[a.slug]||[];if(ph.length)L.push(['Фотографии',`${ph.length} фото с Викисклада; автор и лицензия каждого указаны под снимком на вкладке <a href="#${a.slug}-foto">«Фото»</a>.`]);
+  if((S.drawings||[]).includes(a.slug))L.push(['Чертежи','Чертежи трёх видов: реконструкция по открытым материалам, упрощённая для учебных целей.']);
+  if(DIP_PARTS[a.slug])L.push(['Материалы курса','Выпускная квалификационная работа «Виртуальный кабинет конструкции самолётов», главы курса на этом сайте.']);
+  if(!L.length)return '';
+  const G={};L.forEach(([k,v])=>(G[k]=G[k]||[]).push(v));
+  return `<section class="band srcband"><div class="wrap"><h2>Источники</h2><p class="small mute">Откуда взяты сведения и материалы на странице «${esc(a.name)}».</p><dl class="srcdl">${Object.entries(G).map(([k,v])=>`<dt>${esc(k)}</dt><dd><ul>${v.map(x=>`<li>${x}</li>`).join('')}</ul></dd>`).join('')}</dl></div></section>`;
+}
+
+let sys='all', q='';
+let UZ=null,UZP=null;const UZB={};
+function uzLoad(){return UZP||(UZP=fetch('uzly-idx.json').then(r=>r.json()).then(d=>{UZ=d;return d}))}
+const uzKeys=n=>UZ?Object.keys(UZ.sch).filter(k=>+k.split('-')[0]===n).sort((x,y)=>+x.split('-')[1]-+y.split('-')[1]):[];
+const uzURL=k=>`img/sch/${k}.svg`;
+function uth(n){const t=UZ&&UZ.th[n];if(t==null)return `<div class="uth uph"><img ${PS(`img/uzly/${n}.jpg`)} alt="" loading="lazy"></div>`;const C=UZ.c,R=Math.ceil(Object.keys(UZ.th).length/C);return `<div class="uth" style="background-position:${(t%C)/(C-1)*100}% ${R>1?Math.floor(t/C)/(R-1)*100:0}%;background-size:${C*100}% ${R*100}%"></div>`}
+const ucard=p=>{const k=uzKeys(p[0]).length;return `<a class="ucard" href="#uzly-${p[0]}">${uth(p[0])}<div class="ub"><span class="pn">ПЛАКАТ ${p[0]}</span><h3>${esc(p[1])}</h3><span class="ut">${p[3]?esc(p[3])+' · ':''}${esc(S.systems[p[2]])}${k>1?` · ${k} схемы`:''}</span></div></a>`};
+function uzly(){
+  if(!UZ)uzLoad().then(()=>{if(/^#?uzly/.test(location.hash.slice(1))||location.hash==='#uzly')route()});
+  const list=S.posters.filter(p=>(sys==='all'||p[2]===sys)&&(!q||(p[0]+' '+p[1]+' '+p[3]).toLowerCase().includes(q)));
+  const ac=new Set(S.posters.map(p=>p[3]).filter(Boolean)).size, nsch=UZ?Object.keys(UZ.sch).length:115;
+  const grp=sys==='all'&&!q?Object.keys(S.systems).map(k=>[k,list.filter(p=>p[2]===k)]).filter(g=>g[1].length):[[sys,list]];
+  const chap=k=>(S.course||[]).find(c=>c.sys===k);
+  return `<section class="band uhero"><div class="wrap"><span class="ueb">Технические плакаты самолётного класса</span><h1>Узлы и системы</h1><p class="lead">Шасси, управление, крыло, фюзеляж и системы — так, как они нарисованы на плакатах в аудитории 117. Каждую схему перерисовали заново чистой линией: её можно увеличить и рассмотреть до винтика. Номер плаката совпадает с номером на стене.</p>
+  <div class="ustats"><div><b>${S.posters.length}</b><span>плакатов</span></div><div><b>${nsch}</b><span>схем перерисовано</span></div><div><b>${Object.keys(S.systems).length}</b><span>систем самолёта</span></div><div><b>${ac}</b><span>типов самолётов</span></div></div></div></section>
+  <section class="band"><div class="wrap"><div class="ubar"><input class="search" id="q" type="search" placeholder="Поиск: шасси, Ту-154, 24…" value="${esc(q)}" aria-label="Поиск по плакатам">
+  <div class="chips" role="group" aria-label="Система">${Object.entries({all:'Все',...S.systems}).map(([k,v])=>`<button class="chip${k===sys?' on':''}" data-s="${k}" aria-pressed="${k===sys}">${v} <span class="mute small">${k==='all'?S.posters.length:S.posters.filter(p=>p[2]===k).length}</span></button>`).join('')}</div></div>
+  ${list.length?grp.map(([k,L])=>`<div class="usys"><div class="ushead"><h2>${k==='all'?'Все плакаты':esc(S.systems[k])}</h2><span class="mute">${L.length} ${L.length%10===1&&L.length%100!==11?'плакат':L.length%10>=2&&L.length%10<=4&&(L.length%100<10||L.length%100>=20)?'плаката':'плакатов'}</span>${chap(k)?`<a class="small" href="#kurs-${chap(k).slug}">Теория: ${esc(chap(k).title)} →</a>`:''}</div><div class="ugrid">${L.map(ucard).join('')}</div></div>`).join(''):'<p class="mute">Ничего не найдено.</p>'}
+  </div></section>`;
+}
+const parts24=['Амортизационная стойка (траверса-цилиндр)','Узлы крепления на заднем лонжероне крыла','Выдвижные цапфы','Болты фиксации цапф','Шаровые подшипники','Маслёнки','Трёхосная тележка','Ось тележки','Шток амортизатора','Шлиц-шарнир','Подкос-цилиндр уборки и выпуска','Качалка','Стабилизирующий амортизатор'];
+let UZI=0,UZN=0;
+function poster(n){
+  const p=P(n); if(!p) return notfound(); const ch=S.course.find(c=>c.sys===p[2]);
+  if(!UZ)uzLoad().then(()=>{if(location.hash==='#uzly-'+n)route()});
+  if(UZN!==n){UZN=n;UZI=0}
+  const ks=uzKeys(n), k=ks[UZI]||ks[0];
+  const ord=S.posters.map(x=>x[0]).sort((x,y)=>x-y), oi=ord.indexOf(n), pv=ord[oi-1], nx=ord[oi+1];
+  const ac=S.aircraft.find(a=>a.name===p[3]), inf=(S.posterInfo||{})[n];
+  const rel=S.posters.filter(x=>x[2]===p[2]&&x[0]!==n).slice(0,8);
+  const stage=!UZ?`<div class="ustage"><p class="mute">Загружаю схему…</p></div>`
+    :k?`<figure class="ustage"><img ${PS(uzURL(k))} alt="Схема: ${esc(UZ.sch[k][0])}" data-zoom><figcaption><span>Схема ${esc(k)} · ${esc(UZ.sch[k][0])}</span><span class="mute">нажмите, чтобы увеличить</span></figcaption></figure>`
+    :`<figure class="ustage"><img ${PS(`img/uzly/${n}.jpg`)} alt="Плакат ${n}" data-zoom><figcaption><span>Фото плаката</span><span class="mute">перерисованной схемы пока нет</span></figcaption></figure>`;
+  return `<section class="band uhero uph2"><div class="wrap"><div class="crumbs"><a href="#uzly">Узлы и системы</a> / ${esc(S.systems[p[2]])} / Плакат ${p[0]}</div>
+    <div class="uptop"><div><span class="ueb">Плакат ${p[0]} · ${esc(S.systems[p[2]])}</span><h1>${esc(p[1])}</h1>${p[3]?`<p class="lead">${ac?`<a href="#${ac.slug}">${esc(p[3])}</a>`:esc(p[3])}</p>`:''}</div>
+    <nav class="upnav" aria-label="Соседние плакаты">${pv?`<a href="#uzly-${pv}" aria-label="Предыдущий плакат">← ${pv}</a>`:''}${nx?`<a href="#uzly-${nx}" aria-label="Следующий плакат">${nx} →</a>`:''}</nav></div></div></section>
+  <section class="band"><div class="wrap"><div class="two utwo"><div>${stage}
+    ${ks.length>1?`<div class="uthumbs" role="tablist">${ks.map((x,i)=>`<button role="tab" aria-selected="${x===k}" class="${x===k?'on':''}" data-uzi="${i}"><img ${PS(uzURL(x))} alt=""><span>${esc(UZ.sch[x][0])}</span></button>`).join('')}</div>`:''}
+    ${ks.length?`<details class="uphoto"><summary>Фото плаката на стене</summary><img ${PS(`img/uzly/${n}.jpg`)} alt="Фото плаката ${n}" loading="lazy" data-zoom></details>`:''}</div>
+    <aside class="aside uside"><h3>О плакате</h3><dl class="udl"><dt>Номер</dt><dd>${p[0]}</dd><dt>Система</dt><dd>${esc(S.systems[p[2]])}</dd>${p[3]?`<dt>Самолёт</dt><dd>${ac?`<a href="#${ac.slug}">${esc(p[3])}</a>`:esc(p[3])}</dd>`:''}<dt>Схем</dt><dd>${ks.length||'—'}</dd></dl>
+    ${n===24?`<h3 style="margin-top:18px">Детали</h3><ol class="small" style="padding-left:22px;margin:0">${parts24.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>`:''}
+    ${inf?`<p class="small" style="margin-top:14px"><b>Тип самолёта по надписям на плакате:</b> ${esc(inf[0])}<br><span class="mute">${esc(inf[2])}; уверенность ${esc(inf[1])}.</span></p>`:''}
+    ${ac?`<p style="margin-top:16px"><a class="btn" href="#${ac.slug}-3d">3D-модель ${esc(ac.name)}</a></p>`:''}
+    ${ch?`<p class="small" style="margin-top:14px">Теория: <a href="#kurs-${ch.slug}">${esc(ch.title)}</a></p>`:''}</aside></div>
+    ${rel.length?`<h2 style="margin-top:40px">Ещё по теме «${esc(S.systems[p[2]])}»</h2><div class="ugrid usm">${rel.map(ucard).join('')}</div>`:''}
+  </div></section>`;
+}
+function kurs(){
+  return `<section class="band"><div class="wrap"><h1>Конструкция самолётов</h1><p class="kband"><a href="#ustroystvo">Справочник «Устройство самолёта» →</a><a href="#sp-elementy">Элементы конструкции</a><a href="#sp-sistemy">Бортовые системы</a><a href="#skhemy">Схемы и анимации</a><a href="#uzly">Узлы и агрегаты</a><a href="#revers">Реверс-инжиниринг</a><a href="#uchebnik">Учебник кафедры</a></p><p class="mute">Главы из дипломного проекта «Виртуальный кабинет конструкции самолётов». К каждой привязаны плакаты класса. Термины всех глав собраны в <a href="#slovar">словаре</a>.</p>
+  <div class="course">${S.course.map((c,i)=>`<div class="ch rise"><span class="pn">ГЛАВА ${i+1}</span><h3><a href="#kurs-${c.slug}">${esc(c.title)}</a></h3><p class="mute small">${esc(c.lead)}</p><ol>${c.parts.map(t=>`<li>${esc(t)}</li>`).join('')}</ol></div>`).join('')}</div></div></section>`;
+}
+function chapter(c){
+  const ps=S.posters.filter(p=>p[2]===c.sys);
+  if(ps.length&&!UZ){const hh=location.hash;uzLoad().then(()=>{if(location.hash===hh)route()})}
+  const DRAFT={operenie:new Set([26,35,36,37])};
+  let D=((S.diploma||{})[c.slug]||[]).filter((x,i)=>!(DRAFT[c.slug]&&DRAFT[c.slug].has(i)));
+  if(c.slug==='upravlenie') D=[];
+  {const ci=D.findIndex((x,i)=>x[1]==='Ресурсы'&&D[i+1]&&D[i+1][1]==='Книги'); if(ci>0) D=D.slice(0,ci);}
+  const K=(S.konspekt||{})[c.slug];
+  const TM=(S.glossary||[]).filter(g=>g[2]===c.slug);
+  const terms=TM.length?`<details class="kon terms" id="terms"><summary class="kon-tag" style="cursor:pointer">Термины главы (${TM.length})</summary><dl>${TM.map(g=>gItem(g)).join('')}</dl><p class="small"><a href="#slovar">Весь словарь →</a></p></details>`:'';
+  let hi=0; const toc=[];
+  const md=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+  let kon='';
+  if(DIA.some(d=>d[2]===c.slug))toc.push(['dia','Схемы и анимации']);
+  if(K){toc.push(['kon','Конспект главы']);
+    kon=`<div class="kon" id="kon"><div class="kon-tag">Конспект главы</div>${K.s.map(([h,b])=>{const id='h'+(hi++);toc.push([id,h]);
+      let html='',ul=false;b.forEach(([k,t])=>{if(k==='li'){if(!ul){html+='<ul>';ul=true}html+=`<li>${md(t)}</li>`}else{if(ul){html+='</ul>';ul=false}html+=`<p>${md(t)}</p>`}});if(ul)html+='</ul>';
+      return `<h3 class="dh" id="${id}">${esc(h)}</h3>${html}`}).join('')}
+      ${QZ(c.slug)}${K.q.length?`<div class="quiz"${QT(c.slug)?'':' id="quiz"'}><h3>${QT(c.slug)?'Вопросы для размышления':'Проверь себя'}</h3><ol>${K.q.map(q=>`<li>${md(q)}</li>`).join('')}</ol></div>`:''}
+      ${K.src.length?`<p class="small mute kon-src">Литература: ${K.src.map(md).join(' · ')}</p>`:''}</div>`;
+    if(K.q.length||QT(c.slug)) toc.push(['quiz','Проверь себя']);
+    if(TM.length) toc.push(['terms','Термины главы']);
+    if(D.length) toc.push(['dip','Материалы диплома']);}
+  const body=D.map(([k,t])=>{
+    if(k==='h'&&/^(Значения|Эти |Это |Отсутствие|Взлетная масса|Максимальная скорость|Дальность полета|Потолок|Год выпуска|Крейсерская скорость|Число пассажиров|Удлинение|Сужение|Относительная толщина|Конструкция элементов крыла включает|[а-яё])|\(\d+(,\d+)?кб\)/.test(t)) return `<p>${esc(t)}</p>`;
+    if(k==='h'){const id='h'+(hi++);toc.push([id,t]);return `<h3 class="dh" id="${id}">${esc(t)}</h3>`}
+    if(k==='img') return `<figure class="dfig"><img data-src="${t}" alt="Иллюстрация из диплома" data-zoom></figure>`;
+    if(k==='li') return `<p class="dli">${esc(t)}</p>`;
+    return `<p>${esc(t)}</p>`}).join('');
+  return `<section class="band"><div class="wrap"><div class="crumbs" style="color:var(--mute)"><a href="#kurs">Конструкция</a> / ${esc(c.title)}</div><h1>${esc(c.title)}</h1><p class="lead">${esc(c.lead)}</p>
+  <div class="dwrap"><article class="dart">${c.slug==='obshchie'?liftLab():''}${c.slug==='operenie'?vtLab():''}${window.UCH?UCH.link(c.slug):''}${diaBlock(c.slug)}${vidBlock(c.slug)}${kon}${terms}${D.length?(K?'<h2 class="diph" id="dip">Материалы диплома</h2>':'')+body+`<p class="note">${'Текст и иллюстрации перенесены с дипломного сайта «Виртуальный кабинет конструкции самолётов» (Тильда); порядок картинок восстановлен автоматически.'}</p>`
+     :K?'':`<h2>Разделы</h2><ol>${c.parts.map(t=>`<li style="margin:6px 0">${esc(t)}</li>`).join('')}</ol><p class="note">В дипломном сайте этот раздел не заполнен: страница «Система управления» там повторяет главу о крыле. Текст главы появится из файла диплома.</p>`}${K?'<p class="note">Конспект подготовлен по учебникам Житомирского, Егера и Шульженко и проверен по самолётам класса. Перед публикацией сверить с текстом магистерской диссертации.</p>':''}</article>
+  <aside class="dtoc"><div class="aside"><h3>Содержание</h3>${toc.length?`<nav>${toc.map(([id,t])=>`<button data-to="${id}">${esc(t)}</button>`).join('')}</nav>`:`<p class="small mute">Появится вместе с текстом.</p>`}<p class="small mute" style="margin-top:12px">${ps.length} плакатов по теме в классе.</p></div></aside></div>
+  ${tourNav(c)}${ps.length?`<h2 style="margin-top:28px">Плакаты по теме</h2><div class="grid">${ps.slice(0,12).map(pcard).join('')}</div>`:''}</div></section>`;
+}
+const AG=[
+ ['Добро пожаловать','Вы в самолётном классе кафедры конструкции и проектирования летательных аппаратов Самарского университета: корпус десять, аудитория сто семнадцать. Здесь изучают, как устроен самолёт.'],
+ ['Плакаты самолётов','На стенах плакаты самолётов: бомбардировщики, истребители, пассажирские машины. На каждом — внешний вид, основные данные и QR-код. Отсканируйте его, и на телефоне откроется страница самолёта с 3D-моделью, чертежами и фотографиями.'],
+ ['Узлы и системы','Технические плакаты показывают отдельные агрегаты: шасси, крыло, оперение, систему управления. По ним удобно разбирать, как нагрузка проходит через конструкцию и как работает механизм.'],
+ ['Курс конструкции','Главы курса на сайте повторяют порядок изучения: общие сведения, фюзеляж, крыло, оперение, шасси, управление, силовая установка и бортовые системы. После каждой главы есть тест.'],
+ ['Что дальше','В энциклопедии сайта собраны тысячи машин, двигателей и конструкторов, история авиации по эпохам и авиазаводы. Начните с любого самолёта на стене.']];
+function oklasse(){return `<section class="band"><div class="wrap two"><div><h1>О классе</h1>
+  <p>Самолётный класс — учебная аудитория кафедры конструкции и проектирования летательных аппаратов Самарского университета. На стенах плакаты самолётов и их узлов: шасси, крыла, оперения, систем управления.</p>
+  <p>Плакаты перерисованы в едином стиле. QR-коды на каждом ведут на этот сайт.</p><div class="aside" style="margin-top:20px"><h3>Как нас найти</h3><p>Самарский национальный исследовательский университет имени академика С. П. Королёва<br>Московское шоссе, 34, Самара<br>Корпус 10, аудитория 117</p><p><a href="https://ssau.ru" target="_blank" rel="noopener">ssau.ru</a> · <a href="https://yandex.ru/maps/?text=%D0%A1%D0%B0%D0%BC%D0%B0%D1%80%D0%B0%2C%20%D0%9C%D0%BE%D1%81%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%B5%20%D1%88%D0%BE%D1%81%D1%81%D0%B5%2C%2034" target="_blank" rel="noopener">Открыть на карте</a></p></div>
+  <div class="ag"><h2>Экскурсия по классу</h2><p class="small mute">Текст остановок экскурсии. Аудиозаписи живым голосом появятся здесь позже.</p><ol class="agl">${AG.map((g,i)=>`<li><span class="agn">${i+1}</span><div><b>${esc(g[0])}</b><p>${esc(g[1])}</p></div></li>`).join('')}</ol></div>
+  <div class="aside" style="margin-top:20px"><h3>360° и виртуальные экскурсии</h3><p>Панорамная съёмка аудитории 117 готовится: после неё здесь появится круговой тур по классу с точками аудиогида.</p><p>Пока можно посмотреть <a href="https://ssau.ru/news/9948-virtualnyy-3d-tur-po-sgau" target="_blank" rel="noopener">виртуальный 3D-тур по университету</a> и <a href="https://ssau.ru/news/9814-virtualnyy-tur-po-kampusu-sgau" target="_blank" rel="noopener">тур по кампусу</a> (страницы ssau.ru), а также туры авиамузеев.</p><p><a class="btn blue" href="#muzei">Авиамузеи и виртуальные туры →</a></p></div></div>
+  <img class="fly" src="img/mig-15-cut.webp" alt="МиГ-15" style="width:100%;margin:0"></div></section>`}
+const TEE='<svg class="tee" viewBox="0 0 200 200" aria-hidden="true"><path d="M70 18 L40 28 L8 58 L30 84 L46 72 L46 188 L154 188 L154 72 L170 84 L192 58 L160 28 L130 18 C124 34 76 34 70 18 Z"/></svg>';
+const MERCH=[['tee','Футболка «Три вида»','МиГ-15 в трёх проекциях, тёмный принт на молочной ткани.','img/mig-15-3v.svg','milk'],
+['tee','Футболка «Гражданская серия»','Ту-154 в профиль на тёмно-синей ткани.','img/tu-154-cut.webp','navy'],
+['stk','Стикеры','Набор наклеек с самолётами класса: Ил-28, МиГ-15, Су-15, Ан-24 и другие.','img/il-28-cut.webp',''],
+['pst','Плакаты A3','Плакаты класса для дома и кабинета: самолёты и технические схемы узлов.','img/su-15-cut.webp','']];
+function merch(){return `<section class="band" id="merch"><div class="wrap"><span class="ueb">Мерч</span><h2 class="mh">Купите наш мерч</h2><p class="lead">Футболки, стикеры и плакаты с самолётами класса. Принты сделаны по чертежам и проекциям реальных машин. Каждая покупка помогает развивать класс и сайт.</p>
+<div class="mgrid">${MERCH.map(m=>`<article class="mrc"><div class="mpic ${m[0]} ${m[4]}">${m[0]==='tee'?TEE:''}<img src="${m[3]}" alt="" loading="lazy"></div><div class="mtx"><h3>${esc(m[1])}</h3><p>${esc(m[2])}</p><span class="msoon">Скоро в продаже</span></div></article>`).join('')}</div>
+<p class="small mute">Товары в разработке: изображения показывают идею принта, а не фотографию готового изделия. Цены и способ заказа появятся здесь, когда откроется продажа.</p></div></section>`}
+function notfound(){return `<section class="band"><div class="wrap"><h1>Страница не найдена</h1><p><a href="#home">На главную</a></p></div></section>`}
+
+let io;
+function reveal(){io&&io.disconnect();io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.rise').forEach(el=>io.observe(el))}
+/* autoHero: выносит крошки + h1 + вводные абзацы первой секции в тёмную обложку .phero.
+   Работает и после route(), и после локальных перерисовок app.innerHTML=… (MutationObserver). */
+function autoHero(){
+  const b=app.firstElementChild;
+  if(!b||!b.matches('section.band')||b.matches('.uhero,.khero,.hist,.zhero,.evhero,.phero,.ac-cover,.hero'))return;
+  const w=b.querySelector(':scope>.wrap');if(!w)return;
+  const k=[...w.children];let i=0;const take=[];
+  while(k[i]&&k[i].matches('.crumbs'))take.push(k[i++]);
+  if(!k[i]||k[i].tagName!=='H1')return;
+  take.push(k[i++]);
+  while(k[i]&&k[i].matches('p.lead,p.kband,p.mute,p.small,.esrch'))take.push(k[i++]);
+  const s=document.createElement('section');s.className='band phero';
+  const sw=document.createElement('div');sw.className='wrap';sw.append(...take);s.append(sw);b.before(s);
+}
+new MutationObserver(autoHero).observe(app,{childList:true});
+
+function route(){
+  // адреса QR по схеме Gemini (T-01): /a/<слаг>, /a/<слаг>/3d, /a/<слаг>/draw — и как путь на сервере, и как #a/...
+  let raw=(location.hash?location.hash.slice(1):location.pathname.replace(/^\/+|\/+$/g,''))||'home';
+  const q=raw.match(/^a\/([a-z0-9-]+)(?:\/(3d|draw|foto))?$/);
+  if(q) raw=q[1]+({'3d':'-3d',draw:'-chertezhi',foto:'-foto'}[q[2]]||'');
+  if(!/^[a-z0-9-]+$/.test(raw)) raw='home';
+  const h=raw; let html, sec='';
+  const m=h.match(/^([a-z0-9-]+?)(?:-(opisanie|konstr|3d|chertezhi|foto|sravnenie))?$/);
+  if(h==='home'||h==='') html=home();
+  else if(h==='istoriya'&&window.ENC){html=ENC.render(h);sec='istoriya'}
+  else if(h==='istoriya'){html=istoriya();sec='istoriya'}
+  else if(h==='samolety'){html=samolety();sec='samolety'}
+  else if(h==='uzly'){html=uzly();sec='kurs'}
+  else if(h==='skhemy'){html=skhemy();sec='kurs'}
+  else if(h==='proizvodstvo'){html=pie();sec='pie'}
+  else if(/^uzly-\d+$/.test(h)){html=poster(+h.slice(5));sec='kurs'}
+  else if(h==='kurs'){html=kurs()+mediaBand(bookBlock('konstr','Учебники по конструкции самолётов (PDF)'));sec='kurs'}
+  else if(h==='ustroystvo'){html=ustroystvo()+mediaBand(bookBlock('konstr','Учебники по конструкции самолётов (PDF)'));sec='kurs'}
+  else if(/^sp-[a-z]+$/.test(h)){html=spSection(h.slice(3))+(/^(proizvodstvo|ekspluatatsiya)$/.test(h.slice(3))?mediaBand(vidBlock(h.slice(3)),bookBlock(h.slice(3))):'');sec=/^sp-(proizvodstvo|ekspluatatsiya|aerodromy)$/.test(h)?'pie':'kurs'}
+  else if(/^sp-[a-z]+-\d+$/.test(h)){const m=h.match(/^sp-([a-z]+)-(\d+)$/);html=spItem(m[1],+m[2]);sec=/^(proizvodstvo|ekspluatatsiya|aerodromy)$/.test(m[1])?'pie':'kurs'}
+  else if(h.startsWith('kurs-')){const c=S.course.find(c=>c.slug===h.slice(5));html=c?chapter(c):notfound();sec='kurs'}
+  else if(h==='slovar'){html=slovar();sec='kurs'}
+  else if(h==='konstruktory'){html=okbList();sec='samolety'}
+  else if(/^okb-\d+$/.test(h)){html=okbPage(+h.slice(4));sec='samolety'}
+  else if(h==='o-klasse'){html=oklasse()+merch();sec='o-klasse'}
+  else if(h==='muzei'){html=muzei();sec='o-klasse'}
+  else if((h==='revers'||h.startsWith('revers-'))&&window.REV&&REV.render(h)){html=REV.render(h);sec='kurs'}
+  else if(h==='aviazavody'){html=zavody();sec='pie'}
+  else if(h==='testy'||h.startsWith('testy-')){html=testy(h.slice(6));sec='testy'}
+  else if(h==='sravnenie'||h.startsWith('sravnenie-')){html=sravnenie(h.slice(10));sec='samolety'}
+  else if(window.UCH&&UCH.match(h)){html=UCH.render(h);sec='kurs'}
+  else if(window.ENC&&ENC.match(h)){html=ENC.render(h);sec=/^(sobytie-|istoriya-aviatsii)/.test(h)?'istoriya':/^(strany|strana-)/.test(h)?'samolety':'enc'}
+  else if(m&&A(m[1])){html=aircraft(A(m[1]),m[2]||'opisanie');sec='samolety'}
+  else html=notfound();
+  app.innerHTML=html;
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.n===sec));
+  {const on=document.querySelector('#nav a.on'),nv=document.getElementById('nav');if(on&&nv&&nv.scrollWidth>nv.clientWidth)nv.scrollTo({left:on.offsetLeft-nv.clientWidth/2+on.offsetWidth/2,behavior:'smooth'})}
+  window.scrollTo(0,0); reveal(); onScroll(); if(document.getElementById('hcut')) homeInit(); const bpx=document.querySelector('[data-bp]'); if(bpx) loadBP(bpx,`img/${bpx.dataset.bp}-3v.svg`); if(document.getElementById('mv')) mvLoad().then(()=>customElements.whenDefined('model-viewer')).then(()=>{if(document.getElementById('mv'))viewerInit()}); liftInit(); vtInit(); if(window.ENC){delete app.dataset.kb;ENC.after(h)}
+  const pk=[...document.querySelectorAll('img[data-src]')]; if(pk.length){const grp={};pk.forEach(i=>{const k=i.dataset.pack||h.slice(5);(grp[k]=grp[k]||[]).push(i)});Object.entries(grp).forEach(([k,L])=>fetch(`img/kurs-${k}.json`).then(r=>r.json()).then(P=>L.forEach(i=>{i.src=P[i.dataset.src]||i.dataset.src})).catch(()=>L.forEach(i=>i.src=i.dataset.src)))}
+}
+if(window.ENC) ENC.rerender=()=>route();
+app.addEventListener('input',e=>{if(e.target.id==='gq')glFilter()});
+app.addEventListener('change',e=>{if(e.target.id==='cmpd'){CMPD=e.target.checked;const y=scrollY;if(/-sravnenie$/.test(location.hash))route();else app.innerHTML=sravnenie();scrollTo(0,y)}});
+app.addEventListener('click',e=>{
+  const gc=e.target.closest('[data-gch]'); if(gc){document.querySelectorAll('[data-gch]').forEach(b=>b.classList.toggle('on',b===gc));glFilter();return}
+  const f=e.target.closest('[data-f]'); if(f){flt=f.dataset.f;app.innerHTML=samolety();return}
+  const ffb=e.target.closest('[data-ff]'); if(ffb){FS[ffb.dataset.ff]=ffb.dataset.fv;app.innerHTML=samolety();return}
+  const gb=e.target.closest('[data-gby]'); if(gb){GRP=gb.dataset.gby;app.innerHTML=samolety();return}
+  const sg=e.target.closest('[data-spgo]');if(sg){const t=document.getElementById('spsec-'+sg.dataset.spgo);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});return}
+  const fnl=e.target.closest('[data-fn]');if(fnl){e.preventDefault();const t=document.getElementById('spfn-'+fnl.dataset.fn);if(t){t.scrollIntoView({behavior:'smooth',block:'center'});t.classList.add('hl');setTimeout(()=>t.classList.remove('hl'),1600)}return}
+  const ui=e.target.closest('[data-uzi]');if(ui){UZI=+ui.dataset.uzi;app.innerHTML=poster(UZN);return}
+  const s=e.target.closest('[data-s]'); if(s){sys=s.dataset.s;app.innerHTML=uzly();return}
+  const u=e.target.closest('[data-u]'); if(u){UNITS=u.dataset.u;localStorage.setItem('units',UNITS);const y=scrollY;route();scrollTo(0,y);return}
+  const cm=e.target.closest('[data-cmp]'); if(cm){const k=cm.dataset.cmp;CMP=CMP.includes(k)?CMP.filter(x=>x!==k):[...CMP,k].slice(-4);if(/-sravnenie$/.test(location.hash)){const y=scrollY;route();scrollTo(0,y)}else app.innerHTML=sravnenie();return}
+  const zs=e.target.closest('[data-zsrc]');if(zs){e.preventDefault();const t=document.getElementById('zsrc-'+zs.dataset.zsrc);if(t){t.scrollIntoView({behavior:'smooth',block:'center'});t.classList.add('hl');setTimeout(()=>t.classList.remove('hl'),1600)}return}
+  const zk=e.target.closest('[data-zk]');if(zk){ZK=zk.dataset.zk;app.innerHTML=zavody();return}
+  if(e.target.closest('[data-retest]')){e.preventDefault();app.innerHTML=testy('itog');document.getElementById('tbody').scrollIntoView();return}
+  if(e.target.closest('[data-cmpclr]')){CMP=[];if(/-sravnenie$/.test(location.hash)){const y=scrollY;route();scrollTo(0,y)}else app.innerHTML=sravnenie();return}
+  const hm=e.target.closest('[data-hm]'); if(hm){heroPick(hm.dataset.hm);return}
+  if(e.target.closest('[data-h3d]')){hero3D();return}
+  if(e.target.closest('.vw')){viewerClick(e);return}
+  const th=e.target.closest('.dtoc .aside h3'); if(th&&innerWidth<=700){th.closest('.dtoc').classList.toggle('open');return}
+  const phi=e.target.closest('[data-ph]'); if(phi){const sl=location.hash.slice(1).replace(/-foto$/,'');openLB((S.photos[sl]||[]).map(([f,c,cr])=>['img/photo/'+f,c,cr]),+phi.dataset.ph);return}
+  const hsl=e.target.closest('[data-hs]'); if(hsl){sessionStorage.setItem('goHs',hsl.dataset.hs)}
+  const to=e.target.closest('[data-to]'); if(to){const d=to.closest('.dtoc');d&&d.classList.remove('open');document.getElementById(to.dataset.to).scrollIntoView({behavior:'smooth'});return}
+  const z=e.target.closest('[data-zoom]'); if(z){const all=[...document.querySelectorAll('img[data-zoom]')].filter(i=>i.getAttribute('src'));openLB(all.map(i=>[i.getAttribute('src'),'']),Math.max(0,all.indexOf(z)));return}
+  const g=e.target.closest('[data-g]'); if(g){const el=document.getElementById('gal');el.scrollBy({left:+g.dataset.g*el.clientWidth*.8,behavior:'smooth'});return}
+});
+app.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value.trim().toLowerCase();const pos=e.target.selectionStart;app.innerHTML=uzly();const i=document.getElementById('q');i.focus();i.setSelectionRange(pos,pos)}});
+addEventListener('keydown',e=>{const el=document.getElementById('gal');if(el&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){el.scrollBy({left:(e.key==='ArrowRight'?1:-1)*el.clientWidth*.8,behavior:'smooth'})}});
+// ---------- 3D-просмотрщик в духе Sketchfab ----------
+const IC={
+ play:'<svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>',
+ full:'<svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
+ gear:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
+ home:'<svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>',
+ cam:'<svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
+ tag:'<svg viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/></svg>',
+ ar:'<svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>',
+ prev:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>', next:'<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>'};
+const V={i:-1,mat:'metal',light:'studio',bg:'dark',orig:null,slug:null};
+function viewerHTML(a,m){
+  V.slug=a.slug; V.i=-1;
+  const n=m.hotspots.length;
+  return `<div class="vw" id="vw" data-bg="${V.bg}">
+  <model-viewer id="mv" data-src="${m.src}" alt="3D-модель ${esc(a.name)}" camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="2500" rotation-per-second="14deg" shadow-intensity="0.9" exposure="1" environment-image="neutral" tone-mapping="neutral" camera-orbit="35deg 72deg auto" interpolation-decay="120" interaction-prompt="auto" ar ar-modes="webxr scene-viewer quick-look">
+    ${m.hotspots.map(([t,pos],i)=>`<button class="hs" slot="hotspot-${i}" data-position="${pos}" data-normal="0 1 0" data-i="${i}" title="${esc(t)}" aria-label="${i+1}. ${esc(t)}">${i+1}</button>`).join('')}
+    <button slot="ar-button" class="vbtn" style="position:absolute;left:14px;bottom:66px" aria-label="Дополненная реальность">${IC.ar}<span class="t">AR</span></button>
+  </model-viewer>
+  <div class="vtop"><div><h3>${esc(a.name)}</h3><small>${esc(a.okb||'')} · учебная 3D-модель</small></div>
+    <div style="display:flex;gap:6px"><button class="vbtn" data-v="shot" title="Снимок экрана" aria-label="Снимок экрана">${IC.cam}</button><button class="vbtn" data-v="full" title="Во весь экран (F)" aria-label="Во весь экран">${IC.full}</button></div></div>
+  <div class="vbar">
+    <button class="vbtn" data-v="rot" aria-pressed="true" title="Автовращение (R)" aria-label="Автовращение">${IC.play}</button>
+    <button class="vbtn" data-v="home" title="Исходный вид (H)" aria-label="Исходный вид">${IC.home}</button>
+    <button class="vbtn" data-v="lbl" aria-pressed="true" title="Аннотации (A)" aria-label="Аннотации">${IC.tag}</button>
+    <span class="sp"></span>
+    <div class="vtour" aria-label="Тур по аннотациям"><button class="vbtn" data-v="prev" aria-label="Предыдущая">${IC.prev}</button><span id="vcount">${n} аннотаций</span><button class="vbtn" data-v="next" aria-label="Следующая">${IC.next}</button></div>
+    <span class="sp"></span>
+    <button class="vbtn" data-v="set" aria-pressed="false" title="Настройки" aria-label="Настройки">${IC.gear}<span class="t">Вид</span></button>
+  </div>
+  <div class="vcard" id="vcard" hidden></div>
+  <div class="vset" id="vset" hidden>
+    <h4>Материал</h4><div class="seg" data-grp="mat">${[['metal','Металл'],['clay','Глина'],['blue','Чертёж'],['xray','Рентген']].map(([k,t])=>`<button data-k="${k}" class="${V.mat===k?'on':''}">${t}</button>`).join('')}</div>
+    <h4>Освещение</h4><div class="seg" data-grp="light">${[['studio','Студия'],['sun','Солнце'],['soft','Мягкое']].map(([k,t])=>`<button data-k="${k}" class="${V.light===k?'on':''}">${t}</button>`).join('')}</div>
+    <h4>Фон</h4><div class="seg" data-grp="bg">${[['dark','Тёмный'],['light','Светлый'],['sky','Небо']].map(([k,t])=>`<button data-k="${k}" class="${V.bg===k?'on':''}">${t}</button>`).join('')}</div>
+    <h4>Ракурс</h4><div class="seg" data-grp="view">${[['35deg 72deg auto','3/4'],['90deg 90deg auto','Сбоку'],['0deg 0.1deg auto','Сверху'],['0deg 90deg auto','Спереди']].map(([k,t])=>`<button data-k="${k}">${t}</button>`).join('')}</div>
+    <p class="vhelp">Мышь: левая кнопка вращает, правая сдвигает, колесо приближает. Двойной щелчок наводит на точку. Клавиши: ← → аннотации, R, H, A, F.</p>
+  </div></div>
+  <p class="mvinfo mute">Нажмите на номер на модели или листайте аннотации стрелками внизу. ${esc(m.note)}</p>${m.credit?`<p class="small mute">${m.credit}</p>`:''}`;
+}
+function viewerInit(){
+  const mv=document.getElementById('mv');
+  mv.addEventListener('load',()=>{V.orig=mv.model.materials.map(x=>({c:[...x.pbrMetallicRoughness.baseColorFactor],m:x.pbrMetallicRoughness.metallicFactor,r:x.pbrMetallicRoughness.roughnessFactor,a:x.getAlphaMode()}));if(V.mat!=='metal')setMat(V.mat);setLight(V.light);const g=sessionStorage.getItem('goHs');if(g!==null){sessionStorage.removeItem('goHs');setTimeout(()=>goAnn(+g),400)}},{once:true});
+  mv.addEventListener('dblclick',e=>{const h=mv.positionAndNormalFromPoint(e.clientX,e.clientY);if(h){mv.autoRotate=false;sync();mv.cameraTarget=h.position.toString()}});
+}
+function setMat(k){
+  const mv=document.getElementById('mv'); if(!mv||!mv.model||!V.orig) return; V.mat=k;
+  mv.model.materials.forEach((x,i)=>{const p=x.pbrMetallicRoughness,o=V.orig[i];
+    if(k==='metal'){p.setBaseColorFactor(o.c);p.setMetallicFactor(o.m);p.setRoughnessFactor(o.r);x.setAlphaMode(o.a)}
+    else if(k==='clay'){x.setAlphaMode('OPAQUE');p.setBaseColorFactor([.80,.78,.74,1]);p.setMetallicFactor(0);p.setRoughnessFactor(.9)}
+    else if(k==='blue'){x.setAlphaMode('OPAQUE');p.setBaseColorFactor([.17,.38,.61,1]);p.setMetallicFactor(.05);p.setRoughnessFactor(.55)}
+    else {x.setAlphaMode('BLEND');p.setBaseColorFactor([.55,.78,1,.18]);p.setMetallicFactor(0);p.setRoughnessFactor(.2)}});
+}
+function setLight(k){
+  const mv=document.getElementById('mv'); V.light=k;
+  const L={studio:['neutral',1,.9,1],sun:['legacy',1.25,1.5,.15],soft:['neutral',.8,.45,1]}[k];
+  mv.environmentImage=L[0];mv.exposure=L[1];mv.shadowIntensity=L[2];mv.shadowSoftness=L[3];
+}
+function sync(){const b=document.querySelector('[data-v="rot"]');if(b)b.setAttribute('aria-pressed',document.getElementById('mv').autoRotate)}
+function goAnn(i){
+  const m=S.models[V.slug], mv=document.getElementById('mv'), n=m.hotspots.length; if(!n) return;
+  V.i=(i+n)%n; const [t,pos,d]=m.hotspots[V.i]; const [x,y,z]=pos.split(' ').map(Number);
+  const dim=mv.getDimensions(), R=Math.max(dim.x,dim.y,dim.z);
+  const side=Math.abs(z)<.12*R; const th=side?(x>0?60:130):Math.atan2(x*.35,z)*180/Math.PI;
+  mv.autoRotate=false; sync();
+  mv.cameraTarget=`${x}m ${y}m ${z}m`; mv.cameraOrbit=`${th}deg ${y>R*.12?68:62}deg ${R*.62}m`;
+  document.querySelectorAll('.hs').forEach(b=>b.classList.toggle('on',+b.dataset.i===V.i));
+  const c=document.getElementById('vcard'); c.hidden=false;
+  c.innerHTML=`<button class="x" data-v="close" aria-label="Закрыть">×</button><span class="n">${V.i+1} / ${n}</span><b>${esc(t)}</b>${esc(d)}`;
+  document.getElementById('vcount').textContent=`${V.i+1} / ${n}`;
+}
+function viewerClick(e){
+  const mv=document.getElementById('mv'), vw=document.getElementById('vw');
+  const hs=e.target.closest('.hs'); if(hs){goAnn(+hs.dataset.i);return}
+  const sb=e.target.closest('.seg button'); if(sb){const g=sb.parentNode.dataset.grp,k=sb.dataset.k;
+    if(g!=='view')sb.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===sb));
+    if(g==='mat')setMat(k); else if(g==='light')setLight(k); else if(g==='bg'){V.bg=k;vw.dataset.bg=k} else {mv.autoRotate=false;sync();mv.cameraTarget='auto auto auto';mv.cameraOrbit=k}
+    return}
+  const b=e.target.closest('[data-v]'); if(!b) return; const v=b.dataset.v;
+  if(v==='rot'){mv.autoRotate=!mv.autoRotate;sync()}
+  else if(v==='home'){mv.cameraTarget='auto auto auto';mv.cameraOrbit='35deg 72deg auto';mv.autoRotate=true;sync();V.i=-1;document.getElementById('vcard').hidden=true;document.querySelectorAll('.hs.on').forEach(x=>x.classList.remove('on'));document.getElementById('vcount').textContent=`${S.models[V.slug].hotspots.length} аннотаций`}
+  else if(v==='lbl'){const on=vw.classList.toggle('nolbl');b.setAttribute('aria-pressed',!on)}
+  else if(v==='full'){document.fullscreenElement?document.exitFullscreen():vw.requestFullscreen&&vw.requestFullscreen()}
+  else if(v==='shot'){mv.toBlob({idealAspect:false}).then(async bl=>{const fn=`${V.slug}-3d.png`;const dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;if(dl){try{await dl.save({filename:fn,data:new Uint8Array(await bl.arrayBuffer())})}catch(e){}return}const u=URL.createObjectURL(bl),l=document.createElement('a');l.href=u;l.download=fn;l.click();setTimeout(()=>URL.revokeObjectURL(u),2000)})}
+  else if(v==='set'){const p=document.getElementById('vset');p.hidden=!p.hidden;if(!p.hidden)document.getElementById('vcard').hidden=true;b.setAttribute('aria-pressed',!p.hidden)}
+  else if(v==='prev')goAnn(V.i<0?-1:V.i-1);
+  else if(v==='next')goAnn(V.i+1);
+  else if(v==='close'){document.getElementById('vcard').hidden=true}
+}
+addEventListener('keydown',e=>{
+  if(!document.getElementById('mv')||/INPUT|TEXTAREA/.test(e.target.tagName)) return;
+  const k=e.key.toLowerCase(), click=v=>document.querySelector(`[data-v="${v}"]`).click();
+  if(e.key==='ArrowRight')click('next'); else if(e.key==='ArrowLeft')click('prev');
+  else if(k==='r'||k==='к')click('rot'); else if(k==='h'||k==='р')click('home'); else if(k==='a'||k==='ф')click('lbl'); else if(k==='f'||k==='а')click('full');
+});
+addEventListener('hashchange',()=>document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches?(t=>{t.ready.catch(()=>{});t.finished.catch(()=>{});t.updateCallbackDone&&t.updateCallbackDone.catch(()=>{})})(document.startViewTransition(route)):route());
+route();
+}
+</script>
+<script src="patches.js"></script>
+<script src="calc.js"></script>
+</body>
+</html>
