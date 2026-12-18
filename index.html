@@ -109,6 +109,7 @@ input.search{width:100%;max-width:380px;min-height:46px;font:16px "Golos Text";p
 .ac-cover{background:var(--hero);color:#fff}
 .ac-cover .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px;align-items:center;padding-block:36px 0}
 .ac-cover h1{font-family:"Golos Text";font-weight:400;font-size:clamp(40px,6vw,64px)}
+.ac-cover h1.long{font-size:clamp(32px,3.6vw,48px);overflow-wrap:anywhere}
 .ac-cover p{color:var(--on-hero-m)}
 .ac-cover img.fly{width:100%;margin:0;animation-duration:9s}
 .ac-cover .wrap.tw{display:block;padding-block:0}
@@ -1028,7 +1029,7 @@ function aircraft(a,tab){
       :`<p class="note">Фотографий ${esc(a.name)} со свободной лицензией пока не нашлось.</p>`;
     const pl=(S.photolinks||{})[a.slug]||[]; if(pl.length) body+=`<h2 style="margin-top:32px">Ещё фото по ссылкам</h2><p class="mute small">Эти снимки защищены авторским правом, поэтому мы не копируем их на сайт. Откройте их на сайте-источнике.</p><ul class="plinks">${pl.map(([c,au,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(c)}</a><span class="mute small"> · ${esc(au)} · ${esc(new URL(u).hostname.replace(/^www\./,''))}</span></li>`).join('')}</ul>`;
   }
-  return `<section class="ac-cover">${(S.drawings||[]).includes(a.slug)?`<div class="bp" data-bp="${a.slug}" aria-hidden="true"></div>`:''}<div class="wrap"><div><div class="crumbs"><a href="#samolety">Самолёты класса</a> / ${esc(a.name)}</div><h1>${esc(a.name)}</h1><p>${esc(a.type)}<br>${esc(a.okb)}</p></div>
+  return `<section class="ac-cover">${(S.drawings||[]).includes(a.slug)?`<div class="bp" data-bp="${a.slug}" aria-hidden="true"></div>`:''}<div class="wrap"><div><div class="crumbs"><a href="#samolety">Самолёты класса</a> / ${esc(a.name)}</div><h1${a.name.length>11?' class="long"':''}>${esc(a.name)}</h1><p>${esc(a.type)}<br>${esc(a.okb)}</p></div>
     <div>${a.img?`<img class="fly" src="img/${a.slug}-cut.webp" alt="${esc(a.name)}, вид сбоку">`:PH1.includes(a.slug)?`<img class="acph" src="img/photo/${a.slug}-c1.jpg" alt="${esc(a.name)}, фото">`:''}</div></div>
     <div class="wrap tw"><div class="tabs" role="tablist">${tabs.map(([k,v])=>`<a class="tab${k===tab?' on':''}" role="tab" aria-selected="${k===tab}" href="#${a.slug}-${k}">${v}</a>`).join('')}</div></div></section>
   <section class="band"><div class="wrap">${body}</div></section>${srcBlock(a)}`;
