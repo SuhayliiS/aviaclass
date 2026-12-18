@@ -493,7 +493,7 @@ function page(id){
     <div class="rc-row"><button class="btn blue" data-rc-run>Рассчитать</button><button class="btn" data-rc-reset>Сбросить значения</button></div></div>
   <div><div class="rc-box" id="rc-out" aria-live="polite"></div>
     <div class="rc-box"><h3>Где это в конструкции</h3><p>${c.where}</p>${links(c.lk)}</div>
-    <div class="rc-box rc-ai"><details><summary>Обсудить результат с AI-помощником</summary><p class="rc-note">Текст задачи с вашими числами. Скопируйте его и вставьте в чат AI-помощника, чтобы получить развёрнутый разбор.</p><textarea id="rc-ai" readonly></textarea><div class="rc-row"><button class="btn" data-rc-copy>Скопировать</button></div></details></div>
+    <div class="rc-box rc-ai"><details><summary>Условие задачи с вашими числами</summary><p class="rc-note">Готовый текст условия и результата. Его можно скопировать в отчёт или отправить преподавателю.</p><textarea id="rc-ai" readonly></textarea><div class="rc-row"><button class="btn" data-rc-copy>Скопировать</button></div></details></div>
   </div></div></section>`;
 }
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
@@ -507,7 +507,7 @@ function run(){
   if(r.err){r.err.forEach(k=>{const i=box.querySelector(`[data-k="${k}"]`);if(i)i.classList.add('bad')});
     out.innerHTML=`<h3>Результат</h3><div class="rc-warn">Проверьте данные: значения должны быть положительными числами, а размеры сечения — согласованы между собой (например, стенка не толще полки, полки не перекрывают высоту).</div>`;return}
   out.innerHTML=`<h3>Результат</h3>${r.html}${r.why?`<h3 style="margin-top:14px">Что это значит</h3>${r.why}`:''}`;
-  const ai=$('#rc-ai');if(ai)ai.value=`Я студент, изучаю конструкцию самолётов. Выполнил учебный расчёт: ${r.ai}.${r.c?` Материал ${matv().n}, f = ${fmt(r.c.f)}, [${id==='sdvig'?'τ':'σ'}] = ${fmt(r.c.lim)} МПа, запас прочности n = ${fmt(r.c.n,2)}.`:''}\nОбъясни простыми словами: правильно ли я понимаю результат, какие допущения в этом расчёте, что изменить в конструкции, чтобы сделать её легче при сохранении прочности, и как этот расчёт связан с реальным агрегатом самолёта.`;
+  const ai=$('#rc-ai');if(ai)ai.value=`Учебный расчёт: ${r.ai}.${r.c?` Материал ${matv().n}, f = ${fmt(r.c.f)}, [${id==='sdvig'?'τ':'σ'}] = ${fmt(r.c.lim)} МПа, запас прочности n = ${fmt(r.c.n,2)}.`:''}\nИсточник: сайт «Виртуальный кабинет конструкции самолётов», раздел «Расчёты».`;
 }
 
 /* ---------- события ---------- */
