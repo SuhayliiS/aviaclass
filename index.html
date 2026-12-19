@@ -1076,7 +1076,7 @@ function srcBlock(a){
   if(DIP_PARTS[a.slug])L.push(['Материалы курса','Выпускная квалификационная работа «Виртуальный кабинет конструкции самолётов», главы курса на этом сайте.']);
   if(!L.length)return '';
   const G={};L.forEach(([k,v])=>(G[k]=G[k]||[]).push(v));
-  return `<section class="band srcband"><div class="wrap"><h2>Источники</h2><p class="small mute">Откуда взяты сведения и материалы на странице «${esc(a.name)}».</p><dl class="srcdl">${Object.entries(G).map(([k,v])=>`<dt>${esc(k)}</dt><dd><ul>${v.map(x=>`<li>${x}</li>`).join('')}</ul></dd>`).join('')}</dl></div></section>`;
+  return `<section class="band srcband"><div class="wrap"><h2>Источники</h2><p class="small mute">Откуда взяты сведения и материалы на странице «${esc(a.name)}».</p><p class="atlink"><b>Библиография:</b> <a href="aircraft-sources.html#${a.slug}">${esc(a.name)} — источники для сверки характеристик и модификаций</a> (из «Библиографии по 13 самолётам класса»).</p><dl class="srcdl">${Object.entries(G).map(([k,v])=>`<dt>${esc(k)}</dt><dd><ul>${v.map(x=>`<li>${x}</li>`).join('')}</ul></dd>`).join('')}</dl></div></section>`;
 }
 
 let sys='all', q='';
