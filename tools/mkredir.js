@@ -5,7 +5,7 @@ const S=global.SITE;const out=[];
 function page(rel,hash,title){
   const depth=rel.split('/').filter(Boolean).length;const up='../'.repeat(depth);
   const dir=path.join(root,rel);fs.mkdirSync(dir,{recursive:true});
-  fs.writeFileSync(path.join(dir,'index.html'),`<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>${title}</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=${up}#${hash}"><link rel="canonical" href="${up}#${hash}"><script>location.replace('${up}#${hash}')</script></head><body><a href="${up}#${hash}">${title}</a></body></html>`);
+  fs.writeFileSync(path.join(dir,'index.html'),`<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>${title}</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=${up}#${hash}"><link rel="canonical" href="${up}#${hash}"><script>try{sessionStorage.setItem('qr','1')}catch(e){}location.replace('${up}#${hash}')</script></head><body><a href="${up}#${hash}">${title}</a></body></html>`);
   out.push([rel,hash,title]);}
 for(const a of S.aircraft){page(`a/${a.slug}/`,a.slug,a.name);page(`a/${a.slug}/3d/`,a.slug+'-3d',a.name+' — 3D-модель');page(`a/${a.slug}/draw/`,a.slug+'-chertezhi',a.name+' — чертежи');page(`a/${a.slug}/foto/`,a.slug+'-foto',a.name+' — фото');}
 for(const p of S.posters){page(`p/${p[0]}/`,'uzly-'+p[0],'Плакат '+p[0]+' — '+p[1]);}

@@ -143,7 +143,7 @@ function check(sigE,kind){
 function why(c,extra){
   const p=[];
   if(!(c.sr>0))return '';
-  if(c.n<1)p.push(`Запас прочности n = ${fmt(c.n,2)} меньше единицы: сечение разрушится (или потечёт) раньше, чем будет достигнута расчётная нагрузка. Чтобы выполнить условие, нужно уменьшить напряжение в ${fmt(1/c.n,2)} раза.`);
+  if(c.n<1)p.push(`Запас прочности n = ${fmt(c.n,2)} меньше единицы, значит, условие прочности по выбранному критерию не выполняется: расчётное напряжение больше допускаемого в ${fmt(1/c.n,2)} раза. Если допускаемое напряжение взято по пределу текучести σ0,2, в материале появятся остаточные деформации; если по пределу прочности σв, возможно разрушение. Чтобы выполнить условие, уменьшите напряжение, например увеличив сечение или взяв более прочный материал.`);
   else if(c.n<1.1)p.push(`Запас прочности n = ${fmt(c.n,2)}: условие выполняется почти впритык. Для учебного проекта это хороший результат, но любая неточность в нагрузке или в справочных данных может его съесть.`);
   else if(c.n<=2)p.push(`Запас прочности n = ${fmt(c.n,2)}: сечение выдерживает расчётную нагрузку с запасом ${fmt((c.n-1)*100,0)} %.`);
   else p.push(`Запас прочности n = ${fmt(c.n,2)}: сечение заметно «перетяжелено». В авиации лишний материал означает лишнюю массу, поэтому такое сечение обычно облегчают: уменьшают толщины или переходят на менее прочный, но более технологичный материал.`);
@@ -412,13 +412,13 @@ const arrow=(x1,y1,x2,y2,col='var(--red)',w=2.5)=>{const a=Math.atan2(y2-y1,x2-x
 const wall=x=>`<line x1="${x}" y1="40" x2="${x}" y2="190" stroke="var(--ink)" stroke-width="3"/>${Array.from({length:10},(_,i)=>`<line x1="${x}" y1="${46+i*15}" x2="${x-12}" y2="${58+i*15}" stroke="var(--mute)"/>`).join('')}`;
 const T=(x,y,t,cls='',anc='start')=>`<text x="${x}" y="${y}" class="${cls}" text-anchor="${anc}">${t}</text>`;
 
-AN.beam=(lbl,dist)=>{const st='M40,98 Q300,98 470,98 L470,122 Q300,122 40,122 Z',bt='M40,98 Q300,98 466,150 L462,173 Q300,122 40,122 Z';
-  const arr=dist?Array.from({length:8},(_,i)=>{const x=80+i*52;return `<g>${arrow(x,40,x,88,'var(--red)',2)}${tr('0,0;0,'+(Math.pow((x-40)/430,2)*52).toFixed(1)+';0,0')}</g>`}).join(''):`<g>${arrow(466,30,466,90)}${tr('0,0;0,52;0,0')}</g>`;
+AN.beam=(lbl,dist,up)=>{const st='M40,98 Q300,98 470,98 L470,122 Q300,122 40,122 Z',bt=up?'M40,98 Q300,98 462,47 L466,70 Q300,122 40,122 Z':'M40,98 Q300,98 466,150 L462,173 Q300,122 40,122 Z';
+  const arr=dist?Array.from({length:8},(_,i)=>{const x=80+i*52;return `<g>${arrow(x,40,x,88,'var(--red)',2)}${tr('0,0;0,'+(Math.pow((x-40)/430,2)*52).toFixed(1)+';0,0')}</g>`}).join(''):(up?`<g>${arrow(466,190,466,130)}${tr('0,0;0,-52;0,0')}</g>`:`<g>${arrow(466,30,466,90)}${tr('0,0;0,52;0,0')}</g>`);
   return sv(`${wall(40)}<path d="${st}" fill="var(--soft)" stroke="var(--ink)" stroke-width="1.6">${an('d',st+';'+bt+';'+st)}</path>
-  <path d="M40,110 Q300,110 468,110" fill="none" stroke="var(--red)" stroke-dasharray="6 5">${an('d','M40,110 Q300,110 468,110;M40,110 Q300,110 464,161;M40,110 Q300,110 468,110')}</path>${arr}
-  <g opacity="0">${an('opacity','0;1;0')}${T(56,88,'растяжение','m')}${T(56,142,'сжатие','m')}</g>
+  <path d="M40,110 Q300,110 468,110" fill="none" stroke="var(--red)" stroke-dasharray="6 5">${an('d','M40,110 Q300,110 468,110;M40,110 Q300,110 '+(up?'464,59':'464,161')+';M40,110 Q300,110 468,110')}</path>${arr}
+  <g opacity="0">${an('opacity','0;1;0')}${T(56,88,up?'сжатие':'растяжение','m')}${T(56,142,up?'растяжение':'сжатие','m')}</g>
   ${T(250,214,'нейтральный слой — длина не меняется','m','middle')}`,lbl)};
-AN.izgib=()=>AN.beam('Консоль под силой на конце: верхние волокна растягиваются, нижние сжимаются, пунктир — нейтральный слой.');
+AN.izgib=()=>AN.beam('Консоль под силой на конце, направленной вверх, как подъёмная сила на крыле. Положительный момент M: верхние волокна сжимаются (σ < 0), нижние растягиваются (σ > 0), пунктир — нейтральный слой.',false,true);
 AN.progib=()=>AN.beam(ST.pT==='q'?'Консоль под распределённой нагрузкой: прогиб растёт к концу пропорционально четвёртой степени расстояния.':'Консоль под силой на конце: конец опускается на величину прогиба f и поворачивается на угол θ.',ST.pT==='q');
 AN.rastyazhenie=()=>{const cmp=num(ST.N)<0;
   if(!cmp)return sv(`<rect x="110" y="95" width="300" height="40" fill="var(--soft)" stroke="var(--ink)" stroke-width="1.6">${an('x','110;95;110')}${an('width','300;330;300')}</rect>
@@ -490,7 +490,7 @@ function page(id){
   <section class="band" style="padding-block:12px 0"><div class="wrap rc-intro"><div class="rc-box" id="rc-anim">${AN[id]?AN[id]():''}</div><div class="rc-box"><h3>Что это такое</h3><div class="rc-f">${c.f}</div><p>${WHAT[id]||''}</p></div></div></section>
   <section class="band" style="padding-top:16px"><div class="wrap rc" id="rc" data-id="${id}">
   <div><div class="rc-box"><h3>${c.t}</h3><p class="small mute" style="margin:0 0 8px">${c.lead}</p>${c.form()}</div>${c.mat?matBox(c.mat):''}
-    <div class="rc-row"><button class="btn blue" data-rc-run>Рассчитать</button><button class="btn" data-rc-reset>Сбросить значения</button></div></div>
+    <div class="rc-row"><button class="btn blue" data-rc-run>Рассчитать</button><button class="btn" data-rc-reset>Сбросить значения</button><button class="btn" type="button" onclick="window.print()">Распечатать решение</button></div></div>
   <div><div class="rc-box" id="rc-out" aria-live="polite"></div>
     <div class="rc-box"><h3>Где это в конструкции</h3><p>${c.where}</p>${links(c.lk)}</div>
     <div class="rc-box rc-ai"><details><summary>Условие задачи с вашими числами</summary><p class="rc-note">Готовый текст условия и результата. Его можно скопировать в отчёт или отправить преподавателю.</p><textarea id="rc-ai" readonly></textarea><div class="rc-row"><button class="btn" data-rc-copy>Скопировать</button></div></details></div>

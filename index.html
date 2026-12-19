@@ -256,7 +256,7 @@ footer{background:var(--deep);color:var(--on-hero-m);margin-top:0}
 .cmp tbody th{position:sticky;left:0;background:var(--bg);z-index:1}.cmp tr.cg th{position:static;background:var(--soft);font:600 15px "Golos Text";color:var(--ink);padding:10px 12px}.chd{position:relative}.cx{position:absolute;top:0;right:0;width:32px;height:32px;border-radius:50%;border:1px solid var(--rule);background:var(--bg);color:var(--mute);font-size:18px;cursor:pointer}.cmp td:not(.n){font:400 15px "Golos Text",system-ui;color:var(--ink)}
 .cmpw{overflow-x:auto}.cmp{border-collapse:collapse;width:100%;min-width:560px}.cmp th,.cmp td{padding:10px 12px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:bottom}
 .cmp thead th{font-weight:400}.cmp thead img{display:block;width:180px;max-width:100%;height:auto}.cmp thead a{text-decoration:none}.cmp .ac{font-size:20px}
-.cmp tbody th{font:500 14px "Golos Text";color:var(--mute);width:28%}.cmp td{font:400 17px "Golos Text";color:var(--blue)}.cmp td.best{color:var(--red)}.cmp td.best::after{content:" ★";font-size:12px}
+.cmp tbody th{font:500 14px "Golos Text";color:var(--mute);width:28%}.cmp td{font:400 17px "Golos Text";color:var(--blue)}.cmp td.best{color:var(--red)}.cmp td.best::after{content:none}
 .srch{position:fixed;inset:0;background:rgba(5,12,24,.6);backdrop-filter:blur(4px);z-index:90;display:flex;justify-content:center;align-items:flex-start;padding:10vh 16px}.srch[hidden]{display:none}
 .sbox{width:min(640px,100%);background:var(--bg);color:var(--ink);border-radius:4px;padding:16px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
 .sbox input{width:100%;font:18px "Golos Text";padding:12px 14px;border-radius:4px;border:1px solid var(--rule);background:var(--soft);color:var(--ink)}
@@ -648,6 +648,14 @@ h2::before,.sec-h h2::before{content:none!important;display:none!important}
 .specs div{background:none!important;border:0!important;border-radius:0!important;border-right:1px solid var(--rule)!important;border-top:1px solid var(--rule)!important;margin-top:-1px;padding:12px 16px!important;display:flex;flex-direction:column-reverse;gap:4px}
 .specs div::before{content:none!important}
 .specs .num{color:var(--ink)!important}
+@media(max-width:700px){.tabs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;-webkit-mask:none!important;mask:none!important;overflow:visible;padding-bottom:8px}
+.tab{padding:10px 6px!important;text-align:center;border:1px solid rgba(255,255,255,.18);border-radius:4px!important;font-size:15px}
+.tab.on{border-color:var(--bg)}}
+.ktoc{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}.ktoc button{font:500 14px "Golos Text";padding:7px 12px;border:1px solid rgba(255,255,255,.3);border-radius:4px;background:transparent!important;color:#fff!important;cursor:pointer}.ktoc button:hover{border-color:#fff}
+.qrband{padding-block:20px 0}.qrp{border:1px solid var(--rule);border-left:4px solid var(--red);border-radius:4px;padding:16px 20px;background:var(--soft)}.qrp h2{font-size:22px;margin:0 0 8px}.qrp ol{margin:0 0 12px;padding-left:20px}.qrp li{margin:4px 0}.qrp,.qrp p,.qrp li{text-align:left;hyphens:manual}
+@media print{header,#nav,footer,.rc-tabs,.rc-grp,.rc-intro,.rc-ai,.rc-row,.qrband,.ktoc,.tabs,.vbar,.vtop .vbtn,.btn{display:none!important}body{background:#fff!important;color:#000!important}.band{padding:8px 0!important}.rc{display:block!important}.rc-box{break-inside:avoid;border:1px solid #999!important;margin-bottom:8px}a{color:#000}}
+.mdet summary{cursor:pointer;list-style:none}.mdet summary::-webkit-details-marker{display:none}.mdet summary::before{content:"▸ ";color:var(--red)}.mdet[open] summary::before{content:"▾ "}
+.estat{display:inline-block;font-size:14px;padding:4px 10px;border:1px solid var(--rule);border-radius:4px;color:var(--mute);margin:6px 0 10px}.estat.ok{border-color:var(--red);color:var(--ink)}
 .tile p,.dtile span,.spcard p,.card p,.ub p,.rvrelc,.sptile p{text-align:left;hyphens:manual}
 </style>
 
@@ -706,6 +714,7 @@ new MutationObserver(pkScan).observe(document.documentElement,{childList:true,su
 <script>
 {
 const S=window.SITE, app=document.getElementById('app');
+function PLW(n,a,b,c){const m=Math.abs(n)%100,k=m%10;return n+' '+(m>10&&m<20?c:k>1&&k<5?b:k===1?a:c)}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const A=s=>S.aircraft.find(a=>a.slug===s), P=n=>S.posters.find(p=>p[0]===n);
 const PH1=['a-20','p-63','mozhaysky'];
@@ -718,7 +727,7 @@ const ICO={silovaya:'<circle cx="28" cy="28" r="18"/><circle cx="28" cy="28" r="
 const HERO=['il-28','mig-15','tu-154','an-24','su-17','su-15','mig-23'];
 const QT=s=>((S.tests||{})[s]||[]).length;
 const qMedia=m=>!m||typeof m!=='object'?'':m.m?`<div class="qm qm3"><model-viewer data-src="${m.m}" alt="3D-модель к вопросу" camera-controls auto-rotate rotation-per-second="18deg" interaction-prompt="none" camera-orbit="35deg 70deg 90%" environment-image="neutral" exposure="1.1" shadow-intensity="0" touch-action="pan-y"></model-viewer><span class="hint">↻ потяните, чтобы повернуть</span></div>`:`<figure class="qm${m.v?' qv':''}${m.p?' qs':''}"><img ${PS(m.i)} alt="Изображение к вопросу" data-zoom loading="lazy"></figure>`;
-function QZ(s){const T=(S.tests||{})[s];if(!T||!T.length)return '';return `<div class="qz" id="quiz" data-qz="${s}"><h3>Проверь себя</h3><p class="small mute">${T.length} вопросов. Выберите ответ, и сразу увидите, верно ли.</p>${T.map(([q,o,a,e,_,m],i)=>`<div class="qq" data-a="${a}"><p class="qn"><b>${i+1}.</b> ${esc(q)}</p>${qMedia(m)}<div class="qo">${o.map((x,j)=>`<button type="button" data-j="${j}"><span>${'АБВГ'[j]}</span>${esc(x)}</button>`).join('')}</div><p class="qe" hidden>${esc(e)}</p></div>`).join('')}<div class="qres" hidden></div><button type="button" class="qreset" hidden>Пройти заново</button></div>`}
+function QZ(s){const T=(S.tests||{})[s];if(!T||!T.length)return '';return `<div class="qz" id="quiz" data-qz="${s}"><h3>Проверь себя</h3><p class="small mute">${PLW(T.length,'вопрос','вопроса','вопросов')}. Выберите ответ, и сразу увидите, верно ли.</p>${T.map(([q,o,a,e,_,m],i)=>`<div class="qq" data-a="${a}"><p class="qn"><b>${i+1}.</b> ${esc(q)}</p>${qMedia(m)}<div class="qo">${o.map((x,j)=>`<button type="button" data-j="${j}"><span>${'АБВГ'[j]}</span>${esc(x)}</button>`).join('')}</div><p class="qe" hidden>${esc(e)}</p></div>`).join('')}<div class="qres" hidden></div><button type="button" class="qreset" hidden>Пройти заново</button></div>`}
 document.addEventListener('click',ev=>{const b=ev.target.closest('.qo button');if(b){const q=b.closest('.qq');if(q.classList.contains('done'))return;q.classList.add('done');const a=+q.dataset.a,j=+b.dataset.j;q.querySelectorAll('.qo button').forEach((x,k)=>{x.disabled=true;if(k===a)x.classList.add('ok')});if(j!==a)b.classList.add('bad');q.classList.add(j===a?'right':'wrong');q.querySelector('.qe').hidden=false;const Z=q.closest('.qz'),all=Z.querySelectorAll('.qq'),dn=Z.querySelectorAll('.qq.done');if(dn.length===all.length){const r=Z.querySelectorAll('.qq.right').length,R=Z.querySelector('.qres');R.hidden=false;R.textContent=`Результат: ${r} из ${all.length}. `+(r>=all.length*.9?'Отлично!':r>=all.length*.7?'Хорошо, но загляните в конспект.':'Стоит перечитать конспект главы.');Z.querySelector('.qreset').hidden=false}return}
 const r=ev.target.closest('.qreset');if(r){const Z=r.closest('.qz');Z.querySelectorAll('.qq').forEach(q=>{q.classList.remove('done','right','wrong');q.querySelector('.qe').hidden=true;q.querySelectorAll('button').forEach(x=>{x.disabled=false;x.classList.remove('ok','bad')})});Z.querySelector('.qres').hidden=true;r.hidden=true;Z.scrollIntoView({behavior:'smooth'})}});
 // раздел «Авиамузеи»
@@ -770,11 +779,11 @@ function pie(){const D=S.sprav||{};const T=[['#sp-proizvodstvo','Произво�
 function ustroystvo(){
   const D=S.sprav||{};
   return `<section class="band uhero"><div class="wrap"><span class="ueb">Справочник</span><h1>Устройство самолёта</h1><p class="lead">Подробно о каждом элементе конструкции и о бортовых системах, со схемами и анимациями. У каждого элемента своя страница, источники указаны внизу.</p></div></section>
-  <section class="band"><div class="wrap"><div class="spgrid">${['elementy','sistemy'].filter(k=>D[k]).map(k=>`<a class="sptile" href="#sp-${k}"><h2>${esc(D[k].t)}</h2><p>${esc(D[k].lead)}</p><span class="small mute">${spItems(k).length} статей · ${D[k].sec.map(s=>esc(s.t)).slice(0,6).join(', ')}</span></a>`).join('')}
+  <section class="band"><div class="wrap"><div class="spgrid">${['elementy','sistemy'].filter(k=>D[k]).map(k=>`<a class="sptile" href="#sp-${k}"><h2>${esc(D[k].t)}</h2><p>${esc(D[k].lead)}</p><span class="small mute">${PLW(spItems(k).length,'статья','статьи','статей')} · ${D[k].sec.map(s=>esc(s.t)).slice(0,6).join(', ')}</span></a>`).join('')}
   <a class="sptile" href="#revers"><h2>Реверс-инжиниринг</h2><p>Сканы агрегатов класса, модели СНКБ для 3D-печати и модели, разобранные на детали с подвижными рулями.</p><span class="small mute">${(SITE.revers||{items:[]}).items.length} моделей</span></a>
-  <a class="sptile" href="#skhemy"><h2>Схемы и анимации</h2><p>Как работают крыло, механизация, оперение, шасси, управление, двигатель и системы: подвижные схемы с подписями.</p><span class="small mute">${DIA.length} схем</span></a>
-  <a class="sptile" href="#kurs"><h2>Курс конструкции</h2><p>Главы дипломного кабинета: конспекты, схемы, термины и тесты по каждой части самолёта.</p><span class="small mute">${S.course.length} глав</span></a>
-  <a class="sptile" href="#uzly"><h2>Узлы и системы на плакатах</h2><p>Технические плакаты класса с перерисованными схемами.</p><span class="small mute">${S.posters.length} плакатов</span></a></div></div></section>`;
+  <a class="sptile" href="#skhemy"><h2>Схемы и анимации</h2><p>Как работают крыло, механизация, оперение, шасси, управление, двигатель и системы: подвижные схемы с подписями.</p><span class="small mute">${PLW(DIA.length,'схема','схемы','схем')}</span></a>
+  <a class="sptile" href="#kurs"><h2>Курс конструкции</h2><p>Главы курса: конспекты, схемы, термины и тесты по каждой части самолёта.</p><span class="small mute">${S.course.length} глав</span></a>
+  <a class="sptile" href="#uzly"><h2>Узлы и системы на плакатах</h2><p>Технические плакаты класса с перерисованными схемами.</p><span class="small mute">${PLW(S.posters.length,'плакат','плаката','плакатов')}</span></a></div></div></section>`;
 }
 function spSection(sl){
   const d=(S.sprav||{})[sl];if(!d)return notfound();const I=spItems(sl);let k=0;
@@ -808,14 +817,14 @@ function testy(arg){
   let [slug,lv]=(arg||'').split(':');if(arg&&!lv){const m=arg.match(/^(.*)-(nach|sred|slozh)$/);if(m){slug=m[1];lv=m[2]}}
   lv=lv||'nach';
   const cnt=k=>LVL.reduce((n,[l])=>n+T2.t[k][l].length,0),all=ord.reduce((n,k)=>n+cnt(k),0);
-  const tiles=`<div class="tgrid">${ord.map((k,i)=>`<a class="ttile${slug===k?' on':''}" href="#testy-${k}-${lv}"><span class="tn">${i+1}</span><b>${esc(T2.t[k].title)}</b><span class="small mute">${cnt(k)} вопросов, 3 уровня</span></a>`).join('')}<a class="ttile big${slug==='itog'?' on':''}" href="#testy-itog-${lv}"><span class="tn">★</span><b>Итоговый тест</b><span class="small mute">20 случайных вопросов из всех глав</span></a></div>`;
+  const tiles=`<div class="tgrid">${ord.map((k,i)=>`<a class="ttile${slug===k?' on':''}" href="#testy-${k}-${lv}"><span class="tn">${i+1}</span><b>${esc(T2.t[k].title)}</b><span class="small mute">${PLW(cnt(k),'вопрос','вопроса','вопросов')}, 3 уровня</span></a>`).join('')}<a class="ttile big${slug==='itog'?' on':''}" href="#testy-itog-${lv}"><span class="tn">★</span><b>Итоговый тест</b><span class="small mute">20 случайных вопросов из всех глав</span></a></div>`;
   const lvbar=k=>`<div class="lvbar" role="tablist" aria-label="Уровень">${LVL.map(([l,n])=>`<a role="tab" aria-selected="${l===lv}" class="chip${l===lv?' on':''}" href="#testy-${k}-${l}">${n}</a>`).join('')}</div>`;
   let body='';
   if(slug==='itog'){const pool=ord.flatMap(k=>T2.t[k][lv].map(q=>[q[0],q[1],q[2],q[3],T2.t[k].title,q[5]]));for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
     S.tests.__itog=pool.slice(0,20).map(q=>[q[0]+' ('+q[4]+')',q[1],q[2],q[3],'',q[5]]);body=`<h2>Итоговый тест</h2>${lvbar('itog')}`+QZ('__itog')+`<p><a class="btn" href="#testy-itog-${lv}" data-retest="1">Новый набор вопросов</a></p>`}
   else if(slug&&T2.t[slug]){const key='__'+slug+'_'+lv;S.tests[key]=T2.t[slug][lv];const kc=S.course.find(c=>c.slug===slug);
     body=`<h2>${esc(T2.t[slug].title)}</h2>${lvbar(slug)}<p class="mute">${lv==='nach'?'Определения и названия частей.':lv==='sred'?'Как работают узлы и почему выбрана та или иная схема.':'Пути нагрузки, компромиссы конструкции, разбор конкретных самолётов.'}${kc?` Перед тестом можно открыть <a href="#kurs-${slug}">главу курса</a>.`:''}</p>`+QZ(key)}
-  return `<section class="band"><div class="wrap"><h1>Тестирование</h1><p class="lead">${all} вопросов с пояснениями по главам курса и самолётам класса. В каждой главе три уровня: начальный, средний и сложный.</p>${tiles}<div id="tbody">${body||'<p class="note">Выберите главу или итоговый тест.</p>'}</div></div></section>`;
+  return `<section class="band"><div class="wrap"><h1>Тестирование</h1><p class="lead">${PLW(all,'вопрос','вопроса','вопросов')} с пояснениями по главам курса и самолётам класса. В каждой главе три уровня: начальный, средний и сложный.</p>${tiles}<div id="tbody">${body||'<p class="note">Выберите главу или итоговый тест.</p>'}</div></div></section>`;
 }
 function ptx(t){const m=t.match(/^(Натурн(?:ый аппарат|ая компоновка)|Проект и реконструкция|Реконструкция):\s*/);if(!m)return `<p>${esc(t)}</p>`;const f=/^Натурн/.test(m[1]);return `<p class="fr ${f?'fact':'rec'}"><span class="frl">${f?'Факт':'Реконструкция'}</span>${esc(t.slice(m[0].length))}</p>`}
 function home(){
@@ -834,7 +843,7 @@ function home(){
   <div class="marq" aria-hidden="true"><div>${names}${names}</div></div>
   <section class="band"><div class="wrap"><div class="sec-h rise"><div><h2>Конструкция самолётов</h2></div><a class="btn blue" href="#kurs">Все главы</a></div>
     <div class="tiles">${S.course.map((c,i)=>`<a class="tile rise" href="#kurs-${c.slug}"><svg class="ico" viewBox="0 0 56 56" aria-hidden="true">${ICO[c.slug]||''}</svg><span class="n">Глава ${i+1}</span><h3>${esc(c.title)}</h3><p>${esc(c.lead)}</p></a>`).join('')}</div></div></section>
-  <section class="band" style="background:var(--soft)"><div class="wrap"><div class="sec-h rise"><div><h2>Самолёты класса</h2><p class="mute">${nA} машин с плакатов аудитории. Листайте вбок.</p></div><a class="btn blue" href="#samolety">Все самолёты</a></div>
+  <section class="band" style="background:var(--soft)"><div class="wrap"><div class="sec-h rise"><div><h2>Самолёты класса</h2><p class="mute">${PLW(nA,'машина','машины','машин')} с плакатов аудитории. Листайте вбок.</p></div><a class="btn blue" href="#samolety">Все самолёты</a></div>
     <div class="row">${S.aircraft.map(card).join('')}</div></div></section>
   <section class="band hist"><div class="wrap"><div class="sec-h"><div><h2>История</h2><p>От проекта Можайского до лайнеров, построенных в Куйбышеве.</p></div><a class="btn" href="#istoriya">Вся история</a></div>${tl()}</div></section>`;
 }
@@ -878,7 +887,7 @@ function sravnenie(first,emb){ if(first&&A(first)&&first!==CMPSEED){CMPSEED=firs
     return `<tr><th scope="row">${esc(k)}</th>${vals.map((v,i)=>`<td class="${isSp?'n ':''}${nums[i]===mx&&L.length>1?'best':''}">${v?esc(isSp?conv(v):v):'<span class="mute">—</span>'}</td>`).join('')}</tr>`};
   const body=groups.map(([g,rows])=>{const r=rows.map(row).join('');return r?`<tr class="cg"><th colspan="${L.length+1}">${g}</th></tr>${r}`:''}).join('');
   const pick=S.aircraft.filter(a=>a.specs).map(a=>`<button class="cpick${CMP.includes(a.slug)?' on':''}" data-cmp="${a.slug}" aria-pressed="${CMP.includes(a.slug)}">${a.img?`<img src="img/${a.slug}-sm.jpg" alt="" loading="lazy">`:['a-20','p-63'].includes(a.slug)?`<img src="img/photo/${a.slug}-c1.jpg" alt="" loading="lazy">`:'<span class="cph">✈</span>'}<span>${esc(a.name)}</span><i>${CMP.includes(a.slug)?'✓':'+'}</i></button>`).join('');
-  const table=L.length?`<div class="cmpbar"><label class="ctog"><input type="checkbox" id="cmpd"${CMPD?' checked':''}> Только различия</label><span class="mute small">${L.length} из 4 · лучшее значение в строке отмечено ★</span>${L.length?'<button class="btn" data-cmpclr="1">Очистить</button>':''}</div>
+  const table=L.length?`<div class="cmpbar"><label class="ctog"><input type="checkbox" id="cmpd"${CMPD?' checked':''}> Только различия</label><span class="mute small">${L.length} из 4 · наибольшее значение в строке выделено цветом; это не оценка «лучше или хуже»</span>${L.length?'<button class="btn" data-cmpclr="1">Очистить</button>':''}</div>
    <div class="cmpw"><table class="cmp"><thead><tr><th></th>${L.map(a=>`<th scope="col"><div class="chd"><button class="cx" data-cmp="${a.slug}" aria-label="Убрать ${esc(a.name)}">×</button><a href="#${a.slug}">${a.img?`<img src="img/${a.slug}-cut.webp" alt="">`:''}<span class="ac">${esc(a.name)}</span></a></div></th>`).join('')}</tr></thead><tbody>${body}</tbody></table></div>`:`<p class="note">Выберите самолёты выше: до четырёх машин.</p>`;
   const head=emb?`<h2>Сравнение с другими самолётами</h2>`:`<section class="band"><div class="wrap"><h1>Сравнение самолётов</h1><p class="lead">Отметьте до четырёх машин класса и сравните их по строкам: тип, схема, двигатели и лётные данные. Значения по модификациям, указанным в карточках.</p>`;
   return head+`<div class="cpicks">${pick}</div>${table}${emb?'':`<p class="small mute" style="margin-top:20px">Хотите сравнить машины не из класса? <a href="#enc-sravnenie">Сравнение в энциклопедии</a>: любые самолёты и двигатели из каталога.</p></div></section>`}`; }
@@ -896,20 +905,20 @@ const DIP_PARTS={ // [глава, от, до) индексы в SITE.diploma
 };
 const PARTS=[['nose','Носовая часть и кабина',/нос|фонар|кабин|воздухозаборн|обтекател/i],['fus','Фюзеляж',/фюзеляж/i],['wing','Крыло',/крыл|консол|элерон/i],['tail','Оперение (хвостовая часть)',/киль|стабилизатор|оперен/i],['eng','Силовая установка',/двигател|гондол|винт/i],['gear','Шасси',/шасси|опор/i],['arm','Вооружение и оборудование',/вооруж|пушк|оборудован/i]];
 function dipBlocks(ranges){const D=S.diploma||{};let h='';ranges.forEach(([c,a,b])=>{(D[c]||[]).slice(a,b).forEach(([k,t])=>{
-  if(k==='img') h+=`<figure class="dfig"><img data-src="${t}" data-pack="${c}" alt="Иллюстрация из диплома" data-zoom></figure>`;
+  if(k==='img') h+=`<figure class="dfig"><img data-src="${t}" data-pack="${c}" alt="Иллюстрация к главе" data-zoom></figure>`;
   else if(k==='h'&&!/^(Взлетная масса|Максимальная скорость|Дальность полета|Потолок|Год выпуска|Крейсерская скорость|Число пассажиров|Максимальная бомбовая нагрузка)/.test(t)) h+=`<h4>${esc(t)}</h4>`;
   else h+=`<p>${esc(t)}</p>`})});return h}
-const SCH={"il-28": [["img/sch/18-1.svg", "Оперение Ил-28", 18], ["img/sch/18-2.svg", "Оперение Ил-28", 18]], "tu-154": [["img/sch/10.svg", "Внутренний предкрылок Ту-154", 10], ["img/sch/24.svg", "Основная опора шасси Ту-154", 24], ["img/sch/25-2.svg", "Передняя опора, разрезы", 25], ["img/sch/25-3.svg", "Передняя опора в нише", 25], ["img/sch/25-1.svg", "Передняя опора шасси, вид спереди", 25]], "yak-26": [["img/sch/21-1.svg", "Як-26 вид сбоку", 21]], "mig-23": [["img/sch/26-1.svg", "Основная опора шасси", 26]]};
+const SCH={"il-28": [["img/sch/18-1.svg", "Оперение Ил-28: киль и стабилизатор, вид сзади (силовой набор)", 18], ["img/sch/18-2.svg", "Хвостовая часть фюзеляжа Ил-28 с оперением, вид сбоку", 18]], "tu-154": [["img/sch/10.svg", "Внутренний предкрылок Ту-154", 10], ["img/sch/24.svg", "Основная опора шасси Ту-154", 24], ["img/sch/25-2.svg", "Передняя опора, разрезы", 25], ["img/sch/25-3.svg", "Передняя опора в нише", 25], ["img/sch/25-1.svg", "Передняя опора шасси, вид спереди", 25]], "yak-26": [["img/sch/21-1.svg", "Як-26 вид сбоку", 21]], "mig-23": [["img/sch/26-1.svg", "Основная опора шасси", 26]]};
 const PARTIMG={'il-28':{tail:['il-28-tail','Хвостовое оперение Ил-28']},'mig-15':{tail:['mig-15-tail','Хвостовое оперение МиГ-15']},'su-15':{tail:['su-15-tail','Хвостовое оперение Су-15']},'tu-154':{tail:['tu-154-tail','Т-образное оперение Ту-154: киль, стабилизатор, рули']}};
 function konstrHTML(a){
   const m=S.models[a.slug], hs=m?m.hotspots:[], dp=DIP_PARTS[a.slug]||{};
-  const cards=PARTS.map(([k,title,re])=>{
+  const cards=PARTS.map(([k,title,re])=>{if(k==='arm'&&['a-27m','tu-154','an-24','mozhaysky'].includes(a.slug))title='Бортовое и специальное оборудование';
     const own=hs.map((x,i)=>[x,i]).filter(([x])=>re.test(x[0])&&!(k==='wing'&&/оперен|стабилизатор/i.test(x[0]))&&!(k==='nose'&&/фюзеляж/i.test(x[0])));
     const pi=(PARTIMG[a.slug]||{})[k]; const dip=(pi?`<figure class="dfig"><img src="img/parts/${pi[0]}.jpg" alt="${esc(pi[1])}" data-zoom><figcaption class="small mute">${esc(pi[1])}</figcaption></figure>`:'')+(dp[k]?dipBlocks(dp[k]):'');
     const tx=(((S.texts||{})[a.slug]||{}).parts||{})[k]||[];
     if(!own.length&&!dip&&!tx.length) return '';
     return `<details class="part"${(dip||tx.length)?'':' open'}><summary><span class="pt">${esc(title)}</span>${own.map(([x,i])=>`<a class="chip" href="#${a.slug}-3d" data-hs="${i}">На 3D: ${esc(x[0])}</a>`).join('')}</summary>
-      ${tx.length?tx.map(ptx).join(''):own.map(([x])=>`<p><b>${esc(x[0])}.</b> ${esc(x[2])}</p>`).join('')}${dip?`<div class="pdip"><p class="small mute">Из дипломного кабинета конструкции самолётов:</p>${dip}</div>`:''}</details>`}).join('');
+      ${tx.length?tx.map(ptx).join(''):own.map(([x])=>`<p><b>${esc(x[0])}.</b> ${esc(x[2])}</p>`).join('')}${dip?`<div class="pdip"><p class="small mute">Примеры конструкций (ВКР «Виртуальный кабинет конструкции самолётов»):</p>${dip}</div>`:''}</details>`}).join('');
   return `<h2>Конструкция по частям</h2><p class="mute">Нажмите на часть, чтобы раскрыть описание; кнопка «На 3D» покажет её на модели.</p>${window.UCH?UCH.planeBlock(a.slug):''}${cards||'<p class="note">Разбор конструкции этого самолёта готовится.</p>'}`;
 }
 // полноэкранный просмотр фото
@@ -955,7 +964,7 @@ function liftLab(){return `<div class="lab" id="lab"><div><h3>Попробуйт
   <line id="lG" x1="200" y1="150" x2="200" y2="240" style="stroke:var(--red)" stroke-width="6" marker-end="url(#ah)" style="color:var(--red)"/>
   <text id="tY" x="214" y="80" style="fill:var(--blue)" font-size="15">Y</text><text id="tG" x="214" y="235" style="fill:var(--red)" font-size="15">G</text></svg>
   <p id="lres" class="lres"></p></div></div>`}
-function vtLab(){return `<div class="lab vt" id="vt"><div><h3>Расчёт: нагрузка на вертикальное оперение</h3><p class="small mute">По Нормам прочности самолётов 1941 года, как в расчётной части дипломного кабинета. Скоростной напор у земли q = ρ₀·V²/2, ρ₀ = 0,125 кгс·с²/м⁴.</p>
+function vtLab(){return `<div class="lab vt" id="vt"><div><h3>Расчёт: нагрузка на вертикальное оперение</h3><p class="small mute">По Нормам прочности самолётов 1941 года, как в расчётной части ВКР «Виртуальный кабинет конструкции самолётов». Скоростной напор у земли q = ρ₀·V²/2, ρ₀ = 0,125 кгс·с²/м⁴.</p>
  <label>Максимальная скорость, км/ч <input type="number" id="vV" min="50" max="3000" step="10" value="900"></label>
  <label>или скоростной напор q<sub>max</sub>, кгс/м² <input type="number" id="vQ" min="1" step="1"></label>
  <label>Площадь вертикального оперения S<sub>во</sub>, м² <input type="number" id="vS" min="0.1" step="0.1" value="4.5"></label>
@@ -977,7 +986,7 @@ function liftInit(){const g=id=>document.getElementById(id); if(!g('lab'))return
   g('lres').innerHTML=`Подъёмная сила <b>${Y.toFixed(1)} т</b>, вес <b>${G} т</b> (ρ = ${rho.toFixed(3)} кг/м³). `+(Y>G*1.05?'Самолёт набирает высоту или может выполнять манёвр с перегрузкой '+(Y/G).toFixed(1)+'.':Y<G*0.95?'Сил не хватает: самолёт снижается. Увеличьте скорость или угол атаки.':'Горизонтальный полёт: Y ≈ G.')};
  ['lp','lV','lA','lH'].forEach(i=>g(i).addEventListener('input',f)); f()}
 
-function istoriya(){return `<section class="band hist"><div class="wrap"><h1>История</h1><p>Лента в духе одностраничника из макета «Университет»: даты, события, архивные фотографии. Сейчас в ней только проверенные даты самолётов класса, остальное собирает Gemini.</p>${tl()}</div></section>`}
+function istoriya(){return `<section class="band hist"><div class="wrap"><h1>История</h1><p>Даты, события и архивные фотографии самолётов класса.</p>${tl()}</div></section>`}
 
 let flt='all';
 const CLS={ // классификация для фильтров: ОКБ/фирма, страна, крыло, оперение, двигатели
@@ -985,8 +994,8 @@ const CLS={ // классификация для фильтров: ОКБ/фир
  'tu-154':['Туполев','СССР','стреловидное','Т-образное','реактивные'],'su-17':['Сухой','СССР','изменяемой стреловидности','нормальное, цельноповоротный стабилизатор','реактивные'],
  'yak-25':['Яковлев','СССР','стреловидное','крестообразное','реактивные'],'yak-26':['Яковлев','СССР','стреловидное','крестообразное','реактивные'],
  'a-20':['Douglas','США','прямое','нормальное','поршневые'],'su-15':['Сухой','СССР','треугольное','нормальное, цельноповоротный стабилизатор','реактивные'],
- 'mig-23':['Микоян и Гуревич','СССР','изменяемой стреловидности','нормальное, цельноповоротный стабилизатор','реактивные'],'a-27m':['Аэропракт','Россия','прямое','',''],
- 'p-63':['Bell','США','прямое','нормальное','поршневые'],'an-24':['Антонов','СССР','прямое','нормальное','турбовинтовые'],'mozhaysky':['А. Ф. Можайский','Россия','прямое','','паровые']};
+ 'mig-23':['Микоян и Гуревич','СССР','изменяемой стреловидности','нормальное, цельноповоротный стабилизатор','реактивные'],'a-27m':['Аэропракт','Россия','прямое, подкосное','нормальное','поршневой'],
+ 'p-63':['Bell','США','прямое','нормальное','поршневые'],'an-24':['Антонов','СССР','прямое','нормальное','турбовинтовые'],'mozhaysky':['А. Ф. Можайский','Россия','прямое','','паровые']};window.CLS=CLS;
 const FF=[['group','Тип',a=>a.group,k=>S.groups[k]],['okb','ОКБ и фирмы',a=>(CLS[a.slug]||[])[0]],['dec','Годы первого полёта',a=>{const y=yearOf(a);return y?(y<1900?'XIX век':Math.floor(y/10)*10+'-е'):''}],['wing','Крыло',a=>(CLS[a.slug]||[])[2]],['tail','Оперение',a=>((CLS[a.slug]||[])[3]||'').split(',')[0]],['eng','Двигатели',a=>(CLS[a.slug]||[])[4]]];
 let FS={},GRP='none';const decS=(a,b)=>(a==='XIX век'?'0':a).localeCompare(b==='XIX век'?'0':b);
 function yearOf(a){const t=(S.timeline||[]).find(x=>x[3]===a.slug);return t?+(String(t[0]).match(/\d{4}$/)||[0])[0]||null:null}
@@ -1034,13 +1043,13 @@ function aircraft(a,tab){
     const m=S.models[a.slug];
     const rr=(window.REV&&REV.related)?REV.related(a.slug):'';
     body=m?viewerHTML(a,m)+rr
-      :`<div class="aside"><h3>3D-модель готовится</h3><p class="mute">${({"a-20":"Для A-20 выбрана открытая модель со Sketchfab (лицензия CC0); она появится здесь после загрузки.","p-63":"Для P-63 выбрана открытая модель со Sketchfab (лицензия CC0); она появится здесь после загрузки.","a-27m":"Открытой 3D-модели А-27М с подходящей лицензией пока нет."})[a.slug]||`Модель ${esc(a.name)} готовится.`}</p>${(S.drawings||[]).includes(a.slug)?`<a href="#${a.slug}-chertezhi">Пока посмотрите чертежи</a>`:`<a href="#il-28-3d">Посмотреть 3D-модель Ил-28</a>`}</div>`;
+      :`<div class="aside"><h3>3D-модель готовится</h3><p class="mute">${({"a-20":"Для A-20 выбрана открытая модель со Sketchfab (лицензия CC0); она появится здесь после загрузки.","p-63":"Для P-63 выбрана открытая модель со Sketchfab (лицензия CC0); она появится здесь после загрузки.","a-27m":"3D-модель А-27М готовится."})[a.slug]||`Модель ${esc(a.name)} готовится.`}</p>${(S.drawings||[]).includes(a.slug)?`<a href="#${a.slug}-chertezhi">Пока посмотрите чертежи</a>`:`<a href="#il-28-3d">Посмотреть 3D-модель Ил-28</a>`}</div>`;
   } else if(tab==='chertezhi'){
     const has3=(S.drawings||[]).includes(a.slug), sc=SCH[a.slug]||[], dp=DIP_PARTS[a.slug]||{};
     const dimgs=[];Object.values(dp).forEach(rs=>rs.forEach(([c,x,y])=>((S.diploma||{})[c]||[]).slice(x,y).forEach(([k,t])=>{if(k==='img')dimgs.push([c,t])})));
-    body=(has3?`<h2>Общий вид</h2><div class="draw"><img src="img/${a.slug}-3v.svg" alt="${esc(a.name)}, три вида" data-zoom></div>`:'')
+    body=(has3?`<h2>Общий вид: три проекции</h2><p class="mute small">${({'a-27m':'Виды сверху, сбоку и спереди построены по нашей 3D-модели А-27М. Модель реконструирована по описанию и габаритам, поэтому это учебная реконструкция: без масштаба, не для снятия размеров.','a-20':'Виды построены по 3D-модели (Sketchfab, CC0). Учебная реконструкция без масштаба, не для снятия размеров.','p-63':'Виды построены по 3D-модели (Sketchfab). Учебная реконструкция без масштаба, не для снятия размеров.','mozhaysky':'Виды построены по нашей 3D-модели по привилегии 1881 года и размерам из литературы. Реконструкция, не для снятия размеров.'})[a.slug]||'Виды сверху, сбоку и спереди. Учебная реконструкция по открытым материалам, без масштаба; не для снятия размеров.'}</p><div class="draw"><img src="img/${a.slug}-3v.svg" alt="${esc(a.name)}: виды сверху, сбоку и спереди" data-zoom></div>`:'')
       +(sc.length?`<h2 style="margin-top:32px">Схемы узлов</h2><p class="mute small">Перерисованы с плакатов самолётного класса.</p><div class="dgrid">${sc.map(([f,t,n])=>`<figure><img ${PS(f)} alt="${esc(t)}" loading="lazy" data-zoom><figcaption>${esc(t)}<a href="#uzly-${n}">Плакат ${n}</a></figcaption></figure>`).join('')}</div>`:'')
-      +(dimgs.length?`<h2 style="margin-top:32px">Схемы из дипломного кабинета</h2><div class="dgrid">${dimgs.map(([c,t])=>`<figure><img data-src="${t}" data-pack="${c}" alt="Схема из диплома" data-zoom></figure>`).join('')}</div>`:'')
+      +(dimgs.length?`<h2 style="margin-top:32px">Примеры конструкций</h2><div class="dgrid">${dimgs.map(([c,t])=>`<figure><img data-src="${t}" data-pack="${c}" alt="Схема конструкции" data-zoom></figure>`).join('')}</div>`:'')
       ||`<p class="note">Чертежей ${esc(a.name)} пока нет.</p>`;
   } else {
     const ph=S.photos[a.slug]||[];
@@ -1071,7 +1080,7 @@ function uzLoad(){return UZP||(UZP=fetch('uzly-idx.json').then(r=>r.json()).then
 const uzKeys=n=>UZ?Object.keys(UZ.sch).filter(k=>+k.split('-')[0]===n).sort((x,y)=>+x.split('-')[1]-+y.split('-')[1]):[];
 const uzURL=k=>`img/sch/${k}.svg`;
 function uth(n){const t=UZ&&UZ.th[n];if(t==null)return `<div class="uth uph"><img ${PS(`img/uzly/${n}.jpg`)} alt="" loading="lazy"></div>`;const C=UZ.c,R=Math.ceil(Object.keys(UZ.th).length/C);return `<div class="uth" style="background-position:${(t%C)/(C-1)*100}% ${R>1?Math.floor(t/C)/(R-1)*100:0}%;background-size:${C*100}% ${R*100}%"></div>`}
-const ucard=p=>{const k=uzKeys(p[0]).length;return `<a class="ucard" href="#uzly-${p[0]}">${uth(p[0])}<div class="ub"><span class="pn">ПЛАКАТ ${p[0]}</span><h3>${esc(p[1])}</h3><span class="ut">${p[3]?esc(p[3])+' · ':''}${esc(S.systems[p[2]])}${k>1?` · ${k} схемы`:''}</span></div></a>`};
+const ucard=p=>{const k=uzKeys(p[0]).length;return `<a class="ucard" href="#uzly-${p[0]}">${uth(p[0])}<div class="ub"><span class="pn">ПЛАКАТ ${p[0]}</span><h3>${esc(p[1])}</h3><span class="ut">${p[3]?esc(p[3])+' · ':''}${esc(S.systems[p[2]])}${k>1?` · ${PLW(k,'схема','схемы','схем')}`:''}</span></div></a>`};
 function uzly(){
   if(!UZ)uzLoad().then(()=>{if(/^#?uzly/.test(location.hash.slice(1))||location.hash==='#uzly')route()});
   const list=S.posters.filter(p=>(sys==='all'||p[2]===sys)&&(!q||(p[0]+' '+p[1]+' '+p[3]).toLowerCase().includes(q)));
@@ -1113,7 +1122,7 @@ function poster(n){
   </div></section>`;
 }
 function kurs(){
-  return `<section class="band"><div class="wrap"><h1>Конструкция самолётов</h1><p class="kband"><a href="#ustroystvo">Справочник «Устройство самолёта» →</a><a href="#sp-elementy">Элементы конструкции</a><a href="#sp-sistemy">Бортовые системы</a><a href="#skhemy">Схемы и анимации</a><a href="#uzly">Узлы и агрегаты</a><a href="#revers">Реверс-инжиниринг</a><a href="#uchebnik">Учебник кафедры</a></p><p class="mute">Главы из дипломного проекта «Виртуальный кабинет конструкции самолётов». К каждой привязаны плакаты класса. Термины всех глав собраны в <a href="#slovar">словаре</a>.</p>
+  return `<section class="band"><div class="wrap"><h1>Конструкция самолётов</h1><p class="kband"><a href="#ustroystvo">Справочник «Устройство самолёта» →</a><a href="#sp-elementy">Элементы конструкции</a><a href="#sp-sistemy">Бортовые системы</a><a href="#skhemy">Схемы и анимации</a><a href="#uzly">Узлы и агрегаты</a><a href="#revers">Реверс-инжиниринг</a><a href="#uchebnik">Учебник кафедры</a></p><p class="mute">Главы курса по ВКР «Виртуальный кабинет конструкции самолётов». К каждой привязаны плакаты класса. Термины всех глав собраны в <a href="#slovar">словаре</a>.</p>
   <div class="course">${S.course.map((c,i)=>`<div class="ch rise"><span class="pn">ГЛАВА ${i+1}</span><h3><a href="#kurs-${c.slug}">${esc(c.title)}</a></h3><p class="mute small">${esc(c.lead)}</p><ol>${c.parts.map(t=>`<li>${esc(t)}</li>`).join('')}</ol></div>`).join('')}</div></div></section>`;
 }
 function chapter(c){
@@ -1138,17 +1147,19 @@ function chapter(c){
       ${K.src.length?`<p class="small mute kon-src">Литература: ${K.src.map(md).join(' · ')}</p>`:''}</div>`;
     if(K.q.length||QT(c.slug)) toc.push(['quiz','Проверь себя']);
     if(TM.length) toc.push(['terms','Термины главы']);
-    if(D.length) toc.push(['dip','Материалы диплома']);}
+    if(D.length) toc.push(['dip','Примеры конструкций']);}
+  const NM=x=>{x=String(x).replace(/\bМИГ-/g,'МиГ-').replace(/\bТУ-(\d)/g,'Ту-$1').replace(/\b[CС]У-(\d)/g,'Су-$1').replace(/\bЯК-(\d)/g,'Як-$1').replace(/\bИЛ-(\d)/g,'Ил-$1').replace(/\bАН-(\d)/g,'Ан-$1');if(x.length>6&&x===x.toUpperCase()&&/[А-Я]{4}/.test(x)){x=x.toLowerCase().replace(/^./,c=>c.toUpperCase()).replace(/«([а-я])/g,(m,c)=>'«'+c.toUpperCase()).replace(/"([а-я])/g,(m,c)=>'"'+c.toUpperCase()).replace(/\b(миг|ту|су|як|ил|ан)-/g,m=>({'миг-':'МиГ-','ту-':'Ту-','су-':'Су-','як-':'Як-','ил-':'Ил-','ан-':'Ан-'})[m])}return x};
+  D=D.map(([k,t])=>[k,k==='img'?t:NM(t)]);
   const body=D.map(([k,t])=>{
-    if(k==='h'&&/^(Значения|Эти |Это |Отсутствие|Взлетная масса|Максимальная скорость|Дальность полета|Потолок|Год выпуска|Крейсерская скорость|Число пассажиров|Удлинение|Сужение|Относительная толщина|Конструкция элементов крыла включает|[а-яё])|\(\d+(,\d+)?кб\)/.test(t)) return `<p>${esc(t)}</p>`;
+    if(k==='h'&&/^(Максимальная бомбовая нагрузка|Радиус действия|М = |Значения|Эти |Это |Отсутствие|Взлетная масса|Максимальная скорость|Дальность полета|Потолок|Год выпуска|Крейсерская скорость|Число пассажиров|Удлинение|Сужение|Относительная толщина|Конструкция элементов крыла включает|[а-яё])|\(\d+(,\d+)?кб\)/.test(t)) return `<p>${esc(t)}</p>`;
     if(k==='h'){const id='h'+(hi++);toc.push([id,t]);return `<h3 class="dh" id="${id}">${esc(t)}</h3>`}
-    if(k==='img') return `<figure class="dfig"><img data-src="${t}" alt="Иллюстрация из диплома" data-zoom></figure>`;
+    if(k==='img') return `<figure class="dfig"><img data-src="${t}" alt="Иллюстрация к главе" data-zoom></figure>`;
     if(k==='li') return `<p class="dli">${esc(t)}</p>`;
     return `<p>${esc(t)}</p>`}).join('');
-  return `<section class="band"><div class="wrap"><div class="crumbs" style="color:var(--mute)"><a href="#kurs">Конструкция</a> / ${esc(c.title)}</div><h1>${esc(c.title)}</h1><p class="lead">${esc(c.lead)}</p>
-  <div class="dwrap"><article class="dart">${c.slug==='obshchie'?liftLab():''}${c.slug==='operenie'?vtLab():''}${window.UCH?UCH.link(c.slug):''}${diaBlock(c.slug)}${vidBlock(c.slug)}${kon}${terms}${D.length?(K?'<h2 class="diph" id="dip">Материалы диплома</h2>':'')+body+`<p class="note">${'Текст и иллюстрации перенесены с дипломного сайта «Виртуальный кабинет конструкции самолётов» (Тильда); порядок картинок восстановлен автоматически.'}</p>`
-     :K?'':`<h2>Разделы</h2><ol>${c.parts.map(t=>`<li style="margin:6px 0">${esc(t)}</li>`).join('')}</ol><p class="note">В дипломном сайте этот раздел не заполнен: страница «Система управления» там повторяет главу о крыле. Текст главы появится из файла диплома.</p>`}${K?'<p class="note">Конспект подготовлен по учебникам Житомирского, Егера и Шульженко и проверен по самолётам класса. Перед публикацией сверить с текстом магистерской диссертации.</p>':''}</article>
-  <aside class="dtoc"><div class="aside"><h3>Содержание</h3>${toc.length?`<nav>${toc.map(([id,t])=>`<button data-to="${id}">${esc(t)}</button>`).join('')}</nav>`:`<p class="small mute">Появится вместе с текстом.</p>`}<p class="small mute" style="margin-top:12px">${ps.length} плакатов по теме в классе.</p></div></aside></div>
+  return `<section class="band"><div class="wrap"><div class="crumbs" style="color:var(--mute)"><a href="#kurs">Конструкция</a> / ${esc(c.title)}</div><h1>${esc(c.title)}</h1><p class="lead">${esc(c.lead)}</p>${(()=>{const L=toc.filter(([id])=>!/^h\d+$/.test(id));return L.length>1?`<nav class="ktoc" aria-label="Разделы главы">${L.map(([id,t])=>`<button type="button" data-to="${id}">${esc(t)}${id==='dip'?' (дополнительно)':''}</button>`).join('')}</nav>`:''})()}
+  <div class="dwrap"><article class="dart">${c.slug==='obshchie'?liftLab():''}${c.slug==='operenie'?vtLab():''}${window.UCH?UCH.link(c.slug):''}${diaBlock(c.slug)}${vidBlock(c.slug)}${kon}${terms}${D.length?(K?'<h2 class="diph" id="dip">Примеры конструкций</h2>':'')+body+`<p class="note">${'Источник текста и иллюстраций: выпускная квалификационная работа «Виртуальный кабинет конструкции самолётов», Самарский университет.'}</p>`
+     :K?'':`<h2>Разделы</h2><ol>${c.parts.map(t=>`<li style="margin:6px 0">${esc(t)}</li>`).join('')}</ol><p class="note">Подробный текст этого раздела готовится.</p>`}${K?'<p class="note">Конспект подготовлен по учебникам Житомирского, Егера и Шульженко и проверен по самолётам класса.</p>':''}</article>
+  <aside class="dtoc"><div class="aside"><h3>Содержание</h3>${toc.length?`<nav>${toc.map(([id,t])=>`<button data-to="${id}">${esc(t)}</button>`).join('')}</nav>`:`<p class="small mute">Появится вместе с текстом.</p>`}<p class="small mute" style="margin-top:12px">${PLW(ps.length,'плакат','плаката','плакатов')} по теме в классе.</p></div></aside></div>
   ${tourNav(c)}${ps.length?`<h2 style="margin-top:28px">Плакаты по теме</h2><div class="grid">${ps.slice(0,12).map(pcard).join('')}</div>`:''}</div></section>`;
 }
 const AG=[
@@ -1160,7 +1171,7 @@ const AG=[
 function oklasse(){return `<section class="band"><div class="wrap two"><div><h1>О классе</h1>
   <p>Самолётный класс — учебная аудитория кафедры конструкции и проектирования летательных аппаратов Самарского университета. На стенах плакаты самолётов и их узлов: шасси, крыла, оперения, систем управления.</p>
   <p>Плакаты перерисованы в едином стиле. QR-коды на каждом ведут на этот сайт.</p><div class="aside" style="margin-top:20px"><h3>Как нас найти</h3><p>Самарский национальный исследовательский университет имени академика С. П. Королёва<br>Московское шоссе, 34, Самара<br>Корпус 10, аудитория 117</p><p><a href="https://ssau.ru" target="_blank" rel="noopener">ssau.ru</a> · <a href="https://yandex.ru/maps/?text=%D0%A1%D0%B0%D0%BC%D0%B0%D1%80%D0%B0%2C%20%D0%9C%D0%BE%D1%81%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%B5%20%D1%88%D0%BE%D1%81%D1%81%D0%B5%2C%2034" target="_blank" rel="noopener">Открыть на карте</a></p></div>
-  <div class="ag"><h2>Экскурсия по классу</h2><p class="small mute">Текст остановок экскурсии. Аудиозаписи живым голосом появятся здесь позже.</p><ol class="agl">${AG.map((g,i)=>`<li><span class="agn">${i+1}</span><div><b>${esc(g[0])}</b><p>${esc(g[1])}</p></div></li>`).join('')}</ol></div>
+  <div class="ag"><h2>Текстовая экскурсия по классу</h2><p class="small mute">Остановки экскурсии по аудитории 117. Аудиозаписей пока нет.</p><ol class="agl">${AG.map((g,i)=>`<li><span class="agn">${i+1}</span><div><b>${esc(g[0])}</b><p>${esc(g[1])}</p></div></li>`).join('')}</ol></div>
   <div class="aside" style="margin-top:20px"><h3>360° и виртуальные экскурсии</h3><p>Панорамная съёмка аудитории 117 готовится: после неё здесь появится круговой тур по классу с точками аудиогида.</p><p>Пока можно посмотреть <a href="https://ssau.ru/news/9948-virtualnyy-3d-tur-po-sgau" target="_blank" rel="noopener">виртуальный 3D-тур по университету</a> и <a href="https://ssau.ru/news/9814-virtualnyy-tur-po-kampusu-sgau" target="_blank" rel="noopener">тур по кампусу</a> (страницы ssau.ru), а также туры авиамузеев.</p><p><a class="btn blue" href="#muzei">Авиамузеи и виртуальные туры →</a></p></div></div>
   <img class="fly" src="img/mig-15-cut.webp" alt="МиГ-15" style="width:100%;margin:0"></div></section>`}
 const TEE='<svg class="tee" viewBox="0 0 200 200" aria-hidden="true"><path d="M70 18 L40 28 L8 58 L30 84 L46 72 L46 188 L154 188 L154 72 L170 84 L192 58 L160 28 L130 18 C124 34 76 34 70 18 Z"/></svg>';
@@ -1168,9 +1179,9 @@ const MERCH=[['tee','Футболка «Три вида»','МиГ-15 в трё�
 ['tee','Футболка «Гражданская серия»','Ту-154 в профиль на тёмно-синей ткани.','img/tu-154-cut.webp','navy'],
 ['stk','Стикеры','Набор наклеек с самолётами класса: Ил-28, МиГ-15, Су-15, Ан-24 и другие.','img/il-28-cut.webp',''],
 ['pst','Плакаты A3','Плакаты класса для дома и кабинета: самолёты и технические схемы узлов.','img/su-15-cut.webp','']];
-function merch(){return `<section class="band" id="merch"><div class="wrap"><span class="ueb">Мерч</span><h2 class="mh">Купите наш мерч</h2><p class="lead">Футболки, стикеры и плакаты с самолётами класса. Принты сделаны по чертежам и проекциям реальных машин. Каждая покупка помогает развивать класс и сайт.</p>
+function merch(){return `<section class="band" id="merch"><div class="wrap"><details class="mdet"><summary><h2 class="mh" style="display:inline">Сувенирная продукция</h2> <span class="small mute">в разработке, нажмите, чтобы посмотреть идеи</span></summary><p class="lead">Футболки, стикеры и плакаты с самолётами класса. Принты сделаны по чертежам и проекциям реальных машин. Каждая покупка помогает развивать класс и сайт.</p>
 <div class="mgrid">${MERCH.map(m=>`<article class="mrc"><div class="mpic ${m[0]} ${m[4]}">${m[0]==='tee'?TEE:''}<img src="${m[3]}" alt="" loading="lazy"></div><div class="mtx"><h3>${esc(m[1])}</h3><p>${esc(m[2])}</p><span class="msoon">Скоро в продаже</span></div></article>`).join('')}</div>
-<p class="small mute">Товары в разработке: изображения показывают идею принта, а не фотографию готового изделия. Цены и способ заказа появятся здесь, когда откроется продажа.</p></div></section>`}
+<p class="small mute">Товары в разработке: изображения показывают идею принта, а не фотографию готового изделия. Цены и способ заказа появятся здесь, когда откроется продажа.</p></details></div></section>`}
 function notfound(){return `<section class="band"><div class="wrap"><h1>Страница не найдена</h1><p><a href="#home">На главную</a></p></div></section>`}
 
 let io;
@@ -1185,7 +1196,7 @@ function autoHero(){
   while(k[i]&&k[i].matches('.crumbs'))take.push(k[i++]);
   if(!k[i]||k[i].tagName!=='H1')return;
   take.push(k[i++]);
-  while(k[i]&&k[i].matches('p.lead,p.kband,p.mute,p.small,.esrch'))take.push(k[i++]);
+  while(k[i]&&k[i].matches('p.lead,p.kband,p.mute,p.small,.esrch,.ktoc'))take.push(k[i++]);
   const s=document.createElement('section');s.className='band phero';
   const sw=document.createElement('div');sw.className='wrap';sw.append(...take);s.append(sw);b.before(s);
 }
@@ -1280,7 +1291,7 @@ function viewerHTML(a,m){
     ${m.hotspots.map(([t,pos],i)=>`<button class="hs" slot="hotspot-${i}" data-position="${pos}" data-normal="0 1 0" data-i="${i}" title="${esc(t)}" aria-label="${i+1}. ${esc(t)}">${i+1}</button>`).join('')}
     <button slot="ar-button" class="vbtn" style="position:absolute;left:14px;bottom:66px" aria-label="Дополненная реальность">${IC.ar}<span class="t">AR</span></button>
   </model-viewer>
-  <div class="vtop"><div><h3>${esc(a.name)}</h3><small>${esc(a.okb||'')} · учебная 3D-модель</small></div>
+  <div class="vtop"><div><h3>${esc(a.name)}</h3><small>${esc(a.okb||'')} · ${m.credit?'сторонняя модель, размеры приблизительные':a.slug==='mig-15'?'упрощённая модель без шасси':'наша учебная реконструкция'} · не для измерений</small></div>
     <div style="display:flex;gap:6px"><button class="vbtn" data-v="shot" title="Снимок экрана" aria-label="Снимок экрана">${IC.cam}</button><button class="vbtn" data-v="full" title="Во весь экран (F)" aria-label="Во весь экран">${IC.full}</button></div></div>
   <div class="vbar">
     <button class="vbtn" data-v="rot" aria-pressed="true" title="Автовращение (R)" aria-label="Автовращение">${IC.play}</button>
@@ -1368,5 +1379,28 @@ document.addEventListener('click',ev=>{const a=ev.target.closest('a.vidc[data-yt
  const id=a.dataset.yt,w=document.createElement('div');w.className='vidc vframe';w.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${a.querySelector('b').textContent.replace(/"/g,'&quot;')}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>`;a.replaceWith(w)});
 </script>
 <style>a.vidc[data-yt]{flex-direction:column;align-items:stretch}.vframe{display:block}.vthumb{position:relative;display:block;aspect-ratio:16/9;background:#111 center/cover no-repeat;border-radius:4px;margin-bottom:8px}.vthumb .vplay{position:absolute;left:50%;top:50%;width:58px;height:40px;border-radius:4px;background:var(--red);transform:translate(-50%,-50%)}.vframe{padding:0!important}.vframe iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:4px;display:block}</style>
+<script>/* на телефоне: прокрутить меню и вкладки к активному пункту */
+(function(){function f(){requestAnimationFrame(()=>{const n=document.getElementById('nav'),a=n&&n.querySelector('a.on');if(a&&n.scrollWidth>n.clientWidth)n.scrollLeft+=a.getBoundingClientRect().left-n.getBoundingClientRect().left-(n.clientWidth-a.offsetWidth)/2})}addEventListener('hashchange',()=>setTimeout(f,60));addEventListener('load',()=>setTimeout(f,300))})();</script>
+<script>/* Переход по QR-коду с плаката: короткая подсказка, что посмотреть у плаката, и вопрос для самопроверки */
+(function(){let flag=false;try{flag=sessionStorage.getItem('qr')==='1';if(flag)sessionStorage.removeItem('qr')}catch(e){}
+if(!flag)return;
+function nm(s){return s.replace(/МиГ-15бис/,'МиГ-15').replace(/Су-15ТМ/,'Су-15').replace(/МиГ-23МЛ/,'МиГ-23').replace(/Ту-154М/,'Ту-154')}
+function qFor(a){const T=(SITE.tests2||{}).t;if(!T||!T.samolety)return null;const keys=[a.name.split(' ')[0],a.mod||a.name].map(nm);const all=[...T.samolety.nach,...T.samolety.sred];return all.find(q=>keys.some(k=>k&&q[0].includes(k)))||null}
+function esc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c])}
+function panel(){const h=location.hash.slice(1);const app=document.getElementById('app');if(!app)return;let html='';
+ const a=(SITE.aircraft||[]).find(x=>h===x.slug||h.startsWith(x.slug+'-'));
+ if(a){const c=(window.CLS&&window.CLS[a.slug])||[];const q=qFor(a);
+  const look=[c[2]?`крыло: ${c[2]}`:'',c[3]?`оперение: ${c[3]}`:'',c[4]?`двигатели: ${c[4]}`:''].filter(Boolean).join('; ');
+  html=`<div class="qrp"><h2>Вы у плаката «${esc(a.name)}»</h2><ol><li>${look?`Найдите на плакате, как устроен самолёт (${esc(look)}), и сравните с моделью на вкладке «3D-модель».`:'Сравните плакат с моделью на вкладке «3D-модель».'}</li><li>Откройте вкладку «Чертежи» и найдите на плакате те же виды и узлы.</li><li>Ответьте на вопрос ниже.</li></ol>`+
+  (q?`<div class="qz"><div class="qq" data-a="${q[2]}"><p class="qn"><b>Вопрос.</b> ${esc(q[0])}</p><div class="qo">${q[1].map((x,j)=>`<button type="button" data-j="${j}"><span>${'АБВГ'[j]}</span>${esc(x)}</button>`).join('')}</div><p class="qe" hidden>${esc(q[3])}</p></div><div class="qres" hidden></div><button type="button" class="qreset" hidden>Ещё раз</button></div>`:'')+
+  `<p class="small"><a href="#${a.slug}-3d">3D-модель</a> · <a href="#${a.slug}-chertezhi">Чертежи</a> · <a href="#${a.slug}-foto">Фото</a> · <a href="#testy-samolety-nach">Тест по самолётам класса</a></p></div>`}
+ else{const m=h.match(/^uzly-(\d+)$/);const p=m&&(SITE.posters||[]).find(x=>String(x[0])===m[1]);
+  if(p)html=`<div class="qrp"><h2>Вы у плаката ${esc(p[0])}</h2><ol><li>Сравните схему на экране с плакатом: схему можно увеличить нажатием.</li><li>Найдите на плакате элементы, о которых говорится в описании ниже.</li><li>Перейдите к главе курса или к самолёту по ссылкам на странице, чтобы прочитать, как работает этот узел.</li></ol></div>`}
+ if(!html)return;const w=document.createElement('section');w.className='band qrband';w.innerHTML=`<div class="wrap">${html}</div>`;
+ const first=app.querySelector('section.band:not(.phero):not(.ac-cover)')||app.firstElementChild;if(first)first.before(w)}
+let done=false;const mo=new MutationObserver(()=>{if(done)return;if(document.querySelector('#app section')){done=true;mo.disconnect();setTimeout(panel,50)}});
+const app=document.getElementById('app');if(app){if(app.querySelector('section')){setTimeout(panel,300)}else mo.observe(app,{childList:true})}
+addEventListener('hashchange',()=>{document.querySelectorAll('.qrband').forEach(x=>x.remove())},{once:true});
+})();</script>
 </body>
 </html>

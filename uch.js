@@ -139,7 +139,7 @@
  const CAP={obshchie:'Су-15',fyuzelyazh:'Сборка фюзеляжа в цехе',shassi:'Основная опора шасси',krylo:'Сборка крыла в стапеле',operenie:'Крыло и оперение на сборке',upravlenie:'Кабина экипажа: командные посты управления'};
  const put=()=>{const m=(location.hash||'').match(/^#kurs-([a-z]+)$/);if(!m||!CAP[m[1]]||app.querySelector('.kcover'))return;const h1=app.querySelector('h1');if(!h1)return;
   const go=()=>{if(app.querySelector('.kcover')||!P[m[1]])return;const band=app.querySelector('section.band:not(.phero)')||app.firstElementChild;const w=band.querySelector('.wrap');if(!w)return;
-   w.insertAdjacentHTML('afterbegin',`<figure class="kcover"><img src="${P[m[1]]}" alt="${CAP[m[1]]}" data-zoom><figcaption>${CAP[m[1]]} · фото с дипломного сайта «Виртуальный кабинет конструкции самолётов»</figcaption></figure>`)};
+   w.insertAdjacentHTML('afterbegin',`<figure class="kcover"><img src="${P[m[1]]}" alt="${CAP[m[1]]}" data-zoom><figcaption>${CAP[m[1]]} · фото из ВКР «Виртуальный кабинет конструкции самолётов»</figcaption></figure>`)};
   if(P)go();else fetch('img/kurs-tilda-glavy.json').then(r=>r.json()).then(x=>{P=x;go()})};
  new MutationObserver(()=>{clearTimeout(t);t=setTimeout(put,80)}).observe(app,{childList:true});put();
  const st=document.createElement('style');st.textContent='.kcover{margin:0 0 24px}.kcover img{display:block;width:100%;max-height:380px;object-fit:cover;border-radius:4px;cursor:zoom-in}.kcover figcaption{font-size:13px;color:var(--mute);margin-top:6px}';document.head.appendChild(st)})();
