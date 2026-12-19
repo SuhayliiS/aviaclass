@@ -1193,7 +1193,7 @@ new MutationObserver(autoHero).observe(app,{childList:true});
 
 function route(){
   // адреса QR по схеме Gemini (T-01): /a/<слаг>, /a/<слаг>/3d, /a/<слаг>/draw — и как путь на сервере, и как #a/...
-  let raw=(location.hash?location.hash.slice(1):location.pathname.replace(/^\/+|\/+$/g,''))||'home';
+  const pm=location.pathname.match(/(?:^|\/)(a\/[a-z0-9-]+(?:\/(?:3d|draw|foto))?)\/?$/);let raw=(location.hash?location.hash.slice(1):(pm?pm[1]:''))||'home';
   const q=raw.match(/^a\/([a-z0-9-]+)(?:\/(3d|draw|foto))?$/);
   if(q) raw=q[1]+({'3d':'-3d',draw:'-chertezhi',foto:'-foto'}[q[2]]||'');
   if(!/^[a-z0-9-]+$/.test(raw)) raw='home';
