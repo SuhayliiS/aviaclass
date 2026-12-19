@@ -105,7 +105,7 @@
       btns.forEach(([t,f])=>{const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=t;b.onclick=()=>{say('me',t);f()};d.append(b)});box.append(d)};
     const next=()=>{k++;if(k<items.length){say('bot',`<b>${k+1}. ${items[k][0]}</b><br>${items[k][1]}`);act(k<items.length-1?[['Дальше',next],['Закончить',end]]:[['Спасибо',end]])}else end()};
     const end=()=>{say('bot','Экскурсия окончена. Отсканируйте QR-код на любом плакате, чтобы открыть его страницу. Начать заново?');act([['Да, сначала',()=>{k=-1;next()}],['Показать все остановки списком',()=>{list.hidden=false}]])};
-    say('bot','<b>Аудиогид:</b> здравствуйте! Провести вам экскурсию по самолётному классу?');
+    say('bot','Начать экскурсию по самолётному классу?');
     act([['Да',next],['Показать списком',()=>{list.hidden=false}]]);
     list.before(box);
   }
