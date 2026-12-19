@@ -658,6 +658,7 @@ h2::before,.sec-h h2::before{content:none!important;display:none!important}
 .estat{display:inline-block;font-size:14px;padding:4px 10px;border:1px solid var(--rule);border-radius:4px;color:var(--mute);margin:6px 0 10px}.estat.ok{border-color:var(--red);color:var(--ink)}
 @media(max-width:760px){img.v3{filter:drop-shadow(0 0 .45px #0b1a2e) drop-shadow(0 0 .45px #0b1a2e) drop-shadow(0 0 .3px #0b1a2e)}}
 .specref{margin-top:14px;padding-top:10px;border-top:1px dashed var(--rule)}.specref h3{margin:0 0 6px;font-size:14px}
+.atlink{hyphens:none;text-align:left;margin:0 0 22px;padding:12px 16px;border:1px solid var(--rule,#cfc8b8);border-left:4px solid var(--red,#a2391a);background:#fff}
 .tile p,.dtile span,.spcard p,.card p,.ub p,.rvrelc,.sptile p{text-align:left;hyphens:manual}
 </style>
 
@@ -1245,7 +1246,12 @@ function route(){
   else if(window.ENC&&ENC.match(h)){html=ENC.render(h);sec=/^(sobytie-|istoriya-aviatsii)/.test(h)?'istoriya':/^(strany|strana-)/.test(h)?'samolety':'enc'}
   else if(m&&A(m[1])){html=aircraft(A(m[1]),m[2]||'opisanie')+(m[1]==='tu-154'&&!m[2]&&window.HPILOT?`<section class="band"><div class="wrap"><p class="note">Пилот исторического раздела: <a href="#istoriya-tu-154-kuybyshev">Ту-154 и Куйбышевский авиазавод — от первого полёта к серии</a>, даты с источниками.</p></div></section>`:'');sec='samolety'}
   else html=notfound();
+  {const AT=['kurs','skhemy','kurs-obshchie','kurs-krylo','kurs-operenie'],box=t=>`<p class="atlink">${t}</p>`;let add='';
+   if(AT.includes(h))add=box('<b>Учебные листы:</b> <a href="atlas.html">Введение в специальность · Крыло и оперение</a> — 6 схем с увеличением и SVG, PDF A3 и A4, практикум и каталог источников.');
+   else if(h==='enc'||h==='enc-istochniki')add=box('<b>Литература к курсу:</b> <a href="atlas.html#sources">Источники и видео</a> — 43 материала с поиском по разделам (учебники, исследования, архивы, видео).');
+   window.__atl=add}
   app.innerHTML=html;
+  if(window.__atl){const add=window.__atl,hh=h;window.__atl='';setTimeout(()=>{if(location.hash.slice(1)!==hh&&!(hh==='kurs'&&!location.hash))return;app.querySelectorAll('.atlink').forEach(x=>x.remove());const ph=app.querySelector(':scope > section.phero')||(app.firstElementChild&&app.firstElementChild.nextElementSibling&&getComputedStyle(app.firstElementChild).backgroundColor!=='rgba(0, 0, 0, 0)'&&!app.firstElementChild.querySelector('.uz26svg')?app.firstElementChild:null);const sec=(ph?ph.nextElementSibling:app.firstElementChild);const w=sec&&(sec.querySelector(':scope > .wrap')||sec);if(!w)return;const kc=w.querySelector(':scope > .kcover');(kc||null)?kc.insertAdjacentHTML('afterend',add):w.insertAdjacentHTML('afterbegin',add)},120)}
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.n===sec));
   {const on=document.querySelector('#nav a.on'),nv=document.getElementById('nav');if(on&&nv&&nv.scrollWidth>nv.clientWidth)nv.scrollTo({left:on.offsetLeft-nv.clientWidth/2+on.offsetWidth/2,behavior:'smooth'})}
   window.scrollTo(0,0); reveal(); onScroll(); if(document.getElementById('hcut')) homeInit(); const bpx=document.querySelector('[data-bp]'); if(bpx) loadBP(bpx,`img/${bpx.dataset.bp}-3v.svg`); if(document.getElementById('mv')) mvLoad().then(()=>customElements.whenDefined('model-viewer')).then(()=>{if(document.getElementById('mv'))viewerInit()}); liftInit(); vtInit(); if(window.ENC){delete app.dataset.kb;ENC.after(h)}
