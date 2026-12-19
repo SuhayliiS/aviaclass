@@ -657,6 +657,7 @@ h2::before,.sec-h h2::before{content:none!important;display:none!important}
 .mdet summary{cursor:pointer;list-style:none}.mdet summary::-webkit-details-marker{display:none}.mdet summary::before{content:"▸ ";color:var(--red)}.mdet[open] summary::before{content:"▾ "}
 .estat{display:inline-block;font-size:14px;padding:4px 10px;border:1px solid var(--rule);border-radius:4px;color:var(--mute);margin:6px 0 10px}.estat.ok{border-color:var(--red);color:var(--ink)}
 @media(max-width:760px){img.v3{filter:drop-shadow(0 0 .45px #0b1a2e) drop-shadow(0 0 .45px #0b1a2e) drop-shadow(0 0 .3px #0b1a2e)}}
+.specref{margin-top:14px;padding-top:10px;border-top:1px dashed var(--rule)}.specref h3{margin:0 0 6px;font-size:14px}
 .tile p,.dtile span,.spcard p,.card p,.ub p,.rvrelc,.sptile p{text-align:left;hyphens:manual}
 </style>
 
@@ -712,6 +713,8 @@ new MutationObserver(pkScan).observe(document.documentElement,{childList:true,su
 <script src="enc.js"></script>
 <script src="revers.js"></script>
 <script src="uch.js"></script>
+<script src="uzly26.js"></script>
+<script src="hpilot.js"></script>
 <script>
 {
 const S=window.SITE, app=document.getElementById('app');
@@ -871,7 +874,7 @@ const CONV=[[/км\/ч/,'mph',0.621371],[/(?<![а-я])км(?![а-я\/])/,'mi',0.
 function conv(v){ if(UNITS==='si') return v; for(const [re,u,k] of CONV){ if(re.test(v)){ return v.replace(/\d[\d\s ]*(?:,\d+)?/g,m=>{const n=parseFloat(m.replace(/[\s ]/g,'').replace(',','.'));return isNaN(n)?m:Math.round(n*k).toLocaleString('ru-RU')+' '}).replace(re,u).replace(/\s+(?=[–\/])/g,' ').replace(/\s{2,}/g,' ').trim() } } return v }
 function specsHTML(a){ if(!a.specs) return `<p class="note">Характеристики уточняются.</p>`;
   return `
-  <div class="specs">${a.specs.map(([k,v])=>`<div><span class="num">${esc(conv(v))}</span><span>${esc(k)}</span></div>`).join('')}</div>` }
+  <div class="specs">${a.specs.map(([k,v])=>`<div><span class="num">${esc(conv(v))}</span><span>${esc(k)}</span></div>`).join('')}</div>${a.specSrc?`<p class="small mute" style="margin-top:8px">Источник: ${esc(a.specSrc)}</p>`:''}${(a.specRef||[]).map(([t,rows,src])=>`<div class="specref"><h3 class="small">${esc(t)}</h3><div class="specs">${rows.map(([k,v])=>`<div><span class="num">${esc(v)}</span><span>${esc(k)}</span></div>`).join('')}</div><p class="small mute">${esc(src)}</p></div>`).join('')}` }
 function similar(a){ const l=S.aircraft.filter(x=>x.group===a.group&&x.slug!==a.slug).slice(0,4); return l.length?`<h2 style="margin-top:36px">Похожие самолёты</h2><div class="grid">${l.map(card).join('')}</div>`:'' }
 // сравнение
 let CMP=['il-28','mig-15','tu-154'];
@@ -1078,8 +1081,10 @@ function srcBlock(a){
 let sys='all', q='';
 let UZ=null,UZP=null;const UZB={};
 function uzLoad(){return UZP||(UZP=fetch('uzly-idx.json').then(r=>r.json()).then(d=>{UZ=d;return d}))}
-const uzKeys=n=>UZ?Object.keys(UZ.sch).filter(k=>+k.split('-')[0]===n).sort((x,y)=>+x.split('-')[1]-+y.split('-')[1]):[];
-const uzURL=k=>`img/sch/${k}.svg`;
+const uzOrd=k=>{const t=k.split('-')[1]||'';return /^\d+$/.test(t)?+t:/^3d(\d+)/.test(t)?100+ +t.slice(2):200};
+const uzKeys=n=>UZ?Object.keys(UZ.sch).filter(k=>+k.split('-')[0]===n).sort((x,y)=>uzOrd(x)-uzOrd(y)):[];
+const uzURL=k=>(UZ&&UZ.f&&UZ.f[k])||`img/sch/${k}.svg`;
+const UZTH={18:'operenie',21:'operenie',23:'obshchie'};
 function uth(n){const t=UZ&&UZ.th[n];if(t==null)return `<div class="uth uph"><img ${PS(`img/uzly/${n}.jpg`)} alt="" loading="lazy"></div>`;const C=UZ.c,R=Math.ceil(Object.keys(UZ.th).length/C);return `<div class="uth" style="background-position:${(t%C)/(C-1)*100}% ${R>1?Math.floor(t/C)/(R-1)*100:0}%;background-size:${C*100}% ${R*100}%"></div>`}
 const ucard=p=>{const k=uzKeys(p[0]).length;return `<a class="ucard" href="#uzly-${p[0]}">${uth(p[0])}<div class="ub"><span class="pn">ПЛАКАТ ${p[0]}</span><h3>${esc(p[1])}</h3><span class="ut">${p[3]?esc(p[3])+' · ':''}${esc(S.systems[p[2]])}${k>1?` · ${PLW(k,'схема','схемы','схем')}`:''}</span></div></a>`};
 function uzly(){
@@ -1098,7 +1103,8 @@ function uzly(){
 const parts24=['Амортизационная стойка (траверса-цилиндр)','Узлы крепления на заднем лонжероне крыла','Выдвижные цапфы','Болты фиксации цапф','Шаровые подшипники','Маслёнки','Трёхосная тележка','Ось тележки','Шток амортизатора','Шлиц-шарнир','Подкос-цилиндр уборки и выпуска','Качалка','Стабилизирующий амортизатор'];
 let UZI=0,UZN=0;
 function poster(n){
-  const p=P(n); if(!p) return notfound(); const ch=S.course.find(c=>c.sys===p[2]);
+  const p=P(n); if(!p) return notfound(); const ch=UZTH[n]?S.course.find(c=>c.slug===UZTH[n]):S.course.find(c=>c.sys===p[2]);
+  if(n===26&&window.UZ26&&UZ)return UZ26.render(p,ch);
   if(!UZ)uzLoad().then(()=>{if(location.hash==='#uzly-'+n)route()});
   if(UZN!==n){UZN=n;UZI=0}
   const ks=uzKeys(n), k=ks[UZI]||ks[0];
@@ -1117,6 +1123,7 @@ function poster(n){
     <aside class="aside uside"><h3>О плакате</h3><dl class="udl"><dt>Номер</dt><dd>${p[0]}</dd><dt>Система</dt><dd>${esc(S.systems[p[2]])}</dd>${p[3]?`<dt>Самолёт</dt><dd>${ac?`<a href="#${ac.slug}">${esc(p[3])}</a>`:esc(p[3])}</dd>`:''}<dt>Схем</dt><dd>${ks.length||'—'}</dd></dl>
     ${n===24?`<h3 style="margin-top:18px">Детали</h3><ol class="small" style="padding-left:22px;margin:0">${parts24.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>`:''}
     ${inf?`<p class="small" style="margin-top:14px"><b>Тип самолёта по надписям на плакате:</b> ${esc(inf[0])}<br><span class="mute">${esc(inf[2])}; уверенность ${esc(inf[1])}.</span></p>`:''}
+    ${UZ&&UZ.d&&UZ.d[n]?`<details class="udata" style="margin-top:14px"><summary>Данные с плаката</summary>${UZ.d[n].map(([h,rows])=>`<h4 class="small" style="margin:10px 0 4px">${esc(h.charAt(0)+h.slice(1).toLowerCase())}</h4><dl class="udl">${rows.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`).join('')}<p class="small mute">Переписано с фотографии плаката; значения не перепроверялись по другим источникам.</p></details>`:''}
     ${ac?`<p style="margin-top:16px"><a class="btn" href="#${ac.slug}-3d">3D-модель ${esc(ac.name)}</a></p>`:''}
     ${ch?`<p class="small" style="margin-top:14px">Теория: <a href="#kurs-${ch.slug}">${esc(ch.title)}</a></p>`:''}</aside></div>
     ${rel.length?`<h2 style="margin-top:40px">Ещё по теме «${esc(S.systems[p[2]])}»</h2><div class="ugrid usm">${rel.map(ucard).join('')}</div>`:''}
@@ -1212,8 +1219,9 @@ function route(){
   const h=raw; let html, sec='';
   const m=h.match(/^([a-z0-9-]+?)(?:-(opisanie|konstr|3d|chertezhi|foto|sravnenie))?$/);
   if(h==='home'||h==='') html=home();
-  else if(h==='istoriya'&&window.ENC){html=ENC.render(h);sec='istoriya'}
+  else if(h==='istoriya'&&window.ENC){html=ENC.render(h)+(window.HPILOT?`<section class="band"><div class="wrap"><p class="note">Пилот исторического раздела: <a href="#istoriya-tu-154-kuybyshev">Ту-154 и Куйбышевский авиазавод — от первого полёта к серии</a>, даты с источниками.</p></div></section>`:'');sec='istoriya'}
   else if(h==='istoriya'){html=istoriya();sec='istoriya'}
+  else if(h==='istoriya-tu-154-kuybyshev'&&window.HPILOT){html=HPILOT();sec='istoriya'}
   else if(h==='samolety'){html=samolety();sec='samolety'}
   else if(h==='uzly'){html=uzly();sec='kurs'}
   else if(h==='skhemy'){html=skhemy();sec='kurs'}
@@ -1235,7 +1243,7 @@ function route(){
   else if(h==='sravnenie'||h.startsWith('sravnenie-')){html=sravnenie(h.slice(10));sec='samolety'}
   else if(window.UCH&&UCH.match(h)){html=UCH.render(h);sec='kurs'}
   else if(window.ENC&&ENC.match(h)){html=ENC.render(h);sec=/^(sobytie-|istoriya-aviatsii)/.test(h)?'istoriya':/^(strany|strana-)/.test(h)?'samolety':'enc'}
-  else if(m&&A(m[1])){html=aircraft(A(m[1]),m[2]||'opisanie');sec='samolety'}
+  else if(m&&A(m[1])){html=aircraft(A(m[1]),m[2]||'opisanie')+(m[1]==='tu-154'&&!m[2]&&window.HPILOT?`<section class="band"><div class="wrap"><p class="note">Пилот исторического раздела: <a href="#istoriya-tu-154-kuybyshev">Ту-154 и Куйбышевский авиазавод — от первого полёта к серии</a>, даты с источниками.</p></div></section>`:'');sec='samolety'}
   else html=notfound();
   app.innerHTML=html;
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.n===sec));

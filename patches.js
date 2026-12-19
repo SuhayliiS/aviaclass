@@ -23,7 +23,7 @@
   after();
   /* 3. Enter/Space on non-button elements with role=button (gallery photos, zoom images, TOC header) */
   document.addEventListener('keydown',e=>{
-    if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[role=button]:not(button)')){e.preventDefault();e.target.click()}
+    if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[role=button]:not(button)')){e.preventDefault();e.target.click&&e.target.click()}
   });
   document.addEventListener('click',e=>{const h=e.target.closest('.dtoc .aside h3');if(h)setTimeout(()=>h.setAttribute('aria-expanded',h.closest('.dtoc').classList.contains('open')))});
   /* 4. Lightbox + search: modal semantics, focus trap, focus return */

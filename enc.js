@@ -168,7 +168,7 @@ function summary(o){
     p.push(`${o.n} — ${r.length?r.slice(0,2).join(', ')+(noun?'':' '+T[o.t][0].toLowerCase()):T[o.t][0].toLowerCase()}${o.k?` (${o.k})`:''}.`);
     if(o.y) p.push(`Первый полёт — ${o.y} год${o.y2?`, в эксплуатации с ${o.y2} года`:''}${o.y3?`, снят с эксплуатации в ${o.y3} году`:''}.`);
     else if(o.y2) p.push(`В эксплуатации с ${o.y2} года.`);
-    if(o.b) p.push(`Построено: ${fmtN(o.b)} экз.`);
+    if(o.b) p.push(`Построено: ${fmtN(o.b)} экз. (Викиданные)${o.bn?`; ${o.bn}`:''}.`.replace('.).','.)').replace('экз. (Викиданные).','экз. (по Викиданным).'));
     if((o.g||[]).length) p.push(`${o.g.length>1?'Двигатели':'Двигатель'}: ${o.g.map(g=>E(g).n).join(', ')}.`);
     if((o.d||[]).length) p.push(`Конструктор${o.d.length>1?'ы':''}: ${o.d.map(g=>E(g).n).join(', ')}.`);
   } else if(o.t==='e'){
