@@ -135,7 +135,7 @@ window.REV=(()=>{
  }
  function render(h){const out=h==='revers'?hub():(page(h.slice(7))||null);{const x=(R.snkbScans||[]).find(z=>'revers-'+z.id===h);if(x&&x.src)prep(x.src)}setTimeout(fillPh,0);setTimeout(fillPh,600);return out}
  document.addEventListener('click',ev=>{const b=ev.target.closest('[data-rvanim]');if(!b)return;const m=document.querySelector('.rvmv.big');if(!m)return;if(m.paused){m.play();b.textContent='Пауза анимации'}else{m.pause();b.textContent='Запустить анимацию'}});
- /* режимы наших моделей: обшивка (узел «12 • Обшивка»), разрез («13 • Обшивка разреза»), каркас; разборка по extras.explode (Blender Z-вверх → glTF Y-вверх) */
+ /* режимы этих моделей: обшивка (узел «12 • Обшивка»), разрез («13 • Обшивка разреза»), каркас; разборка по extras.explode (Blender Z-вверх → glTF Y-вверх) */
  const MS=new WeakMap();
  function mvScene(m){const k=Object.getOwnPropertySymbols(m).find(x=>x.description==='scene');return k?m[k]:null}
  function rvSetup(m){let st=MS.get(m);if(st)return st;const sc=mvScene(m);if(!sc)return null;const skin=[],cut=[],ex=[];
