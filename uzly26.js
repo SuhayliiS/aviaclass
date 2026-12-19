@@ -99,7 +99,7 @@ function render(p,ch){
     <p class="small"><a href="#mig-23">МиГ-23 на сайте</a>${ch?` · Теория: <a href="#kurs-${ch.slug}">${esc(ch.title)}</a>`:''}</p>
     <details class="uphoto"><summary>Фото схемы на стене</summary><img ${PS('img/uzly/26.jpg')} alt="Фото схемы плаката 26 на стене" loading="lazy" data-zoom></details>
    </aside></div></div></section>${taskHTML()}`}
-function paint(){if(location.hash==='#uzly-26'){const y=scrollY;route();scrollTo(0,y)}}
+function paint(){if(location.hash==='#uzly-26'){const y=scrollY;const q=document.querySelector('#app .qrband');route();const app=document.getElementById('app');if(q&&app&&!app.querySelector('.qrband')){const f=app.querySelector('section.band:not(.u26hero)')||app.firstElementChild;f&&f.before(q)}scrollTo(0,y)}}
 function upd(){const u=document.getElementById('u26');if(!u)return;
   u.classList.toggle('sel',!!sel);u.querySelectorAll('[data-part]').forEach(e=>e.classList.toggle('hl',+e.dataset.part===sel));
   u.querySelectorAll('[data-lead]').forEach(e=>e.classList.toggle('hl',+e.dataset.lead===sel));
@@ -111,13 +111,13 @@ let PICK=null;
 document.addEventListener('click',e=>{if(location.hash!=='#uzly-26')return;const t=e.target;
   const mk=t.closest('[data-mk],[data-part]');if(mk&&mk.closest('#u26')){pick(+(mk.dataset.mk||mk.dataset.part));return}
   const b=t.closest('[data-u26]');if(b){const n=+b.dataset.u26;pick(n);if(PICK===null){const nb=document.querySelector(`#u26leg [data-u26="${n}"]`);nb&&nb.focus()}return}
-  const v=t.closest('[data-u26view]');if(v){view=v.dataset.u26view;route();return}
+  const v=t.closest('[data-u26view]');if(v){view=v.dataset.u26view;paint();return}
   const z=t.closest('[data-u26z]');if(z){zoom=Math.max(1,Math.min(3,zoom+(+z.dataset.u26z)*.5));const w=document.querySelector('.u26svgw');w&&w.style.setProperty('--z',zoom);return}
-  if(t.closest('[data-u26full]')){full=!full;route();return}
+  if(t.closest('[data-u26full]')){full=!full;paint();return}
   if(t.closest('[data-u26reset]')){sel=0;zoom=1;upd();const w=document.querySelector('.u26svgw');w&&w.style.setProperty('--z',1);return}
   if(t.closest('[data-u26reset2]')){ans={};done={};PICK=null;document.getElementById('u26task').outerHTML=taskHTML();return}
   const vv=t.closest('[data-u26v]');if(vv){variant=+vv.dataset.u26v;ans={};done={};PICK=null;document.getElementById('u26task').outerHTML=taskHTML();return}
-  const pk=t.closest('[data-u26pick]');if(pk){PICK=+pk.dataset.u26pick;if(view!=='s'){view='s';route()}document.getElementById('u26').scrollIntoView({block:'start'});const i=document.getElementById('u26info');if(i)i.innerHTML=`<p class="small"><b>Выберите на схеме:</b> ${esc(LEG[FIND[variant][PICK]-1][1])}</p>`;return}
+  const pk=t.closest('[data-u26pick]');if(pk){PICK=+pk.dataset.u26pick;if(view!=='s'){view='s';paint()}document.getElementById('u26').scrollIntoView({block:'start'});const i=document.getElementById('u26info');if(i)i.innerHTML=`<p class="small"><b>Выберите на схеме:</b> ${esc(LEG[FIND[variant][PICK]-1][1])}</p>`;return}
   const ck=t.closest('[data-u26chk]');if(ck){const k=ck.dataset.u26chk;document.querySelectorAll('#u26task input[type=radio]:checked').forEach(r=>ans[r.name]=+r.value);done[k]=1;document.getElementById('u26task').outerHTML=taskHTML();return}
   if(t.closest('[data-u26print]')){sel=0;PICK=null;upd();document.body.classList.add('u26printing');setTimeout(()=>{print();document.body.classList.remove('u26printing')},50);return}
 });
@@ -126,7 +126,7 @@ document.addEventListener('change',e=>{if(location.hash!=='#uzly-26')return;cons
   else if(t.matches('[data-u26h]')){hide=t.checked;document.getElementById('u26').classList.toggle('hidden',hide);document.getElementById('u26task').outerHTML=taskHTML();upd()}
   else if(t.matches('#u26task input[type=radio]')){ans[t.name]=+t.value}});
 document.addEventListener('keydown',e=>{if(location.hash!=='#uzly-26')return;
-  if(e.key==='Escape'){if(full){full=false;route();return}sel=0;PICK=null;upd();return}
+  if(e.key==='Escape'){if(full){full=false;paint();return}sel=0;PICK=null;upd();return}
   const mk=e.target.closest&&e.target.closest('[data-mk]');if(mk&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(+mk.dataset.mk);return}
   const lb=e.target.closest&&e.target.closest('[data-u26]');if(lb&&(e.key==='ArrowDown'||e.key==='ArrowUp')){e.preventDefault();const n=+lb.dataset.u26+(e.key==='ArrowDown'?1:-1);const m=n<1?8:n>8?1:n;sel=m;upd();const nb=document.querySelector(`[data-u26="${m}"]`);nb&&nb.focus()}});
 const st=document.createElement('style');st.textContent=`
