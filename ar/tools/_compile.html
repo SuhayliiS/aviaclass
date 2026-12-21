@@ -1,0 +1,11 @@
+<!DOCTYPE html><html><body><script type="module">
+// Компиляция меток: положить в корень ar/, открыть через локальный сервер (см. compile.js).
+import {Compiler} from '../vendor/mindar-image.prod.js';
+const ids=window.IDS;
+const imgs=await Promise.all(ids.map(id=>new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src='../targets/'+id+'.jpg';})));
+const c=new Compiler();
+await c.compileImageTargets(imgs,p=>{window.PROG=p});
+const buf=await c.exportData();
+let s='';const u=new Uint8Array(buf);for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));
+window.OUT=btoa(s);
+</script></body></html>
