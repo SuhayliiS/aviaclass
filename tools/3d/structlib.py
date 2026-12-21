@@ -270,3 +270,68 @@ def export(path, roots_keep=None, center=None):
     bpy.ops.export_scene.gltf(filepath=path, export_format='GLB', use_selection=True, export_apply=True,
                               export_yup=True, export_extras=True)
     return sel
+
+# ---------------------------------------------------------------- общие шаги для всех самолётов
+QUAD = [('верх левая', 0, PI / 2), ('верх правая', PI / 2, PI), ('низ правая', PI, 1.5 * PI), ('низ левая', 1.5 * PI, 2 * PI)]
+
+def skin_fuselage(B, bands, mats, g_skin, g_cut, open_top=None, cut_rule=None, tail_from=None, tail_shift=(-0.6, 0, 0), label='фюзеляжа'):
+    """Обшивка тела B панелями: bands=[(s0,s1)], четыре четверти по окружности.
+    open_top=(s0,s1,th0,th1) — вырез сверху (кабина), cut_rule(s0,s1,имя)->True, если панель снята в режиме «Разрез»."""
+    k = 0
+    for (s0, s1) in bands:
+        for nm, t0, t1 in QUAD:
+            pieces = [(t0, t1)]
+            if open_top and open_top[0] <= s0 + 1e-6 and s1 <= open_top[1] + 1e-6 and nm.startswith('верх'):
+                pieces = [(t0, open_top[2])] if t0 == 0 else [(open_top[3], t1)]
+            for a0, a1 in pieces:
+                k += 1
+                p = np.array(B.pt((s0 + s1) / 2, (a0 + a1) / 2)); w, h, zc = B.sec((s0 + s1) / 2)
+                v = p - np.array([-(s0 + s1) / 2, 0, zc]); v[0] = 0; v = v / max(np.linalg.norm(v), 1e-6) * 0.45
+                if tail_from is not None and s0 >= tail_from - 1e-6: v = v + np.array(tail_shift)
+                name = f'Панель {label} {k}: {nm} сторона, s {s0:.2f}–{s1:.2f} м'
+                for root, cut in ((g_skin, False), (g_cut, True)):
+                    if cut and cut_rule and cut_rule(s0, s1, nm): continue
+                    B.patch(name, s0, s1, a0, a1, mats[k % len(mats)], parent=root, explode=v, gap=0.006)
+    return k
+
+def skin_surface(S, title, spans, x1, mats, g_skin, g_cut, cut_faces=(), ex_out=0.9, tip=None, nx=22):
+    """Обшивка несущей поверхности: spans=[(u0,u1)], верх/низ (для киля — левая/правая сторона).
+    cut_faces — номера граней (+1/-1), снятые в режиме «Разрез»; tip — u конца, до которого закрывается законцовка."""
+    out = []
+    for i, (u0, u1) in enumerate(spans):
+        for face in (1, -1):
+            fn = ('левая' if face > 0 else 'правая') if S.v else ('верхняя' if face > 0 else 'нижняя')
+            if S.v: ex = np.array([0, face * 0.5, 0.2])
+            else: ex = S.normal((u0 + u1) / 2, 0.4, face) * 0.5 + np.array([0, S.side * ex_out, 0])
+            for root, cut in ((g_skin, False), (g_cut, True)):
+                if cut and face in cut_faces: continue
+                p = S.patch(f'{title}, {fn} панель {i+1}', u0, u1, 0.0, x1, face, mats[(i + (face > 0)) % len(mats)], nx=nx, parent=root, explode=ex, gap=0.004)
+                if tip is not None and i == len(spans) - 1 and tip > u1:
+                    S.patch(f'{title}, законцовка', u1 - 0.004, tip, 0.0, 0.985, face, mats[0], nx=16, nu=4, parent=p)
+                out.append((p, face, cut))
+    return out
+
+def finish(OUT, base, HS, drop_ext, slug):
+    """Центрирование, сохранение .blend, полная модель (для «Реверс-инжиниринга») и внешний вид (для страницы самолёта)."""
+    import os
+    mn, mx = bounds(list(bpy.data.objects)); c = (mn + mx) / 2
+    print('dims', (mx - mn).round(3))
+    for o in bpy.data.objects:
+        if o.parent is None:
+            o.location.x -= c[0]; o.location.y -= c[1]; o.location.z -= c[2]
+    bpy.context.view_layer.update()
+    bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, base + '.blend'))
+    export(os.path.join(OUT, base + '-blender.glb'))
+    for o in bpy.data.objects:
+        if 'explode' in o.keys(): del o['explode']
+    keep = {o.name for o in bpy.data.objects if o.parent is None and o.name not in drop_ext and not o.name.startswith('13 ')}
+    export(os.path.join(OUT, slug + '.glb'), roots_keep=keep)
+    tri = sum(sum(len(p.vertices) - 2 for p in o.data.polygons) for o in bpy.data.objects if o.type == 'MESH')
+    groups = [(o.name, sum(1 for ch in o.children_recursive if ch.type == 'MESH')) for o in sorted(bpy.data.objects, key=lambda o: o.name) if o.parent is None]
+    hs = []
+    for n, p, d in HS:
+        q = np.array(p, float) - c
+        hs.append([n, f'{q[0]:.2f} {q[2]:.2f} {-q[1]:.2f}', d])
+    json.dump({'center': list(map(float, c)), 'size': list(map(float, mx - mn)), 'tris': tri, 'groups': groups, 'hotspots': hs},
+              open(os.path.join(OUT, slug + '-hs.json'), 'w'), ensure_ascii=False, indent=1)
+    print('tris', tri)
