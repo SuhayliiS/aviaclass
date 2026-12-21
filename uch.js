@@ -121,7 +121,7 @@
 })();
 
 // ссылка «Схема сайта» в подвале
-(()=>{const f=document.querySelector('footer .foot');if(f&&!f.querySelector('[href="#karta-sayta"]')){const a=document.createElement('a');a.href='#karta-sayta';a.textContent='Схема сайта';a.style.color='inherit';f.append(a)}})();
+
 // обложки глав курса — фотографии с главной страницы дипломного сайта (Тильда), один пакет img/kurs-tilda-glavy.json
 (()=>{const app=document.getElementById('app');if(!app)return;let P=null,t=0;
  const CAP={obshchie:'Су-15',fyuzelyazh:'Сборка фюзеляжа в цехе',shassi:'Основная опора шасси',krylo:'Сборка крыла в стапеле',operenie:'Крыло и оперение на сборке',upravlenie:'Кабина экипажа: командные посты управления'};
