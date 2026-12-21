@@ -258,7 +258,8 @@ for (s0, s1) in BANDS:
             if side_band:
                 sg = 1 if nm.endswith('левая') else -1
                 th_mid = 0.0 if sg > 0 else PI
-                B.patch('Синяя полоса', max(s0, 1.1) + 0.007, min(s1, 22.2) - 0.007, th_mid - sg * 0.14, th_mid + sg * 0.24, BLUE, parent=pn, inset=-0.006)
+                ta, tb = sorted((th_mid - sg * 0.14, th_mid + sg * 0.24))
+                B.patch('Синяя полоса', max(s0, 1.1) + 0.007, min(s1, 22.2) - 0.007, ta, tb, BLUE, parent=pn, inset=-0.006)
                 for s in WINS:
                     if s0 + 0.2 < s < s1 - 0.2:
                         c = np.array(B.pt(s, th_mid + sg * TH_W)); nrm = c - np.array([-s, 0, B.sec(s)[2]]); nrm[0] = 0
