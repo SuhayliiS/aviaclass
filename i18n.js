@@ -133,10 +133,21 @@
     for (var i = 0; i < CRED.length; i++) k = k.split(CRED[i][0]).join(CRED[i][1]);
     return tr(k).replace(/«|»/g, '"');
   }
+  // строки с вычисленными числами (калькуляторы): числа заменяются на {0}, {1}…, шаблон ищется в словаре с префиксом «#»
+  var NUMRE = /[−-]?\d+(?:[\u00a0\u202f ]\d{3})*(?:,\d+)?/g;
+  function tpl(k) {
+    var nums = [], i = 0;
+    var key = '#' + k.replace(NUMRE, function (m) { nums.push(m); return '{' + (i++) + '}'; });
+    if (!nums.length) return null;
+    var v = D[key];
+    if (v == null) return null;
+    return v.replace(/\{(\d+)\}/g, function (m, j) { var x = nums[+j]; return x == null ? m : x.replace(',', '.').replace(/[\u00a0\u202f ]/g, ',').replace('−', '−');  });
+  }
   var depth = 0;
   window.__i18nT = function (x) { return T(x); };
   function T(s) {
     var k = s.replace(/\s+/g, ' ').trim();
+    if (/^[−-]?\d{1,3}(?:[\u00a0\u202f ]\d{3})*,\d+$/.test(k)) return k.replace(',', '.').replace(/[\u00a0\u202f ]/g, ',');
     if (!k || !CY.test(k)) return null;
     var v = D[k];
     if (v != null) return v;
@@ -155,21 +166,26 @@
         }
       } finally { depth--; }
     }
+    var tp = tpl(k);
+    if (tp != null) return tp;
     var c2 = cred(k);
     if (c2 != null) return c2;
     return null;
   }
+  var DONE = new WeakMap(); // что уже поставлено: не переводить свой же результат ещё раз (иначе бесконечный цикл наблюдателя)
   function node(n) {
+    if (DONE.get(n) === n.nodeValue) return;
     var v = T(n.nodeValue);
     if (v != null) {
-      var m = /^(\s*)[\s\S]*?(\s*)$/.exec(n.nodeValue);
-      n.nodeValue = m[1] + v + m[2];
+      var m = /^(\s*)[\s\S]*?(\s*)$/.exec(n.nodeValue), nv = m[1] + v + m[2];
+      if (nv !== n.nodeValue) n.nodeValue = nv;
     }
+    DONE.set(n, n.nodeValue);
   }
   function el(e) {
     for (var i = 0; i < ATTR.length; i++) {
       var a = e.getAttribute && e.getAttribute(ATTR[i]);
-      if (a && CY.test(a)) { var v = T(a); if (v != null) e.setAttribute(ATTR[i], v); }
+      if (a && CY.test(a)) { var v = T(a); if (v != null && v !== a) e.setAttribute(ATTR[i], v); }
     }
   }
   function skip(p) { return !p || p.closest('script,style,metadata,[data-noi18n],textarea'); }
