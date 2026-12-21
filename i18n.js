@@ -46,8 +46,8 @@
   var UNIT = {'км/ч': 'km/h', 'км': 'km', 'м': 'm', 'мм': 'mm', 'кг': 'kg', 'кгс': 'kgf', 'т': 't', 'л. с.': 'hp', 'э. л. с.': 'ehp', 'м/с': 'm/s', 'м²': 'm²', 'л': 'l', 'ч': 'h', 'мин': 'min', 'шт.': 'pcs'};
   function num(s) { return s.replace(/(\d)[\u00a0\u202f ](?=\d{3}\b)/g, '$1,'); }
   var RULES = [
-    [/^([\d\u00a0\u202f ,.–-]+)\s*(км\/ч|км|мм|м\/с|м²|м|кгс|кг|т|э\. л\. с\.|л\. с\.|л|ч|мин|шт\.)$/, function (m, n, u) { return num(n.trim().replace(/(\d),(\d)/g, '$1.$2')) + ' ' + UNIT[u]; }],
-    [/^(\d+) чел\.$/, function (m, n) { return n; }],
+    [/^([~≈]?[\d\u00a0\u202f ,.–-]+)\s*(км\/ч|км|мм|м\/с|м²|м|кгс|кг|т|э\. л\. с\.|л\. с\.|л|ч|мин|шт\.)$/, function (m, n, u) { return num(n.trim().replace(/(\d),(\d)/g, '$1.$2')) + ' ' + UNIT[u]; }],
+    [/^([\d–-]+) чел\.$/, function (m, n) { return n; }],
     [/^(\d{4}) \(РФ\)$/, '$1 (Russia)'], [/^(\d{4}) \(СССР\)$/, '$1 (USSR)'], [/^(\d{4}) \(США\)$/, '$1 (USA)'],
     [/^Показано: (\d+) из (\d+)\.$/, 'Shown: $1 of $2.'],
     [/^ПЛАКАТ (\d+)$/, 'POSTER $1'], [/^Плакат (\d+)$/, 'Poster $1'], [/^плакат (\d+)$/, 'poster $1'],
@@ -83,7 +83,7 @@
       if (a && CY.test(a)) { var v = T(a); if (v != null) e.setAttribute(ATTR[i], v); }
     }
   }
-  function skip(p) { return !p || p.closest('script,style,[data-noi18n],textarea'); }
+  function skip(p) { return !p || p.closest('script,style,metadata,[data-noi18n],textarea'); }
   function walk(root) {
     if (root.nodeType === 3) { if (!skip(root.parentElement)) node(root); return; }
     if (root.nodeType !== 1 || skip(root)) return;
