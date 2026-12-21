@@ -57,6 +57,29 @@
     [/^(\d+) вопрос(?:а|ов)?\. Выберите ответ, и сразу увидите, верно ли\.$/, '$1 questions. Choose an answer to see at once whether it is right.'],
     [/^Вопрос (\d+) из (\d+)$/, 'Question $1 of $2']
   ];
+  // составные строки: перевод частей по словарю
+  function TT(x) { var v = T(x); return v == null ? (CY.test(x) ? null : x) : v; }
+  function cat() { var a = [].slice.call(arguments); for (var i = 0; i < a.length; i++) if (a[i] == null) return null; return a.join(''); }
+  var COMP = [
+    [/^(.+): открыть крупно$/, function (m, x) { return cat(TT(x), ': open large'); }],
+    [/^Убрать (.+)$/, function (m, x) { return cat('Remove ', TT(x)); }],
+    [/^На 3D: (.+)$/, function (m, x) { return cat('In 3D: ', TT(x)); }],
+    [/^(\d+)\. (.+)$/, function (m, n, x) { return cat(n + '. ', TT(x)); }],
+    [/^(.+): виды сверху, сбоку и спереди$/, function (m, x) { return cat(TT(x), ': top, side and front views'); }],
+    [/^3D-модель (.+)$/, function (m, x) { return cat('3D model: ', TT(x)); }],
+    [/^(\d+) аннотаци(?:я|и|й)$/, function (m, n) { return n + (n === '1' ? ' annotation' : ' annotations'); }],
+    [/^(\d+) из (\d+) · наибольшее значение в строке выделено цветом; это не оценка «лучше или хуже»$/, function (m, a, b) { return a + ' of ' + b + ' · the largest value in each row is highlighted; this is not a "better or worse" rating'; }],
+    [/^([^:]+): (.+)$/, function (m, a, b) { var x = TT(a), y = TT(b); return x != null && y != null ? x + ': ' + y : null; }],
+    [/^(.+) · (.+)$/, function (m, a, b) { var x = TT(a), y = TT(b); return x != null && y != null ? x + ' · ' + y : null; }]
+  ];
+  // подписи к фото: фразы и транслитерация имён
+  var CRED = [['общественное достояние', 'public domain'], ['автор не указан', 'author unknown'], ['фотограф не указан', 'photographer unknown'], ['музей', 'museum'], ['и др.', 'et al.']];
+  function cred(k) {
+    if (!/Wikimedia Commons|russianplanes\.net|airwar\.ru|modelist-konstruktor|aviamuseum|^·/.test(k)) return null;
+    for (var i = 0; i < CRED.length; i++) k = k.split(CRED[i][0]).join(CRED[i][1]);
+    return tr(k).replace(/«|»/g, '"');
+  }
+  var depth = 0;
   function T(s) {
     var k = s.replace(/\s+/g, ' ').trim();
     if (!k || !CY.test(k)) return null;
@@ -68,6 +91,17 @@
     }
     var d = des(k);
     if (d !== k) { if (!CY.test(d)) return d; var v2 = D[d]; if (v2 != null) return v2; }
+    if (depth < 3) {
+      depth++;
+      try {
+        for (var j = 0; j < COMP.length; j++) {
+          var c = COMP[j], mm = c[0].exec(k);
+          if (mm) { var out = c[1].apply(null, mm); if (out != null && !CY.test(out)) return out; }
+        }
+      } finally { depth--; }
+    }
+    var c2 = cred(k);
+    if (c2 != null) return c2;
     return null;
   }
   function node(n) {
