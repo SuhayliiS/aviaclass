@@ -1,0 +1,141 @@
+// Переключатель языка RU / EN.
+// Русский текст остаётся исходным; английский подставляется из i18n/en.json по точному совпадению
+// строки (текстовые узлы и атрибуты title, aria-label, placeholder, alt) и по нескольким правилам
+// для чисел и обозначений самолётов. Выбор языка хранится только в localStorage этого браузера.
+(function () {
+  var KEY = 'lang';
+  var q = /[?&]lang=(en|ru)\b/.exec(location.search);
+  if (q) { try { localStorage.setItem(KEY, q[1]); } catch (e) {} }
+  var lang = 'ru';
+  try { lang = localStorage.getItem(KEY) === 'en' ? 'en' : 'ru'; } catch (e) {}
+  window.LANG = lang;
+
+  function btns() {
+    var bar = document.querySelector('header .bar');
+    if (!bar || document.getElementById('lng')) return;
+    var w = document.createElement('div');
+    w.id = 'lng'; w.className = 'lng'; w.setAttribute('role', 'group');
+    w.setAttribute('aria-label', lang === 'en' ? 'Language' : 'Язык');
+    [['ru', 'RU', 'Русский'], ['en', 'EN', 'English']].forEach(function (x) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = x[1]; b.lang = x[0]; b.title = x[2];
+      b.setAttribute('data-noi18n', '');
+      b.setAttribute('aria-pressed', String(lang === x[0]));
+      b.onclick = function () {
+        if (lang === x[0]) return;
+        try { localStorage.setItem(KEY, x[0]); } catch (e) {}
+        var u = location.href.replace(/([?&])lang=(en|ru)&?/, '$1').replace(/[?&]$/, '').replace(/[?&](#|$)/, '$1');
+        if (u === location.href) location.reload(); else location.replace(u);
+      };
+      w.appendChild(b);
+    });
+    var s = document.getElementById('sbtn');
+    bar.insertBefore(w, s ? s.nextSibling : null);
+  }
+
+  if (lang !== 'en') { document.addEventListener('DOMContentLoaded', btns); return; }
+
+  document.documentElement.lang = 'en';
+  var D = null, CY = /[А-Яа-яЁё]/;
+  var ATTR = ['title', 'aria-label', 'placeholder', 'alt'];
+  // обозначения самолётов и двигателей: Ил-28 → Il-28, МиГ-15бис → MiG-15bis
+  var TL = {'А':'A','Б':'B','В':'V','Г':'G','Д':'D','Е':'E','Ж':'Zh','З':'Z','И':'I','К':'K','Л':'L','М':'M','Н':'N','О':'O','П':'P','Р':'R','С':'S','Т':'T','У':'U','Ф':'F','Х':'Kh','Ц':'Ts','Ч':'Ch','Ш':'Sh','Щ':'Shch','Э':'E','Ю':'Yu','Я':'Ya','а':'a','б':'b','в':'v','г':'g','д':'d','е':'e','ё':'yo','ж':'zh','з':'z','и':'i','й':'y','к':'k','л':'l','м':'m','н':'n','о':'o','п':'p','р':'r','с':'s','т':'t','у':'u','ф':'f','х':'kh','ц':'ts','ч':'ch','ш':'sh','щ':'shch','ъ':'','ы':'y','ь':'','э':'e','ю':'yu','я':'ya','Ё':'Yo','Й':'Y','Ъ':'','Ы':'Y','Ь':''};
+  function tr(s) { return s.replace(/[А-Яа-яЁё]/g, function (c) { return TL[c] != null ? TL[c] : c; }); }
+  var DES = /(^|[^А-Яа-яЁёA-Za-z])((?:МиГ|Ил|Ту|Ан|Су|Як|Ла|Пе|Ми|Ка|Бе|Ер|Ли|Ут|По|Уе|Р|РД|АЛ|АИ|НК|Д|ВК|АМ|М|А|С|Т|Е|ТРД|ТВД)-\d+[А-Яа-яЁё0-9]*)/g;
+  function des(s) { return s.replace(DES, function (m, p, d) { return p + tr(d); }); }
+  var UNIT = {'км/ч': 'km/h', 'км': 'km', 'м': 'm', 'мм': 'mm', 'кг': 'kg', 'кгс': 'kgf', 'т': 't', 'л. с.': 'hp', 'э. л. с.': 'ehp', 'м/с': 'm/s', 'м²': 'm²', 'л': 'l', 'ч': 'h', 'мин': 'min', 'шт.': 'pcs'};
+  function num(s) { return s.replace(/(\d)[\u00a0\u202f ](?=\d{3}\b)/g, '$1,'); }
+  var RULES = [
+    [/^([\d\u00a0\u202f ,.–-]+)\s*(км\/ч|км|мм|м\/с|м²|м|кгс|кг|т|э\. л\. с\.|л\. с\.|л|ч|мин|шт\.)$/, function (m, n, u) { return num(n.trim().replace(/(\d),(\d)/g, '$1.$2')) + ' ' + UNIT[u]; }],
+    [/^(\d+) чел\.$/, function (m, n) { return n; }],
+    [/^(\d{4}) \(РФ\)$/, '$1 (Russia)'], [/^(\d{4}) \(СССР\)$/, '$1 (USSR)'], [/^(\d{4}) \(США\)$/, '$1 (USA)'],
+    [/^Показано: (\d+) из (\d+)\.$/, 'Shown: $1 of $2.'],
+    [/^ПЛАКАТ (\d+)$/, 'POSTER $1'], [/^Плакат (\d+)$/, 'Poster $1'], [/^плакат (\d+)$/, 'poster $1'],
+    [/^(\d+) плакат(?:а|ов)? по теме в классе\.$/, function (m, n) { return n + (n === '1' ? ' poster' : ' posters') + ' on this topic in the classroom.'; }],
+    [/^Термины главы \((\d+)\)$/, 'Chapter terms ($1)'],
+    [/^(\d+) фото с Викисклада; автор и лицензия каждого указаны под снимком на вкладке$/, '$1 photos from Wikimedia Commons; the author and licence of each are given under the photo on the tab'],
+    [/^(\d+) вопрос(?:а|ов)?\. Выберите ответ, и сразу увидите, верно ли\.$/, '$1 questions. Choose an answer to see at once whether it is right.'],
+    [/^Вопрос (\d+) из (\d+)$/, 'Question $1 of $2']
+  ];
+  function T(s) {
+    var k = s.replace(/\s+/g, ' ').trim();
+    if (!k || !CY.test(k)) return null;
+    var v = D[k];
+    if (v != null) return v;
+    for (var i = 0; i < RULES.length; i++) {
+      var r = RULES[i];
+      if (r[1] != null && r[0].test(k)) return k.replace(r[0], r[1]);
+    }
+    var d = des(k);
+    if (d !== k) { if (!CY.test(d)) return d; var v2 = D[d]; if (v2 != null) return v2; }
+    return null;
+  }
+  function node(n) {
+    var v = T(n.nodeValue);
+    if (v != null) {
+      var m = /^(\s*)[\s\S]*?(\s*)$/.exec(n.nodeValue);
+      n.nodeValue = m[1] + v + m[2];
+    }
+  }
+  function el(e) {
+    for (var i = 0; i < ATTR.length; i++) {
+      var a = e.getAttribute && e.getAttribute(ATTR[i]);
+      if (a && CY.test(a)) { var v = T(a); if (v != null) e.setAttribute(ATTR[i], v); }
+    }
+  }
+  function skip(p) { return !p || p.closest('script,style,[data-noi18n],textarea'); }
+  function walk(root) {
+    if (root.nodeType === 3) { if (!skip(root.parentElement)) node(root); return; }
+    if (root.nodeType !== 1 || skip(root)) return;
+    el(root);
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT), n;
+    while ((n = w.nextNode())) {
+      if (n.nodeType === 1) { if (n.hasAttribute('data-noi18n')) continue; el(n); }
+      else if (!skip(n.parentElement)) node(n);
+    }
+  }
+  // заметка на страницах, где перевода ещё нет
+  var NOTE = 'This page has not been translated yet. The text below is in Russian; the menu and captions are in English.';
+  function note() {
+    var app = document.getElementById('app'); if (!app) return;
+    var old = document.getElementById('i18n-note');
+    var txt = (app.innerText || '').replace(/\s+/g, '');
+    var cy = (txt.match(/[А-Яа-яЁё]/g) || []).length;
+    var need = txt.length > 200 && cy / txt.length > 0.25;
+    if (need && !old) {
+      var p = document.createElement('p'); p.id = 'i18n-note'; p.className = 'i18n-note'; p.textContent = NOTE;
+      p.setAttribute('data-noi18n', '');
+      app.insertBefore(p, app.firstChild);
+    } else if (!need && old) old.remove();
+  }
+  var pend = [], tm = 0, nt = 0;
+  function flush() {
+    tm = 0; var a = pend; pend = [];
+    for (var i = 0; i < a.length; i++) { if (a[i].isConnected !== false) walk(a[i]); }
+    if (document.title && CY.test(document.title)) { var t = T(document.title); if (t) document.title = t; }
+    clearTimeout(nt); nt = setTimeout(note, 400);
+  }
+  function start() {
+    btns();
+    walk(document.body);
+    note();
+    new MutationObserver(function (ms) {
+      for (var i = 0; i < ms.length; i++) {
+        var m = ms[i];
+        if (m.type === 'characterData') pend.push(m.target);
+        else if (m.type === 'attributes') pend.push(m.target);
+        else for (var j = 0; j < m.addedNodes.length; j++) pend.push(m.addedNodes[j]);
+      }
+      if (!tm) tm = requestAnimationFrame(flush);
+    }).observe(document.body, {subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTR});
+  }
+  var ready = new Promise(function (r) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', r); else r(); });
+  // пока словарь грузится, прячем страницу, чтобы не мигал русский текст (не дольше 1,5 с)
+  var hide = document.createElement('style'); hide.textContent = 'main,header nav{visibility:hidden}';
+  document.head.appendChild(hide);
+  var unhide = function () { if (hide.parentNode) hide.parentNode.removeChild(hide); };
+  setTimeout(unhide, 1500);
+  fetch('i18n/en.json').then(function (r) { return r.json(); }).catch(function () { return {}; }).then(function (d) {
+    D = d; return ready;
+  }).then(function () { start(); unhide(); });
+})();

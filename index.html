@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Виртуальный кабинет конструкции самолётов</title>
+<script src="i18n.js"></script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="vendor/fonts/golos-1.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="vendor/golos.css">
@@ -516,6 +517,7 @@ model-viewer:focus-visible{outline:3px solid var(--red-l);outline-offset:-3px}
   #nav a{white-space:nowrap;flex:none;padding:10px}
 }
 
+.lng{display:inline-flex;gap:2px;order:2}.lng button{border:0;background:rgba(255,255,255,.1);color:#cfd3d8;min-height:40px;min-width:40px;padding:0 8px;font:600 13px "Golos Text";cursor:pointer;border-radius:3px}.lng button[aria-pressed=true]{background:#fff;color:var(--hero,#1c1b19)}.i18n-note{max-width:1180px;margin:14px auto 0;padding:10px 16px;border-left:3px solid var(--red);background:var(--soft,#f3efe6);font-size:15px}@media(max-width:700px){.lng button{min-height:36px;min-width:36px}}
 /* ---------- P6. Sticky header hides scroll targets (sp-elementy sections at all widths) ---------- */
 html{scroll-padding-top:104px}
 .hera,.dh,.dart [id]{scroll-margin-top:0}    /* avoid double offset with the old per-element values */
@@ -694,7 +696,7 @@ function pkURL(u){return Promise.resolve(u)}
 <main id="app"></main>
 <footer><div class="wrap foot">
   <span>Самарский университет · кафедра конструкции и проектирования летательных аппаратов</span>
-  <span>Разработка сайта: Ширинбегзода</span>
+  <span data-noi18n>Разработка сайта: Ширинбегзода</span>
 </div></footer>
 <script src="data.js"></script>
 <script src="zavody.js"></script>
