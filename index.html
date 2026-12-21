@@ -673,14 +673,9 @@ new MutationObserver(()=>{if(!MVL&&document.querySelector('model-viewer'))mvLoad
 </script>
 
 <script>
-/* Пакеты мелких картинок (лимит файлов артефакта): img/sch, img/uzly, img/dia лежат в img/<имя>-pack.json */
 const PX='data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
-const PS=u=>/^img\/(sch|uzly|dia)\/[^/]+$/.test(u)?`data-pk="${u}" src="${PX}"`:`src="${u}"`;
-const PKP={},PKU={};
-function pkLoad(n){return PKP[n]||(PKP[n]=fetch(`img/${n}-pack.json`).then(r=>r.json()))}
-function pkURL(u){if(PKU[u])return Promise.resolve(PKU[u]);const m=u.match(/^img\/(sch|uzly|dia)\/(.+)$/);return pkLoad(m[1]).then(P=>{const v=P[m[2]];if(v==null)return PX;let b;if(/\.svg$/.test(u))b=new Blob([v],{type:'image/svg+xml'});else{const s=atob(v),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);b=new Blob([a],{type:/\.png$/.test(u)?'image/png':/\.webp$/.test(u)?'image/webp':'image/jpeg'})}return PKU[u]=URL.createObjectURL(b)})}
-function pkScan(){document.querySelectorAll('img[data-pk]:not([data-pkd])').forEach(i=>{i.dataset.pkd=1;pkURL(i.dataset.pk).then(x=>{i.src=x})})}
-new MutationObserver(pkScan).observe(document.documentElement,{childList:true,subtree:true});
+const PS=u=>`src="${u}" loading="lazy" decoding="async"`;
+function pkURL(u){return Promise.resolve(u)}
 </script>
 </head>
 <body>
@@ -716,6 +711,7 @@ new MutationObserver(pkScan).observe(document.documentElement,{childList:true,su
 <script src="uch.js"></script>
 <script src="uzly26.js"></script>
 <script src="hpilot.js"></script>
+<script src="klass.js"></script>
 <script>
 {
 const S=window.SITE, app=document.getElementById('app');
@@ -846,7 +842,7 @@ function home(){
       <div class="hpick" role="group" aria-label="Выбор модели">${HERO.map((s,i)=>`<button data-hm="${s}" class="${i?'':'on'}">${esc(A(s).name)}</button>`).join('')}</div></div>
   </div></section>
   <div class="marq" aria-hidden="true"><div>${names}${names}</div></div>
-  <section class="band"><div class="wrap"><div class="sec-h rise"><div><h2>Конструкция самолётов</h2></div><a class="btn blue" href="#kurs">Все главы</a></div>
+  <section class="band"><div class="wrap"><div class="sec-h rise"><div><h2>Конструкция самолётов</h2></div><div class="btns"><a class="btn" href="#zanyatiya">Занятия в классе</a> <a class="btn blue" href="#kurs">Все главы</a></div></div>
     <ol class="ktoc">${S.course.map((c,i)=>`<li><a href="#kurs-${c.slug}"><span>${i+1}</span>${esc(c.title)}</a></li>`).join('')}</ol></div></div></section>
   <section class="band" style="background:var(--soft)"><div class="wrap"><div class="sec-h rise"><div><h2>Самолёты класса</h2></div><a class="btn blue" href="#samolety">Все самолёты</a></div>
     <div class="row">${S.aircraft.map(card).join('')}</div></div></section>
@@ -1130,8 +1126,8 @@ function poster(n){
   </div></section>`;
 }
 function kurs(){
-  return `<section class="band"><div class="wrap"><h1>Конструкция самолётов</h1><p class="kband"><a href="#ustroystvo">Справочник «Устройство самолёта»</a><a href="#sp-elementy">Элементы конструкции</a><a href="#sp-sistemy">Бортовые системы</a><a href="#skhemy">Схемы и анимации</a><a href="#uzly">Узлы и агрегаты</a><a href="#revers">Реверс-инжиниринг</a><a href="#uchebnik">Учебник кафедры</a></p><p class="mute">Главы курса по ВКР «Виртуальный кабинет конструкции самолётов». К каждой привязаны плакаты класса. Термины всех глав собраны в <a href="#slovar">словаре</a>.</p>
-  <div class="course">${S.course.map((c,i)=>`<div class="ch rise"><span class="pn">ГЛАВА ${i+1}</span><h3><a href="#kurs-${c.slug}">${esc(c.title)}</a></h3><p class="mute small">${esc(c.lead)}</p><ol>${c.parts.map(t=>`<li>${esc(t)}</li>`).join('')}</ol></div>`).join('')}</div></div></section>`;
+  return `<section class="band"><div class="wrap"><h1>Конструкция самолётов</h1><p class="kband"><a href="#zanyatiya">Занятия в классе</a><a href="#ustroystvo">Справочник «Устройство самолёта»</a><a href="#sp-elementy">Элементы конструкции</a><a href="#sp-sistemy">Бортовые системы</a><a href="#skhemy">Схемы и анимации</a><a href="#uzly">Узлы и агрегаты</a><a href="#revers">Реверс-инжиниринг</a><a href="#uchebnik">Учебник кафедры</a></p><p class="mute">Главы курса по ВКР «Виртуальный кабинет конструкции самолётов». К каждой привязаны плакаты класса. Термины всех глав собраны в <a href="#slovar">словаре</a>.</p>
+  <div class="course">${S.course.map((c,i)=>`<div class="ch rise"><h3><a href="#kurs-${c.slug}">${i+1}. ${esc(c.title)}</a></h3><p class="mute small">${esc(c.lead)}</p><ol>${c.parts.map(t=>`<li>${esc(t)}</li>`).join('')}</ol></div>`).join('')}</div></div></section>`;
 }
 function chapter(c){
   const ps=S.posters.filter(p=>p[2]===c.sys);
@@ -1178,7 +1174,7 @@ const AG=[
  ['Что дальше','В энциклопедии сайта собраны тысячи машин, двигателей и конструкторов, история авиации по эпохам и авиазаводы. Начните с любого самолёта на стене.']];
 function oklasse(){return `<section class="band"><div class="wrap two"><div><h1>О классе</h1>
   <p>Самолётный класс — учебная аудитория кафедры конструкции и проектирования летательных аппаратов Самарского университета. На стенах плакаты самолётов и их узлов: шасси, крыла, оперения, систем управления.</p>
-  <p>Плакаты перерисованы в едином стиле. QR-коды на каждом ведут на этот сайт.</p><div class="aside" style="margin-top:20px"><h3>Как нас найти</h3><p>Самарский национальный исследовательский университет имени академика С. П. Королёва<br>Московское шоссе, 34, Самара<br>Корпус 10, аудитория 117</p><p><a href="https://ssau.ru" target="_blank" rel="noopener">ssau.ru</a> · <a href="https://yandex.ru/maps/?text=%D0%A1%D0%B0%D0%BC%D0%B0%D1%80%D0%B0%2C%20%D0%9C%D0%BE%D1%81%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%B5%20%D1%88%D0%BE%D1%81%D1%81%D0%B5%2C%2034" target="_blank" rel="noopener">Открыть на карте</a></p></div>
+  <p>Плакаты перерисованы в едином стиле. QR-коды на каждом ведут на этот сайт.</p><p><a class="btn blue" href="#auditoriya">План аудитории 117</a> <a class="btn" href="#zanyatiya">Занятия в классе</a></p><div class="aside" style="margin-top:20px"><h3>Как нас найти</h3><p>Самарский национальный исследовательский университет имени академика С. П. Королёва<br>Московское шоссе, 34, Самара<br>Корпус 10, аудитория 117</p><p><a href="https://ssau.ru" target="_blank" rel="noopener">ssau.ru</a> · <a href="https://yandex.ru/maps/?text=%D0%A1%D0%B0%D0%BC%D0%B0%D1%80%D0%B0%2C%20%D0%9C%D0%BE%D1%81%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%B5%20%D1%88%D0%BE%D1%81%D1%81%D0%B5%2C%2034" target="_blank" rel="noopener">Открыть на карте</a></p></div>
   <div class="ag"><h2>Текстовая экскурсия по классу</h2><ol class="agl">${AG.map((g,i)=>`<li><span class="agn">${i+1}</span><div><b>${esc(g[0])}</b><p>${esc(g[1])}</p></div></li>`).join('')}</ol></div>
   <div class="aside" style="margin-top:20px"><h3>360° и виртуальные экскурсии</h3><p>Панорамная съёмка аудитории 117 готовится: после неё здесь появится круговой тур по классу.</p><p>Пока можно посмотреть <a href="https://ssau.ru/news/9948-virtualnyy-3d-tur-po-sgau" target="_blank" rel="noopener">виртуальный 3D-тур по университету</a> и <a href="https://ssau.ru/news/9814-virtualnyy-tur-po-kampusu-sgau" target="_blank" rel="noopener">тур по кампусу</a> (страницы ssau.ru), а также туры авиамузеев.</p><p><a class="btn blue" href="#muzei">Авиамузеи и виртуальные туры</a></p></div></div>
   <img class="fly" src="img/mig-15-cut.webp" alt="МиГ-15" style="width:100%;margin:0"></div></section>`}
@@ -1241,12 +1237,13 @@ function route(){
   else if(h==='aviazavody'){html=zavody();sec='pie'}
   else if(h==='testy'||h.startsWith('testy-')){html=testy(h.slice(6));sec='testy'}
   else if(h==='sravnenie'||h.startsWith('sravnenie-')){html=sravnenie(h.slice(10));sec='samolety'}
+  else if(window.KLASS&&KLASS.match(h)){html=KLASS.render(h);sec=h==='auditoriya'?'o-klasse':'kurs'}
   else if(window.UCH&&UCH.match(h)){html=UCH.render(h);sec='kurs'}
   else if(window.ENC&&ENC.match(h)){html=ENC.render(h);sec=/^(sobytie-|istoriya-aviatsii)/.test(h)?'istoriya':/^(strany|strana-)/.test(h)?'samolety':'enc'}
   else if(m&&A(m[1])){html=aircraft(A(m[1]),m[2]||'opisanie')+(m[1]==='tu-154'&&!m[2]&&window.HPILOT?`<section class="band"><div class="wrap"><p class="note">Пилот исторического раздела: <a href="#istoriya-tu-154-kuybyshev">Ту-154 и Куйбышевский авиазавод — от первого полёта к серии</a>, даты с источниками.</p></div></section>`:'');sec='samolety'}
   else html=notfound();
-  {const AT=['kurs','skhemy','kurs-obshchie','kurs-krylo','kurs-operenie'],box=t=>`<p class="atlink">${t}</p>`;let add='';
-   if(AT.includes(h))add=box('<b>Учебные листы:</b> <a href="atlas.html">Введение в специальность · Крыло и оперение</a> — 6 схем с увеличением и SVG, PDF A3 и A4, практикум и каталог источников.');
+  {const AT=['kurs','skhemy','kurs-obshchie','kurs-fyuzelyazh','kurs-krylo','kurs-operenie','kurs-shassi','kurs-upravlenie'],box=t=>`<p class="atlink">${t}</p>`;let add='';
+   if(AT.includes(h))add=box('<b>Учебные листы:</b> <a href="atlas.html">Введение в специальность</a> — 26 листов: фюзеляж, крыло, оперение, шасси, силовые схемы и управление; SVG, PDF A3 и A4, практикумы с ответами.');
    else if(h==='enc'||h==='enc-istochniki')add=box('<b>Литература к курсу:</b> <a href="atlas.html#sources">Источники и видео</a> — 43 материала с поиском по разделам (учебники, исследования, архивы, видео).');
    window.__atl=add}
   app.innerHTML=html;
@@ -1416,5 +1413,6 @@ let done=false;const mo=new MutationObserver(()=>{if(done)return;if(document.que
 const app=document.getElementById('app');if(app){if(app.querySelector('section')){setTimeout(panel,300)}else mo.observe(app,{childList:true})}
 addEventListener('hashchange',()=>{document.querySelectorAll('.qrband').forEach(x=>x.remove())},{once:true});
 })();</script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </body>
 </html>
