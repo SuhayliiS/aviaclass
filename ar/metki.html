@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AR-метки — плакаты для проверки</title>
+<style>
+/* Проверка AR без класса: плакат на весь экран, телефон наводится на монитор. */
+html,body{margin:0;height:100%;background:#111;color:#fff;font:15px system-ui,sans-serif}
+img{position:fixed;inset:0;margin:auto;max-width:100%;max-height:calc(100% - 60px);top:-60px}
+.bar{position:fixed;left:0;right:0;bottom:0;height:60px;display:flex;gap:10px;align-items:center;justify-content:center;background:#22231f}
+button{font:600 15px system-ui;min-height:44px;padding:0 18px;border:0;border-radius:4px;background:#fff;color:#22231f;cursor:pointer}
+</style></head><body>
+<img id="im" alt="">
+<div class="bar"><button id="p">Назад</button><span id="t"></span><button id="n">Дальше</button></div>
+<script src="../data.js"></script><script src="posters.js"></script>
+<script>
+{const AC=Object.fromEntries(SITE.aircraft.map(a=>[a.slug,a]));const AR=AR_POSTERS.map(p=>({...p,title:p.title||(AC[p.slug]||{}).name||p.slug}));let i=0;const show=()=>{const a=AR[i];im.src='targets/'+a.poster+'.jpg';t.textContent='№'+a.poster+' · '+a.title+' ('+(i+1)+'/'+AR.length+')';};
+p.onclick=()=>{i=(i+AR.length-1)%AR.length;show()};n.onclick=()=>{i=(i+1)%AR.length;show()};
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')n.onclick();if(e.key==='ArrowLeft')p.onclick();});show();}
+</script></body></html>
