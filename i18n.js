@@ -55,7 +55,10 @@
     [/^Термины главы \((\d+)\)$/, 'Chapter terms ($1)'],
     [/^(\d+) фото с Викисклада; автор и лицензия каждого указаны под снимком на вкладке$/, '$1 photos from Wikimedia Commons; the author and licence of each are given under the photo on the tab'],
     [/^(\d+) вопрос(?:а|ов)?\. Выберите ответ, и сразу увидите, верно ли\.$/, '$1 questions. Choose an answer to see at once whether it is right.'],
-    [/^Вопрос (\d+) из (\d+)$/, 'Question $1 of $2']
+    [/^Вопрос (\d+) из (\d+)$/, 'Question $1 of $2'],
+    [/^Результат: (\d+) из (\d+)\. (.+)$/, function (m, a, b, x) { var y = T(x); return 'Result: ' + a + ' of ' + b + '. ' + (y == null ? x : y); }],
+    [/^Самолёт набирает высоту или может выполнять манёвр с перегрузкой ([\d.]+)\.$/, 'The aircraft climbs or can manoeuvre at a load factor of $1.'],
+    [/^\(ρ = ([\d.]+) кг\/м³\)\. (.+)$/, function (m, r, x) { var y = T(x); return '(ρ = ' + r + ' kg/m³). ' + (y == null ? x : y); }]
   ];
   // составные строки: перевод частей по словарю
   function TT(x) { var v = T(x); return v == null ? (CY.test(x) ? null : x) : v; }
