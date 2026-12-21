@@ -1242,8 +1242,8 @@ function route(){
   else if(window.ENC&&ENC.match(h)){html=ENC.render(h);sec=/^(sobytie-|istoriya-aviatsii)/.test(h)?'istoriya':/^(strany|strana-)/.test(h)?'samolety':'enc'}
   else if(m&&A(m[1])){html=aircraft(A(m[1]),m[2]||'opisanie')+(m[1]==='tu-154'&&!m[2]&&window.HPILOT?`<section class="band"><div class="wrap"><p class="note">Пилот исторического раздела: <a href="#istoriya-tu-154-kuybyshev">Ту-154 и Куйбышевский авиазавод — от первого полёта к серии</a>, даты с источниками.</p></div></section>`:'');sec='samolety'}
   else html=notfound();
-  {const AT=['kurs','skhemy','kurs-obshchie','kurs-fyuzelyazh','kurs-krylo','kurs-operenie','kurs-shassi','kurs-upravlenie'],box=t=>`<p class="atlink">${t}</p>`;let add='';
-   if(AT.includes(h))add=box('<b>Учебные листы:</b> <a href="atlas.html">Введение в специальность</a> — 26 листов: фюзеляж, крыло, оперение, шасси, силовые схемы и управление; SVG, PDF A3 и A4, практикумы с ответами.');
+  {const AT=['kurs','skhemy','kurs-obshchie','kurs-fyuzelyazh','kurs-krylo','kurs-operenie','kurs-shassi','kurs-upravlenie','kurs-silovaya'],box=t=>`<p class="atlink">${t}</p>`;let add='';
+   if(AT.includes(h))add=box('<b>Учебные листы:</b> <a href="atlas.html">Введение в специальность</a> — 33 листа: фюзеляж, крыло, оперение, шасси, силовые схемы, управление и силовая установка; SVG, PDF A3 и A4, практикумы с ответами.');
    else if(h==='enc'||h==='enc-istochniki')add=box('<b>Литература к курсу:</b> <a href="atlas.html#sources">Источники и видео</a> — 43 материала с поиском по разделам (учебники, исследования, архивы, видео).');
    window.__atl=add}
   app.innerHTML=html;
