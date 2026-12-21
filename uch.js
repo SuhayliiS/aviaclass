@@ -12,20 +12,20 @@
   function index(){
     return shell(`<a href="#kurs">Конструкция</a> / Учебник кафедры`,'Учебник кафедры',
       'Классический электронный учебник «Виртуальный кабинет конструкции самолётов»: шесть разделов, '+U.reduce((s,c)=>s+c.pages.length,0)+' страниц с рисунками, разбором конструкции Ил-28, МиГ-15, Ту-154, Су-15, Як-25, A-20 «Бостон», «Супер Аэро» и вопросами для самопроверки.',
-      `<div class="ugrid">${U.map((c,i)=>`<div class="ch rise in"><span class="pn">РАЗДЕЛ ${i+1}</span><h3><a href="#uchebnik-${c.d}">${esc(c.t)}</a></h3><p class="mute small">${c.pages.length} страниц · <a href="#kurs-${c.c}">глава курса →</a></p><ol>${c.pages.filter(p=>p.lv===0).slice(0,9).map(p=>`<li><a href="#uchebnik-${p.id}">${esc(p.t)}</a></li>`).join('')}</ol></div>`).join('')}</div><p class="note">${CRED}</p>`);
+      `<div class="ugrid">${U.map((c,i)=>`<div class="ch rise in"><span class="pn">РАЗДЕЛ ${i+1}</span><h3><a href="#uchebnik-${c.d}">${esc(c.t)}</a></h3><p class="mute small">${c.pages.length} страниц · <a href="#kurs-${c.c}">глава курса</a></p><ol>${c.pages.filter(p=>p.lv===0).slice(0,9).map(p=>`<li><a href="#uchebnik-${p.id}">${esc(p.t)}</a></li>`).join('')}</ol></div>`).join('')}</div><p class="note">${CRED}</p>`);
   }
   function chap(c){
     return shell(`<a href="#kurs">Конструкция</a> / <a href="#uchebnik">Учебник кафедры</a> / ${esc(c.t)}`,esc(c.t),
-      `Раздел учебника кафедры. <a href="#kurs-${c.c}">Конспект и материалы главы курса →</a>`,
-      `<div class="uwrap">${toc(c,'')}</div><p><a class="btn" href="#uchebnik-${c.pages[0].id}">Начать чтение →</a></p><p class="note">${CRED}</p>`);
+      `Раздел учебника кафедры. <a href="#kurs-${c.c}">Конспект и материалы главы курса</a>`,
+      `<div class="uwrap">${toc(c,'')}</div><p><a class="btn" href="#uchebnik-${c.pages[0].id}">Начать чтение</a></p><p class="note">${CRED}</p>`);
   }
   function page(c,i){
     const p=c.pages[i],pr=c.pages[i-1],nx=c.pages[i+1];
     return shell(`<a href="#kurs">Конструкция</a> / <a href="#uchebnik">Учебник кафедры</a> / <a href="#uchebnik-${c.d}">${esc(c.t)}</a>`,
       `${p.n?`<span class="un">${esc(p.n)}</span> `:''}${esc(p.t)}`,'',
       `<div class="dwrap"><article class="dart uch">${p.h||'<p class="mute">Страница-раздел: выберите подраздел в оглавлении.</p>'}
-      <nav class="tour" aria-label="Листать учебник">${pr?`<a href="#uchebnik-${pr.id}"><span class="mute small">← Назад</span>${esc(pr.t)}</a>`:'<span></span>'}${nx?`<a href="#uchebnik-${nx.id}" style="text-align:right"><span class="mute small">Дальше →</span>${esc(nx.t)}</a>`:`<a href="#uchebnik" style="text-align:right"><span class="mute small">Раздел закончен</span>К оглавлению учебника</a>`}</nav>
-      <p class="note">${CRED} <a href="#kurs-${c.c}">Глава курса «${esc(c.t)}» →</a></p></article>
+      <nav class="tour" aria-label="Листать учебник">${pr?`<a href="#uchebnik-${pr.id}"><span class="mute small">← Назад</span>${esc(pr.t)}</a>`:'<span></span>'}${nx?`<a href="#uchebnik-${nx.id}" style="text-align:right"><span class="mute small">Дальше</span>${esc(nx.t)}</a>`:`<a href="#uchebnik" style="text-align:right"><span class="mute small">Раздел закончен</span>К оглавлению учебника</a>`}</nav>
+      <p class="note">${CRED} <a href="#kurs-${c.c}">Глава курса «${esc(c.t)}»</a></p></article>
       <aside class="dtoc"><div class="aside"><h3>${esc(c.t)}</h3>${toc(c,p.id)}</div></aside></div>`);
   }
   window.UCH={
@@ -41,13 +41,13 @@
     },
     // ссылка из главы курса: slug курса -> раздел учебника
     link(course){const c=U?U.find(x=>x.c===course):null;const d={obshchie:'obsveden',fyuzelyazh:'fuzel',krylo:'krilo',operenie:'operenie',shassi:'shassi',upravlenie:'su'}[course];
-      return d?`<a class="ucard" href="#uchebnik-${d}"><span class="kon-tag">Учебник кафедры</span><b>Полный текст раздела в классическом учебнике</b><span class="small mute">Электронный учебник «Виртуальный кабинет конструкции самолётов» (А. В. Соловов, О. Н. Корольков): все страницы, рисунки и вопросы для самопроверки →</span></a>`:''},
+      return d?`<a class="ucard" href="#uchebnik-${d}"><span class="kon-tag">Учебник кафедры</span><b>Полный текст раздела в классическом учебнике</b><span class="small mute">Электронный учебник «Виртуальный кабинет конструкции самолётов» (А. В. Соловов, О. Н. Корольков): все страницы, рисунки и вопросы для самопроверки</span></a>`:''},
     // разделы учебника о конкретном самолёте (по заголовкам разделов): [[id,'Крыло',...]]
     RX:{'il-28':/ил-28/,'mig-15':/миг-15/,'tu-154':/ту-154/,'su-15':/су-15/,'yak-25':/як-25/,'yak-26':/як-26/,'a-20':/бостон/,'p-63':/р63|p-63|кингкобра/,'mig-23':/миг-23/},
     forPlane(slug){const rx=this.RX[slug];if(!U||!rx)return [];const out=[];
       U.forEach(c=>c.pages.forEach(p=>{if(p.lv===0&&rx.test(p.t.toLowerCase().replace(/\s+/g,'').replace(/c/g,'с').replace(/p/g,'р')))out.push([p.id,c.t,p.t])}));return out},
     planeBlock(slug){if(!U){const hh=location.hash;load().then(()=>{if(location.hash===hh)route()});return ''}const L=this.forPlane(slug);if(!L.length)return '';
-      return `<div class="ucard"><span class="kon-tag">Учебник кафедры</span><b>Конструкция этого самолёта в учебнике кафедры</b>${L.map(([id,ct,t])=>`<a href="#uchebnik-${id}">${esc(ct)}: ${esc(t)} →</a>`).join('')}</div>`},
+      return `<div class="ucard"><span class="kon-tag">Учебник кафедры</span><b>Конструкция этого самолёта в учебнике кафедры</b>${L.map(([id,ct,t])=>`<a href="#uchebnik-${id}">${esc(ct)}: ${esc(t)}</a>`).join('')}</div>`},
     load
   };
   // раскрывающиеся рисунки «рис. N» внутри текста учебника
@@ -81,17 +81,6 @@
    Подключается после index.html, route() не меняет: дорисовывает страницы после рендера (MutationObserver). */
 (()=>{
   const app=document.getElementById('app'); if(!app) return;
-  const IC={
-    plane:'<path d="M28 6c2 0 3 2 3 5v10l17 9v5l-17-5v10l5 4v4l-8-2-8 2v-4l5-4V35L8 40v-5l17-9V11c0-3 1-5 3-5z"/>',
-    heli:'<path d="M6 12h44M28 12v6"/><path d="M16 24c0-3 4-6 12-6s14 4 14 10-6 8-14 8h-6c-4 0-6-3-6-6z"/><path d="M42 28h10l2-6M20 40v4M34 40v4M14 44h28"/>',
-    eng:'<circle cx="18" cy="28" r="12"/><circle cx="18" cy="28" r="4"/><path d="M18 16v24M6 28h24M30 22h14l6 6-6 6H30"/>',
-    konstr:'<path d="M6 30h44M10 30l8-12h20l8 12M18 18v12M28 18v12M38 18v12M10 30l4 10h28l4-10"/>'};
-  const DIRS=[['#samolety','plane','Самолёты','Машины класса: 3D, чертежи, фото, сравнение'],
-              ['#katalog-vertolety','heli','Вертолёты','Винтокрылые машины в энциклопедии'],
-              ['#katalog-dvigateli','eng','Двигатели','Поршневые, турбореактивные, ракетные'],
-              ['#kurs','konstr','Конструкция','Курс, учебник кафедры, узлы и схемы']];
-  const dirsHTML=()=>`<section class="band dirs" id="dirs"><div class="wrap"><div class="sec-h"><div><h2>С чего начать</h2></div></div>
-    <div class="dgrid">${DIRS.map(([h,i,t,p])=>`<a class="dtile" href="${h}"><svg viewBox="0 0 56 56" aria-hidden="true">${IC[i]}</svg><b>${t}</b><span>${p}</span></a>`).join('')}</div></div></section>`;
   // аудиогид-диалог
   function chat(ag){
     if(ag.dataset.chat) return; ag.dataset.chat=1;
@@ -111,7 +100,6 @@
   }
   const after=()=>{
     const h=location.hash.slice(1)||'home';
-    if((h==='home')&&!document.getElementById('dirs')){const st=app.querySelector('section.hero ~ section.band');if(st){st.insertAdjacentHTML('beforebegin',dirsHTML())}}
     if(h==='o-klasse'){const ag=app.querySelector('.ag');if(ag)chat(ag)}
   };
   let t=0; new MutationObserver(()=>{clearTimeout(t);t=setTimeout(after,30)}).observe(app,{childList:true}); after();

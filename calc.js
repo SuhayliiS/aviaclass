@@ -251,7 +251,7 @@ C.krylo={t:'Нагрузка на крыло',f:'M = Yк · zцд',lead:'Поп�
       <li>Центр давления по размаху zцд = ${fmt(z)} м.</li>
       <li>Mэ = Yк·zцд = ${fmt(Yk/1e3)}·${fmt(z)} = <b>${fmt(M/1e3)} кН·м</b>; Qэ = <b>${fmt(Yk/1e3)} кН</b>.</li>
       <li>Расчётные значения: Mр = ${fmt(f)}·${fmt(M/1e3)} = ${fmt(f*M/1e3)} кН·м, Qр = ${fmt(f*Yk/1e3)} кН.</li></ol>
-      <div class="rc-row"><button class="btn blue" data-rc-go="izgib" data-m="${(M/1e3).toFixed(3)}" data-q="${(Yk/1e3).toFixed(3)}" data-f="${f}">Проверить лонжерон на изгиб →</button><button class="btn" data-rc-go="sdvig" data-m="${(M/1e3).toFixed(3)}" data-q="${(Yk/1e3).toFixed(3)}" data-f="${f}">Проверить стенку на сдвиг →</button></div>`,
+      <div class="rc-row"><button class="btn blue" data-rc-go="izgib" data-m="${(M/1e3).toFixed(3)}" data-q="${(Yk/1e3).toFixed(3)}" data-f="${f}">Проверить лонжерон на изгиб</button><button class="btn" data-rc-go="sdvig" data-m="${(M/1e3).toFixed(3)}" data-q="${(Yk/1e3).toFixed(3)}" data-f="${f}">Проверить стенку на сдвиг</button></div>`,
       why:`<div class="rc-why"><p>Момент в корне крыла растёт пропорционально размаху: при той же массе самолёт с длинным крылом получает больший изгибающий момент, поэтому у планеров и транспортных самолётов крыло тяжелее в корне. Эллиптическое распределение ближе к реальному, чем равномерное, и даёт момент на ${fmt((1-4/(3*Math.PI)/0.5)*100,0)} % меньше.</p><p>Если весь момент передать на полки двутаврового лонжерона высотой H, усилие в каждой полке примерно равно M/H. Для H = 0,3 м это ${fmt(f*M/0.3/1e3)} кН расчётного усилия.</p></div>`,
       ai:`нагрузка на консоль крыла, m = ${fmt(m)} кг, nэ = ${fmt(n)}, l = ${fmt(l)} м, Mэ = ${fmt(M/1e3)} кН·м, Qэ = ${fmt(Yk/1e3)} кН`}}};
 
@@ -264,7 +264,7 @@ C.napor={t:'Скоростной напор',f:'q = ρ · V² / 2',lead:'Ско�
     return {c:null,html:`<div class="rc-res"><div><span>Скоростной напор q</span><b>${fmt(q/1e3)}</b><i>кПа</i></div><div><span>То же</span><b>${fmt(q/g)}</b><i>кгс/м²</i></div><div><span>Число Маха</span><b>${fmt(M,2)}</b></div></div>
       <h3>Ход решения</h3><ol class="rc-steps"><li>Стандартная атмосфера на H = ${fmt(H)} м: T = ${fmt(at.T,1)} K, p = ${fmt(at.p/1e3,1)} кПа, ρ = ${fmt(at.rho,4)} кг/м³.</li>
       <li>V = ${fmt(V)} км/ч = ${fmt(v,1)} м/с.</li><li>q = ρV²/2 = ${fmt(at.rho,4)}·${fmt(v,1)}²/2 = <b>${fmt(q)} Па</b>.</li><li>Скорость звука a = √(kRT) = ${fmt(at.a,1)} м/с; M = V/a = ${fmt(M,2)}.</li></ol>
-      <div class="rc-row"><button class="btn blue" data-rc-go="normy1941" data-vq="${Math.round(q)}">Взять q для расчёта оперения →</button></div>`,
+      <div class="rc-row"><button class="btn blue" data-rc-go="normy1941" data-vq="${Math.round(q)}">Взять q для расчёта оперения</button></div>`,
       why:`<div class="rc-why"><p>Тот же самолёт на той же скорости у земли и на высоте 11 км испытывает разный напор: плотность на 11 км в ${fmt(1.225/isa(11000).rho,1)} раза меньше. Поэтому истребитель, разогнанный у земли, нагружен сильнее, чем на большой высоте на той же истинной скорости. На одной и той же приборной (индикаторной) скорости напор, наоборот, одинаков на любой высоте: её для этого и показывает указатель скорости.</p>${M>0.8?'<p>При числе Маха больше 0,8 появляются местные скачки уплотнения, и простые формулы для нагрузок нужно уточнять с учётом сжимаемости.</p>':''}</div>`,
       ai:`скоростной напор, V = ${fmt(V)} км/ч, H = ${fmt(H)} м, q = ${fmt(q)} Па, M = ${fmt(M,2)}`}}};
 
@@ -369,7 +369,7 @@ C.virazh={t:'Перегрузка в вираже',f:'n = 1 / cos γ',sec:false,
       <li>Горизонтальная составляющая Y·sin γ создаёт центростремительное ускорение: R = V²/(g·tg γ) = ${fmt(V,1)}²/(9,81·${fmt(Math.tan(r),3)}) = <b>${fmt(R)} м</b>.</li>
       <li>Время виража T = 2πR/V = ${fmt(T,1)} с; угловая скорость ${fmt(om,2)} °/с.</li>
       <li>Подъёмная сила Y = n·m·g = ${fmt(Y/1e3)} кН.</li></ol>
-      <div class="rc-row"><button class="btn blue" data-rc-go="krylo" data-wn="${n.toFixed(2)}" data-wm="${m}">Посчитать нагрузку на крыло при n = ${fmt(n,2)} →</button></div>`,
+      <div class="rc-row"><button class="btn blue" data-rc-go="krylo" data-wn="${n.toFixed(2)}" data-wm="${m}">Посчитать нагрузку на крыло при n = ${fmt(n,2)}</button></div>`,
       why:`<div class="rc-why"><p>Перегрузка зависит только от крена и не зависит от скорости и массы: при 60° она всегда равна 2, при 75° почти 4. А радиус растёт как квадрат скорости: реактивный самолёт на тех же 60° крена разворачивается по кругу в несколько километров.</p></div>`,
       ai:`вираж, V = ${fmt(V*3.6)} км/ч, крен ${fmt(gm)}°, n = ${fmt(n,2)}, R = ${fmt(R)} м`}}};
 
@@ -486,7 +486,7 @@ const GROUPS=[['Сопротивление материалов',['izgib','rasty
 function page(id){
   const c=C[id]||C.izgib;id=C[id]?id:'izgib';
   const tabs=GROUPS.map(([gn,ks])=>`<div class="rc-grp">${gn}</div><nav class="rc-tabs" aria-label="${gn}">${ks.map(k=>`<a href="#raschet-${k}"${k===id?' class="on" aria-current="page"':''}><b>${C[k].t}</b><span>${C[k].f}</span></a>`).join('')}</nav>`).join('');
-  return `<section class="band rc-hero"><div class="wrap"><h1>Расчёты</h1><p class="lead">Учебный инженерный калькулятор: ${ORDER.length} расчётов по сопротивлению материалов и нагрузкам на самолёт. У каждого есть объяснение, анимация того, что происходит с конструкцией, ход решения с вашими числами и проверка прочности.</p>${tabs}</div></section>
+  return `<section class="band rc-hero"><div class="wrap"><h1>Расчёты</h1>${tabs}</div></section>
   <section class="band" style="padding-block:12px 0"><div class="wrap rc-intro"><div class="rc-box" id="rc-anim">${AN[id]?AN[id]():''}</div><div class="rc-box"><h3>Что это такое</h3><div class="rc-f">${c.f}</div><p>${WHAT[id]||''}</p></div></div></section>
   <section class="band" style="padding-top:16px"><div class="wrap rc" id="rc" data-id="${id}">
   <div><div class="rc-box"><h3>${c.t}</h3><p class="small mute" style="margin:0 0 8px">${c.lead}</p>${c.form()}</div>${c.mat?matBox(c.mat):''}

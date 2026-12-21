@@ -24,7 +24,7 @@ window.HPILOT=function(){
  return `<section class="band"><div class="wrap"><div class="crumbs"><a href="#istoriya">История</a> / Самарское авиастроение</div>
  <span class="ueb">Пилот · история самарского авиастроения</span>
  <h1>Ту-154 и Куйбышевский авиазавод: от первого полёта к серии</h1>
- <p class="lead">Одна машина класса — <a href="#tu-154">Ту-154</a> — и одно событие: начало серийного выпуска в Куйбышеве (Самаре). Ниже даты разделены: где самолёт впервые полетел и когда его начали строить серийно на самарском заводе.</p>
+ 
  <h2>Даты и источники</h2>
  <div class="hpw"><table class="hpt"><thead><tr><th>Событие</th><th>Дата</th><th>Факт (по источнику)</th><th>Источник</th><th>Что требует сверки</th></tr></thead><tbody>
  ${ROWS.map(r=>`<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td class="small">${r[3].split(' ').map(src).join('<br>')}</td><td class="small mute">${esc(r[4])}</td></tr>`).join('')}
