@@ -41,12 +41,14 @@
   // обозначения самолётов и двигателей: Ил-28 → Il-28, МиГ-15бис → MiG-15bis
   var TL = {'А':'A','Б':'B','В':'V','Г':'G','Д':'D','Е':'E','Ж':'Zh','З':'Z','И':'I','К':'K','Л':'L','М':'M','Н':'N','О':'O','П':'P','Р':'R','С':'S','Т':'T','У':'U','Ф':'F','Х':'Kh','Ц':'Ts','Ч':'Ch','Ш':'Sh','Щ':'Shch','Э':'E','Ю':'Yu','Я':'Ya','а':'a','б':'b','в':'v','г':'g','д':'d','е':'e','ё':'yo','ж':'zh','з':'z','и':'i','й':'y','к':'k','л':'l','м':'m','н':'n','о':'o','п':'p','р':'r','с':'s','т':'t','у':'u','ф':'f','х':'kh','ц':'ts','ч':'ch','ш':'sh','щ':'shch','ъ':'','ы':'y','ь':'','э':'e','ю':'yu','я':'ya','Ё':'Yo','Й':'Y','Ъ':'','Ы':'Y','Ь':''};
   function tr(s) { return s.replace(/[А-Яа-яЁё]/g, function (c) { return TL[c] != null ? TL[c] : c; }); }
-  var DES = /(^|[^А-Яа-яЁёA-Za-z])((?:МиГ|Ил|Ту|Ан|Су|Як|Ла|Пе|Ми|Ка|Бе|Ер|Ли|Ут|По|Уе|Р|РД|АЛ|АИ|НК|Д|ВК|АМ|М|А|С|Т|Е|ТРД|ТВД)-\d+[А-Яа-яЁё0-9]*)/g;
+  var DES = /(^|[^А-Яа-яЁёA-Za-z])([А-ЯЁ][А-ЯЁа-яё]{0,4}\d*-\d+[А-Яа-яЁё0-9]*(?:[\/-][А-Яа-яЁё0-9]+)*)/g;
   function des(s) { return s.replace(DES, function (m, p, d) { return p + tr(d); }); }
-  var UNIT = {'км/ч': 'km/h', 'км': 'km', 'м': 'm', 'мм': 'mm', 'кг': 'kg', 'кгс': 'kgf', 'т': 't', 'л. с.': 'hp', 'э. л. с.': 'ehp', 'м/с': 'm/s', 'м²': 'm²', 'л': 'l', 'ч': 'h', 'мин': 'min', 'шт.': 'pcs'};
+  var UNIT = {'км/ч': 'km/h', 'км': 'km', 'м': 'm', 'мм': 'mm', 'кг': 'kg', 'кгс': 'kgf', 'т': 't', 'л. с.': 'hp', 'э. л. с.': 'ehp', 'м/с': 'm/s', 'м²': 'm²', 'л': 'l', 'ч': 'h', 'мин': 'min', 'шт.': 'pcs', 'кН': 'kN', 'кН·м': 'kN·m', 'см²': 'cm²', 'МПа': 'MPa', 'кВт': 'kW', 'Н': 'N'};
+  var MON = {'января': 'January', 'февраля': 'February', 'марта': 'March', 'апреля': 'April', 'мая': 'May', 'июня': 'June', 'июля': 'July', 'августа': 'August', 'сентября': 'September', 'октября': 'October', 'ноября': 'November', 'декабря': 'December'};
+  var MON2 = {'январь': 'January', 'февраль': 'February', 'март': 'March', 'апрель': 'April', 'май': 'May', 'июнь': 'June', 'июль': 'July', 'август': 'August', 'сентябрь': 'September', 'октябрь': 'October', 'ноябрь': 'November', 'декабрь': 'December'};
   function num(s) { return s.replace(/(\d)[\u00a0\u202f ](?=\d{3}\b)/g, '$1,'); }
   var RULES = [
-    [/^([~≈]?[\d\u00a0\u202f ,.–-]+)\s*(км\/ч|км|мм|м\/с|м²|м|кгс|кг|т|э\. л\. с\.|л\. с\.|л|ч|мин|шт\.)$/, function (m, n, u) { return num(n.trim().replace(/(\d),(\d)/g, '$1.$2')) + ' ' + UNIT[u]; }],
+    [/^([~≈]?[\d\u00a0\u202f ,.–-]+)\s*(км\/ч|км|мм|м\/с|м²|см²|м|кгс|кг|кН·м|кН|кВт|МПа|Н|т|э\. л\. с\.|л\. с\.|л|ч|мин|шт\.)$/, function (m, n, u) { return num(n.trim().replace(/(\d),(\d)/g, '$1.$2')) + ' ' + UNIT[u]; }],
     [/^([\d–-]+) чел\.$/, function (m, n) { return n; }],
     [/^(\d{4}) \(РФ\)$/, '$1 (Russia)'], [/^(\d{4}) \(СССР\)$/, '$1 (USSR)'], [/^(\d{4}) \(США\)$/, '$1 (USA)'],
     [/^Показано: (\d+) из (\d+)\.$/, 'Shown: $1 of $2.'],
@@ -56,6 +58,32 @@
     [/^(\d+) фото с Викисклада; автор и лицензия каждого указаны под снимком на вкладке$/, '$1 photos from Wikimedia Commons; the author and licence of each are given under the photo on the tab'],
     [/^(\d+) вопрос(?:а|ов)?\. Выберите ответ, и сразу увидите, верно ли\.$/, '$1 questions. Choose an answer to see at once whether it is right.'],
     [/^Вопрос (\d+) из (\d+)$/, 'Question $1 of $2'],
+    [/^построено: ([\d\u00a0\u202f ]+)$/, function (m, n) { return 'built: ' + num(n.trim()); }],
+    [/^погибли: (\d+)$/, 'killed: $1'], [/^без жертв$/, 'no fatalities'],
+    [/^полёт (\d{4})$/, 'first flight $1'],
+    [/^Также впервые поднялись в воздух в (\d{4}) году$/, 'Also first flew in $1'],
+    [/^источник \[(\d+)\]$/, 'source [$1]'],
+    [/^фото экспоната \((\d+)\)$/, 'exhibit photos ($1)'],
+    [/^, автор — (.+), лицензия (.+)\. Подробности — на странице файла\.$/, function (m, a, l) { return ', author: ' + tr(a) + ', licence ' + tr(l) + '. Details on the file page.'; }],
+    [/^, лицензия (.+)\. Подробности — на странице файла\.$/, function (m, l) { return ', licence ' + tr(l) + '. Details on the file page.'; }],
+    [/^(\d{1,2}) (января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря) (\d{4})(?: г\.| года)?$/, function (m, d, mo, y) { return d + ' ' + MON[mo] + ' ' + y; }],
+    [/^(января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря) (\d{4})$/, function (m, mo, y) { return MON[mo] + ' ' + y; }],
+    [/^(\d{4})-е \((\d+)\)$/, '$1s ($2)'], [/^(\d{4})-е$/, '$1s'],
+    [/^(\d{4}): (\d+) первых полётов$/, '$1: $2 first flights'],
+    [/^Фото плаката (\d+)$/, 'Poster $1 photo'],
+    [/^основан (\d{4})$/, 'founded $1'],
+    [/^(Самолёты|Вертолёты|Планёры|Двигатели|Аэростаты|Дирижабли): (\d+)$/, function (m, a, n) { return {'Самолёты': 'Aircraft', 'Вертолёты': 'Helicopters', 'Планёры': 'Gliders', 'Двигатели': 'Engines', 'Аэростаты': 'Balloons', 'Дирижабли': 'Airships'}[a] + ': ' + n; }],
+    [/^(\d+) схем[аы]?$/, function (m, n) { return n + (n === '1' ? ' diagram' : ' diagrams'); }],
+    [/^([\d.,]+) МБ$/, function (m, n) { return n.replace(',', '.') + ' MB'; }],
+    [/^(\d+) част(?:ь|и|ей), анимация$/, '$1 parts, animation'],
+    [/^([\d\u00a0\u202f ]+) экз\.$/, function (m, n) { return num(n.trim()) + ' built'; }],
+    [/^(январь|февраль|март|апрель|май|июнь|июль|август|сентябрь|октябрь|ноябрь|декабрь) (\d{4})$/, function (m, mo, y) { return MON2[mo] + ' ' + y; }],
+    [/^(\d{4}): (\d+) \((.+)\)$/, function (m, y, n, x) { var o = x.split(', ').map(function (p) { var q = /^(.+): (\d+)$/.exec(p); var c = q && T(q[1]); return c ? c + ': ' + q[2] : null; }); return o.indexOf(null) < 0 ? y + ': ' + n + ' (' + o.join(', ') + ')' : null; }],
+    [/^Найдено: (\d+), показано (\d+)\.$/, 'Found: $1, shown: $2.'], [/^Найдено: (\d+)\.$/, 'Found: $1.'],
+    [/^продукция в каталоге: (\d+)$/, 'products in the catalogue: $1'],
+    [/^Ещё в (\d{4}) году$/, 'Also in $1'], [/^Первые полёты (\d{4}) года$/, 'First flights of $1'],
+    [/^машин в каталоге: (\d+)$/, 'aircraft in the catalogue: $1'],
+    [/^Википедия \(англ\.\), «(.+)»$/, 'Wikipedia (English), "$1"'],
     [/^Результат: (\d+) из (\d+)\. (.+)$/, function (m, a, b, x) { var y = T(x); return 'Result: ' + a + ' of ' + b + '. ' + (y == null ? x : y); }],
     [/^Самолёт набирает высоту или может выполнять манёвр с перегрузкой ([\d.]+)\.$/, 'The aircraft climbs or can manoeuvre at a load factor of $1.'],
     [/^\(ρ = ([\d.]+) кг\/м³\)\. (.+)$/, function (m, r, x) { var y = T(x); return '(ρ = ' + r + ' kg/m³). ' + (y == null ? x : y); }]
@@ -64,6 +92,11 @@
   function TT(x) { var v = T(x); return v == null ? (CY.test(x) ? null : x) : v; }
   function cat() { var a = [].slice.call(arguments); for (var i = 0; i < a.length; i++) if (a[i] == null) return null; return a.join(''); }
   var COMP = [
+    [/^Первый полёт (.+)$/, function (m, x) { return cat('First flight of ', TT(x)); }],
+    [/^(.+) начал регулярные рейсы$/, function (m, x) { return cat(TT(x), ' entered regular service'); }],
+    [/^([^()]+) \((\d+)\)$/, function (m, x, n) { return cat(TT(x), ' (' + n + ')'); }],
+    [/^Википедия, «(.+)»$/, function (m, x) { return cat('Wikipedia (Russian), "', TT(x), '"'); }],
+    [/^Фото: (.+)$/, function (m, x) { return cat('Photo: ', TT(x)); }],
     [/^(.+): открыть крупно$/, function (m, x) { return cat(TT(x), ': open large'); }],
     [/^Убрать (.+)$/, function (m, x) { return cat('Remove ', TT(x)); }],
     [/^На 3D: (.+)$/, function (m, x) { return cat('In 3D: ', TT(x)); }],
@@ -73,6 +106,8 @@
     [/^(\d+) аннотаци(?:я|и|й)$/, function (m, n) { return n + (n === '1' ? ' annotation' : ' annotations'); }],
     [/^(\d+) из (\d+) · наибольшее значение в строке выделено цветом; это не оценка «лучше или хуже»$/, function (m, a, b) { return a + ' of ' + b + ' · the largest value in each row is highlighted; this is not a "better or worse" rating'; }],
     [/^([^:]+): (.+)$/, function (m, a, b) { var x = TT(a), y = TT(b); return x != null && y != null ? x + ': ' + y : null; }],
+    [/^([^,;]+), ([^;]+)$/, function (m, a, b) { var x = TT(a), y = TT(b); return x != null && y != null ? x + ', ' + y : null; }],
+    [/^([^;]+); (.+)$/, function (m, a, b) { var x = TT(a), y = TT(b); return x != null && y != null ? x + '; ' + y : null; }],
     [/^(.+) — (.+)$/, function (m, a, b) { var x = TT(a), y = TT(b); return x != null && y != null ? x + ' — ' + y : null; }],
     [/^(.+) · (.+)$/, function (m, a, b) { var x = TT(a), y = TT(b); return x != null && y != null ? x + ' · ' + y : null; }]
   ];
@@ -84,6 +119,7 @@
     return tr(k).replace(/«|»/g, '"');
   }
   var depth = 0;
+  window.__i18nT = function (x) { return T(x); };
   function T(s) {
     var k = s.replace(/\s+/g, ' ').trim();
     if (!k || !CY.test(k)) return null;
