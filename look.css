@@ -65,7 +65,7 @@
 .bpdf{background:none!important;border:0!important;color:var(--mute)!important;font:400 13px "Golos Text"!important;padding:0!important;width:auto!important;min-width:3em}
 
 /* ---------- лента истории на главной: таблица дат, без точек ---------- */
-.tlx::before,.tlx li::before{display:none!important}
+.tlx::before,.tlx::after,.tlx li::before{display:none!important}
 .tlx{border-left:0!important}
 .tlx li{border-top:1px solid rgba(255,255,255,.16);padding:14px 0 16px!important}
 @media (min-width:761px){.tlx li{grid-template-columns:8.5em minmax(0,1fr)!important;gap:24px!important}}
@@ -131,3 +131,38 @@ nav.ktoc button{border-radius:2px!important}
 .ustats b,.ustats strong,.ustats .n{font-size:22px!important;font-weight:500!important}
 /* врезки «ОКБ …» и конспект главы: линия сверху, без плашки и полосы слева */
 .okbbox,.kon{background:transparent!important;border:0!important;border-top:2px solid var(--ink)!important;border-radius:0!important;padding-left:0!important;padding-right:0!important;box-shadow:none!important}
+
+/* язык: выпадающий список вместо кнопок RU / EN */
+.lng{position:relative!important;display:inline-block!important}
+.lng .lng-t{border:1px solid rgba(255,255,255,.28);background:transparent;color:#fff;min-height:40px;min-width:56px;padding:0 26px 0 12px;font:500 14px "Golos Text";border-radius:2px;cursor:pointer;position:relative}
+.lng .lng-t::after{content:"";position:absolute;right:11px;top:50%;margin-top:-2px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0}
+.lng .lng-t:hover{border-color:#fff}
+.lng-l{position:absolute;right:0;top:calc(100% + 6px);z-index:60;list-style:none;margin:0;padding:6px 0;min-width:220px;background:var(--bg);color:var(--ink);border:1px solid var(--rule);border-radius:2px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.lng-l[hidden]{display:none}
+.lng-l li{margin:0}
+.lng .lng-l button{display:block;width:100%;text-align:left;border:0;background:none;color:var(--ink);font:400 15px "Golos Text";padding:8px 16px;cursor:pointer}
+.lng .lng-l button:hover{background:var(--soft)}
+.lng .lng-l li[aria-selected=true] button{font-weight:600}
+.lng-l li.off{display:flex;justify-content:space-between;gap:12px;padding:8px 16px;color:var(--mute);font-size:15px;cursor:default}
+.lng-l li.off small{font-size:12px}
+
+/* расчёты: один цвет текста, одна акцентная (красная) для «не выполняется», без плашек */
+.rc-grp{margin:22px 0 4px!important;font-size:14px!important;color:var(--mute)!important}
+.rc-tabs{gap:0 28px!important;border-top:1px solid var(--ink);padding-top:4px}
+.rc-tabs a{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:8px 0!important;flex:0 0 auto!important;min-width:0!important}
+.rc-tabs a b{text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:4px}
+.rc-tabs a:hover b{text-decoration-color:currentColor}
+.rc-tabs a.on b{font-weight:600!important;text-decoration:none}
+.rc-tabs a.on{box-shadow:inset 0 -2px 0 var(--ink)!important}
+.rc-box{border:0!important;border-top:2px solid var(--ink)!important;border-radius:0!important;padding:14px 0 8px!important;background:transparent!important}
+.rc-anim{background:transparent!important;border-radius:0!important}
+.rc-fld{border-top:1px solid var(--rule)!important}
+.rc-fld:first-of-type{border-top:0!important}
+.rc-fld input,.rc-fld select,.rc-sel,.rc-ai textarea{background:var(--bg)!important;border:1px solid color-mix(in srgb,var(--ink) 30%,transparent)!important;border-radius:2px!important}
+.rc-res{gap:0 24px!important}
+.rc-res div{background:transparent!important;border-radius:0!important;border-top:1px solid var(--rule);padding:8px 0!important}
+.rc-ok,.rc-no,.rc-warn{background:transparent!important;padding:0!important;border-radius:0!important}
+.rc-ok,.rc-warn{color:var(--ink)!important}
+.rc-no{color:var(--red-t)!important}
+.rc-links{gap:6px 20px!important}
+.rc-links a{background:none!important;padding:0!important;border-radius:0!important;text-decoration:underline;text-underline-offset:3px}
