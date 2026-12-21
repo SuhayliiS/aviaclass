@@ -73,6 +73,7 @@
     [/^(\d+) аннотаци(?:я|и|й)$/, function (m, n) { return n + (n === '1' ? ' annotation' : ' annotations'); }],
     [/^(\d+) из (\d+) · наибольшее значение в строке выделено цветом; это не оценка «лучше или хуже»$/, function (m, a, b) { return a + ' of ' + b + ' · the largest value in each row is highlighted; this is not a "better or worse" rating'; }],
     [/^([^:]+): (.+)$/, function (m, a, b) { var x = TT(a), y = TT(b); return x != null && y != null ? x + ': ' + y : null; }],
+    [/^(.+) — (.+)$/, function (m, a, b) { var x = TT(a), y = TT(b); return x != null && y != null ? x + ' — ' + y : null; }],
     [/^(.+) · (.+)$/, function (m, a, b) { var x = TT(a), y = TT(b); return x != null && y != null ? x + ' · ' + y : null; }]
   ];
   // подписи к фото: фразы и транслитерация имён
