@@ -97,7 +97,7 @@ window.REV=(()=>{
  function hub(){
   const S=R.items.filter(i=>i.k[0]!=='snkb'), N=R.items.filter(i=>i.k[0]==='snkb');
   return css+`<section class="band uhero"><div class="wrap"><span class="ueb">Конструкция</span><h1>Реверс-инжиниринг</h1>
-  <p class="lead">Как из натурного агрегата или готового самолёта получить цифровую модель: сканы деталей самолётного класса, модели СНКБ для 3D-печати и модели, разобранные на отдельные детали с подвижными рулями. Модели можно вращать, приближать и смотреть в дополненной реальности с телефона.</p>
+  
   <nav class="chips sptoc"><button class="chip" data-to="rv-put">Как это делается</button><button class="chip" data-to="rv-ex">Экспонаты</button><button class="chip" data-to="rv-scan">Сканы СНКБ</button><button class="chip" data-to="rv-snkb">Модели СНКБ</button><button class="chip" data-to="rv-fs">Модели «Форсажа»</button><button class="chip" data-to="rv-kits">Наборы для печати</button></nav></div></section>
   <section class="band"><div class="wrap"><h2 id="rv-put">Путь от детали к модели</h2><ol class="rvsteps">${R.steps.map(([b,t])=>`<li><b>${e(b)}</b>${e(t)}</li>`).join('')}</ol>
   <h2 id="rv-ex" style="margin-top:38px">Экспонаты</h2><div class="rvgrid">${S.map(card).join('')}</div>
@@ -123,14 +123,14 @@ window.REV=(()=>{
   if(id==='fs-il-2')id='il-2';
   const it=R.items.find(i=>i.id===id)||fsItem(id)||scItem(id); if(!it) return null;
   const ac=it.ac&&(SITE.aircraft||[]).find(a=>a.slug===it.ac);
-  return css+`<section class="band uhero"><div class="wrap"><div class="crumbs"><a href="#ustroystvo">Конструкция</a> / <a href="#revers">Реверс-инжиниринг</a></div><div style="margin-top:8px">${it.k.map(chip).join('')}</div><h1>${e(it.t)}</h1><p class="lead">${e(it.lead)}</p></div></section>
+  return css+`<section class="band uhero"><div class="wrap"><div class="crumbs"><a href="#ustroystvo">Конструкция</a> / <a href="#revers">Реверс-инжиниринг</a></div><div style="margin-top:8px">${it.k.map(chip).join('')}</div><h1>${e(it.t)}</h1></div></section>
   <section class="band"><div class="wrap"><div class="rvlay"><div>${it.src?mv(it,1):(it.photo?`<img class="rvimg big" data-zoom ${it.photo[0].startsWith('ph:')?`data-ph="${it.photo[0].slice(3)}"`:`src="${it.photo[0]}"`} alt="${e(it.t)}">`:'')}${!it.src?'':it.modes?`<div class="rvbar rvmodes"><button class="chip on" data-rvmode="full">Полная обшивка</button><button class="chip" data-rvmode="cut">Разрез</button><button class="chip" data-rvmode="open">Каркас</button><label class="rvex">Разборка <input type="range" min="0" max="100" value="0" data-rvex aria-label="Разборка на узлы"></label><button class="chip" data-rvrot>Остановить вращение</button></div><p class="small mute">Перетаскивайте модель мышью или пальцем, колесо и два пальца приближают. Ползунок «Разборка» разносит узлы и панели в стороны.</p>`:it.anim?`<div class="rvbar"><button class="chip" data-rvanim>Пауза анимации</button><span class="small mute">Перетаскивайте модель мышью или пальцем, колесо и два пальца приближают.</span></div>`:`<p class="small mute">Перетаскивайте модель мышью или пальцем, колесо и два пальца приближают.</p>`}
   ${it.txt.map(p=>`<p>${e(p)}</p>`).join('')}
   ${it.photo&&it.src?`<h2>Фотографии</h2><img class="rvimg" data-zoom ${it.photo[0].startsWith('ph:')?`data-ph="${it.photo[0].slice(3)}"`:`src="${it.photo[0]}"`} alt="${e(it.photo[1])}"><p class="small mute">${e(it.photo[1])}</p>`:''}
   ${it.sheet?`<img class="rvimg" data-zoom src="${it.sheet[0]}" alt="${e(it.sheet[1])}"><p class="small mute">${e(it.sheet[1])}</p>`:''}</div>
   <aside><table class="rvfacts">${it.facts.map(([a,b])=>`<tr><th>${e(a)}</th><td>${e(b)}</td></tr>`).join('')}</table>
   ${it.groups?`<h3 style="margin-top:20px">Состав по агрегатам</h3><ul class="rvgr">${it.groups.map(([a,n])=>`<li><span>${e(a)}</span><b>${n}</b></li>`).join('')}</ul>`:''}
-  ${ac?`<p style="margin-top:20px"><a class="btn blue" href="#${it.ac}-opisanie">Страница самолёта ${e(ac.name)} →</a></p>`:''}
+  ${ac?`<p style="margin-top:20px"><a class="btn blue" href="#${it.ac}-opisanie">Страница самолёта ${e(ac.name)}</a></p>`:''}
   <p style="margin-top:12px"><a href="#revers">← Все модели</a></p></aside></div></div></section>`;
  }
  function render(h){const out=h==='revers'?hub():(page(h.slice(7))||null);{const x=(R.snkbScans||[]).find(z=>'revers-'+z.id===h);if(x&&x.src)prep(x.src)}setTimeout(fillPh,0);setTimeout(fillPh,600);return out}
@@ -155,6 +155,6 @@ window.REV=(()=>{
   const L=[...R.items.filter(i=>i.ac===slug),...(R.fs||[]).filter(f=>f[5]===slug).map(f=>fsItem('fs-'+f[0])),...(R.snkbScans||[]).filter(x=>x.ac===slug&&x.src).map(x=>scItem(x.id))].filter(Boolean);
   const seen=new Set(),U=L.filter(i=>!seen.has(i.id)&&seen.add(i.id));
   if(!U.length)return '';
-  return `<h2 style="margin-top:36px">Ещё модели по этому самолёту</h2><p class="mute">Агрегаты, сканы и рабочие модели из раздела «Реверс-инжиниринг».</p><div class="rvrel">${U.map(i=>`<a class="rvrelc" href="#revers-${i.id}"><span>${i.k.map(chip).join('')}</span><b>${e(i.t)}</b><span class="small mute">${e(i.lead||'').slice(0,140)}</span></a>`).join('')}</div>`;}
+  return `<h2 style="margin-top:36px">Ещё модели по этому самолёту</h2><div class="rvrel">${U.map(i=>`<a class="rvrelc" href="#revers-${i.id}"><span>${i.k.map(chip).join('')}</span><b>${e(i.t)}</b><span class="small mute">${e(i.lead||'').slice(0,140)}</span></a>`).join('')}</div>`;}
  return {render,related};
 })();
