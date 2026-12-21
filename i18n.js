@@ -163,7 +163,7 @@
         else if (m.type === 'attributes') pend.push(m.target);
         else for (var j = 0; j < m.addedNodes.length; j++) pend.push(m.addedNodes[j]);
       }
-      if (!tm) tm = requestAnimationFrame(flush);
+      flush(); // сразу, до отрисовки: requestAnimationFrame не срабатывает во вкладке в фоне
     }).observe(document.body, {subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTR});
   }
   var ready = new Promise(function (r) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', r); else r(); });
