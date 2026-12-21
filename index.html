@@ -845,7 +845,7 @@ function home(){
       <p class="lead">Плакаты аудитории 117 и материалы к ним: описания самолётов и узлов, 3D-модели, чертежи, главы курса.</p>
       <div class="btns"><a class="btn main" href="#samolety">Самолёты класса</a><a class="btn" href="#kurs">Курс конструкции</a></div></div>
     <div class="hmv"><span class="nm" id="hnm" hidden>Ил-28</span>
-      <img id="hcut" class="hcut" src="img/il-28-cut.webp" srcset="img/il-28-cut-1080.webp 1080w, img/il-28-cut.webp 1912w" sizes="(max-width:900px) 100vw, 60vw" alt="Ил-28, рендер" decoding="async" fetchpriority="high">
+      <img id="hcut" class="hcut" src="img/il-28-cut.webp" srcset="img/il-28-cut-1080.webp 1080w, img/il-28-cut.webp 1912w" sizes="(max-width:900px) 96vw, 60vw" alt="Ил-28, рендер" decoding="async" fetchpriority="high">
       <button class="h3d" data-h3d type="button">↻ Повернуть в 3D</button>
       <div class="hpick" role="group" aria-label="Выбор модели">${HERO.map((s,i)=>`<button data-hm="${s}" class="${i?'':'on'}">${esc(A(s).name)}</button>`).join('')}</div></div>
   </div></section>
@@ -1067,7 +1067,7 @@ function aircraft(a,tab){
     const pl=(S.photolinks||{})[a.slug]||[]; if(pl.length) body+=`<h2 style="margin-top:32px">Ещё фото по ссылкам</h2><p class="mute small">Эти снимки защищены авторским правом и на сайт не копируются. Откройте их на сайте-источнике.</p><ul class="plinks">${pl.map(([c,au,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(c)}</a><span class="mute small"> · ${esc(au)} · ${esc(new URL(u).hostname.replace(/^www\./,''))}</span></li>`).join('')}</ul>`;
   }
   return `<section class="ac-cover">${(S.drawings||[]).includes(a.slug)?`<div class="bp" data-bp="${a.slug}" aria-hidden="true"></div>`:''}<div class="wrap"><div><div class="crumbs"><a href="#samolety">Самолёты класса</a> / ${esc(a.name)}</div><h1${a.name.length>11?' class="long"':''}>${esc(a.name)}</h1><p>${esc(a.type)}<br>${esc(a.okb)}</p></div>
-    <div>${a.img?`<img class="fly" src="img/${a.slug}-cut.webp" srcset="img/${a.slug}-cut-1080.webp 1080w, img/${a.slug}-cut.webp 1912w" sizes="(max-width:900px) 100vw, 50vw" alt="${esc(a.name)}, вид сбоку" fetchpriority="high">`:PH1.includes(a.slug)?`<img class="acph" src="img/photo/${a.slug}-c1.jpg" alt="${esc(a.name)}, фото">`:''}</div></div>
+    <div>${a.img?`<img class="fly" src="img/${a.slug}-cut.webp" srcset="img/${a.slug}-cut-1080.webp 1080w, img/${a.slug}-cut.webp 1912w" sizes="(max-width:900px) 96vw, 50vw" alt="${esc(a.name)}, вид сбоку" fetchpriority="high">`:PH1.includes(a.slug)?`<img class="acph" src="img/photo/${a.slug}-c1.jpg" alt="${esc(a.name)}, фото">`:''}</div></div>
     <div class="wrap tw"><div class="tabs" role="tablist">${tabs.map(([k,v])=>`<a class="tab${k===tab?' on':''}" role="tab" aria-selected="${k===tab}" href="#${a.slug}-${k}">${v}</a>`).join('')}</div></div></section>
   <section class="band"><div class="wrap">${body}</div></section>${srcBlock(a)}`;
 }
