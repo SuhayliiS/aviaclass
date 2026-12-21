@@ -37,7 +37,7 @@ function plan(){
   const legend=Object.entries({ac:'Самолёты',...CAT}).map(([k,v])=>`<button type="button" class="rlg c-${k}" data-cat="${k}"><i></i>${v}</button>`).join('');
   const lists=W.map(([nm,L])=>`<details class="wlist"><summary>${nm} <span class="mute">· ${L.length}</span></summary><ul>${L.map(p=>`<li><a href="${p.h}" data-pk="${p.k}">${p.n?`<b>${p.n}</b> `:''}${esc(p.t)}${p.a?` <span class="mute">· ${esc(p.a)}</span>`:''}</a></li>`).join('')}</ul></details>`).join('');
   return `<section class="band"><div class="wrap">${crumbs('План аудитории 117')}<h1>План аудитории 117</h1>
-  <p class="note">Плакаты расставлены по номерам. Точную расстановку на стенах внесём по фотографиям аудитории.</p>
+  <p class="note">Плакаты расставлены по номерам. Точная расстановка на стенах будет уточнена по фотографиям аудитории.</p>
   <div class="rtools"><label class="rfind">Номер плаката <input type="number" min="1" max="99" inputmode="numeric" data-rfind></label><div class="lgs">${legend}</div></div>
   <div class="rwrap">${svg}<div class="rinfo" data-rinfo>Наведите на плакат или нажмите на него.</div></div>
   <h2>Плакаты по стенам</h2>${lists}</div></section>`;

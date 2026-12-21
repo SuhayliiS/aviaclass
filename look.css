@@ -1,0 +1,133 @@
+/* look.css — вёрстка «как справочник кафедры», без шаблонного вида.
+   Подключается последним в <head>, поэтому перекрывает слои стилей в index.html.
+   Палитру (вариант A «Чертёж») не меняет: только форма блоков, рамки, отступы.
+   Правило: никаких плашек-карточек с заливкой, теней, подъёма при наведении,
+   цветных полосок слева, кружков с цифрами и декоративных акцентов над заголовками. */
+
+/* ---------- шапка: меню больше не наезжает само на себя ---------- */
+#nav a,#sbtn,#lng{flex:none!important;min-width:auto!important}
+@media (min-width:1001px){
+  #nav{gap:0 10px!important;flex:none!important;margin:0 0 0 auto!important;overflow:visible!important;-webkit-mask:none!important;mask:none!important}
+  #nav a{padding-inline:0!important;white-space:nowrap;font-size:14px!important}
+}
+@media (min-width:1280px){
+  .bar{gap:14px!important}
+  .logo{flex:none!important}
+  .logo small{display:none}
+}
+
+/* ---------- заголовки страниц ---------- */
+.phero h1::before,.zhero h1::before,.evhero h1::before,.uhero h1::before{display:none!important;content:none!important}
+.ueb{color:var(--on-hero-m)!important;font-weight:400!important;font-size:15px!important}
+.hero h1{font-size:clamp(32px,3.2vw,46px)!important;line-height:1.08!important;letter-spacing:0!important;max-width:14em}
+.hero h1 .ln{display:inline!important}
+.hero h1 .ln+.ln::before{content:" "}
+.kicker{font-size:14px!important;margin-bottom:18px!important}
+
+/* ---------- рендеры самолётов: без ореола и «парения» ---------- */
+.hcut,.fly,.ac-cover img.fly{filter:none!important;animation:none!important}
+
+/* ---------- разделы-оглавления (Устройство, Производство, Тесты…) ---------- */
+.spgrid,.tgrid{column-gap:36px!important;row-gap:0!important}
+.sptile,.tile,.spcard,.dtile,.ttile,.rvrelc,.ecard{
+  background:transparent!important;border:0!important;border-top:1px solid var(--ink)!important;
+  border-radius:0!important;box-shadow:none!important;transform:none!important;
+  padding:14px 0 22px!important;transition:none!important}
+.sptile h2,.spcard h3,.tile h3,.ttile b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:var(--rule)}
+.sptile:hover h2,.spcard:hover h3,.tile:hover h3,.ttile:hover b,.ecard:hover b{text-decoration-color:currentColor}
+.sptile h2{font-size:21px!important;margin:0 0 6px!important}
+.sptile p,.spcard p,.tile p{color:var(--ink)!important}
+.sptile .small,.sptile .mute{color:var(--mute)!important}
+
+/* тесты: номер главы — просто число, не кружок */
+.ttile{grid-template-columns:2.2em 1fr!important;align-items:baseline!important}
+.ttile .tn{width:auto!important;height:auto!important;border-radius:0!important;background:none!important;
+  color:var(--mute)!important;display:block!important;font:400 17px "Golos Text"!important;place-items:initial}
+.ttile.big{background:transparent!important;color:var(--ink)!important}
+.ttile.big .small{color:var(--mute)!important}
+.ttile.on{box-shadow:none!important;border-top:3px solid var(--ink)!important;padding-top:12px!important}
+.ttile.on .tn,.ttile.big .tn{background:none!important;color:var(--ink)!important}
+
+/* ---------- самолёты: подпись под снимком, а не карточка ---------- */
+.card{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;transform:none!important}
+.card .pic{background:var(--soft)!important;border-radius:0!important}
+.card:hover .pic img{transform:none!important}
+.card .txt{padding:10px 0 4px!important}
+.card .ac{font-weight:600}
+.card:hover .ac{text-decoration:underline;text-underline-offset:3px}
+.card .tag{color:var(--mute)}
+
+/* ---------- врезки и пометки ---------- */
+.aside{background:transparent!important;border-radius:0!important;border-top:2px solid var(--ink);padding:12px 0 0!important}
+.note{border-left:0!important;padding:0!important}
+.srcband [style*="border-left"],.bibl{border-left:0!important}
+.vidc,.bookc{border-radius:0!important;border-width:0 0 1px!important;padding-inline:0!important;background:transparent!important}
+.bpdf{background:none!important;border:0!important;color:var(--mute)!important;font:400 13px "Golos Text"!important;padding:0!important;width:auto!important;min-width:3em}
+
+/* ---------- лента истории на главной: таблица дат, без точек ---------- */
+.tlx::before,.tlx li::before{display:none!important}
+.tlx{border-left:0!important}
+.tlx li{border-top:1px solid rgba(255,255,255,.16);padding:14px 0 16px!important}
+@media (min-width:761px){.tlx li{grid-template-columns:8.5em minmax(0,1fr)!important;gap:24px!important}}
+.tlx .d{font:400 17px/1.5 "Golos Text"!important;color:var(--on-hero-m)}
+.tlx h3{margin-top:0}
+.tlx p{text-align:left!important;hyphens:manual!important}
+.atlink,p.atlink{border:0!important;border-left:0!important;background:transparent!important;padding:0!important;box-shadow:none!important}
+
+/* заголовок страницы: меньше пустого тёмного поля */
+.phero,.uhero{padding-block:clamp(28px,3.5vw,44px) clamp(22px,3vw,36px)!important}
+
+/* энциклопедия: сначала название раздела, число — мелко под ним, а не «дашборд» из цифр */
+.etiles .tile{display:flex!important;flex-direction:column-reverse;justify-content:flex-end;min-height:0!important;gap:2px!important}
+.etiles .tile .n,.tile .n{font:400 15px/1.4 "Golos Text"!important;color:var(--mute)!important;letter-spacing:0!important}
+.etiles h3{font-size:18px!important}
+.badge{background:none!important;padding:0!important;border-radius:0!important;font-weight:400!important;color:var(--mute)!important;font-size:13px!important}
+.ecard.cls{border-top-color:var(--ink)!important}
+
+/* история: номер эпохи — обычная цифра */
+.hnum{width:auto!important;height:auto!important;border-radius:0!important;background:none!important;color:var(--mute)!important;font:400 clamp(28px,3vw,40px)/1 "Golos Text"!important;display:block!important;min-width:1.2em}
+
+/* плакаты и врезки курса: без красной полосы слева, без «подъёма» и плашек-ярлыков */
+.ucard{border:0!important;border-top:1px solid var(--ink)!important;border-radius:0!important;box-shadow:none!important;transform:none!important;background:transparent!important}
+.ucard:hover{background:transparent!important}
+.ucard:hover .uth{transform:none!important}
+.ucard:hover h3,.ucard:hover b{text-decoration:underline;text-underline-offset:3px}
+.ugrid .ucard .ub{padding:10px 0 14px!important}
+.dart .ucard{padding:12px 0!important;margin:18px 0!important;border-bottom:1px solid var(--rule)!important}
+.kon-tag{background:none!important;color:var(--mute)!important;padding:0!important;border-radius:0!important;font:400 14px/1.4 "Golos Text"!important;letter-spacing:0!important;text-transform:none!important}
+.ub .pn,.ucard .pn,.ut{text-transform:none!important;letter-spacing:0!important}
+
+/* оглавление главы в шапке: строка ссылок, а не сетка кнопок */
+nav.ktoc{display:flex!important;flex-wrap:wrap;gap:8px 8px;border-top:0!important;grid-template-columns:none!important;margin-top:14px}
+nav.ktoc>*{flex:none}
+nav.ktoc button{border-radius:2px!important}
+.frl,.rc-grp,.vset h4{text-transform:none!important;letter-spacing:0!important}
+
+/* телефон: название кабинета не залезает под кнопку поиска */
+@media (max-width:700px){
+  .sbt{display:none!important}
+  .logo{min-width:0}
+  .logo span{min-width:0;overflow:hidden}
+  .logo span,.logo small{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+}
+/* сетка плакатов: ровные ряды без пустых провалов */
+.ugrid{row-gap:28px!important;column-gap:28px!important}
+.ugrid .ucard .uth{border-bottom:0!important}
+.ugrid .ucard{padding:0!important;margin:0!important;gap:0!important}
+
+/* реверс-инжиниринг: шаги — нумерованный список, экспонаты — снимок с подписью */
+.rvsteps{column-gap:32px!important;row-gap:0!important}
+.rvsteps li{border:0!important;border-top:1px solid var(--ink)!important;border-radius:0!important;padding:12px 0 18px 2.2em!important}
+.rvsteps li::before{width:auto!important;height:auto!important;border-radius:0!important;background:none!important;color:var(--mute)!important;left:0!important;top:12px!important;display:block!important;font:400 16px/1.5 "Golos Text"!important}
+.rvcard,.mcard,.zcard{background:transparent!important;border:0!important;border-top:1px solid var(--ink)!important;border-radius:0!important;box-shadow:none!important;transform:none!important;padding-left:0!important;padding-right:0!important}
+.rvcard .rvth{border-radius:0!important}
+.rvk{border:0!important;padding:0!important;border-radius:0!important;font-weight:400!important;letter-spacing:0!important;color:var(--mute)!important;margin:0 10px 4px 0!important}
+.uhero .rvk{color:var(--on-hero-m)!important}
+.mcard p,.zcard p,.rvcard p,.mcard .et,.rvsteps li{text-align:left!important;hyphens:manual!important}
+
+/* страницы стран: сводка строкой, без плиток */
+.ustats{display:flex!important;flex-wrap:wrap;gap:8px 36px!important}
+.ustats>*{background:transparent!important;border:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important}
+.ustats b,.ustats strong,.ustats .n{font-size:22px!important;font-weight:500!important}
+/* врезки «ОКБ …» и конспект главы: линия сверху, без плашки и полосы слева */
+.okbbox,.kon{background:transparent!important;border:0!important;border-top:2px solid var(--ink)!important;border-radius:0!important;padding-left:0!important;padding-right:0!important;box-shadow:none!important}
