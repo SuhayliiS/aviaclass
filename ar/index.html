@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AR по плакатам — Самолётный класс</title>
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="../vendor/golos.css">
+<style>
+/* AR по плакатам самолётного класса: камера телефона узнаёт плакат на стене, над ним встаёт 3D-модель. */
+:root{--hero:#22231f;--ink:#1c1b19;--mute:#6b675f;--rule:#dcd6ca;--red:#b5401d;--soft:#f4f1ea}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#000;font:16px/1.45 "Golos Text",system-ui,sans-serif;color:var(--ink)}
+body.run{overflow:hidden}
+#ar{position:fixed;inset:0}
+#ar video{object-fit:cover}
+a{color:inherit}
+button,.btn{font:600 15px "Golos Text",sans-serif;border:1px solid var(--rule);border-radius:4px;min-height:44px;padding:0 14px;background:#fff;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.pri{background:var(--red);border-color:var(--red);color:#fff}
+.top{position:fixed;left:0;right:0;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;background:#22231fcc;color:#fff;font-size:14px}
+.top button{margin-left:auto;background:transparent;color:#fff;border-color:#ffffff55;min-height:38px}
+/* стартовый экран */
+#start{position:fixed;inset:0;z-index:30;background:var(--soft);overflow:auto;padding:calc(env(safe-area-inset-top) + 24px) 20px 32px}
+#start .w{max-width:760px;margin:0 auto}
+#start h1{font-size:28px;line-height:1.15;margin:0 0 12px}
+#start p{margin:0 0 12px}
+#start .back{display:inline-block;margin-bottom:18px;font-size:14px;color:var(--mute)}
+#want{border-left:3px solid var(--red);padding:8px 12px;background:#fff;display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:12px 0 18px}
+.grid figure{margin:0;background:#fff;border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+.grid figure.hl{outline:2px solid var(--red)}
+.grid img{display:block;width:100%;aspect-ratio:10/7;object-fit:cover}
+.grid figcaption{font-size:13px;padding:6px 8px}
+.note{font-size:14px;color:var(--mute)}
+h2{font-size:19px;margin:26px 0 6px}
+/* рамка наведения */
+#scan{position:fixed;left:50%;top:46%;width:min(72vw,360px);aspect-ratio:10/7;transform:translate(-50%,-50%);z-index:10;pointer-events:none;display:none;
+ background:linear-gradient(#fff,#fff) 0 0/24px 2px,linear-gradient(#fff,#fff) 0 0/2px 24px,linear-gradient(#fff,#fff) 100% 0/24px 2px,linear-gradient(#fff,#fff) 100% 0/2px 24px,
+ linear-gradient(#fff,#fff) 0 100%/24px 2px,linear-gradient(#fff,#fff) 0 100%/2px 24px,linear-gradient(#fff,#fff) 100% 100%/24px 2px,linear-gradient(#fff,#fff) 100% 100%/2px 24px;background-repeat:no-repeat}
+#scan span{position:absolute;left:-20px;right:-20px;top:calc(100% + 12px);text-align:center;color:#fff;font-size:14px;text-shadow:0 1px 2px #000}
+/* карточка самолёта */
+#card{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-top:1px solid var(--rule);padding:12px 16px calc(env(safe-area-inset-bottom) + 14px);transform:translateY(110%);transition:transform .25s;max-height:60vh;overflow:auto}
+#card.on{transform:none}
+#card .k{font-size:13px;color:var(--mute)}
+#card h3{margin:2px 0 6px;font-size:22px;line-height:1.15}
+#card p{margin:4px 0 10px;font-size:15px}
+#card table{display:none;width:100%;border-collapse:collapse;font-size:14px;margin-bottom:10px}
+#card td{padding:5px 0;border-top:1px solid var(--rule)}#card td+td{text-align:right;font-weight:600}
+#card .row{display:flex;flex-wrap:wrap;gap:6px}
+#card .row>*{flex:1 1 130px}
+#card .cr{font-size:12px;color:var(--mute);margin-top:10px}
+#card .x{position:absolute;right:8px;top:6px;border:0;min-height:36px;padding:0 10px;font-size:20px;background:none}
+#parts{display:none;margin:0 0 10px;padding:0;list-style:none;counter-reset:p}
+#parts li{padding:6px 0;border-top:1px solid var(--rule);font-size:14px}
+#msg{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;background:#fff;border-left:3px solid var(--red);padding:12px;display:none}
+#load{position:fixed;left:50%;top:16%;transform:translateX(-50%);z-index:15;background:#22231fdd;color:#fff;padding:6px 12px;font-size:14px;display:none}
+</style>
+</head>
+<body>
+<div id="start"><div class="w">
+  <a class="back" href="../">Сайт самолётного класса</a>
+  <h1>AR по плакатам</h1>
+  <p>Наведите камеру телефона на плакат самолёта в аудитории 117. Над плакатом появится 3D-модель, внизу — карточка с данными и частями самолёта. Метками служат сами плакаты, печатать ничего не нужно.</p>
+  <p id="want"></p>
+  <p><button class="pri" id="go">Включить камеру</button></p>
+  <p class="note">Работает в Chrome на Android и в Safari на iPhone. Изображение с камеры обрабатывается на телефоне и никуда не отправляется. Если класса рядом нет, откройте <a href="metki.html">плакаты на весь экран</a> на компьютере и наведите телефон на монитор.</p>
+  <h2>Плакаты с AR-меткой</h2>
+  <div class="grid" id="list"></div>
+  <h2>Самолёт в комнате, без плаката</h2>
+  <p class="note">На странице самолёта, во вкладке «3D-модель», есть кнопка AR: она ставит модель на пол или стол в любом помещении (Android — Scene Viewer, iPhone — AR Quick Look).</p>
+  <p class="note">Все модели в натуральную величину собраны в <a href="vr.html">VR-ангаре</a>: в браузере компьютера или в VR-очках.</p>
+</div></div>
+<div id="ar"></div>
+<div class="top" id="top" hidden><span id="st">Ищу плакат…</span><button id="stop">Выйти</button></div>
+<div id="scan"><span>Наведите камеру на плакат целиком</span></div>
+<div id="load">Загружаю модель…</div>
+<div id="card"><button class="x" id="cx" aria-label="Скрыть карточку">×</button><div class="k" id="ck"></div><h3 id="cn"></h3><p id="cl"></p><table id="cs"></table><ol id="parts"></ol>
+  <div class="row"><button id="bspec">Характеристики</button><button id="bparts">Части самолёта</button><button id="bbig">Крупнее</button><a class="btn pri" id="bsite">Страница самолёта</a></div>
+  <div class="cr" id="cr"></div></div>
+<div id="msg"></div>
+
+<script src="../data.js"></script>
+<script src="posters.js"></script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const strip=s=>String(s||'').replace(/<[^>]+>/g,'');
+const S=window.SITE||{}, AC=Object.fromEntries((S.aircraft||[]).map(a=>[a.slug,a]));
+const P=window.AR_POSTERS.map(p=>{const a=AC[p.slug]||{},m=(S.models||{})[p.slug]||{};
+  return {...p,name:p.title||a.name||p.slug,type:a.type||'',lead:a.lead||'',specs:(a.specs||[]).slice(0,6),hot:(m.hotspots||[]).map(h=>[h[0],h[2]]),
+    credit:strip(m.credit)||'3D-модель самолёта. Без масштаба, не для снятия размеров.',src:'../'+String(m.src||`models/${p.slug}.json`).replace(/\.json$/,'.glb')}});
+
+// с какого плаката или самолёта пришли: ?p=06 или ?s=il-28 (кнопки на сайте и QR)
+const q=new URLSearchParams(location.search), wantP=q.get('p'), wantS=q.get('s');
+const want=P.filter(p=>p.poster===wantP||p.slug===wantS);
+if(want.length){$('want').style.display='block';$('want').textContent=`Наведите камеру на плакат ${want.map(p=>'№'+p.poster+' «'+p.name+'»').join(' или ')}.`}
+else if(wantS&&AC[wantS]){$('want').style.display='block';$('want').innerHTML=`У самолёта «${esc(AC[wantS].name)}» пока нет плаката с AR-меткой. Модель можно поставить в комнате со <a href="../#${esc(wantS)}-3d">страницы 3D-модели</a>.`}
+$('list').innerHTML=P.map(p=>`<figure class="${want.includes(p)?'hl':''}"><img src="targets/${p.poster}.jpg" alt="Плакат №${p.poster}" loading="lazy"><figcaption>№${p.poster} · ${esc(p.name)}</figcaption></figure>`).join('');
+
+let mind=null, cur=-1, big=false;
+const loader=new GLTFLoader().setDRACOLoader(new DRACOLoader().setDecoderPath('../vendor/draco/')), cache={}, holders=[]; // модели сжаты Draco
+function fit(obj){ // модель по ширине плаката, чуть перед ним
+  const box=new THREE.Box3().setFromObject(obj), size=box.getSize(new THREE.Vector3()), c=box.getCenter(new THREE.Vector3());
+  obj.position.sub(c);const pivot=new THREE.Group();pivot.add(obj);pivot.scale.setScalar(0.75/Math.max(size.x,size.y,size.z));return pivot;
+}
+function load(src){if(!cache[src])cache[src]=new Promise((res,rej)=>loader.load(src,g=>res(g.scene),undefined,rej));return cache[src]}
+function showCard(i){
+  const a=P[i];
+  $('ck').textContent=`Плакат №${a.poster}${a.type?' · '+a.type:''}`;
+  $('cn').textContent=a.name;$('cl').textContent=a.lead;
+  $('cs').innerHTML=a.specs.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('');
+  $('parts').innerHTML=a.hot.map(h=>`<li><b>${esc(h[0])}.</b> ${esc(h[1])}</li>`).join('');
+  $('bparts').style.display=a.hot.length?'':'none';$('bspec').style.display=a.specs.length?'':'none';
+  $('parts').style.display='none';$('cs').style.display='none';
+  $('bsite').href=`../#${a.slug}`;$('cr').textContent=a.credit;
+  $('card').classList.add('on');
+}
+$('bspec').onclick=()=>{const t=$('cs');t.style.display=t.style.display==='table'?'none':'table'};
+$('bparts').onclick=()=>{const p=$('parts');p.style.display=p.style.display==='block'?'none':'block'};
+$('bbig').onclick=()=>{big=!big;$('bbig').textContent=big?'Как было':'Крупнее';holders.forEach(h=>h.scale.setScalar(big?1.8:1))};
+$('cx').onclick=()=>$('card').classList.remove('on');
+function fail(t){$('msg').style.display='block';$('msg').textContent=t}
+
+async function start(){
+  if(!isSecureContext||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){fail('Камера доступна только на странице, открытой по https. Откройте адрес сайта из QR-кода заново.');return}
+  $('go').disabled=true;$('go').textContent='Запускаю камеру…';
+  try{
+    const {MindARThree}=await import('./vendor/mindar-image-three.prod.js');
+    mind=new MindARThree({container:$('ar'),imageTargetSrc:'targets.mind',maxTrack:1,uiLoading:'no',uiScanning:'no',uiError:'no',filterMinCF:0.0001,filterBeta:0.001});
+    const {renderer,scene,camera}=mind;
+    renderer.outputColorSpace=THREE.SRGBColorSpace;
+    scene.add(new THREE.HemisphereLight(0xffffff,0x555555,2.2));
+    const dl=new THREE.DirectionalLight(0xffffff,2);dl.position.set(1,2,3);scene.add(dl);
+    P.forEach((a,i)=>{
+      const an=mind.addAnchor(i),h=new THREE.Group();h.position.set(0,0.1,0.25);an.group.add(h);holders.push(h);
+      an.onTargetFound=async()=>{
+        cur=i;$('st').textContent=`Плакат №${a.poster}: ${a.name}`;$('scan').style.display='none';showCard(i);
+        if(!h.children.length){$('load').style.display='block';
+          try{const m=await load(a.src);if(!h.children.length)h.add(fit(m.clone()))}catch(e){$('st').textContent='Модель не загрузилась, проверьте интернет'}
+          $('load').style.display='none'}
+      };
+      an.onTargetLost=()=>{if(cur===i){cur=-1;$('st').textContent='Ищу плакат…';$('scan').style.display='block'}};
+    });
+    await mind.start();
+    document.body.classList.add('run');$('start').hidden=true;$('top').hidden=false;$('scan').style.display='block';
+    const clock=new THREE.Clock();
+    renderer.setAnimationLoop(()=>{const t=clock.getElapsedTime();holders.forEach(h=>{h.rotation.y=t*0.45});renderer.render(scene,camera)});
+  }catch(e){
+    $('go').disabled=false;$('go').textContent='Включить камеру';
+    const n=e&&e.name;
+    fail(n==='NotAllowedError'?'Доступ к камере запрещён. Разрешите камеру для этого сайта в настройках браузера и нажмите кнопку ещё раз.'
+      :n==='NotFoundError'?'Камера не найдена. Откройте страницу на телефоне.'
+      :'Камера не запустилась: '+(e&&e.message||e));
+  }
+}
+$('go').onclick=start;
+if(q.get('cam')==='1')start();
+$('stop').onclick=()=>{try{mind.renderer.setAnimationLoop(null);mind.stop()}catch(e){}location.replace(location.pathname+location.search.replace(/[?&]cam=1/,''))};
+let y0=null;$('card').addEventListener('touchstart',e=>y0=e.touches[0].clientY,{passive:true});
+$('card').addEventListener('touchend',e=>{if(y0!==null&&e.changedTouches[0].clientY-y0>60)$('card').classList.remove('on');y0=null});
+</script>
+</body>
+</html>
