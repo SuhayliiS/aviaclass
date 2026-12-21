@@ -1304,7 +1304,7 @@ function viewerHTML(a,m){
     ${m.hotspots.map(([t,pos],i)=>`<button class="hs" slot="hotspot-${i}" data-position="${pos}" data-normal="0 1 0" data-i="${i}" title="${esc(t)}" aria-label="${i+1}. ${esc(t)}">${i+1}</button>`).join('')}
     <button slot="ar-button" class="vbtn" style="position:absolute;left:14px;bottom:66px" aria-label="Дополненная реальность">${IC.ar}<span class="t">AR</span></button>
   </model-viewer>
-  <div class="vtop"><div><h3>${esc(a.name)}</h3><small>${esc(a.okb||'')} · ${m.credit?'сторонняя модель, размеры приблизительные':a.slug==='mig-15'?'упрощённая модель без шасси':'3D-модель самолёта'} · не для измерений</small></div>
+  <div class="vtop"><div><h3>${esc(a.name)}</h3><small>${esc(a.okb||'')} · ${m.credit?'сторонняя модель, размеры приблизительные':'3D-модель самолёта'} · не для измерений</small></div>
     <div style="display:flex;gap:6px"><button class="vbtn" data-v="shot" title="Снимок экрана" aria-label="Снимок экрана">${IC.cam}</button><button class="vbtn" data-v="full" title="Во весь экран (F)" aria-label="Во весь экран">${IC.full}</button></div></div>
   <div class="vbar">
     <button class="vbtn" data-v="rot" aria-pressed="true" title="Автовращение (R)" aria-label="Автовращение">${IC.play}</button>
