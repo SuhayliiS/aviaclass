@@ -46,46 +46,84 @@ def svg(name):
     t = (R / 'atlas/svg' / name).read_text(encoding='utf-8')
     t = re.sub(r'<\?xml[^>]*>\s*', '', t)
     return t.strip()
-out = []
-for n, title, kk, pp, src in SHEETS:
-    nn = f'{n:02d}'
-    out.append(f'<section class="sheet" id="s{n}"><div class="bar"><h2>{nn}  {title}</h2>'
-               f'<button onclick="zoom(this)">Увеличить</button><button onclick="save(this,{n})">SVG</button></div>'
-               f'<div class="paper" tabindex="0">{svg(f"Aviaclass-{nn}.svg")}</div>'
-               f'<div class="meta"><p><b>Связь с курсом:</b> {", ".join(kk)}'
-               + (f'. <b>Плакаты:</b> {", ".join(pp)}' if pp else '') + '.</p>'
-               + '<p><b>Источники:</b> ' + ' '.join(src) + '</p></div></section>')
-out.append('<details class="answers" id="otvety-12"><summary>Ответы к листу 12 и разбор ошибок · лист 12-О</summary>'
-           '<p class="note">Откройте после того, как решите практикум. При печати страницы лист ответов не выводится: он есть отдельной страницей в PDF и отдельным SVG.</p>'
-           f'<section class="sheet" id="s12o"><div class="bar"><h2>12-О  Ответы и разбор ошибок</h2>'
-           '<button onclick="zoom(this)">Увеличить</button><button onclick="save(this,\'12-O\')">SVG</button></div>'
-           f'<div class="paper" tabindex="0">{svg("Aviaclass-12-O.svg")}</div></section></details>')
-BLOCK = '<!--b0712-->' + ''.join(out) + '<!--/b0712-->'
-if '<!--b0712-->' in h:
-    h = re.sub(r'<!--b0712-->.*?<!--/b0712-->', lambda m: BLOCK, h, flags=re.S)
-else:
-    i = h.index('</section>', h.index('id="s6"')) + len('</section>')
-    h = h[:i] + BLOCK + h[i:]
-# навигация
-NAV = ''.join(f'<a href="#s{n}">{n:02d}  {t}</a>' for n, t, *_ in SHEETS) + '<a href="#plan">Следующие блоки</a>'
-if '<!--n0712-->' in h:
-    h = re.sub(r'<!--n0712-->.*?<!--/n0712-->', lambda m: '<!--n0712-->' + NAV + '<!--/n0712-->', h, flags=re.S)
-else:
-    h = h.replace('<a href="#sources">Источники и видео</a></nav>', '<!--n0712-->' + NAV + '<!--/n0712--><a href="#sources">Источники и видео</a></nav>', 1)
-# PDF и SVG блока 07–12 (после прежних встроенных PDF, их не трогаем)
-P = ('<!--p0712--><p class="pdf pdf2"><b>Листы 07–12 и 12-О:</b> '
-     '<a download href="atlas/Aviaclass_07-12_A3.pdf">PDF A3</a><a download href="atlas/Aviaclass_07-12_A4.pdf">PDF A4</a></p>'
-     '<p class="note">Отдельные SVG: ' + ', '.join(f'<a href="atlas/svg/Aviaclass-{x}.svg" download>{x}</a>' for x in ['07','08','09','10','11','12','12-O'])
-     + '. Листы 01–06 — в прежних PDF выше. Все схемы листов 07–12 условные, без масштаба.</p><!--/p0712-->')
-if '<!--p0712-->' in h:
-    h = re.sub(r'<!--p0712-->.*?<!--/p0712-->', lambda m: P, h, flags=re.S)
-else:
-    k = h.index('<p class="note">Для печати используйте PDF.')
-    h = h[:k] + P + h[k:]
+KOMU = 'https://repo.ssau.ru/jspui/bitstream/123456789/58320/1/%d0%9a%d0%be%d0%bc%d0%b0%d1%80%d0%be%d0%b2%20%d0%92.%d0%90.%20%d0%9a%d0%be%d0%bd%d1%81%d1%82%d1%80%d1%83%d0%ba%d1%86%d0%b8%d1%8f%20%d0%b8%20%d0%bf%d1%80%d0%be%d0%b5%d0%ba%d1%82%d0%b8%d1%80%d0%be%d0%b2%d0%b0%d0%bd%d0%b8%d0%b5.pdf'
+KOMN = 'Комаров В. А. Конструкция и проектирование несущих поверхностей летательных аппаратов: учеб. пособие. Самара: СГАУ, 2002'
+def kom(p, t): return a(f'{KOMU}#page={p}', t)
+SHEETS2 = [
+ (13, 'Нагрузки на крыло: перегрузка и расчётные случаи',
+  [kurs('krylo', 'Крыло'), a(S + '#raschet-virazh', 'Расчёты: перегрузка в вираже', False)], [],
+  [f'{KOMN}: ' + kom(13, 'гл. 2, с. 13–16') + ', рис. 2.1, 2.2.']),
+ (14, 'Силовые схемы крыла',
+  [kurs('krylo', 'Крыло')], [pl(65, 'Ту-124'), pl(72, 'Ту-134')],
+  [f'{KOMN}: ' + kom(19, 'гл. 3, с. 19–22') + ', рис. 3.2–3.4; ' + kom(33, 'с. 33') + ' (лонжеронные конструкции); ' + kom(37, 'с. 37') + ' (кессонные).']),
+ (15, 'Путь нагрузки в крыле',
+  [kurs('krylo', 'Крыло')], [pl(54, 'силовая схема, уравновешивание узла'), pl(56, 'передача усилий')],
+  [f'{KOMN}: ' + kom(23, 'гл. 4, с. 23–25') + ', рис. 4.1–4.5.']),
+ (16, 'Лонжерон, нервюра, стрингер',
+  [kurs('krylo', 'Крыло')], [pl(73, 'консольная часть крыла, тип самолёта уточняется'), pl(65, 'Ту-124')],
+  [f'{KOMN}: ' + kom(31, 'гл. 6, с. 31–37') + ', рис. 6.2, 6.5, 6.7.']),
+ (17, 'Стык крыла с фюзеляжем',
+  [kurs('krylo', 'Крыло'), kurs('fyuzelyazh', 'Фюзеляж')], [pl(72, 'центроплан Ту-134'), pl(74, 'конструкция центроплана'), pl(66, 'стыковка центроплана со средней частью')],
+  [f'{KOMN}: ' + kom(63, 'гл. 9, с. 63–65') + ', рис. 9.1–9.4.']),
+ (18, 'Оперение: схемы и крепление',
+  [kurs('operenie', 'Оперение')], [pl(18, 'Ил-28'), pl(21, 'Як-26'), pl(51, 'управление стабилизатором')],
+  [f'{KOMN}: ' + kom(60, 'гл. 8, с. 60–61') + ', рис. 8.1, 8.2; ' + kom(65, 'гл. 9, с. 65–66') + ', рис. 9.6.',
+   'Резниченко Г. А., 1994, ' + a(REZ + '#page=17', 'с. 17–19') + ' — вопросы по оперению экспонатов кабинета.']),
+ (19, 'Практикум: путь нагрузки и силовая схема',
+  [kurs('krylo', 'Крыло'), kurs('operenie', 'Оперение')], [],
+  ['Фрагменты взяты с листов 13–18, источники указаны там.']),
+]
+def build(tag, sheets, ans, after):
+    global h
+    out = []
+    for n, title, kk, pp, src in sheets:
+        nn = f'{n:02d}'
+        out.append(f'<section class="sheet" id="s{n}"><div class="bar"><h2>{nn}  {title}</h2>'
+                   f'<button onclick="zoom(this)">Увеличить</button><button onclick="save(this,{n})">SVG</button></div>'
+                   f'<div class="paper" tabindex="0">{svg(f"Aviaclass-{nn}.svg")}</div>'
+                   f'<div class="meta"><p><b>Связь с курсом:</b> {", ".join(kk)}'
+                   + (f'. <b>Плакаты:</b> {", ".join(pp)}' if pp else '') + '.</p>'
+                   + '<p><b>Источники:</b> ' + ' '.join(src) + '</p></div></section>')
+    out.append(f'<details class="answers" id="otvety-{ans}"><summary>Ответы к листу {ans} и разбор ошибок · лист {ans}-О</summary>'
+               '<p class="note">Откройте после того, как решите практикум. При печати страницы лист ответов не выводится: он есть отдельной страницей в PDF и отдельным SVG.</p>'
+               f'<section class="sheet" id="s{ans}o"><div class="bar"><h2>{ans}-О  Ответы и разбор ошибок</h2>'
+               f'<button onclick="zoom(this)">Увеличить</button><button onclick="save(this,\'{ans}-O\')">SVG</button></div>'
+               f'<div class="paper" tabindex="0">{svg(f"Aviaclass-{ans}-O.svg")}</div></section></details>')
+    B = f'<!--b{tag}-->' + ''.join(out) + f'<!--/b{tag}-->'
+    if f'<!--b{tag}-->' in h:
+        h = re.sub(rf'<!--b{tag}-->.*?<!--/b{tag}-->', lambda m: B, h, flags=re.S)
+    else:
+        i = h.index(after) + len(after)
+        h = h[:i] + B + h[i:]
+    NAV = ''.join(f'<a href="#s{n}">{n:02d}  {t}</a>' for n, t, *_ in sheets)
+    if f'<!--n{tag}-->' in h:
+        h = re.sub(rf'<!--n{tag}-->.*?<!--/n{tag}-->', lambda m: f'<!--n{tag}-->' + NAV + f'<!--/n{tag}-->', h, flags=re.S)
+    else:
+        h = h.replace('<a href="#plan">Следующие блоки</a>', f'<!--n{tag}-->' + NAV + f'<!--/n{tag}-->' + '<a href="#plan">Следующие блоки</a>', 1)
+    first, last = sheets[0][0], sheets[-1][0]
+    ids = [f'{x[0]:02d}' for x in sheets] + [f'{ans}-O']
+    P = (f'<!--p{tag}--><p class="pdf pdf2"><b>Листы {first:02d}–{last:02d} и {ans}-О:</b> '
+         f'<a download href="atlas/Aviaclass_{first:02d}-{last:02d}_A3.pdf">PDF A3</a><a download href="atlas/Aviaclass_{first:02d}-{last:02d}_A4.pdf">PDF A4</a></p>'
+         '<p class="note">Отдельные SVG: ' + ', '.join(f'<a href="atlas/svg/Aviaclass-{x}.svg" download>{x}</a>' for x in ids)
+         + f'. Все схемы листов {first:02d}–{last:02d} условные, без масштаба.</p><!--/p{tag}-->')
+    if f'<!--p{tag}-->' in h:
+        h = re.sub(rf'<!--p{tag}-->.*?<!--/p{tag}-->', lambda m: P, h, flags=re.S)
+    else:
+        k = h.index('<p class="note">Для печати используйте PDF.')
+        h = h[:k] + P + h[k:]
+# навигация: ссылка на план одна, в конце
+h = re.sub(r'(<!--/n0712-->)<a href="#plan">Следующие блоки</a>', r'\1', h)
+h = re.sub(r'<a href="#plan">Следующие блоки</a>(<!--/n0712-->)', r'\1', h)
+if '<a href="#plan">Следующие блоки</a>' not in h:
+    h = h.replace('<a href="#sources">Источники и видео</a></nav>', '<a href="#plan">Следующие блоки</a><a href="#sources">Источники и видео</a></nav>', 1)
+i6 = h.index('</section>', h.index('id="s6"')) + len('</section>')
+build('0712', SHEETS, 12, h[i6 - 400:i6])
+build('1319', SHEETS2, 19, '<!--/b0712-->')
 # save(): имена с двумя цифрами
 h = h.replace("a.download='Aviaclass-0'+i+'.svg'", "a.download='Aviaclass-'+String(i).padStart(2,'0')+'.svg'")
 # CSS для подписей под листами
-CSS = '.meta{font-size:15px;color:#54534e;margin-top:10px}.meta p{margin:6px 0}.meta b{color:#1c1b19}.answers{margin:-20px 0 48px}.answers .sheet{margin:14px 0 0}.pdf2 b{margin-right:10px}#plan ol{padding-left:22px}#plan li{margin:6px 0}#plan h3{margin-top:26px}@media print{.meta,.answers{display:none}#s12{break-after:auto}}'
+CSS = '.meta{font-size:15px;color:#54534e;margin-top:10px}.meta p{margin:6px 0}.meta b{color:#1c1b19}.answers{margin:-20px 0 48px}.answers .sheet{margin:14px 0 0}.pdf2 b{margin-right:10px}#plan ol{padding-left:22px}#plan li{margin:6px 0}#plan h3{margin-top:26px}@media print{.meta,.answers{display:none}#s19{break-after:auto}}'
+h = h.replace('#s12{break-after:auto}', '#s19{break-after:auto}')
 if '.meta{' not in h:
     h = h.replace('@media(max-width:750px)', CSS + '@media(max-width:750px)', 1)
 A.write_text(h, encoding='utf-8')
@@ -93,14 +131,6 @@ print('ok', len(h))
 # Оглавление следующих блоков
 def L(n): return a(S + f'#uzly-{n}', str(n), False)
 PLAN = [
- ('Блок 13–19 · Силовые схемы', [
-  ('13', 'Нагрузки на крыло: перерезывающая сила, изгибающий и крутящий моменты', ''),
-  ('14', 'Лонжеронное, кессонное и моноблочное крыло в сечении', ''),
-  ('15', 'Стыки крыла: центроплан, средняя часть, консоль', 'плакаты ' + ', '.join(L(x) for x in (66, 72, 74))),
-  ('16', 'Передача нагрузки с крыла на фюзеляж, уравновешивание узла', 'плакаты ' + ', '.join(L(x) for x in (54, 56, 84))),
-  ('17', 'Силовые шпангоуты, вырезы и технологические разъёмы фюзеляжа', 'плакат ' + L(75)),
-  ('18', 'Силовая схема стабилизатора и киля', ''),
-  ('19', 'Практикум: путь нагрузки, ответы отдельным листом', '')]),
  ('Блок 20–26 · Управление', [
   ('20', 'Оси самолёта и органы управления (продолжение листа 05)', ''),
   ('21', 'Проводка управления: тросовая и жёсткая', 'плакаты ' + ', '.join(L(x) for x in (47, 48, 50))),
@@ -126,8 +156,8 @@ PLAN = [
   ('39', 'Силовая конструкция аппарата: что общего с планером самолёта', ''),
   ('40', 'Практикум: компоновка аппарата, ответы отдельным листом', '')]),
 ]
-PL = ['<!--plan--><section id="plan"><h2>Следующие блоки · план листов 13–40</h2>'
-      '<p class="note">Это план, листы ещё не опубликованы. Каждый лист будет выпущен только после сверки с первоисточником, с номерами страниц и рисунков. Номера плакатов указаны там, где тема плаката совпадает с темой листа.</p>']
+PL = ['<!--plan--><section id="plan"><h2>Следующие блоки · план листов 20–40</h2>'
+      '<p class="note">Блоки 07–12 и 13–19 опубликованы выше. Дальше — план, эти листы ещё не опубликованы. Каждый лист будет выпущен только после сверки с первоисточником, с номерами страниц и рисунков. Номера плакатов указаны там, где тема плаката совпадает с темой листа.</p>']
 for head, rows in PLAN:
     PL.append(f'<h3>{head}</h3><ol start="{int(rows[0][0])}">' + ''.join(f'<li>{t}' + (f' · {x}' if x else '') + '</li>' for _, t, x in rows) + '</ol>')
 PL.append('</section><!--/plan-->')
@@ -140,3 +170,6 @@ else:
 h = h.replace('На последнем листе — задание для самостоятельной работы.', 'Листы 07–12 продолжают атлас: фюзеляж, силовой набор крыла, механизация и шасси. Листы 06 и 12 — практикумы для самостоятельной работы.')
 A.write_text(h, encoding='utf-8')
 print('plan ok', len(h))
+h = h.replace('Листы 07–12 продолжают атлас: фюзеляж, силовой набор крыла, механизация и шасси. Листы 06 и 12 — практикумы для самостоятельной работы.',
+              'Листы 07–12 продолжают атлас: фюзеляж, силовой набор крыла, механизация и шасси. Листы 13–19 — силовые схемы: нагрузки, путь нагрузки, стыки и оперение. Листы 06, 12 и 19 — практикумы для самостоятельной работы.')
+A.write_text(h, encoding='utf-8')

@@ -63,7 +63,7 @@ class S:
     def frame(s, question):
         top = [
             f'<text x="40" y="39" font-size="14" fill="{RED}" text-anchor="start" font-weight="650">САМАРСКИЙ УНИВЕРСИТЕТ     /     ВВЕДЕНИЕ В СПЕЦИАЛЬНОСТЬ                                         1 КУРС</text>',
-            f'<text x="1160" y="39" font-size="14" fill="{INK}" text-anchor="end" font-weight="650">САМОЛЁТНЫЙ КЛАСС     /     ЛИСТ {s.ns}     /     БЛОК 07–12</text>',
+            f'<text x="1160" y="39" font-size="14" fill="{INK}" text-anchor="end" font-weight="650">САМОЛЁТНЫЙ КЛАСС     /     ЛИСТ {s.ns}     /     БЛОК {getattr(s, 'block', '07–12')}</text>',
             f'<text x="40" y="91" font-size="42" fill="{INK}" text-anchor="start" font-weight="650">{esc(s.title)}</text>',
             f'<text x="40" y="126" font-size="18" fill="{MUTE}" text-anchor="start" font-weight="400">{esc(s.sub)}</text>',
             f'<path d="M40 145L1160 145" fill="none" stroke="{INK}" stroke-width="2"/>',
