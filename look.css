@@ -5,7 +5,7 @@
    цветных полосок слева, кружков с цифрами и декоративных акцентов над заголовками. */
 
 /* ---------- шапка: меню больше не наезжает само на себя ---------- */
-#nav a{flex:none!important;min-width:auto!important}
+#nav a,#sbtn,#lng{flex:none!important;min-width:auto!important}
 @media (min-width:1001px){
   #nav{gap:0 10px!important;flex:none!important;margin:0 0 0 auto!important;overflow:visible!important;-webkit-mask:none!important;mask:none!important}
   #nav a{padding-inline:0!important;white-space:nowrap;font-size:14px!important}
@@ -124,3 +124,10 @@ nav.ktoc button{border-radius:2px!important}
 .rvk{border:0!important;padding:0!important;border-radius:0!important;font-weight:400!important;letter-spacing:0!important;color:var(--mute)!important;margin:0 10px 4px 0!important}
 .uhero .rvk{color:var(--on-hero-m)!important}
 .mcard p,.zcard p,.rvcard p,.mcard .et,.rvsteps li{text-align:left!important;hyphens:manual!important}
+
+/* страницы стран: сводка строкой, без плиток */
+.ustats{display:flex!important;flex-wrap:wrap;gap:8px 36px!important}
+.ustats>*{background:transparent!important;border:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important}
+.ustats b,.ustats strong,.ustats .n{font-size:22px!important;font-weight:500!important}
+/* врезки «ОКБ …» и конспект главы: линия сверху, без плашки и полосы слева */
+.okbbox,.kon{background:transparent!important;border:0!important;border-top:2px solid var(--ink)!important;border-radius:0!important;padding-left:0!important;padding-right:0!important;box-shadow:none!important}
