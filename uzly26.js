@@ -53,7 +53,7 @@ function taskHTML(){
   const qq=(arr,pre)=>arr.map((x,i)=>{const k=pre+i,r=ans[k],d=done[pre];return `<fieldset class="u26q"><legend>${esc(x.q)}</legend>${x.o.map((o,j)=>`<label><input type="radio" name="${k}" value="${j}" ${r===j?'checked':''} ${d?'disabled':''}> ${esc(o)}</label>`).join('')}${d?`<p class="small ${r===x.a?'ok':'bad'}">${r===x.a?'Верно.':'Неверно.'} ${esc(x.r)}</p>`:''}</fieldset>`}).join('');
   return `<section class="band u26task" id="u26task"><div class="wrap">
   <h2>Задание к плакату 26</h2>
-  <p class="small mute">${VER}. Задание выполняется на этой странице; ответы никуда не отправляются и не сохраняются, регистрация не нужна. Эффективность задания не проверялась: варианты 1 и 2 подготовлены, чтобы сравнить результат до и после занятия.</p>
+  <p class="small mute">${VER}. Задание выполняется на этой странице; ответы никуда не отправляются и не сохраняются, регистрация не нужна. Варианты 1 и 2 позволяют сравнить результат до и после занятия.</p>
   <div class="chips" role="group" aria-label="Вариант"><button class="chip${variant===1?' on':''}" data-u26v="1" aria-pressed="${variant===1}">Вариант 1 — входная проверка</button><button class="chip${variant===2?' on':''}" data-u26v="2" aria-pressed="${variant===2}">Вариант 2 — итоговая проверка</button></div>
   <h3>Измеряемые умения</h3><ul class="small"><li>У1 — находить элемент конструкции по названию на схеме;</li><li>У2 — различать привод (создаёт движение) и фиксацию (удерживает положение);</li><li>У3 — переносить это различие на другой агрегат.</li></ul>
   <h3>Часть 1. Найдите элементы (У1)</h3><p class="small">Нажмите «выбрать на схеме», затем номер на схеме выше. Для честной проверки преподаватель может скрыть обозначения.</p><ol class="u26find">${fi}</ol>
