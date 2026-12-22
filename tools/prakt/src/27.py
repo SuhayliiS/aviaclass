@@ -2,7 +2,6 @@ D = dict(
     cmd=('Найдите ось колеса на общем виде и на крупном рисунке.', 'Find the wheel axle in the general view and in the enlarged one.'),
     views=[('a', ('Общий вид опоры', 'General view of the leg')), ('b', ('Узел колеса', 'Wheel unit'))],
     names={'a': {0: '1', 1: '3', 2: '2', 3: '4', 4: '5', 5: '6', 6: '', 7: '7'}, 'b': {0: '8', 1: '10', 2: '9', 3: '11'}},
-    tg={'a': {'7': (.612, .851)}},
     pts={
         '1': (('Траверса', 'Cross-beam'), ('Верх стойки. На ней опора поворачивается при уборке и выпуске.', 'The top of the leg. The leg turns on it during retraction and extension.')),
         '2': (('Стойка (цилиндр амортизатора)', 'Leg (shock strut cylinder)'), ('Несёт нагрузку от колеса к траверсе (1).', 'Carries the load from the wheel to the cross-beam (1).')),

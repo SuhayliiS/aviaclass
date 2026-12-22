@@ -3,7 +3,7 @@ D = dict(
     cmd=('Найдите на разрезе то, что вращается, и то, что стоит.', 'Find what rotates and what stays still in the section.'),
     views=[('c', ('Колесо и тормоз в разрезе', 'Section of the wheel and the brake')), ('a', ('Опора в сборе', 'The whole leg')), ('b', ('Червячный механизм', 'Worm mechanism'))],
     min={'b': 620},
-    tg={'a': {'1': (.382, .252), '12': (.848, .228), '2': (.548, .403), '4': (.157, .809)}, 'c': {'4': (.319, .179)}},
+    tg={'a': {'1': (.382, .252), '12': (.848, .228), '2': (.548, .403), '4': (.157, .809)}},
     pts={
         '1': (('Амортизатор', 'Shock strut'), ('Смягчает удар при посадке. Наверху соединён со шпинделем (11).', 'Softens the landing impact. The top is joined to the spindle (11).')),
         '2': (('Двухзвенник', 'Torque links'), ('Не даёт нижней части амортизатора повернуться вокруг своей оси.', 'Keeps the lower part of the shock strut from rotating about its axis.')),

@@ -2,7 +2,7 @@ D = dict(
     cmd=('Найдите предкрылок на передней кромке и щель за ним.', 'Find the slat on the leading edge and the slot behind it.'),
     views=[('b', ('Схема установки: предкрылок выпущен', 'Installation: the slat is extended')), ('a', ('Предкрылок целиком', 'The whole slat')), ('c', ('Внутренние предкрылки на крыле', 'Inner slats on the wing')), ('d', ('Обогрев предкрылка', 'Slat heating'))],
     min={'b': 520, 'a': 560},
-    marks={'b': [('A', .452, .13, .41, .436)]}, tg={'a': {'4': (.6, .497)}},
+    marks={'b': [('A', .452, .13, .41, .436)]},
     pts={
         '1': (('Обшивка наружная', 'Outer skin'), ('Наружная поверхность предкрылка, её обтекает воздух.', 'The outer surface of the slat, washed by the air.')),
         '2': (('Рельсы', 'Tracks'), ('По ним предкрылок выдвигается вперёд. На предкрылке их два.', 'The slat extends along them. There are two on the slat.')),
