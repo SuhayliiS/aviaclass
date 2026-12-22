@@ -54,6 +54,7 @@ canvas{display:block;touch-action:none}
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {XRControllerModelFactory} from 'three/addons/webxr/XRControllerModelFactory.js';
 
 const $=id=>document.getElementById(id);
@@ -137,7 +138,7 @@ const loader=new GLTFLoader().setDRACOLoader(new DRACOLoader().setDecoderPath('.
 const tick=()=>{done++;if(!prog.isConnected)return;prog.textContent=`Загружено самолётов: ${done} из ${PLANES.length}`;if(done>=PLANES.length||(!QUEUE.length&&!LOADING))setTimeout(()=>prog.remove(),400)};
 const spots={},QUEUE=[];let LOADING=0;
 // модели, у которых нос смотрит не в проход после поворота (проверено на скриншотах)
-const FLIP={};
+const FLIP={mozhaysky:1};
 // начальный курс для моделей без аннотаций носа и киля (модели из Blender: нос по +X)
 const HEAD={'mig-9':-Math.PI/2};
 // Расстановка по рядам: нос к проходу
@@ -151,10 +152,24 @@ ROWS.forEach((row,ri)=>{
     QUEUE.push(slug);
   });
 });
+// Детали с одним материалом собираются в одну сетку: у подробных моделей их сотни, и без этого ангар тормозит
+function compact(o){
+  o.updateMatrixWorld(true);const inv=o.matrixWorld.clone().invert(),by=new Map();let skip=false;
+  o.traverse(n=>{if(!n.isMesh)return;if(n.isSkinnedMesh||n.isInstancedMesh||Array.isArray(n.material)||!n.visible){skip=true;return}
+    const g=n.geometry,A=g.attributes,key=n.material.uuid+Object.keys(A).sort().map(k=>k+A[k].itemSize+A[k].array.constructor.name+A[k].normalized)+!!g.index;
+    if(!by.has(key))by.set(key,[]);by.get(key).push(n)});
+  if(skip||!by.size)return;
+  const out=[];
+  for(const l of by.values()){
+    const G=l.map(n=>{const M=new THREE.Matrix4().multiplyMatrices(inv,n.matrixWorld),g=n.geometry.clone().applyMatrix4(M);
+      if(M.determinant()<0&&g.index){const a=g.index.array;for(let i=0;i<a.length;i+=3){const t=a[i];a[i]=a[i+1];a[i+1]=t}}return g});
+    const g=G.length>1?mergeGeometries(G):G[0];if(!g)return;out.push(new THREE.Mesh(g,l[0].material))}
+  o.clear();out.forEach(m=>o.add(m));
+}
 function loadPlane(slug){
     const a=AC[slug],m=S.models[slug],[cx,z,north,w]=spots[slug].slot;LOADING++;
     loader.load(glb(m.src),g=>{
-      const o=g.scene;const holder=new THREE.Group(),inner=new THREE.Group();inner.add(o);holder.add(inner);
+      const o=g.scene;compact(o);const holder=new THREE.Group(),inner=new THREE.Group();inner.add(o);holder.add(inner);
       // курс модели: по аннотациям сайта (нос → киль), иначе по пропорциям габаритов
       const hs=(m.hotspots||[]).map(h=>[h[0],h[1].split(' ').map(Number)]);
       const nose=hs.find(h=>/^Нос/.test(h[0]))||hs.find(h=>/Кабина|Фонарь|Воздухозаборник|Двигатель и винт/.test(h[0])),tail=hs.find(h=>/^Киль|Оперение/.test(h[0]));
