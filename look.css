@@ -185,6 +185,8 @@ nav.ktoc button{border-radius:2px!important}
 .qq .qe{background:transparent!important;border:0!important;padding:4px 0!important;border-radius:0!important}
 .qq.right .qe::before{color:var(--ink)!important}
 .qz button[data-j].bad::after{content:" — неверно";font-weight:400}
+.qz button[data-j]:is(.ok,.bad)::after{white-space:nowrap}
+.qz .qn,.qz .qe{text-align:left;hyphens:manual}
 html[lang=en] .qz button[data-j].ok::after{content:" — correct"}
 html[lang=en] .qz button[data-j].bad::after{content:" — wrong"}
 html[lang=en] .qq.right .qe::before{content:"Correct. "}
