@@ -507,7 +507,7 @@ function animInit(){document.querySelectorAll('#rc-anim svg').forEach(s=>{if(RM.
 const EN=()=>window.LANG==='en'||document.documentElement.lang==='en';
 const SYM=[['σрасч','σd'],['τрасч','τd'],['σкр','σcr'],['τкр','τcr'],['σсм','σbr'],['τср','τsh'],['Mк','Mt'],['Yк','Yr'],['zцд','zcp'],['nэ','nL'],['Pэ','PL'],['Pр','Pu'],['Qэ','QL'],['Qр','Qu'],['Mэ','ML'],['Mр','Mu'],['δс','δw'],['nуст','nst'],['ycт','yst'],['σв','σu'],['tст','tw']];
 function symTx(t){for(const [a,b] of SYM)t=t.split(a).join(b);return t}
-function enSym(){const box=$('#rc');if(!box)return;const w=document.createTreeWalker(box,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const t=n.nodeValue;if(/[στMYzQPnδt][а-яё]/.test(t)){const u=symTx(t);if(u!==t)n.nodeValue=u}}}
+function enSym(){const box=document.getElementById('app');if(!box)return;const w=document.createTreeWalker(box,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const t=n.nodeValue;if(/[στMYzQPnδt][а-яё]/.test(t)){const u=symTx(t);if(u!==t)n.nodeValue=u}}}
 const AIW=[['Учебный расчёт','Training calculation'],['Источник: сайт «Виртуальный кабинет конструкции самолётов», раздел «Расчёты».','Source: website "Virtual classroom of aircraft structures", section "Calculations".'],['запас прочности','safety margin'],['Материал','Material'],
  ['сдвиг по Журавскому','shear (Zhuravsky formula)'],['нагрузка на консоль крыла','load on the wing panel'],['скоростной напор','dynamic pressure'],['вертикальное оперение по Нормам прочности 1941 г.','vertical tail per the 1941 Strength Standards'],['манёвренная','manoeuvring'],['демпфирующая','damping'],
  ['кручение кессона по Бредту','wing box torsion (Bredt formula)'],['прогиб консоли','cantilever deflection'],['устойчивость обшивки','skin buckling'],['заклёпочный шов','riveted joint'],['посадочный удар','landing impact'],['P на опору','P per gear leg'],
@@ -538,7 +538,7 @@ function run(){
     out.innerHTML=`<h3>Результат</h3><div class="rc-warn">Исправьте отмеченные поля. Пока данные неверны, результат и ход решения не показываются и не печатаются.</div>`;return}
   out.innerHTML=`<h3>Результат</h3>${r.html}${r.why?`<h3 style="margin-top:14px">Что это значит</h3>${r.why}`:''}`;
   const ai=$('#rc-ai');if(ai){const t=`Учебный расчёт: ${r.ai}.${r.c&&r.c.lim>0?` Материал ${matv().n}, f = ${fmt(r.c.f)}, [${id==='sdvig'?'τ':'σ'}] = ${fmt(r.c.lim)} МПа, запас прочности n = ${fmt(r.c.n,2)}.`:''}\nИсточник: сайт «Виртуальный кабинет конструкции самолётов», раздел «Расчёты».`;ai.value=EN()?enAI(t):t}
-  if(EN())setTimeout(enSym,60);
+  if(EN()){setTimeout(enSym,60);setTimeout(enSym,400)}
 }
 
 /* ---------- события ---------- */
