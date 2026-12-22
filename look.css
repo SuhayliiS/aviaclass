@@ -166,3 +166,31 @@ nav.ktoc button{border-radius:2px!important}
 .rc-no{color:var(--red-t)!important}
 .rc-links{gap:6px 20px!important}
 .rc-links a{background:none!important;padding:0!important;border-radius:0!important;text-decoration:underline;text-underline-offset:3px}
+
+/* тесты глав, лабораторные блоки, «Проверь себя»: без цветных панелей */
+.qz,.quiz,.lab,.ch,.vtf,.u26stage{background:transparent!important;color:var(--ink)!important;border-radius:0!important;border:0!important;border-top:2px solid var(--ink)!important;padding:14px 0 6px!important;box-shadow:none!important}
+.quiz h3{color:var(--ink)!important}
+.quiz a{color:var(--ink)!important}
+.vtf .big{color:var(--ink)!important}
+.qz .opts button,.qz button.opt,.qz li button,.qz label{background:transparent!important}
+.kb{border-radius:0!important}
+.disp,.msoon{background:none!important;padding:0!important;border-radius:0!important;font-weight:400!important;color:var(--mute)!important;font-size:13px!important}
+.qz button[data-j]{background:transparent!important;border:1px solid color-mix(in srgb,var(--ink) 22%,transparent)!important;border-radius:2px!important;color:var(--ink)!important}
+.qz button[data-j]:hover{border-color:var(--ink)!important}
+/* поля ввода по всему сайту одинаковые */
+#app input[type=text],#app input[type=number],#app input[type=search],#app input:not([type]),#app select,#app textarea{background:var(--bg)!important;border:1px solid color-mix(in srgb,var(--ink) 30%,transparent)!important;border-radius:2px!important;color:var(--ink)!important}
+.qz button[data-j].ok{border:2px solid var(--ink)!important;font-weight:600}
+.qz button[data-j].ok::after{content:" — верно";font-weight:400;color:var(--mute)}
+.qz button[data-j].bad{border-color:var(--red)!important;color:var(--red-t)!important}
+.qq .qe{background:transparent!important;border:0!important;padding:4px 0!important;border-radius:0!important}
+.qq.right .qe::before{color:var(--ink)!important}
+html[lang=en] .qz button[data-j].ok::after{content:" — correct"}
+
+/* 3D-просмотр: спокойные кнопки и номера, без красных заливок и свечения */
+.vw{border-radius:0!important;border-top:0!important}
+.vw::before{display:none!important}
+.vbtn{background:rgba(255,255,255,.08)!important;border-radius:2px!important}
+.vbtn:hover{background:rgba(255,255,255,.18)!important}
+.vbtn[aria-pressed="true"]{background:#fff!important;color:var(--hero)!important}
+.hs{background:rgba(28,27,25,.78)!important;border:1.5px solid #fff!important;box-shadow:none!important;width:26px!important;height:26px!important;font-size:12px!important}
+.hs:hover,.hs.on{background:#fff!important;color:var(--hero)!important;transform:none!important}
