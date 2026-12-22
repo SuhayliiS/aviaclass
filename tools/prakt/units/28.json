@@ -1,0 +1,119 @@
+{
+ "blend": "../site-praktikum/blend/28.blend",
+ "skip": "^(CUTTER|slotcut|wincut)",
+ "tris": 90000,
+ "parts": {
+  "8": {
+   "re": "^(housing|bearingboss|bossweb|wormbrg|wormarm|hood|switch)$",
+   "ex": [
+    0.1,
+    0.55,
+    0.1
+   ]
+  },
+  "9": {
+   "re": "^(wormshaft|wormcore|worm|driveshaft|coupling)$",
+   "ex": [
+    0,
+    -0.1,
+    0.4
+   ]
+  },
+  "10": {
+   "re": "^(sectorhub|sectorring|sector|stop|stop2)$",
+   "ex": [
+    0.25,
+    -0.15,
+    0.12
+   ]
+  },
+  "11": {
+   "re": "^(spindle|spindle_root|trunnion)$",
+   "ex": [
+    0.5,
+    0,
+    0
+   ]
+  },
+  "1": {
+   "re": "^(strut|gland|band|strut_head)$",
+   "ex": [
+    0,
+    0,
+    0.12
+   ]
+  },
+  "r": {
+   "re": "^(piston|lowcollar)$",
+   "ex": [
+    0,
+    0,
+    -0.1
+   ]
+  },
+  "2": {
+   "re": "^(link|tlug|tlug2)$",
+   "ex": [
+    0.35,
+    0,
+    0
+   ]
+  },
+  "3": {
+   "re": "^(doorlever|doorlever_lug|tubeh)$",
+   "ex": [
+    -0.35,
+    0,
+    0
+   ]
+  },
+  "v": {
+   "re": "^(tube|axlehub|axle)$",
+   "ex": [
+    0,
+    0,
+    -0.3
+   ]
+  },
+  "7": {
+   "re": "^flange$",
+   "ex": [
+    0.0,
+    0.0,
+    -0.3
+   ]
+  },
+  "6": {
+   "re": "^(bdisc|bhub)$",
+   "ex": [
+    0,
+    -0.3,
+    -0.3
+   ]
+  },
+  "4": {
+   "re": "^(tyre|rim|dish|web|hub|drum)$",
+   "ex": [
+    0,
+    -0.6,
+    -0.3
+   ]
+  },
+  "5": {
+   "re": "^$",
+   "ex": [
+    0,
+    -0.9,
+    -0.3
+   ],
+   "box": [
+    -0.07,
+    0.07,
+    -0.36,
+    -0.275,
+    0.24,
+    0.42
+   ]
+  }
+ }
+}

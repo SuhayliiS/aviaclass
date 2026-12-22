@@ -1,0 +1,95 @@
+{
+ "blend": "3d-61-84/v3/68/68 Рабочая модель.blend",
+ "coll": "^Рис. 1",
+ "tris": 90000,
+ "parts": {
+  "dist": {
+   "re": "^(distributor|nut|end_gear)",
+   "ex": [
+    0,
+    0.06,
+    0.16
+   ]
+  },
+  "I": {
+   "re": "^(spool|land|eye_g)",
+   "ex": [
+    0,
+    -0.12,
+    0.16
+   ]
+  },
+  "spr": {
+   "re": "^(feel_|spring_rod|spring_cup)",
+   "ex": [
+    0,
+    -0.12,
+    0.05
+   ]
+  },
+  "pipe": {
+   "re": "^(pipe|line|ret|reth|press|pressh|sph)$",
+   "ex": [
+    0,
+    0.12,
+    0.05
+   ]
+  },
+  "cyl": {
+   "re": "^(cyl_body|cap[LR]|oil[LR]|eye_a|cyl|out_rod|rod_eye|hanger)$",
+   "ex": [
+    0,
+    -0.1,
+    0
+   ]
+  },
+  "pis": {
+   "re": "^(piston_fixed|ring|trunnion|relief_spring|poppet|poppet_stem)$",
+   "ex": [
+    0,
+    0.03,
+    0
+   ]
+  },
+  "lCa": {
+   "re": "^(lever_lCa|link_l|fixed_point)",
+   "ex": [
+    -0.12,
+    0,
+    0.08
+   ]
+  },
+  "bCg": {
+   "re": "^lever_gCb",
+   "ex": [
+    -0.12,
+    -0.12,
+    0
+   ]
+  },
+  "in": {
+   "re": "^(in_bellcrank|link_b|from_stick|from_stickh)$",
+   "ex": [
+    -0.2,
+    -0.05,
+    0
+   ]
+  },
+  "out": {
+   "re": "^(out_bellcrank|P1|P1h)$",
+   "ex": [
+    0.16,
+    -0.05,
+    0
+   ]
+  },
+  "fr": {
+   "re": "^(ground|frame_member|trunnion_bracket|post)$",
+   "ex": [
+    0,
+    0,
+    -0.14
+   ]
+  }
+ }
+}

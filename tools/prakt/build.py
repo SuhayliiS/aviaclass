@@ -166,7 +166,7 @@ def build(n):
             have, ids = glb_parts(R(f)), [p['id'] for p in m['parts']]
             if set(ids) - have or have - set(ids): e.append(f'модель: в файле {sorted(have)}, в списке {ids}')
             if set(m['order']) - set(ids) or not m['order']: e.append('модель: порядок содержит лишнее')
-            b = os.path.getsize(R(f)) / 1e6; m['mb'] = [f'{b:.1f}'.replace('.', ','), f'{b:.1f}']
+            b = os.path.getsize(R(f)) / 1e6; t = f'{b:.1f}' if b >= .095 else f'{max(b, .01):.2f}'; m['mb'] = [t.replace('.', ','), t]
             if b > 6: e.append(f'модель тяжёлая: {b:.1f} МБ')
         for p in m['parts']:
             two(e, p['t'], 'деталь ' + p['id'])
