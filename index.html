@@ -712,6 +712,7 @@ function pkURL(u){return Promise.resolve(u)}
 <script src="hpilot.js"></script>
 <script src="klass.js"></script>
 <script src="aircraft2.js"></script>
+<script src="acfix.js"></script>
 <script>
 {
 const S=window.SITE, app=document.getElementById('app');
@@ -891,7 +892,7 @@ function similar(a){ const l=S.aircraft.filter(x=>x.group===a.group&&x.slug!==a.
 // сравнение
 let CMP=['il-28','mig-15','tu-154'];
 const NUMK=['Макс. скорость','Крейсерская скорость','Практический потолок','Дальность','Макс. взлётная масса','Боевая нагрузка'];
-const numOf=v=>{const m=String(v).replace(/[\s ]/g,'').match(/\d+(?:,\d+)?/);return m?parseFloat(m[0].replace(',','.')):NaN};
+const numOf=v=>{const m=String(v).replace(/[\s ]/g,'').match(/\d+(?:,\d+)?/);return m?parseFloat(m[0].replace(',','.'))*(/\d\s*т(?![а-яё])/.test(String(v))?1000:1):NaN};
 let CMPSEED='';
 let CMPD=false;
 function sravnenie(first,emb){ if(first&&A(first)&&first!==CMPSEED){CMPSEED=first; if(!CMP.includes(first)) CMP=[first,...CMP].slice(0,4)}
@@ -1081,12 +1082,12 @@ function aircraft(a,tab){
     const m=S.models[a.slug];
     const rr=(window.REV&&REV.related)?REV.related(a.slug):'';
     const xr=`<p class="xrl">Эта модель в натуральную величину стоит в <a href="ar/vr.html#${a.slug}">VR-ангаре</a> (браузер компьютера или VR-очки). <a href="ar/?s=${a.slug}">AR по плакату</a>: наведите телефон на плакат в аудитории 117. Кнопка AR в просмотрщике ставит модель на пол в любой комнате.</p>`;
-    body=m?viewerHTML(a,m)+xr+rr
+    body=m?viewerHTML(a,m)+((S.modelVer||{})[a.slug]?`<p class="note">${esc(S.modelVer[a.slug].p)}</p>`:'')+xr+rr
       :`<div class="aside"><h3>3D-модели нет</h3>${(S.drawings||[]).includes(a.slug)?`<a href="#${a.slug}-chertezhi">Посмотреть чертежи</a>`:`<a href="#il-28-3d">Посмотреть 3D-модель Ил-28</a>`}</div>`;
   } else if(tab==='chertezhi'){
     const has3=(S.drawings||[]).includes(a.slug), sc=SCH[a.slug]||[], dp=DIP_PARTS[a.slug]||{};
     const dimgs=[];Object.values(dp).forEach(rs=>rs.forEach(([c,x,y])=>((S.diploma||{})[c]||[]).slice(x,y).forEach(([k,t])=>{if(k==='img')dimgs.push([c,t])})));
-    body=(has3?`<h2>Общий вид: три проекции</h2><p class="mute small">${({'a-27m':'Виды сверху, сбоку и спереди выполнены по 3D-модели А-27М. Без масштаба. Не для снятия размеров','a-20':'Виды построены по 3D-модели (Sketchfab, CC0), размеры приблизительные. Без масштаба. Не для снятия размеров.','p-63':'Виды построены по 3D-модели (Sketchfab), размеры приблизительные. Без масштаба. Не для снятия размеров.','mozhaysky':'Виды построены по 3D-модели, выполненной по привилегии 1881 года и размерам из литературы. Без масштаба. Не для снятия размеров.'})[a.slug]||(a.noBib?'Виды сверху, сбоку и спереди — проекции 3D-модели с вкладки «3D-модель», построенной по чертежу трёх видов. Без масштаба. Не для снятия размеров.':'')||'Схема общего вида самолёта. Без масштаба. Не для снятия размеров.'}</p><div class="draw"><img class="v3" src="img/${a.slug}-3v.svg" alt="${esc(a.name)}: виды сверху, сбоку и спереди" data-zoom></div>`:'')
+    body=(has3?`<h2>Общий вид: три проекции</h2><p class="mute small">${({'a-27m':'Виды сверху, сбоку и спереди выполнены по 3D-модели А-27М. Без масштаба. Не для снятия размеров','a-20':'Виды построены по 3D-модели (Sketchfab, CC0), размеры приблизительные. Без масштаба. Не для снятия размеров.','p-63':'Виды построены по 3D-модели (Sketchfab), размеры приблизительные. Без масштаба. Не для снятия размеров.','tu-154':'На чертеже ранний Ту-154 с двигателями НК-8-2. Без масштаба. Не для снятия размеров.','mozhaysky':'Виды построены по 3D-модели, выполненной по привилегии 1881 года и размерам из литературы. Без масштаба. Не для снятия размеров.'})[a.slug]||(a.noBib?'Виды сверху, сбоку и спереди — проекции 3D-модели с вкладки «3D-модель», построенной по чертежу трёх видов. Без масштаба. Не для снятия размеров.':'')||'Схема общего вида самолёта. Без масштаба. Не для снятия размеров.'}</p><div class="draw"><img class="v3" src="img/${a.slug}-3v.svg" alt="${esc(a.name)}: виды сверху, сбоку и спереди" data-zoom></div>`:'')
       +(sc.length?`<h2 style="margin-top:32px">Схемы узлов</h2><div class="dgrid">${sc.map(([f,t,n])=>`<figure><img ${PS(f)} alt="${esc(t)}" loading="lazy" data-zoom><figcaption>${esc(t)}<a href="#uzly-${n}">Плакат ${n}</a></figcaption></figure>`).join('')}</div>`:'')
       +(dimgs.length?`<h2 style="margin-top:32px">Примеры конструкций</h2><div class="dgrid">${dimgs.map(([c,t])=>`<figure><img data-src="${t}" data-pack="${c}" alt="Схема конструкции" data-zoom></figure>`).join('')}</div>`:'')
       ||`<p class="note">Чертежей ${esc(a.name)} пока нет.</p>`;
@@ -1103,14 +1104,15 @@ function aircraft(a,tab){
 }
 function srcBlock(a){
   const L=[];const lk=x=>esc(x).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');
-  ((S.texts||{})[a.slug]?.src||[]).forEach(x=>L.push(['Текст и характеристики',lk(x)]));
+  const AS=((S.acsrc||{})[a.slug]||[]);AS.forEach(([o,t,u,w])=>L.push(['Характеристики и история',`<a href="${esc(u)}" target="_blank" rel="noopener"><span>${esc(o)}</span>: <span>${esc(t)}</span></a><br><span class="small mute">${esc(w)}</span>`]));
+  const nu=x=>{try{return decodeURI(x)}catch(e){return x}};((S.texts||{})[a.slug]?.src||[]).filter(x=>{const m=x.match(/https?:\/\/\S+/);return !m||!AS.some(z=>nu(z[2])===nu(m[0]))}).forEach(x=>L.push(['Текст страницы',lk(x)]));
   const m=(S.models||{})[a.slug];if(m)L.push(['3D-модель',m.credit||esc(m.note||'Учебная модель сайта.')]);
   const ph=(S.photos||{})[a.slug]||[];if(ph.length)L.push(['Фотографии',`${ph.length} фото с Викисклада; автор и лицензия каждого указаны под снимком на вкладке <a href="#${a.slug}-foto">«Фото»</a>.`]);
   if((S.drawings||[]).includes(a.slug))L.push(['Чертежи',a.noBib?'Три проекции — линейные виды 3D-модели этой страницы (Blender, скрипт tools/3d в репозитории сайта). Без масштаба. Не для снятия размеров.':'Схемы общего вида в трёх проекциях упрощены для учебных целей и построены по источникам, указанным выше. Без масштаба. Не для снятия размеров.']);
   if(DIP_PARTS[a.slug])L.push(['Материалы курса','Выпускная квалификационная работа «Виртуальный кабинет конструкции самолётов», главы курса на этом сайте.']);
   if(!L.length)return '';
   const G={};L.forEach(([k,v])=>(G[k]=G[k]||[]).push(v));
-  return `<section class="band srcband"><div class="wrap"><h2>Источники</h2>${a.noBib?'':`<p class="atlink"><b>Библиография:</b> <a href="aircraft-sources.html#${a.slug}">${esc(a.name)} — источники для сверки характеристик и модификаций</a> (из библиографии по самолётам класса).</p>`}<dl class="srcdl">${Object.entries(G).map(([k,v])=>`<dt>${esc(k)}</dt><dd><ul>${v.map(x=>`<li>${x}</li>`).join('')}</ul></dd>`).join('')}</dl></div></section>`;
+  return `<section class="band srcband"><div class="wrap"><h2>Источники</h2><p class="atlink"><a href="aircraft-sources.html#${a.slug}">Библиография: ${esc(a.name)}</a></p><dl class="srcdl">${Object.entries(G).map(([k,v])=>`<dt>${esc(k)}</dt><dd><ul>${v.map(x=>`<li>${x}</li>`).join('')}</ul></dd>`).join('')}</dl></div></section>`;
 }
 
 let sys='all', q='';
@@ -1146,7 +1148,7 @@ function poster(n){
   if(UZN!==n){UZN=n;UZI=0}
   const ks=uzKeys(n), k=ks[UZI]||ks[0];
   const ord=S.posters.map(x=>x[0]).sort((x,y)=>x-y), oi=ord.indexOf(n), pv=ord[oi-1], nx=ord[oi+1];
-  const ac=S.aircraft.find(a=>a.name===p[3]);
+  const ac=p[3]?S.aircraft.find(a=>a.name===p[3]||a.name.split(' «')[0]===p[3]):null;
   const rel=S.posters.filter(x=>x[2]===p[2]&&x[0]!==n).slice(0,8);
   const stage=!UZ?`<div class="ustage"><p class="mute">Загружаю схему…</p></div>`
     :k?`<figure class="ustage"><img ${PS(uzURL(k))} alt="Схема: ${esc(UZ.sch[k][0])}" data-zoom><figcaption><span>Схема ${esc(k)} · ${esc(UZ.sch[k][0])}</span><span class="mute">нажмите, чтобы увеличить</span></figcaption></figure>`
