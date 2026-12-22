@@ -696,7 +696,7 @@ function pkURL(u){return Promise.resolve(u)}
 </div></header>
 <main id="app"></main>
 <footer><div class="wrap foot">
-  <span>Самарский университет · кафедра конструкции и проектирования летательных аппаратов</span>
+  <span><a href="https://ssau.ru/" target="_blank" rel="noopener">Самарский университет</a> · <a href="https://ssau.ru/info/struct/op/deps/kipla" target="_blank" rel="noopener">кафедра конструкции и проектирования летательных аппаратов</a></span>
   <span data-noi18n>Разработка сайта: Ширинбегзода</span>
 </div></footer>
 <script src="data.js"></script>
@@ -774,7 +774,7 @@ const DIA=[["krylo-nabor", "Силовой набор кессона крыла"
 const diaFig=d=>`<figure class="dia"><img ${PS(`img/dia/${d[0]}.svg`)} alt="${esc(d[1])}" data-zoom loading="lazy"><figcaption><b>${esc(d[1])}</b>${esc(d[3])}</figcaption></figure>`;
 function diaBlock(ch){const L=DIA.filter(d=>d[2]===ch);return L.length?`<section class="diab" id="dia"><h2>Схемы${L.length>1?' и анимации':''}</h2>${L.map(diaFig).join('')}</section>`:''}
 function vidBlock(k,h){const L=(S.videos||{})[k]||[];return L.length?`<section class="vidb" id="video"><h2>${h||'Видео'}</h2><div class="vidgrid">${L.map(v=>`<a class="vidc" data-yt="${v[0]}" href="https://www.youtube.com/watch?v=${v[0]}" target="_blank" rel="noopener"><span class="vthumb" style="background-image:url(https://i.ytimg.com/vi/${v[0]}/mqdefault.jpg)" aria-hidden="true"><span class="vplay"></span></span><span class="vtx"><b>${esc(v[1])}</b><span class="small mute">${esc(v[2])} · YouTube ↗</span></span></a>`).join('')}</div><p class="small mute">Ролики сторонних авторов, подобраны как дополнительный материал; нажмите, чтобы смотреть прямо на странице.</p></section>`:''}
-function bookBlock(k,h){const L=(S.books||{})[k]||[];return L.length?`<section class="bookb" id="knigi"><h2>${h||'Учебники (PDF)'}</h2><ul class="books">${L.map(b=>`<li><a class="bookc" href="${b[3]}" target="_blank" rel="noopener"><span class="bpdf" aria-hidden="true">PDF</span><span class="vtx"><b>${esc(b[1])}</b><span class="small mute">${esc(b[0])} · ${esc(b[2])} · ${esc(b[4])}</span></span></a></li>`).join('')}</ul><p class="small mute">Файлы открываются из открытого электронного архива Самарского университета (repo.ssau.ru) в новой вкладке.</p></section>`:''}
+function bookBlock(k,h){const L=(S.books||{})[k]||[];return L.length?`<section class="bookb" id="knigi"><h2>${h||'Учебники (PDF)'}</h2><ul class="books">${L.map(b=>`<li><a class="bookc" href="${b[3]}" target="_blank" rel="noopener"><span class="bpdf" aria-hidden="true">PDF</span><span class="vtx"><b>${esc(b[1])}</b><span class="small mute">${esc(b[0])} · ${esc(b[2])} · ${esc(b[4])}</span></span></a></li>`).join('')}</ul></section>`:''}
 const mediaBand=(...x)=>{const t=x.join('');return t?`<section class="band"><div class="wrap">${t}</div></section>`:''};
 const CHN={krylo:'Крыло',fyuzelyazh:'Фюзеляж',operenie:'Оперение',shassi:'Шасси',upravlenie:'Система управления',silovaya:'Силовая установка',sistemy:'Бортовые системы'};
 function skhemy(){const chs=[...new Set(DIA.map(d=>d[2]))];return `<section class="band uhero"><div class="wrap"><h1>Схемы и анимации</h1><nav class="chips sptoc">${chs.map(c=>`<button class="chip" data-to="dc-${c}">${CHN[c]||c}</button>`).join('')}</nav></div></section><section class="band"><div class="wrap">${chs.map(c=>`<h2 class="zc" id="dc-${c}">${CHN[c]||c}</h2><div class="diagrid">${DIA.filter(d=>d[2]===c).map(diaFig).join('')}</div>${vidBlock(c,'Видео')}<p class="small"><a href="#kurs-${c}">Глава курса «${CHN[c]||c}»</a></p>`).join('')}</div></section>`}
@@ -1249,7 +1249,7 @@ function route(){
   else if(m&&A(m[1])){html=aircraft(A(m[1]),m[2]||'opisanie')+(m[1]==='tu-154'&&!m[2]&&window.HPILOT?`<section class="band"><div class="wrap"><p class="note">Пилот исторического раздела: <a href="#istoriya-tu-154-kuybyshev">Ту-154 и Куйбышевский авиазавод — от первого полёта к серии</a>, даты с источниками.</p></div></section>`:'');sec='samolety'}
   else html=notfound();
   {const AT=['kurs','skhemy','kurs-obshchie','kurs-fyuzelyazh','kurs-krylo','kurs-operenie','kurs-shassi','kurs-upravlenie','kurs-silovaya'],box=t=>`<p class="atlink">${t}</p>`;let add='';
-   if(AT.includes(h))add=box('<b>Учебные листы:</b> <a href="atlas.html">Введение в специальность</a> — 33 листа: фюзеляж, крыло, оперение, шасси, силовые схемы, управление и силовая установка; SVG, PDF A3 и A4, практикумы с ответами.');
+   if(AT.includes(h))add=box('<b>Учебные листы:</b> <a href="atlas.html">Введение в специальность</a> — 40 листов: фюзеляж, крыло, оперение, шасси, силовые схемы, управление, силовая установка и компоновка космических аппаратов; SVG, PDF A3 и A4, практикумы с ответами.');
    else if(h==='enc'||h==='enc-istochniki')add=box('<b>Литература к курсу:</b> <a href="atlas.html#sources">Источники и видео</a> — 43 материала с поиском по разделам (учебники, исследования, архивы, видео).');
    window.__atl=add}
   app.innerHTML=html;
@@ -1308,7 +1308,7 @@ function viewerHTML(a,m){
     ${m.hotspots.map(([t,pos],i)=>`<button class="hs" slot="hotspot-${i}" data-position="${pos}" data-normal="0 1 0" data-i="${i}" title="${esc(t)}" aria-label="${i+1}. ${esc(t)}">${i+1}</button>`).join('')}
     <button slot="ar-button" class="vbtn" style="position:absolute;left:14px;bottom:66px" aria-label="Дополненная реальность">${IC.ar}<span class="t">AR</span></button>
   </model-viewer>
-  <div class="vtop"><div><h3>${esc(a.name)}</h3><small>${esc(a.okb||'')} · ${m.credit?'сторонняя модель, размеры приблизительные':a.slug==='mig-15'?'упрощённая модель без шасси':'3D-модель самолёта'} · не для измерений</small></div>
+  <div class="vtop"><div><h3>${esc(a.name)}</h3><small>${esc(a.okb||'')} · ${m.credit?'сторонняя модель, размеры приблизительные':'3D-модель самолёта'} · не для измерений</small></div>
     <div style="display:flex;gap:6px"><button class="vbtn" data-v="shot" title="Снимок экрана" aria-label="Снимок экрана">${IC.cam}</button><button class="vbtn" data-v="full" title="Во весь экран (F)" aria-label="Во весь экран">${IC.full}</button></div></div>
   <div class="vbar">
     <button class="vbtn" data-v="rot" aria-pressed="true" title="Автовращение (R)" aria-label="Автовращение">${IC.play}</button>
@@ -1321,11 +1321,9 @@ function viewerHTML(a,m){
   </div>
   <div class="vcard" id="vcard" hidden></div>
   <div class="vset" id="vset" hidden>
-    <h4>Материал</h4><div class="seg" data-grp="mat">${[['metal','Металл'],['clay','Глина'],['blue','Чертёж'],['xray','Рентген']].map(([k,t])=>`<button data-k="${k}" class="${V.mat===k?'on':''}">${t}</button>`).join('')}</div>
     <h4>Освещение</h4><div class="seg" data-grp="light">${[['studio','Студия'],['sun','Солнце'],['soft','Мягкое']].map(([k,t])=>`<button data-k="${k}" class="${V.light===k?'on':''}">${t}</button>`).join('')}</div>
     <h4>Фон</h4><div class="seg" data-grp="bg">${[['dark','Тёмный'],['light','Светлый'],['sky','Небо']].map(([k,t])=>`<button data-k="${k}" class="${V.bg===k?'on':''}">${t}</button>`).join('')}</div>
     <h4>Ракурс</h4><div class="seg" data-grp="view">${[['35deg 72deg auto','3/4'],['90deg 90deg auto','Сбоку'],['0deg 0.1deg auto','Сверху'],['0deg 90deg auto','Спереди']].map(([k,t])=>`<button data-k="${k}">${t}</button>`).join('')}</div>
-    <p class="vhelp">Мышь: левая кнопка вращает, правая сдвигает, колесо приближает. Двойной щелчок наводит на точку. Клавиши: ← → аннотации, R, H, A, F.</p>
   </div></div>
   <p class="mvinfo mute">Нажмите на номер на модели или листайте аннотации стрелками внизу. ${esc(m.note)}</p>${m.credit?`<p class="small mute">${m.credit}</p>`:''}`;
 }

@@ -1,4 +1,4 @@
-// Переключатель языка RU / EN.
+// Переключатель языка (выпадающий список).
 // Русский текст остаётся исходным; английский подставляется из i18n/en.json по точному совпадению
 // строки (текстовые узлы и атрибуты title, aria-label, placeholder, alt) и по нескольким правилам
 // для чисел и обозначений самолётов. Выбор языка хранится только в localStorage этого браузера.
@@ -10,25 +10,51 @@
   try { lang = localStorage.getItem(KEY) === 'en' ? 'en' : 'ru'; } catch (e) {}
   window.LANG = lang;
 
+  // Выпадающий список языков. Готовы русский и английский, остальные помечены «в разработке».
+  var LANGS = [['ru', 'RU', 'Русский', 1], ['en', 'EN', 'English', 1], ['tg', 'TG', 'Тоҷикӣ'], ['uz', 'UZ', 'Oʻzbekcha'],
+    ['kk', 'KK', 'Қазақша'], ['de', 'DE', 'Deutsch'], ['fr', 'FR', 'Français'], ['es', 'ES', 'Español'], ['zh', 'ZH', '中文']];
   function btns() {
     var bar = document.querySelector('header .bar');
     if (!bar || document.getElementById('lng')) return;
     var w = document.createElement('div');
-    w.id = 'lng'; w.className = 'lng'; w.setAttribute('role', 'group');
-    w.setAttribute('aria-label', lang === 'en' ? 'Language' : 'Язык');
-    [['ru', 'RU', 'Русский'], ['en', 'EN', 'English']].forEach(function (x) {
-      var b = document.createElement('button');
-      b.type = 'button'; b.textContent = x[1]; b.lang = x[0]; b.title = x[2];
-      b.setAttribute('data-noi18n', '');
-      b.setAttribute('aria-pressed', String(lang === x[0]));
-      b.onclick = function () {
-        if (lang === x[0]) return;
-        try { localStorage.setItem(KEY, x[0]); } catch (e) {}
-        var u = location.href.replace(/([?&])lang=(en|ru)&?/, '$1').replace(/[?&]$/, '').replace(/[?&](#|$)/, '$1');
-        if (u === location.href) location.reload(); else location.replace(u);
-      };
-      w.appendChild(b);
+    w.id = 'lng'; w.className = 'lng';
+    w.setAttribute('data-noi18n', '');
+    var cur = LANGS.filter(function (x) { return x[0] === lang; })[0];
+    var t = document.createElement('button');
+    t.type = 'button'; t.className = 'lng-t';
+    t.setAttribute('aria-haspopup', 'listbox'); t.setAttribute('aria-expanded', 'false');
+    t.setAttribute('aria-label', lang === 'en' ? 'Language: English' : 'Язык: русский');
+    t.textContent = cur[1];
+    var ul = document.createElement('ul');
+    ul.className = 'lng-l'; ul.setAttribute('role', 'listbox'); ul.hidden = true;
+    var soon = lang === 'en' ? 'in progress' : 'в разработке';
+    LANGS.forEach(function (x) {
+      var li = document.createElement('li');
+      li.setAttribute('role', 'option'); li.lang = x[0];
+      li.setAttribute('aria-selected', String(lang === x[0]));
+      if (x[3]) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.textContent = x[2];
+        b.onclick = function () {
+          ul.hidden = true; t.setAttribute('aria-expanded', 'false');
+          if (lang === x[0]) return;
+          try { localStorage.setItem(KEY, x[0]); } catch (e) {}
+          var u = location.href.replace(/([?&])lang=(en|ru)&?/, '$1').replace(/[?&]$/, '').replace(/[?&](#|$)/, '$1');
+          if (u === location.href) location.reload(); else location.replace(u);
+        };
+        li.appendChild(b);
+      } else {
+        li.className = 'off'; li.setAttribute('aria-disabled', 'true');
+        li.innerHTML = '<span></span><small></small>';
+        li.firstChild.textContent = x[2]; li.lastChild.textContent = soon;
+      }
+      ul.appendChild(li);
     });
+    function close() { ul.hidden = true; t.setAttribute('aria-expanded', 'false'); }
+    t.onclick = function (e) { e.stopPropagation(); var o = ul.hidden; ul.hidden = !o; t.setAttribute('aria-expanded', String(o)); };
+    document.addEventListener('click', function (e) { if (!w.contains(e.target)) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !ul.hidden) { close(); t.focus(); } });
+    w.appendChild(t); w.appendChild(ul);
     var s = document.getElementById('sbtn');
     bar.insertBefore(w, s ? s.nextSibling : null);
   }
