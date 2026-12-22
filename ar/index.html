@@ -80,6 +80,7 @@ h2{font-size:19px;margin:26px 0 6px}
 <div id="msg"></div>
 
 <script src="../data.js"></script>
+<script src="../aircraft2.js"></script>
 <script src="../acfix.js"></script>
 <script src="posters.js"></script>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
@@ -125,7 +126,7 @@ $('bspec').onclick=()=>{const t=$('cs');t.style.display=t.style.display==='table
 $('bparts').onclick=()=>{const p=$('parts');p.style.display=p.style.display==='block'?'none':'block'};
 $('bbig').onclick=()=>{big=!big;$('bbig').textContent=big?'Как было':'Крупнее';holders.forEach(h=>h.scale.setScalar(big?1.8:1))};
 $('cx').onclick=()=>$('card').classList.remove('on');
-function fail(t){$('msg').style.display='block';$('msg').textContent=t}
+function fail(t){const a=AC[wantS]||AC[(want[0]||{}).slug];$('msg').style.display='block';$('msg').innerHTML=`${esc(t)} <a href="../#${a?esc(a.slug)+'-3d':'samolety'}" style="color:inherit">${a?'Открыть 3D-модель: '+esc(a.name):'Открыть 3D-модели самолётов'}</a>`}
 
 async function start(){
   if(!isSecureContext||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){fail('Камера доступна только на странице, открытой по https. Откройте адрес сайта из QR-кода заново.');return}
@@ -156,11 +157,11 @@ async function start(){
     const n=e&&e.name;
     fail(n==='NotAllowedError'?'Доступ к камере запрещён. Разрешите камеру для этого сайта в настройках браузера и нажмите кнопку ещё раз.'
       :n==='NotFoundError'?'Камера не найдена. Откройте страницу на телефоне.'
-      :'Камера не запустилась.'+(e&&e.message?' '+e.message:' Закройте другие программы, которые её используют, и попробуйте ещё раз.'));
+      :'Камера не запустилась.'+(e&&e.message?' '+e.message:' Проверьте, что браузеру разрешён доступ к камере и её не занимает другая программа, и попробуйте ещё раз.'));
   }
 }
 $('go').onclick=start;
-if(q.get('cam')==='1')start();
+if(q.get('cam')==='1'&&(want.length||!wantS))start();
 $('stop').onclick=()=>{try{mind.renderer.setAnimationLoop(null);mind.stop()}catch(e){}location.replace(location.pathname+location.search.replace(/[?&]cam=1/,''))};
 let y0=null;$('card').addEventListener('touchstart',e=>y0=e.touches[0].clientY,{passive:true});
 $('card').addEventListener('touchend',e=>{if(y0!==null&&e.changedTouches[0].clientY-y0>60)$('card').classList.remove('on');y0=null});

@@ -890,6 +890,7 @@ function specsHTML(a){ if(!a.specs) return '';
   <div class="specs">${a.specs.map(([k,v])=>`<div><span class="num">${esc(conv(v))}</span><span>${esc(k)}</span></div>`).join('')}</div>${a.specSrc?`<p class="small mute" style="margin-top:8px">Источник: ${esc(a.specSrc)}</p>`:''}${(a.specRef||[]).map(([t,rows,src])=>`<div class="specref"><h3 class="small">${esc(t)}</h3><div class="specs">${rows.map(([k,v])=>`<div><span class="num">${esc(v)}</span><span>${esc(k)}</span></div>`).join('')}</div><p class="small mute">${esc(src)}</p></div>`).join('')}` }
 function similar(a){ const l=S.aircraft.filter(x=>x.group===a.group&&x.slug!==a.slug).slice(0,4); return l.length?`<h2 style="margin-top:36px">Похожие самолёты</h2><div class="grid">${l.map(card).join('')}</div>`:'' }
 // сравнение
+var ARP=new Set(['il-28','mig-15','tu-154','su-17','yak-25','yak-26','a-20','su-15','mig-23','p-63']); // самолёты с AR-меткой, см. ar/posters.js
 let CMP=['il-28','mig-15','tu-154'];
 const NUMK=['Макс. скорость','Крейсерская скорость','Практический потолок','Дальность','Макс. взлётная масса','Боевая нагрузка'];
 const numOf=v=>{const m=String(v).replace(/[\s ]/g,'').match(/\d+(?:,\d+)?/);return m?parseFloat(m[0].replace(',','.'))*(/\d\s*т(?![а-яё])/.test(String(v))?1000:1):NaN};
@@ -900,7 +901,8 @@ function sravnenie(first,emb){ if(first&&A(first)&&first!==CMPSEED){CMPSEED=firs
   const base=[['Тип',a=>a.type],['ОКБ, фирма',a=>(CLS[a.slug]||[])[0]||a.okb],['Страна',a=>(CLS[a.slug]||[])[1]],['Крыло',a=>(CLS[a.slug]||[])[2]],['Оперение',a=>(CLS[a.slug]||[])[3]],['Двигатели',a=>(CLS[a.slug]||[])[4]]];
   const sp=[...new Set(L.flatMap(a=>(a.specs||[]).map(s=>s[0])))].map(k=>[k,a=>((a.specs||[]).find(s=>s[0]===k)||[])[1],1]);
   const groups=[['Общие сведения',base],['Лётно-технические характеристики',sp]];
-  const row=([k,get,isSp])=>{const vals=L.map(a=>get(a)||'');if(CMPD&&L.length>1&&new Set(vals).size<2)return '';const nums=vals.map(numOf);const mx=isSp&&NUMK.includes(k)?Math.max(...nums.filter(n=>!isNaN(n))):NaN;
+  const row=([k,get,isSp])=>{const vals=L.map(a=>get(a)||'');if(CMPD&&L.length>1&&new Set(vals).size<2)return '';const nums=vals.map(numOf);const cond=vals.some(v=>/груз|нагрузк|бомб|на высоте|у земли|\(на |перегрузк/i.test(v)); // при разных условиях наибольшее не выделяется
+    const mx=isSp&&NUMK.includes(k)&&!cond?Math.max(...nums.filter(n=>!isNaN(n))):NaN;
     return `<tr><th scope="row">${esc(k)}</th>${vals.map((v,i)=>`<td class="${isSp?'n ':''}${nums[i]===mx&&L.length>1?'best':''}">${v?esc(isSp?conv(v):v):'<span class="mute">—</span>'}</td>`).join('')}</tr>`};
   const body=groups.map(([g,rows])=>{const r=rows.map(row).join('');return r?`<tr class="cg"><th colspan="${L.length+1}">${g}</th></tr>${r}`:''}).join('');
   const pick=S.aircraft.filter(a=>a.specs).map(a=>`<button class="cpick${CMP.includes(a.slug)?' on':''}" data-cmp="${a.slug}" aria-pressed="${CMP.includes(a.slug)}">${a.img?`<img src="img/${a.slug}-sm.jpg" alt="" loading="lazy">`:['a-20','p-63'].includes(a.slug)?`<img src="img/photo/${a.slug}-c1.jpg" alt="" loading="lazy">`:'<span class="cph">✈</span>'}<span>${esc(a.name)}</span><i>${CMP.includes(a.slug)?'✓':'+'}</i></button>`).join('');
@@ -1081,7 +1083,7 @@ function aircraft(a,tab){
   } else if(tab==='3d'){
     const m=S.models[a.slug];
     const rr=(window.REV&&REV.related)?REV.related(a.slug):'';
-    const xr=`<p class="xrl">Эта модель в натуральную величину стоит в <a href="ar/vr.html#${a.slug}">VR-ангаре</a> (браузер компьютера или VR-очки). <a href="ar/?s=${a.slug}">AR по плакату</a>: наведите телефон на плакат в аудитории 117. Кнопка AR в просмотрщике ставит модель на пол в любой комнате.</p>`;
+    const xr=`<p class="xrl">Эта модель в натуральную величину стоит в <a href="ar/vr.html#${a.slug}">VR-ангаре</a> (браузер компьютера или VR-очки). ${ARP.has(a.slug)?`<a href="ar/?s=${a.slug}">AR по плакату</a>: наведите телефон на плакат в аудитории 117. `:''}Кнопка AR в просмотрщике ставит модель на пол в любой комнате.</p>`;
     body=m?viewerHTML(a,m)+((S.modelVer||{})[a.slug]?`<p class="note">${esc(S.modelVer[a.slug].p)}</p>`:'')+xr+rr
       :`<div class="aside"><h3>3D-модели нет</h3>${(S.drawings||[]).includes(a.slug)?`<a href="#${a.slug}-chertezhi">Посмотреть чертежи</a>`:`<a href="#il-28-3d">Посмотреть 3D-модель Ил-28</a>`}</div>`;
   } else if(tab==='chertezhi'){
@@ -1454,7 +1456,7 @@ function build(){const h=location.hash.slice(1);let html='';
   const look=[c[2]?`крыло: ${c[2]}`:'',c[3]?`оперение: ${c[3]}`:'',c[4]?`двигатели: ${c[4]}`:''].filter(Boolean).join('; ');
   html=`<div class="qrp"><p class="qrh"><span>Открыто по QR-коду с плаката</span> «<span>${esc(a.name)}</span>».</p>`+
   (q?`<div class="qz"><div class="qq" data-a="${q[2]}"><p class="qn"><b>Вопрос.</b> ${esc(q[0])}</p><div class="qo">${q[1].map((x,j)=>`<button type="button" data-j="${j}"><span>${(window.LANG==='en'?'ABCD':'АБВГ')[j]}</span>${esc(x)}</button>`).join('')}</div><p class="qe" hidden>${esc(q[3])}</p></div><p class="qlive" role="status"></p><div class="qres" hidden></div><button type="button" class="qreset" hidden>Ещё раз</button></div>`:'')+
-  `<p class="small"><a href="ar/?s=${a.slug}&amp;cam=1">AR над плакатом</a> · <a href="#${a.slug}-3d">3D-модель</a> · <a href="ar/vr.html#${a.slug}">VR-ангар</a> · <a href="#${a.slug}-chertezhi">Чертежи</a> · <a href="#${a.slug}-foto">Фото</a> · <a href="#testy-samolety-nach">Тест по самолётам класса</a></p></div>`}
+  `<p class="small">${ARP.has(a.slug)?`<a href="ar/?s=${a.slug}&amp;cam=1">AR над плакатом</a> · `:''}<a href="#${a.slug}-3d">3D-модель</a> · <a href="ar/vr.html#${a.slug}">VR-ангар</a> · <a href="#${a.slug}-chertezhi">Чертежи</a> · <a href="#${a.slug}-foto">Фото</a> · <a href="#testy-samolety-nach">Тест по самолётам класса</a></p></div>`}
  else{const m=h.match(/^uzly-(\d+)$/);const p=m&&(SITE.posters||[]).find(x=>String(x[0])===m[1]);
   if(p)html=`<div class="qrp"><p class="qrh">Открыто по QR-коду с плаката ${esc(p[0])}. Схему можно увеличить нажатием.</p>${m[1]==='18'?task18()+'<p class="small"><a href="#zanyatiya-ekskursiya">Вертикальное оперение за 3 минуты</a></p>':''}</div>`}
  if(!html)return null;const w=document.createElement('section');w.className='band qrband';w.innerHTML=`<div class="wrap">${html}</div>`;return w}
