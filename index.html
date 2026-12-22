@@ -266,7 +266,7 @@ footer{background:var(--deep);color:var(--on-hero-m);margin-top:0}
 .tour{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:32px}.tour a{display:block;padding:16px 18px;border-radius:4px;background:var(--soft);text-decoration:none;font:500 18px "Golos Text"}.tour a span{display:block}.tour a:hover{outline:2px solid var(--blue)}
 .lab{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px;background:var(--soft);border-radius:4px;padding:20px;margin:10px 0 30px}
 .lab label{display:block;font:500 14px "Golos Text";margin:10px 0}.lab input[type=range]{width:100%;accent-color:var(--red)}.lab select{font:15px "Golos Text";padding:6px 8px;border-radius:3px;margin-left:6px}
-.labsvg{width:100%;height:auto;color:var(--ink)}#lplane,#lY,#tY{transition:all .25s}.lres{font-size:15px}
+.labsvg{width:100%;height:auto;color:var(--ink)}#lplane,#lY,#tY{transition:all .25s}.lsum{font-size:15px}
 @media(max-width:800px){.lab{grid-template-columns:1fr}.tour{grid-template-columns:1fr}}
 .okbg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin-top:24px}.okbc{display:block;padding:22px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);color:var(--ink);text-decoration:none;transition:transform .2s,box-shadow .2s}.okbc:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(15,39,71,.12)}.okbc h3{margin:0 0 8px}.okbc .small{color:var(--blue,var(--blue))}.okbt p{max-width:72ch;line-height:1.65}.okbbox{margin-top:30px;padding:20px 24px;border-radius:4px;background:var(--soft);border:1px solid var(--on-hero-m)}.okbbox h3{margin:0 0 8px}
 .gsrch{position:sticky;top:64px;z-index:5;background:var(--bg);padding:12px 0 4px}.gsrch input{width:100%;max-width:520px;min-height:46px;padding:0 16px;border:1px solid var(--rule);border-radius:4px;font:400 16px Inter,system-ui;margin-bottom:12px}.gloss{columns:2 420px;column-gap:40px;margin:16px 0 0}.gi{break-inside:avoid;padding:12px 0;border-bottom:1px solid var(--rule)}.gi dt{font:600 17px "Golos Text"}.gi .en{font:400 14px Inter,system-ui;color:var(--mute);margin-left:6px}.gi dd{margin:4px 0 0;line-height:1.55}.gi dd a{margin-left:4px}.terms dl{margin:0}.terms .gi{padding:8px 0}
@@ -974,7 +974,7 @@ function liftLab(){return `<div class="lab" id="lab"><div><h3>Попробуйт
   <line id="lY" x1="200" y1="150" x2="200" y2="60" style="stroke:var(--blue)" stroke-width="6" marker-end="url(#ahY)"/>
   <line id="lG" x1="200" y1="150" x2="200" y2="240" style="stroke:var(--red)" stroke-width="6" marker-end="url(#ahG)"/>
   <text id="tY" x="214" y="80" style="fill:var(--blue)" font-size="15">Y</text><text id="tG" x="214" y="235" style="fill:var(--red)" font-size="15">G</text></svg>
-  <p id="lres" class="lres" aria-live="polite"></p></div></div>`}
+  <p id="lres" class="lsum" aria-live="polite"></p></div></div>`}
 function vtLab(){return `<div class="lab vt" id="vt"><div><h3>Расчёт: нагрузка на вертикальное оперение</h3><p class="small mute">По Нормам прочности самолётов 1941 года, как в расчётной части ВКР «Виртуальный кабинет конструкции самолётов». Скоростной напор у земли q = ρ₀·V²/2, ρ₀ = 0,125 кгс·с²/м⁴.</p>
  <label>Максимальная скорость, км/ч <input type="number" id="vV" min="50" max="3000" step="10" value="900"></label>
  <label>или скоростной напор q<sub>max</sub>, кгс/м² <input type="number" id="vQ" min="1" step="1"></label>
