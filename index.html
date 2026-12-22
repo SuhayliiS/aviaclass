@@ -1417,7 +1417,7 @@ function task18(){const en=window.LANG==='en',t=en?{al:'Il-28 tail, side view: f
  :{al:'Хвост Ил-28, вид сбоку: киль 1, руль направления 2, стабилизатор 3, руль высоты 4, стрелковая установка 5, пушки 6, фюзеляж 7',q:'Найдите стабилизатор, номер 3. Где он соединяется с самолётом?',o:['У основания киля, над фюзеляжем','На вершине киля','Под хвостовой частью фюзеляжа'],e:'Стабилизатор (3) стоит у основания киля (1), над хвостовой частью фюзеляжа (7). Найдите это же место на отдельном узле:',al2:'Оперение Ил-28 отдельным узлом: киль 1, стабилизатор 3, руль высоты 4, фюзеляж 7',c:'Общий вид оперения',c2:'Отдельный узел'};
  const im=(f,al,c,h)=>`<img src="img/uzly3/${f}.webp" width="900" height="${h}" alt="${al}" data-zoom data-zg="t18" data-cap="${c}" style="display:block;width:100%;max-width:440px;height:auto;margin:8px 0;background:#fff">`;
  return `<div class="qz" data-noi18n>${im('18-vid',t.al,t.c,610)}<div class="qq" data-a="0"><p class="qn">${t.q}</p><div class="qo">${t.o.map((x,j)=>`<button type="button" data-j="${j}"><span>${(en?'ABC':'АБВ')[j]}</span>${x}</button>`).join('')}</div><div class="qe" hidden><p style="margin:0">${t.e}</p>${im('18-uzel',t.al2,t.c2,601)}</div></div><span class="qres" hidden style="display:none"></span><button type="button" class="qreset" hidden>${en?'Try again':'Ещё раз'}</button></div>`}
-function panel(){const h=location.hash.slice(1);const app=document.getElementById('app');if(!app)return;let html='';
+function build(){const h=location.hash.slice(1);let html='';
  const a=(SITE.aircraft||[]).find(x=>h===x.slug||h.startsWith(x.slug+'-'));
  if(a){const c=(window.CLS&&window.CLS[a.slug])||[];const q=qFor(a);
   const look=[c[2]?`крыло: ${c[2]}`:'',c[3]?`оперение: ${c[3]}`:'',c[4]?`двигатели: ${c[4]}`:''].filter(Boolean).join('; ');
@@ -1426,11 +1426,14 @@ function panel(){const h=location.hash.slice(1);const app=document.getElementByI
   `<p class="small"><a href="ar/?s=${a.slug}&amp;cam=1">AR над плакатом</a> · <a href="#${a.slug}-3d">3D-модель</a> · <a href="ar/vr.html#${a.slug}">VR-ангар</a> · <a href="#${a.slug}-chertezhi">Чертежи</a> · <a href="#${a.slug}-foto">Фото</a> · <a href="#testy-samolety-nach">Тест по самолётам класса</a></p></div>`}
  else{const m=h.match(/^uzly-(\d+)$/);const p=m&&(SITE.posters||[]).find(x=>String(x[0])===m[1]);
   if(p)html=`<div class="qrp"><p class="qrh">Открыто по QR-коду с плаката ${esc(p[0])}. Схему можно увеличить нажатием.</p>${m[1]==='18'?task18():''}</div>`}
- if(!html)return;const w=document.createElement('section');w.className='band qrband';w.innerHTML=`<div class="wrap">${html}</div>`;
- const first=app.querySelector('section.band:not(.phero):not(.ac-cover)')||app.firstElementChild;if(first)first.before(w)}
-let done=false;const mo=new MutationObserver(()=>{if(done)return;if(document.querySelector('#app section')){done=true;mo.disconnect();setTimeout(panel,50)}});
-const app=document.getElementById('app');if(app){if(app.querySelector('section')){setTimeout(panel,300)}else mo.observe(app,{childList:true})}
-addEventListener('hashchange',()=>{document.querySelectorAll('.qrband').forEach(x=>x.remove())},{once:true});
+ if(!html)return null;const w=document.createElement('section');w.className='band qrband';w.innerHTML=`<div class="wrap">${html}</div>`;return w}
+/* Страница рисуется повторно, когда догружаются данные (uzly-idx.json и другие), и вставленный блок при этом стирается.
+   Поэтому следим за каждой отрисовкой своего адреса и возвращаем тот же элемент: ответ сохраняется, второй блок не появляется. */
+const app=document.getElementById('app'),entry=location.hash;let box=null;if(!app)return;
+function place(){if(location.hash!==entry||(box&&box.isConnected))return;const first=app.querySelector('section.band:not(.phero):not(.ac-cover)')||app.querySelector('section');if(!first)return;
+ box=box||build();if(box)first.before(box)}
+const mo=new MutationObserver(place);mo.observe(app,{childList:true});place();
+addEventListener('hashchange',function off(){if(location.hash===entry)return;mo.disconnect();removeEventListener('hashchange',off);if(box)box.remove()});
 })();</script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </body>

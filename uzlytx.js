@@ -120,10 +120,28 @@
     },
     wing: {
       ru: ['Воздушная нагрузка сначала действует на обшивку. Через заклёпки она переходит на стрингеры, стрингеры передают её на нервюры, а нервюры — на стенки лонжеронов. Стенка лонжерона работает на сдвиг и передаёт перерезывающую силу к борту фюзеляжа; пояса лонжеронов работают на растяжение и сжатие от изгиба.',
-        'Изгибающие моменты левой и правой консолей обычно уравновешиваются на центроплане. Центроплан примерно на порядок жёстче фюзеляжа в зоне стыка, поэтому стык крыла с фюзеляжем — одно из самых нагруженных мест планера.'],
+        'Изгибающие моменты левой и правой консолей обычно уравновешиваются на центроплане. У тяжёлых самолётов центроплан примерно в десять раз жёстче фюзеляжа в зоне стыка, поэтому стык крыла с фюзеляжем — одно из самых нагруженных мест планера.'],
       en: ['The air load first acts on the skin. Through the rivets it passes to the stringers, the stringers pass it to the ribs, and the ribs to the spar webs. A spar web works in shear and carries the shear force to the fuselage side; the spar caps carry tension and compression from bending.',
-        'The bending moments of the left and right outer wings are usually balanced in the centre section. The centre section is about ten times stiffer than the fuselage at the joint, so the wing-to-fuselage joint is one of the most heavily loaded places of the airframe.'],
+        'The bending moments of the left and right outer wings are usually balanced in the centre section. On heavy aircraft the centre section is about ten times stiffer than the fuselage at the joint, so the wing-to-fuselage joint is one of the most heavily loaded places of the airframe.'],
       s: [P('kom', 23, 'с. 23–25'), P('kom', 33, 'с. 33'), P('kom', 63, 'с. 63–65')], a: [14, 15, 16, 17],
+    },
+    console: {
+      ru: ['Консоль — внешняя часть крыла. Воздушная нагрузка с облицовки (6) собирается на стрингеры (5), со стрингеров — на нервюры (3), с нервюр — на стенки лонжеронов (1, 2). Лонжероны несут её к корню, к стыку со следующей частью крыла. Изгибающий момент у законцовки мал и растёт к корню.',
+        'Элерон (10–12) навешен на задний лонжерон (2). Каждый узел навески (14) передаёт на крыло сосредоточенную силу. В таких местах ставят усиленные нервюры: они распределяют силу по конструкции крыла. Качалка (15) поворачивает элерон. Триммер-флетнер (13) стоит на его корневой части.',
+        'Носок (7) съёмный, он крепится винтами к полке переднего лонжерона: это видно на сечении Б-Б. Концевой обтекатель крепится к нервюре № 41, сечение А-А.'],
+      en: ['This is the outer part of the wing. The air load is collected from the skin (6) by the stringers (5), passes to the ribs (3) and then to the webs of the spars (1, 2). The spars carry it to the root, to the joint with the next part of the wing. The bending moment is small near the tip and grows towards the root.',
+        'The aileron (10–12) is hinged on the rear spar (2). Each hinge fitting (14) puts a concentrated force on the wing. Reinforced ribs are used at such places to spread the force through the wing structure. The bellcrank (15) turns the aileron. The servo trim tab (13) is on its root section.',
+        'The leading edge (7) is detachable and is screwed to the flange of the front spar, as section Б-Б shows. The tip fairing is attached to rib 41, section А-А.'],
+      s: [P('kom', 24, 'с. 24–26'), P('kom', 34, 'с. 34–35')], a: [14, 15, 16],
+    },
+    center: {
+      ru: ['Центроплан — средняя часть крыла, к которой с двух сторон пристыкованы следующие части. Между передним (1) и задним (2) лонжеронами стоят нервюры (3), сверху и снизу лежат панели (4, 5). Подъёмная сила изгибает левую и правую половины крыла вверх. Эти изгибающие моменты встречаются в центроплане и уравновешивают друг друга. В фюзеляж уходит в основном перерезывающая сила.',
+        'К этому центроплану крепятся двигатели (9) и главные опоры шасси (10). Их сосредоточенные силы принимают усиленные нервюры и лонжероны. С соседней частью крыла центроплан соединён профилями разъёма (8) и стыковочными болтами (11).',
+        'Центроплан намного жёстче фюзеляжа. В пособии В. А. Комарова для тяжёлого самолёта названа разница примерно в десять раз: панели центроплана толщиной 20–25 мм, обшивка фюзеляжа 2–3 мм. Из-за этого шпангоуты, жёстко связанные с центропланом, вынуждены деформироваться вместе с ним, и напряжения в стыке растут.'],
+      en: ['The centre section is the middle part of the wing, with the next parts joined to it on both sides. Ribs (3) stand between the front (1) and rear (2) spars, and panels (4, 5) cover the top and bottom. Lift bends the left and right halves of the wing upwards. These bending moments meet in the centre section and balance each other. It is mainly the shear force that passes to the fuselage.',
+        'The engines (9) and the main landing gear (10) are attached to this centre section. Their concentrated forces are taken by reinforced ribs and by the spars. Joint profiles (8) and bolts (11) connect the centre section to the next part of the wing.',
+        'A centre section is much stiffer than the fuselage. V. A. Komarov’s textbook gives a difference of about ten times for a heavy aircraft: centre section panels 20–25 mm thick, fuselage skin 2–3 mm. Frames rigidly joined to the centre section therefore have to deform together with it, and stresses at the joint rise.'],
+      s: [P('kom', 35, 'с. 35'), P('kom', 63, 'с. 63–64')], a: [17],
     },
     detail: {
       ru: ['Плакат показывает, как конструктор проектирует отдельную деталь — кронштейн или качалку. Сначала деталь уравновешивают: из условия равновесия всех сил находят силы в точках крепления и в местах присоединения тяг. Способ уравновешивания определяет, как будут работать болты и подшипники. Потом сравнивают варианты конструктивно-силовой схемы детали: по расчётной схеме, технологичности, способу изготовления и материалу.'],
@@ -205,8 +223,8 @@
     70: ['layout', ['На плакате — компоновка Ту-124 на 56 пассажирских мест.', 'The poster shows the Tu-124 layout with 56 passenger seats.'], ['Чем компоновка определяет массу коммерческой нагрузки?', 'How does the layout set the payload?']],
     71: ['springs', ['На плакате — центрирующие пружинные тяги Ан-124: они возвращают проводку в нейтральное положение.', 'The poster shows the centring spring rods of the An-124, which return the linkage to neutral.'], ['Почему рычаги управления должны сами возвращаться в нейтраль?', 'Why must the controls return to neutral by themselves?']],
     72: ['wing', ['На плакате — центроплан Ту-134.', 'The poster shows the centre section of the Tu-134.'], ['Где уравновешиваются изгибающие моменты левой и правой консолей?', 'Where are the bending moments of the left and right outer wings balanced?']],
-    73: ['wing', ['На плакате — консольная часть крыла от нервюры № 25 до нервюры № 41: лонжероны, стрингеры, съёмный носок и элерон из трёх частей с триммером-флетнером.', 'The poster shows the outer wing panel from rib 25 to rib 41: spars, stringers, a detachable leading edge and a three-part aileron with a servo trim tab.'], ['Какие силовые элементы видны на плакате и как они работают?', 'Which structural members are shown on the poster and how do they work?']],
-    74: ['wing', ['На плакате — центроплан размахом 9,4 м: лонжероны, нервюры, панели, узлы крепления двигателей и главных опор шасси.', 'The poster shows a wing centre section with a span of 9.4 m: spars, ribs, panels, engine mounts and main gear attachment fittings.'], ['Почему центроплан делают намного жёстче фюзеляжа в зоне стыка?', 'Why is the centre section much stiffer than the fuselage at the joint?']],
+    73: ['console', ['На плакате — консольная часть крыла от нервюры № 25 до нервюры № 41: лонжероны, стрингеры, съёмный носок и элерон из трёх частей с триммером-флетнером.', 'The poster shows the outer wing panel from rib 25 to rib 41: spars, stringers, a detachable leading edge and a three-part aileron with a servo trim tab.'], ['Элерон отклонили. Через какие детали его сила приходит на крыло?', 'The aileron is deflected. Which parts pass its force to the wing?']],
+    74: ['center', ['На плакате — центроплан размахом 9,4 м: лонжероны, нервюры, панели, узлы крепления двигателей и главных опор шасси.', 'The poster shows a wing centre section with a span of 9.4 m: spars, ribs, panels, engine mounts and main gear attachment fittings.'], ['Подъёмная сила изгибает обе половины крыла вверх. Где уравновешиваются их изгибающие моменты?', 'Lift bends both halves of the wing upwards. Where are their bending moments balanced?']],
     75: ['joints', ['На плакате — технологические разъёмы передней части фюзеляжа Ту-124.', 'The poster shows the production joints of the Tu-124 forward fuselage.'], ['Чем технологический разъём отличается от эксплуатационного?', 'How does a production joint differ from a service joint?']],
     76: ['spoil', ['На плакате — управление элеронами и спойлерами Ил-86.', 'The poster shows the aileron and spoiler control of the Il-86.'], ['Почему на большом крыле элероны дополняют интерцепторами?', 'Why are ailerons supplemented by spoilers on a large wing?']],
     77: ['spoil', ['На плакате — управление элеронами и элерон-интерцепторами Ту-154. По регулировочным данным плаката элерон-интерцепторы отклоняются только вверх, до 45° при подъёме элерона на 20°; пока элерон поднят меньше чем на 8°, они неподвижны.', 'The poster shows the Tu-154 aileron and aileron-spoiler control. According to the rigging data on the poster, the aileron-spoilers deflect only upwards, up to 45° when the aileron is raised 20°; while the aileron is raised less than 8° they stay still.'], ['На каком крыле отклоняется элерон-интерцептор при крене вправо?', 'On which wing does the aileron-spoiler rise in a right roll?'], 'tu-154'],
@@ -230,6 +248,14 @@
     78: ['64 · (75 + 20) = 6080 кг.', '64 · (75 + 20) = 6,080 kg.'],
   };
 
+  // Задания с выбором ответа: [номер верного, варианты, объяснение]; вопрос берётся из X. Проверку делает общий обработчик .qo
+  const TASK = {
+    73: [0, [['Узлы навески (14), затем задний лонжерон (2)', 'Hinge fittings (14), then the rear spar (2)'], ['Съёмный носок (7), затем передний лонжерон (1)', 'Detachable leading edge (7), then the front spar (1)'], ['Концевой обтекатель, затем стрингеры (5)', 'Tip fairing, then the stringers (5)']],
+      ['Элерон держится на узлах навески (14), а они стоят на заднем лонжероне (2). Носок находится у переднего лонжерона и с элероном не связан. Обтекатель закрывает торец крыла.', 'The aileron is held by the hinge fittings (14), which are mounted on the rear spar (2). The leading edge is at the front spar and is not connected to the aileron. The fairing closes the wing tip.']],
+    74: [1, [['В обшивке фюзеляжа', 'In the fuselage skin'], ['В лонжеронах и панелях центроплана (1, 2, 4, 5)', 'In the spars and panels of the centre section (1, 2, 4, 5)'], ['В узлах крепления двигателей (9)', 'In the engine mounts (9)']],
+      ['Моменты слева и справа направлены навстречу друг другу и замыкаются в центроплане: при изгибе вверх верхние панели сжаты, нижние растянуты. Обшивка фюзеляжа для этого слишком тонкая. Узлы (9) передают только силы от двигателей.', 'The left and right moments act against each other and close within the centre section: with upward bending the upper panels are compressed and the lower ones stretched. The fuselage skin is too thin for this. Fittings (9) pass only the engine loads.']],
+  };
+
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
   function srcs(list) {
     const by = new Map();
@@ -250,9 +276,11 @@
     const atl = (g.a || []).map(k => `<a href="atlas.html#s${k}">${String(k).padStart(2, '0')}</a>`).join(', ');
     const ac = x[3] ? ` · <a href="#${x[3]}">${en ? 'Aircraft page' : 'Страница самолёта'}</a>` : '';
     const ans = ANS[n] ? `<details style="margin-top:6px"><summary>${en ? 'Answer' : 'Ответ'}</summary><p>${esc(ANS[n][i])}</p></details>` : '';
+    const tk = TASK[n], L = en ? 'ABC' : 'АБВ';
+    const task = tk ? `<div class="qz"><div class="qq" data-a="${tk[0]}"><p class="qn">${esc(x[2][i])}</p><div class="qo">${tk[1].map((o, j) => `<button type="button" data-j="${j}"><span>${L[j]}</span>${esc(o[i])}</button>`).join('')}</div><p class="qe" hidden>${esc(tk[2][i])}</p></div><span class="qres" hidden style="display:none"></span><button type="button" class="qreset" hidden>${en ? 'Try again' : 'Ещё раз'}</button></div>` : `<p>${esc(x[2][i])}</p>${ans}`;
     return `<div class="uexpl" data-noi18n style="max-width:760px;margin:40px 0 8px;text-align:left;hyphens:manual">`
       + `<h2>${en ? 'How it works' : 'Как это работает'}</h2>${paras}<p>${esc(x[1][i])}</p>`
-      + `<h3 style="margin-top:22px">${en ? 'Check yourself' : 'Вопрос для самопроверки'}</h3><p>${esc(x[2][i])}</p>${ans}`
+      + `<h3 style="margin-top:22px">${en ? 'Check yourself' : 'Вопрос для самопроверки'}</h3>${task}`
       + `<p class="small" style="margin-top:18px">${en ? 'Sources (in Russian unless FAA)' : 'Источники'}: ${srcs(g.s.concat(x[4] || []))}.</p>`
       + (atl ? `<p class="small">${en ? 'Atlas sheets (in Russian)' : 'Листы атласа'}: ${atl}${ac}</p>` : (ac ? `<p class="small">${ac.slice(3)}</p>` : ''))
       + `</div>`;
