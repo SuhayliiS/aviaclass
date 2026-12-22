@@ -47,11 +47,14 @@ canvas{display:block;touch-action:none}
 <div id="prog">Загружаю ангар…</div>
 <script src="../data.js"></script>
 <script src="../revers.js"></script>
+<script src="../aircraft2.js"></script>
+<script src="../acfix.js"></script>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
 <script type="module">
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {XRControllerModelFactory} from 'three/addons/webxr/XRControllerModelFactory.js';
 
 const $=id=>document.getElementById(id);
@@ -59,11 +62,14 @@ try{await Promise.race([Promise.all(['600 70px "Golos Text"','400 36px "Golos Te
 const S=window.SITE||{}, AC=Object.fromEntries((S.aircraft||[]).map(a=>[a.slug,a]));
 const glb=src=>'../'+String(src).replace(/\.json$/,'.glb');
 
-// Длина и размах, м (справочные данные по модификации, к которой относится модель). Модель масштабируется по ним.
-const DIM={'il-28':[17.65,21.45],'mig-15':[10.10,10.08],'tu-154':[47.9,37.55],'su-17':[19.03,13.68],'yak-25':[15.67,10.94],'yak-26':[null,null],
- 'a-20':[14.63,18.69],'su-15':[22.03,9.34],'mig-23':[16.70,13.97],'a-27m':[6.60,10.12],'p-63':[9.96,11.68],'an-24':[23.53,29.20],'mozhaysky':[23,22.8]};
-// Два ряда носами к проходу: север — бомбардировщики, истребители, лёгкие; юг — пассажирские и исторические
-const ROWS=[['il-28','a-20','yak-25','yak-26','mig-15','p-63','a-27m'],['tu-154','an-24','mozhaysky','su-17','su-15','mig-23']];
+// Длина и размах, м. sc:1 — сторонняя модель, масштабируется до справочной длины своей модификации;
+// без sc — модель из Blender уже в метрах, цифры нужны только для расстановки.
+const DIM={'il-28':[17.65,21.45,1],'tu-154':[47.9,37.55,1],'su-17':[19.03,13.68,1],'a-20':[14.63,18.69,1],'su-15':[22.03,9.34,1],'mig-23':[16.70,13.97,1],
+ 'p-63':[9.96,11.68,1],'an-24':[23.53,29.20,1],'mig-15':[10.1,10.08],'yak-25':[15.7,11.0],'yak-26':[15.6,11.8],'a-27m':[6.6,10.12],'mozhaysky':[23,22.8],
+ 'mig-9':[9.8,10.0],'su-9':[16.5,8.43],'il-10':[11.1,13.4],'il-14':[21.3,31.7],'tu-104':[39,34.54],'tu-124':[30.6,25.55],'tu-134':[34.4,29.0],'tu-114':[54,51.1]};
+// Два ряда носами к проходу: север — боевые и лёгкие машины, юг — пассажирские и самолёт Можайского
+const ROWS=[['il-28','a-20','il-10','yak-25','yak-26','mig-9','mig-15','su-9','su-15','su-17','mig-23','p-63','a-27m'],
+ ['tu-114','tu-154','tu-104','tu-134','tu-124','an-24','il-14','mozhaysky']];
 const PLANES=ROWS.flat().filter(s=>AC[s]&&(S.models||{})[s]);
 const WS=((S.revers||{}).items||[]).filter(i=>i.modes&&i.src);   // модели со съёмной обшивкой (раздел «Реверс-инжиниринг»)
 
@@ -71,8 +77,8 @@ const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);
 renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.xr.enabled=true;
 document.body.appendChild(renderer.domElement);
-const scene=new THREE.Scene();const BG=new THREE.Color(0x30312c);scene.background=BG;scene.fog=new THREE.Fog(0x30312c,90,230);
-const camera=new THREE.PerspectiveCamera(70,innerWidth/innerHeight,0.05,500);
+const scene=new THREE.Scene();const BG=new THREE.Color(0x30312c);scene.background=BG;scene.fog=new THREE.Fog(0x30312c,110,320);
+const camera=new THREE.PerspectiveCamera(70,innerWidth/innerHeight,0.05,700);
 const rig=new THREE.Group();rig.add(camera);scene.add(rig);camera.position.y=1.65;
 const env=new THREE.Group();scene.add(env);   // всё, что прячется в режиме AR
 
@@ -81,9 +87,9 @@ const sun=new THREE.DirectionalLight(0xffffff,1.5);sun.position.set(30,60,25);sc
 
 // Размер ангара по расстановке
 const GAP=6,AISLE=14;
-const span=s=>(DIM[s]&&DIM[s][1])||12, len=s=>(DIM[s]&&DIM[s][0])||16;
+const span=s=>(DIM[s]&&DIM[s][1])||12, len=s=>(DIM[s]&&DIM[s][0])||16, scaled=s=>!!(DIM[s]&&DIM[s][2]);
 const rowW=r=>r.filter(s=>PLANES.includes(s)).reduce((w,s)=>w+span(s)+GAP,0);
-const HW=Math.max(...ROWS.map(rowW))/2+18, depthN=Math.max(...ROWS[0].map(len)), depthS=Math.max(...ROWS[1].map(len));
+const HW=Math.max(...ROWS.map(rowW))/2+22, depthN=Math.max(...ROWS[0].map(len)), depthS=Math.max(...ROWS[1].map(len));
 const ZN=-AISLE/2, ZS=AISLE/2, HDn=-AISLE/2-depthN-6, HDs=AISLE/2+depthS+6, HH=24;
 const WSX=HW-14;    // стол разборки в восточном торце прохода
 
@@ -129,10 +135,12 @@ function button3d(label,w,onClick){
 }
 
 const loader=new GLTFLoader().setDRACOLoader(new DRACOLoader().setDecoderPath('../vendor/draco/')); /* модели сжаты Draco */const prog=$('prog');let done=0;
-const tick=()=>{done++;prog.textContent=`Загружаю ангар: ${done} из ${PLANES.length}`;if(done>=PLANES.length)setTimeout(()=>prog.remove(),400)};
-const spots={};
+const tick=()=>{done++;if(!prog.isConnected)return;prog.textContent=`Загружено самолётов: ${done} из ${PLANES.length}`;if(done>=PLANES.length||(!QUEUE.length&&!LOADING))setTimeout(()=>prog.remove(),400)};
+const spots={},QUEUE=[];let LOADING=0;
 // модели, у которых нос смотрит не в проход после поворота (проверено на скриншотах)
-const FLIP={};
+const FLIP={mozhaysky:1};
+// начальный курс для моделей без аннотаций носа и киля (модели из Blender: нос по +X)
+const HEAD={'mig-9':-Math.PI/2};
 // Расстановка по рядам: нос к проходу
 ROWS.forEach((row,ri)=>{
   const list=row.filter(s=>PLANES.includes(s));let x=-rowW(list)/2;
@@ -140,17 +148,33 @@ ROWS.forEach((row,ri)=>{
     const w=span(slug),L=len(slug),cx=x+w/2;x+=w+GAP;
     const north=ri===0,z=north?ZN-1.5-L/2:ZS+1.5+L/2;
     const a=AC[slug],m=S.models[slug];
-    const spec=(a.specs||[]).filter(r=>/скорост|дальн|потол|экипаж|масс|пассаж/i.test(r[0])).slice(0,3).map(r=>r[0]+': '+r[1]);
-    const dim=DIM[slug]&&DIM[slug][0]?`Длина ${String(DIM[slug][0]).replace('.',',')} м · размах ${String(DIM[slug][1]).replace('.',',')} м`:'';
-    const bd=board([a.name,[a.type,a.okb].filter(Boolean).join(' · '),...spec,dim].filter(Boolean));
-    const bz=north?ZN+.8:ZS-.8;bd.position.set(cx+w/2-1.2,1.85,bz);bd.rotation.y=north?0:Math.PI;env.add(bd);
-    spots[slug]={name:a.name,at:new THREE.Vector3(cx,0,north?ZN+4:ZS-4),look:new THREE.Vector3(cx,1.5,z)};
+    spots[slug]={name:a.name,at:new THREE.Vector3(cx,0,north?ZN+4:ZS-4),look:new THREE.Vector3(cx,1.5,z),slot:[cx,z,north,w]};
+    QUEUE.push(slug);
+  });
+});
+// Детали с одним материалом собираются в одну сетку: у подробных моделей их сотни, и без этого ангар тормозит
+function compact(o){
+  o.updateMatrixWorld(true);const inv=o.matrixWorld.clone().invert(),by=new Map();let skip=false;
+  o.traverse(n=>{if(!n.isMesh)return;if(n.isSkinnedMesh||n.isInstancedMesh||Array.isArray(n.material)||!n.visible){skip=true;return}
+    const g=n.geometry,A=g.attributes,key=n.material.uuid+Object.keys(A).sort().map(k=>k+A[k].itemSize+A[k].array.constructor.name+A[k].normalized)+!!g.index;
+    if(!by.has(key))by.set(key,[]);by.get(key).push(n)});
+  if(skip||!by.size)return;
+  const out=[];
+  for(const l of by.values()){
+    const G=l.map(n=>{const M=new THREE.Matrix4().multiplyMatrices(inv,n.matrixWorld),g=n.geometry.clone().applyMatrix4(M);
+      if(M.determinant()<0&&g.index){const a=g.index.array;for(let i=0;i<a.length;i+=3){const t=a[i];a[i]=a[i+1];a[i+1]=t}}return g});
+    const g=G.length>1?mergeGeometries(G):G[0];if(!g)return;out.push(new THREE.Mesh(g,l[0].material))}
+  o.clear();out.forEach(m=>o.add(m));
+}
+function loadPlane(slug){
+    const a=AC[slug],m=S.models[slug],[cx,z,north,w]=spots[slug].slot;LOADING++;
     loader.load(glb(m.src),g=>{
-      const o=g.scene;const holder=new THREE.Group(),inner=new THREE.Group();inner.add(o);holder.add(inner);
+      const o=g.scene;compact(o);const holder=new THREE.Group(),inner=new THREE.Group();inner.add(o);holder.add(inner);
       // курс модели: по аннотациям сайта (нос → киль), иначе по пропорциям габаритов
       const hs=(m.hotspots||[]).map(h=>[h[0],h[1].split(' ').map(Number)]);
       const nose=hs.find(h=>/^Нос/.test(h[0]))||hs.find(h=>/Кабина|Фонарь|Воздухозаборник|Двигатель и винт/.test(h[0])),tail=hs.find(h=>/^Киль|Оперение/.test(h[0]));
-      if(nose&&tail&&Math.hypot(nose[1][0]-tail[1][0],nose[1][2]-tail[1][2])>1)inner.rotation.y=-Math.atan2(nose[1][0]-tail[1][0],nose[1][2]-tail[1][2]);
+      if(HEAD[slug]!==undefined)inner.rotation.y=HEAD[slug];
+      else if(nose&&tail&&Math.hypot(nose[1][0]-tail[1][0],nose[1][2]-tail[1][2])>1)inner.rotation.y=-Math.atan2(nose[1][0]-tail[1][0],nose[1][2]-tail[1][2]);
       else{const sz=new THREE.Box3().setFromObject(o).getSize(new THREE.Vector3());const r=DIM[slug]&&DIM[slug][0]?DIM[slug][0]/DIM[slug][1]:1.3;
         if(Math.abs(Math.log((sz.x/sz.z)/r))<Math.abs(Math.log((sz.z/sz.x)/r)))inner.rotation.y=Math.PI/2}
       { // уточнение курса в пределах ±25°
@@ -165,15 +189,24 @@ ROWS.forEach((row,ri)=>{
           const m=[];for(let j=0;j<N;j++)if(hi[j]>lo[j])m.push((lo[j]+hi[j])/2);const av=m.reduce((p,q)=>p+q,0)/m.length;return m.reduce((p,q)=>p+(q-av)*(q-av),0)/m.length};
         const b0=inner.rotation.y;let best=b0,bs=score(b0);for(let d=-25;d<=25;d+=.5){const t=b0+d*Math.PI/180,A=score(t);if(A<bs){bs=A;best=t}}inner.rotation.y=best;
       }
-      let box=new THREE.Box3().setFromObject(inner);const k=DIM[slug]&&DIM[slug][0]?DIM[slug][0]/box.getSize(new THREE.Vector3()).z:1;o.scale.multiplyScalar(k);
+      let box=new THREE.Box3().setFromObject(inner);const k=scaled(slug)?DIM[slug][0]/box.getSize(new THREE.Vector3()).z:1;o.scale.multiplyScalar(k);
       box=new THREE.Box3().setFromObject(inner);const c=box.getCenter(new THREE.Vector3());inner.position.set(-c.x,-box.min.y,-c.z);
       holder.userData.slug=slug;holder.position.set(cx,0,z);env.add(holder);spots[slug].model=holder;spots[slug].noseFix=north?0:Math.PI;
       holder.rotation.y=north?0:Math.PI;   // направление носа уточняется по оси (см. FLIP)
       if(FLIP[slug])holder.rotation.y+=Math.PI;
-      tick();
-    },undefined,()=>tick());
-  });
-});
+      const sz=new THREE.Box3().setFromObject(inner).getSize(new THREE.Vector3()),f=v=>v.toFixed(1).replace('.',',');
+      const spec=(a.specs||[]).filter(r=>/скорост|дальн|потол|экипаж|масс|пассаж/i.test(r[0])).slice(0,3).map(r=>r[0]+': '+r[1]);
+      const ver=((S.modelVer||{})[slug]||{}).p||(a.mod&&a.mod!==a.name?'Модификация: '+a.mod:'');
+      const bd=board([a.name,[a.type,a.okb].filter(Boolean).join(' · '),...spec,`Модель: длина ${f(sz.z)} м, размах ${f(sz.x)} м`,ver].filter(Boolean),2.8);
+      const bz=north?ZN+.8:ZS-.8;bd.position.set(cx+Math.min(w/2,6)-1.3,1.85,bz);bd.rotation.y=north?0:Math.PI;env.add(bd);
+      LOADING--;tick();
+    },undefined,()=>{LOADING--;tick();spots[slug].failed=true});
+}
+// Загрузка по очереди, сначала ближайшие. На телефоне — только машины в радиусе 90 м, остальные по мере движения.
+const LIM=matchMedia('(pointer:coarse)').matches?90:Infinity;
+setInterval(()=>{if(LOADING>=2||!QUEUE.length)return;const p=rig.position;let bi=-1,bd=1e9;
+  QUEUE.forEach((s,i)=>{const [x,z]=spots[s].slot,d=Math.hypot(x-p.x,z-p.z);if(d<bd){bd=d;bi=i}});
+  if(bi>=0&&(bd<LIM||renderer.xr.isPresenting&&bd<LIM*2))loadPlane(QUEUE.splice(bi,1)[0]);else if(!LOADING&&prog.isConnected)prog.remove()},250);
 
 // Стол разборки
 const wsG=new THREE.Group();wsG.position.set(WSX,0,0);env.add(wsG);
@@ -286,7 +319,7 @@ function onStart(){camera.position.set(0,0,0);
     wsG.position.set(0,0,-1.6);table.visible=false;wsHold.position.y=.75;W.scale=1.2;wsPanel.position.set(.6,.85,.75);wsPanel.rotation.set(-.4,-.6,0,'YXZ');wsPanel.scale.setScalar(.38);wsLoad(W.i)}
   else{rig.rotation.y=yaw}}
 function onEnd(){if(mode==='ar'){scene.remove(wsG);env.add(wsG);wsG.position.set(WSX,0,0);table.visible=true;wsHold.position.y=.6;W.scale=1;wsPanel.position.set(...WSP.p);wsPanel.rotation.set(0,WSP.r,0);wsPanel.scale.setScalar(1);
-    env.visible=true;scene.background=BG;scene.fog=new THREE.Fog(0x30312c,90,230);rig.position.copy(saved.rig);wsLoad(W.i)}
+    env.visible=true;scene.background=BG;scene.fog=new THREE.Fog(0x30312c,110,320);rig.position.copy(saved.rig);wsLoad(W.i)}
   mode='';rig.rotation.set(0,0,0);camera.position.set(0,1.65,0)}
 (async()=>{const box=$('xr');
   const mk=(t,kind,ok,why)=>{const b=document.createElement('button');b.textContent=t;if(!ok){b.disabled=true;b.title=why}else b.onclick=()=>enter(kind);box.appendChild(b)};

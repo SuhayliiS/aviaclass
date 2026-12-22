@@ -4,7 +4,8 @@
 (()=>{
   let U=null, loading=null;
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const load=()=>loading||(loading=fetch('uch.json').then(r=>r.json()).then(d=>{U=d;return d}));
+  // английская версия: тексты страниц из uch-en.json (перевод того же учебника), заголовки переводит i18n.js
+  const load=()=>loading||(loading=Promise.all([fetch('uch.json').then(r=>r.json()),window.LANG==='en'?fetch('uch-en.json').then(r=>r.json()).catch(()=>({})):{}]).then(([d,en])=>{d.forEach(c=>c.pages.forEach(p=>{if(en[p.id])p.h=en[p.id]}));U=d;return d}));
   const CRED='Электронный учебник кафедры «Виртуальный кабинет конструкции самолётов», учебный мультимедиа-комплекс Самарского университета (авторы А. В. Соловов, О. Н. Корольков). Перенесён с сайта cnit.ssau.ru без сокращений; рисунки и нумерация сохранены. <a href="http://cnit.ssau.ru/" target="_blank" rel="noopener">Оригинал на cnit.ssau.ru</a>';
   const find=h=>{const m=h.match(/^uchebnik(?:-([a-z]+)(?:-([a-z0-9-]+))?)?$/);if(!m)return null;return {ch:m[1],pg:m[2]}};
   const shell=(crumbs,h1,lead,body)=>`<section class="band"><div class="wrap"><div class="crumbs" style="color:var(--mute)">${crumbs}</div><h1>${h1}</h1>${lead?`<p class="lead">${lead}</p>`:''}${body}</div></section>`;
