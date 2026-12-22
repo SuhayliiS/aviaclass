@@ -1,6 +1,6 @@
 // Генерирует короткие адреса для QR: a/<слаг>/, a/<слаг>/3d/, a/<слаг>/draw/, a/<слаг>/foto/, p/<номер плаката>/
 const fs=require('fs'),path=require('path');
-const root=process.argv[2];global.window=global;require(path.join(root,'data.js'));
+const root=process.argv[2];global.window=global;require(path.join(root,'data.js'));if(fs.existsSync(path.join(root,'aircraft2.js')))require(path.join(root,'aircraft2.js'));
 const S=global.SITE;const out=[];
 function page(rel,hash,title){
   const depth=rel.split('/').filter(Boolean).length;const up='../'.repeat(depth);

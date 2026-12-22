@@ -260,6 +260,166 @@
   "title": "Самолёт Можайского — фото"
  },
  {
+  "path": "a/mig-9/",
+  "route": "#mig-9",
+  "title": "МиГ-9"
+ },
+ {
+  "path": "a/mig-9/3d/",
+  "route": "#mig-9-3d",
+  "title": "МиГ-9 — 3D-модель"
+ },
+ {
+  "path": "a/mig-9/draw/",
+  "route": "#mig-9-chertezhi",
+  "title": "МиГ-9 — чертежи"
+ },
+ {
+  "path": "a/mig-9/foto/",
+  "route": "#mig-9-foto",
+  "title": "МиГ-9 — фото"
+ },
+ {
+  "path": "a/su-9/",
+  "route": "#su-9",
+  "title": "Су-9"
+ },
+ {
+  "path": "a/su-9/3d/",
+  "route": "#su-9-3d",
+  "title": "Су-9 — 3D-модель"
+ },
+ {
+  "path": "a/su-9/draw/",
+  "route": "#su-9-chertezhi",
+  "title": "Су-9 — чертежи"
+ },
+ {
+  "path": "a/su-9/foto/",
+  "route": "#su-9-foto",
+  "title": "Су-9 — фото"
+ },
+ {
+  "path": "a/il-10/",
+  "route": "#il-10",
+  "title": "Ил-10"
+ },
+ {
+  "path": "a/il-10/3d/",
+  "route": "#il-10-3d",
+  "title": "Ил-10 — 3D-модель"
+ },
+ {
+  "path": "a/il-10/draw/",
+  "route": "#il-10-chertezhi",
+  "title": "Ил-10 — чертежи"
+ },
+ {
+  "path": "a/il-10/foto/",
+  "route": "#il-10-foto",
+  "title": "Ил-10 — фото"
+ },
+ {
+  "path": "a/il-14/",
+  "route": "#il-14",
+  "title": "Ил-14"
+ },
+ {
+  "path": "a/il-14/3d/",
+  "route": "#il-14-3d",
+  "title": "Ил-14 — 3D-модель"
+ },
+ {
+  "path": "a/il-14/draw/",
+  "route": "#il-14-chertezhi",
+  "title": "Ил-14 — чертежи"
+ },
+ {
+  "path": "a/il-14/foto/",
+  "route": "#il-14-foto",
+  "title": "Ил-14 — фото"
+ },
+ {
+  "path": "a/tu-104/",
+  "route": "#tu-104",
+  "title": "Ту-104"
+ },
+ {
+  "path": "a/tu-104/3d/",
+  "route": "#tu-104-3d",
+  "title": "Ту-104 — 3D-модель"
+ },
+ {
+  "path": "a/tu-104/draw/",
+  "route": "#tu-104-chertezhi",
+  "title": "Ту-104 — чертежи"
+ },
+ {
+  "path": "a/tu-104/foto/",
+  "route": "#tu-104-foto",
+  "title": "Ту-104 — фото"
+ },
+ {
+  "path": "a/tu-114/",
+  "route": "#tu-114",
+  "title": "Ту-114 «Россия»"
+ },
+ {
+  "path": "a/tu-114/3d/",
+  "route": "#tu-114-3d",
+  "title": "Ту-114 «Россия» — 3D-модель"
+ },
+ {
+  "path": "a/tu-114/draw/",
+  "route": "#tu-114-chertezhi",
+  "title": "Ту-114 «Россия» — чертежи"
+ },
+ {
+  "path": "a/tu-114/foto/",
+  "route": "#tu-114-foto",
+  "title": "Ту-114 «Россия» — фото"
+ },
+ {
+  "path": "a/tu-124/",
+  "route": "#tu-124",
+  "title": "Ту-124"
+ },
+ {
+  "path": "a/tu-124/3d/",
+  "route": "#tu-124-3d",
+  "title": "Ту-124 — 3D-модель"
+ },
+ {
+  "path": "a/tu-124/draw/",
+  "route": "#tu-124-chertezhi",
+  "title": "Ту-124 — чертежи"
+ },
+ {
+  "path": "a/tu-124/foto/",
+  "route": "#tu-124-foto",
+  "title": "Ту-124 — фото"
+ },
+ {
+  "path": "a/tu-134/",
+  "route": "#tu-134",
+  "title": "Ту-134"
+ },
+ {
+  "path": "a/tu-134/3d/",
+  "route": "#tu-134-3d",
+  "title": "Ту-134 — 3D-модель"
+ },
+ {
+  "path": "a/tu-134/draw/",
+  "route": "#tu-134-chertezhi",
+  "title": "Ту-134 — чертежи"
+ },
+ {
+  "path": "a/tu-134/foto/",
+  "route": "#tu-134-foto",
+  "title": "Ту-134 — фото"
+ },
+ {
   "path": "p/10/",
   "route": "#uzly-10",
   "title": "Плакат 10 — Внутренний предкрылок"
