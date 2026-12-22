@@ -1,4 +1,4 @@
-# Обложки и чертежи страниц самолётов из рендеров 3D-моделей.
+# Чертежи (и запасные обложки) страниц самолётов из рендеров 3D-моделей. Обложки теперь из «Форсажа»: tools/pages/forsazh.py.
 #   python3 tools/pages/side.py py <slug>.glb R/<slug>-side.png   (SUNZ=210)  — вид сбоку, нос влево
 #   python3 tools/pages/q34.py <slug>.glb R/<slug>-q.png                      — вид 3/4 для карточки сравнения
 #   python3 tools/3d/proj.py py,px,pz <slug>.glb R/<slug>-proj               — проекции линиями
