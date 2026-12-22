@@ -715,6 +715,7 @@ function pkURL(u){return Promise.resolve(u)}
 <script src="uzly26.js"></script>
 <script src="hpilot.js"></script>
 <script src="klass.js"></script>
+<script src="aircraft2.js"></script>
 <script>
 {
 const S=window.SITE, app=document.getElementById('app');
@@ -910,7 +911,7 @@ function dipBlocks(ranges){const D=S.diploma||{};let h='';ranges.forEach(([c,a,b
   if(k==='img') h+=`<figure class="dfig"><img data-src="${t}" data-pack="${c}" alt="Иллюстрация к главе" data-zoom></figure>`;
   else if(k==='h'&&!/^(Взлетная масса|Максимальная скорость|Дальность полета|Потолок|Год выпуска|Крейсерская скорость|Число пассажиров|Максимальная бомбовая нагрузка)/.test(t)) h+=`<h4>${esc(t)}</h4>`;
   else h+=`<p>${esc(t)}</p>`})});return h}
-const SCH={"il-28": [["img/sch/18-1.svg", "Оперение Ил-28: киль и стабилизатор, вид сзади (силовой набор)", 18], ["img/sch/18-2.svg", "Хвостовая часть фюзеляжа Ил-28 с оперением, вид сбоку", 18]], "tu-154": [["img/sch/10.svg", "Внутренний предкрылок Ту-154", 10], ["img/sch/24.svg", "Основная опора шасси Ту-154", 24], ["img/sch/25-2.svg", "Передняя опора, разрезы", 25], ["img/sch/25-3.svg", "Передняя опора в нише", 25], ["img/sch/25-1.svg", "Передняя опора шасси, вид спереди", 25]], "yak-26": [["img/sch/21-1.svg", "Як-26 вид сбоку", 21]], "mig-23": [["img/sch/26-1.svg", "Основная опора шасси", 26]]};
+const SCH={"il-28": [["img/sch/18-1.svg", "Оперение Ил-28: киль и стабилизатор, вид сзади (силовой набор)", 18], ["img/sch/18-2.svg", "Хвостовая часть фюзеляжа Ил-28 с оперением, вид сбоку", 18]], "tu-154": [["img/sch/10.svg", "Внутренний предкрылок Ту-154", 10], ["img/sch/24.svg", "Основная опора шасси Ту-154", 24], ["img/sch/25-2.svg", "Передняя опора, разрезы", 25], ["img/sch/25-3.svg", "Передняя опора в нише", 25], ["img/sch/25-1.svg", "Передняя опора шасси, вид спереди", 25]], "yak-26": [["img/sch/21-1.svg", "Як-26 вид сбоку", 21]], "mig-23": [["img/sch/26-1.svg", "Основная опора шасси", 26]]};Object.assign(SCH,S.sch||{});
 const PARTIMG={'il-28':{tail:['il-28-tail','Хвостовое оперение Ил-28']},'mig-15':{tail:['mig-15-tail','Хвостовое оперение МиГ-15']},'su-15':{tail:['su-15-tail','Хвостовое оперение Су-15']},'tu-154':{tail:['tu-154-tail','Т-образное оперение Ту-154: киль, стабилизатор, рули']}};
 function konstrHTML(a){
   const m=S.models[a.slug], hs=m?m.hotspots:[], dp=DIP_PARTS[a.slug]||{};
@@ -997,7 +998,7 @@ const CLS={ // классификация для фильтров: ОКБ/фир
  'yak-25':['Яковлев','СССР','стреловидное','крестообразное','реактивные'],'yak-26':['Яковлев','СССР','стреловидное','крестообразное','реактивные'],
  'a-20':['Douglas','США','прямое','нормальное','поршневые'],'su-15':['Сухой','СССР','треугольное','нормальное, цельноповоротный стабилизатор','реактивные'],
  'mig-23':['Микоян и Гуревич','СССР','изменяемой стреловидности','нормальное, цельноповоротный стабилизатор','реактивные'],'a-27m':['Аэропракт','Россия','прямое, подкосное','нормальное','поршневой'],
- 'p-63':['Bell','США','прямое','нормальное','поршневые'],'an-24':['Антонов','СССР','прямое','нормальное','турбовинтовые'],'mozhaysky':['А. Ф. Можайский','Россия','прямое','','паровые']};window.CLS=CLS;
+ 'p-63':['Bell','США','прямое','нормальное','поршневые'],'an-24':['Антонов','СССР','прямое','нормальное','турбовинтовые'],'mozhaysky':['А. Ф. Можайский','Россия','прямое','','паровые']};Object.assign(CLS,S.cls||{});window.CLS=CLS;
 const FF=[['group','Тип',a=>a.group,k=>S.groups[k]],['okb','ОКБ и фирмы',a=>(CLS[a.slug]||[])[0]],['dec','Годы первого полёта',a=>{const y=yearOf(a);return y?(y<1900?'XIX век':Math.floor(y/10)*10+'-е'):''}],['wing','Крыло',a=>(CLS[a.slug]||[])[2]],['tail','Оперение',a=>((CLS[a.slug]||[])[3]||'').split(',')[0]],['eng','Двигатели',a=>(CLS[a.slug]||[])[4]]];
 let FS={},GRP='none';const decS=(a,b)=>(a==='XIX век'?'0':a).localeCompare(b==='XIX век'?'0':b);
 function yearOf(a){const t=(S.timeline||[]).find(x=>x[3]===a.slug);return t?+(String(t[0]).match(/\d{4}$/)||[0])[0]||null:null}
@@ -1037,7 +1038,8 @@ function aircraft(a,tab){
     body=`${specs}<div class="two"><div>${a.lead?`<p><b>${esc(a.lead)}</b></p>`:''}${dedupLead(a.lead,(S.texts||{})[a.slug]?S.texts[a.slug].desc:(a.text||[])).map(t=>`<p>${esc(t)}</p>`).join('')}${(a.text||(S.texts||{})[a.slug])?'':`<p class="mute">Полное описание готовится.</p>`}
       ${(S.texts||{})[a.slug]?`<p class="small mute">Подробно по частям — на вкладке <a href="#${a.slug}-konstr">«Конструкция»</a>.</p>`:''}${okbOf(a.slug)?`<div class="okbbox"><h3>${esc(S.okb[okbOf(a.slug)].t)}</h3><p>${esc(S.okb[okbOf(a.slug)].p[0])}</p><a href="#okb-${OKBK().indexOf(okbOf(a.slug))}">Подробнее о создателях</a></div>`:''}
       ${a.variant?`<p class="note">Характеристики приведены для модификации ${esc(a.variant)}.</p>`:''}</div>
-      <aside class="aside"><h3>Этапы</h3><ul class="tl">${(a.timeline||[['Первый полёт','уточняется']]).map(([k,v])=>`<li><b>${esc(v)}</b><span class="mute">${esc(k)}</span></li>`).join('')}</ul></aside></div>
+      <aside class="aside"><h3>Этапы</h3><ul class="tl">${(a.timeline||[['Первый полёт','уточняется']]).map(([k,v])=>`<li><b>${esc(v)}</b><span class="mute">${esc(k)}</span></li>`).join('')}</ul>${a.enc?`<p class="small" style="margin-top:12px"><a href="#e-${a.enc}">${esc(a.name)} в энциклопедии</a></p>`:''}</aside></div>
+      ${rel.length?`<h2 style="margin-top:36px">Техплакаты в классе</h2><p class="kband">${rel.map(p=>`<a href="#uzly-${p[0]}">Плакат ${p[0]} · ${esc(p[1])}</a>`).join(' ')}</p>`:''}
       ${similar(a)}`;
   } else if(tab==='konstr'){ body=konstrHTML(a);
   } else if(tab==='sravnenie'){ body=sravnenie(a.slug,true);
@@ -1050,14 +1052,14 @@ function aircraft(a,tab){
   } else if(tab==='chertezhi'){
     const has3=(S.drawings||[]).includes(a.slug), sc=SCH[a.slug]||[], dp=DIP_PARTS[a.slug]||{};
     const dimgs=[];Object.values(dp).forEach(rs=>rs.forEach(([c,x,y])=>((S.diploma||{})[c]||[]).slice(x,y).forEach(([k,t])=>{if(k==='img')dimgs.push([c,t])})));
-    body=(has3?`<h2>Общий вид: три проекции</h2><p class="mute small">${({'a-27m':'Виды сверху, сбоку и спереди выполнены по 3D-модели А-27М. Без масштаба. Не для снятия размеров','a-20':'Виды построены по 3D-модели (Sketchfab, CC0), размеры приблизительные. Без масштаба. Не для снятия размеров.','p-63':'Виды построены по 3D-модели (Sketchfab), размеры приблизительные. Без масштаба. Не для снятия размеров.','mozhaysky':'Виды построены по 3D-модели, выполненной по привилегии 1881 года и размерам из литературы. Без масштаба. Не для снятия размеров.'})[a.slug]||'Схема общего вида самолёта. Без масштаба. Не для снятия размеров.'}</p><div class="draw"><img class="v3" src="img/${a.slug}-3v.svg" alt="${esc(a.name)}: виды сверху, сбоку и спереди" data-zoom></div>`:'')
+    body=(has3?`<h2>Общий вид: три проекции</h2><p class="mute small">${({'a-27m':'Виды сверху, сбоку и спереди выполнены по 3D-модели А-27М. Без масштаба. Не для снятия размеров','a-20':'Виды построены по 3D-модели (Sketchfab, CC0), размеры приблизительные. Без масштаба. Не для снятия размеров.','p-63':'Виды построены по 3D-модели (Sketchfab), размеры приблизительные. Без масштаба. Не для снятия размеров.','mozhaysky':'Виды построены по 3D-модели, выполненной по привилегии 1881 года и размерам из литературы. Без масштаба. Не для снятия размеров.'})[a.slug]||(a.noBib?'Виды сверху, сбоку и спереди — проекции 3D-модели с вкладки «3D-модель», построенной по чертежу трёх видов. Без масштаба. Не для снятия размеров.':'')||'Схема общего вида самолёта. Без масштаба. Не для снятия размеров.'}</p><div class="draw"><img class="v3" src="img/${a.slug}-3v.svg" alt="${esc(a.name)}: виды сверху, сбоку и спереди" data-zoom></div>`:'')
       +(sc.length?`<h2 style="margin-top:32px">Схемы узлов</h2><div class="dgrid">${sc.map(([f,t,n])=>`<figure><img ${PS(f)} alt="${esc(t)}" loading="lazy" data-zoom><figcaption>${esc(t)}<a href="#uzly-${n}">Плакат ${n}</a></figcaption></figure>`).join('')}</div>`:'')
       +(dimgs.length?`<h2 style="margin-top:32px">Примеры конструкций</h2><div class="dgrid">${dimgs.map(([c,t])=>`<figure><img data-src="${t}" data-pack="${c}" alt="Схема конструкции" data-zoom></figure>`).join('')}</div>`:'')
       ||`<p class="note">Чертежей ${esc(a.name)} пока нет.</p>`;
   } else {
     const ph=S.photos[a.slug]||[];
     body=ph.length?`<div class="galnav"><button data-g="-1" aria-label="Назад">‹</button><button data-g="1" aria-label="Вперёд">›</button></div><div class="gal" id="gal">${ph.map(([f,c,cr,u])=>`<figure><img src="img/photo/${f}" alt="${esc(c)}" loading="lazy" data-ph="${ph.findIndex(x=>x[0]===f)}" tabindex="0" role="button"><figcaption>${esc(c)}<span>${esc(cr)}${u?` · <a href="${u}" target="_blank" rel="noopener">источник</a>`:''}</span></figcaption></figure>`).join('')}</div>`
-      :`<p class="note">Фотографий ${esc(a.name)} со свободной лицензией пока не нашлось.</p>`;
+      :a.enc?`<p class="note">Фотографии ${esc(a.name)} для этой страницы ещё подбираются. Снимок со свободной лицензией, его автор и лицензия — в <a href="#e-${a.enc}">карточке ${esc(a.name)} в энциклопедии</a>.</p>`:`<p class="note">Фотографий ${esc(a.name)} со свободной лицензией пока не нашлось.</p>`;
     const pl=(S.photolinks||{})[a.slug]||[]; if(pl.length) body+=`<h2 style="margin-top:32px">Ещё фото по ссылкам</h2><p class="mute small">Эти снимки защищены авторским правом и на сайт не копируются. Откройте их на сайте-источнике.</p><ul class="plinks">${pl.map(([c,au,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(c)}</a><span class="mute small"> · ${esc(au)} · ${esc(new URL(u).hostname.replace(/^www\./,''))}</span></li>`).join('')}</ul>`;
   }
   return `<section class="ac-cover">${(S.drawings||[]).includes(a.slug)?`<div class="bp" data-bp="${a.slug}" aria-hidden="true"></div>`:''}<div class="wrap"><div><div class="crumbs"><a href="#samolety">Самолёты класса</a> / ${esc(a.name)}</div><h1${a.name.length>11?' class="long"':''}>${esc(a.name)}</h1><p>${esc(a.type)}<br>${esc(a.okb)}</p></div>
@@ -1070,11 +1072,11 @@ function srcBlock(a){
   ((S.texts||{})[a.slug]?.src||[]).forEach(x=>L.push(['Текст и характеристики',lk(x)]));
   const m=(S.models||{})[a.slug];if(m)L.push(['3D-модель',m.credit||esc(m.note||'Учебная модель сайта.')]);
   const ph=(S.photos||{})[a.slug]||[];if(ph.length)L.push(['Фотографии',`${ph.length} фото с Викисклада; автор и лицензия каждого указаны под снимком на вкладке <a href="#${a.slug}-foto">«Фото»</a>.`]);
-  if((S.drawings||[]).includes(a.slug))L.push(['Чертежи','Схемы общего вида в трёх проекциях упрощены для учебных целей и построены по источникам, указанным выше. Без масштаба. Не для снятия размеров.']);
+  if((S.drawings||[]).includes(a.slug))L.push(['Чертежи',a.noBib?'Три проекции — линейные виды 3D-модели этой страницы (Blender, скрипт tools/3d в репозитории сайта). Без масштаба. Не для снятия размеров.':'Схемы общего вида в трёх проекциях упрощены для учебных целей и построены по источникам, указанным выше. Без масштаба. Не для снятия размеров.']);
   if(DIP_PARTS[a.slug])L.push(['Материалы курса','Выпускная квалификационная работа «Виртуальный кабинет конструкции самолётов», главы курса на этом сайте.']);
   if(!L.length)return '';
   const G={};L.forEach(([k,v])=>(G[k]=G[k]||[]).push(v));
-  return `<section class="band srcband"><div class="wrap"><h2>Источники</h2><p class="atlink"><b>Библиография:</b> <a href="aircraft-sources.html#${a.slug}">${esc(a.name)} — источники для сверки характеристик и модификаций</a> (из «Библиографии по 13 самолётам класса»).</p><dl class="srcdl">${Object.entries(G).map(([k,v])=>`<dt>${esc(k)}</dt><dd><ul>${v.map(x=>`<li>${x}</li>`).join('')}</ul></dd>`).join('')}</dl></div></section>`;
+  return `<section class="band srcband"><div class="wrap"><h2>Источники</h2>${a.noBib?'':`<p class="atlink"><b>Библиография:</b> <a href="aircraft-sources.html#${a.slug}">${esc(a.name)} — источники для сверки характеристик и модификаций</a> (из «Библиографии по 13 самолётам класса»).</p>`}<dl class="srcdl">${Object.entries(G).map(([k,v])=>`<dt>${esc(k)}</dt><dd><ul>${v.map(x=>`<li>${x}</li>`).join('')}</ul></dd>`).join('')}</dl></div></section>`;
 }
 
 let sys='all', q='';
