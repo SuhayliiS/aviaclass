@@ -57,6 +57,5 @@ D = dict(
             hint=('Сравните наружную сторону колеса с внутренней.', 'Compare the outer side of the wheel with the inner one.'),
             why=('Рычаг держит ось только с внутренней стороны. Поэтому он назван полувилкой, а колесо снимают наружу, отвернув гайку (10).', 'The lever holds the axle only on the inner side. That is why it is called a half-fork, and the wheel comes off outwards after nut (10) is removed.')),
     links=[dict(h='atlas.html#s11', t=('Лист атласа «Схемы шасси»', 'Atlas sheet on landing gear layouts (in Russian)')), dict(h='#uzly-39', t=('Плакат 39: тормозное колесо КТ-85/2', 'Poster 39: KT-85/2 brake wheel'))],
-    notype=1,
-    src=('плакат 27 «Основная опора шасси», лист 1', 'poster 27, main landing gear, sheet 1'),
+    src=('плакат 27 «Основная опора шасси», Су-9, лист 1', 'poster 27, main landing gear of the Su-9, sheet 1'),
 )
