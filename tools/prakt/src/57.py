@@ -56,5 +56,6 @@ D = dict(
             hint=('Найдите рисунок, где показан руль с зелёными приводами.', 'Find the picture of the rudder with green actuators.'),
             why=('Секций две, и у каждой свои приводы. Если одна секция откажет, вторая сможет управлять самолётом.', 'There are two sections, each with its own actuators. If one section fails, the other can still control the aircraft.')),
     links=[dict(h='atlas.html#s22', t=('Лист атласа «Командные рычаги и кинематика»', 'Atlas sheet on flight-deck controls and kinematics (in Russian)')), dict(h='#uzly-58', t=('Плакат 58: управление рулём направления Ту-154', 'Poster 58: rudder control of the Tu-154'))],
+    notype=1,
     src=('плакат 57 «Схема управления рулём направления», лист 1', 'poster 57, rudder control diagram, sheet 1'),
 )

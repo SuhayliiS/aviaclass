@@ -12,7 +12,7 @@ D = dict(
         '1': (('Ось навески колёс', 'Wheel axle'), ('На неё ставят два колеса, по одному с каждой стороны.', 'Carries two wheels, one on each side.')),
         '2': (('Поворотная часть рычага', 'Steerable part of the lever'), ('На поворотной стойке поворачивается вместе с осью колёс (1).', 'On the steerable strut it turns together with the wheel axle (1).')),
         '3': (('Ось', 'Pin'), ('Шарнир в нижней части стойки, рядом с амортизатором.', 'A hinge in the lower part of the strut, next to the shock absorber.')),
-        '4': (('Датчик ДДС (ИВН-3)', 'ДДС (ИВН-3) sensor'), ('Один из датчиков, которые передают сигналы на борт.', 'One of the sensors that send signals to the aircraft.')),
+        '4': (('Датчик ДДС (ИВН-3)', 'DDS (IVN-3) sensor'), ('Один из датчиков, которые передают сигналы на борт.', 'One of the sensors that send signals to the aircraft.')),
         '5': (('Блок БМ-Д703', 'БМ-Д703 unit'), ('Блок, который работает вместе с датчиками стойки.', 'A unit that works with the sensors of the strut.')),
         '6': (('Рычаг', 'Lever'), ('Несёт ось колёс (1). Одним концом подвешен к звену (7), к нему же подходит шток амортизатора.', 'Carries the wheel axle (1). One end hangs on link (7), and the rod of the shock absorber is joined to it.')),
         '7': (('Звено', 'Link'), ('Соединяет рычаг (6) с корпусом стойки.', 'Connects lever (6) to the body of the strut.')),
@@ -26,7 +26,7 @@ D = dict(
         '15': (('Распор', 'Lock link'), ('Вместе с подкосом держит выпущенную стойку.', 'Together with the brace it holds the extended strut.')),
         '16': (('Телескопическая тяга', 'Telescopic rod'), ('Есть только на поворотной стойке. Меняет длину, когда работает амортизатор.', 'Only on the steerable strut. Its length changes when the shock absorber works.')),
         '17': (('Демпфер', 'Damper'), ('Есть только на поворотной стойке. Гасит колебания оси колёс.', 'Only on the steerable strut. It damps oscillations of the wheel axle.')),
-        '18': (('Датчик ДТА-4', 'ДТА-4 sensor'), ('Датчик поворотной стойки.', 'A sensor of the steerable strut.')),
+        '18': (('Датчик ДТА-4', 'DTA-4 sensor'), ('Датчик поворотной стойки.', 'A sensor of the steerable strut.')),
         '22': (('Гидроцилиндр уборки и выпуска', 'Retraction and extension actuator'), ('Поворачивает всю стойку на цапфах (9).', 'Turns the whole strut on trunnions (9).')),
     },
     find=[
@@ -44,7 +44,7 @@ D = dict(
     m3d=dict(lead=('Модель поворотной стойки без колёс. Отделите рычаг с осью и посмотрите, куда входит шток.', 'A model of the steerable strut without wheels. Separate the lever with the axle and see where the rod goes.'), orbit='-35deg 72deg 95%', far=1.25,
         parts=[dict(id=i, no=no, t=t, c=C[i]) for i, no, t in [
             ('13', '13', ('Шарнирная гидропроводка', 'Hinged hydraulic line')), ('22', '22', ('Гидроцилиндр уборки и выпуска', 'Retraction and extension actuator')), ('15', '15', ('Распор', 'Lock link')), ('10', '10', ('Раскос', 'Strut of the brace')), ('12b', '12', ('Раскос подкоса', 'Diagonal strut of the brace')), ('11', '11', ('Траверса подкоса', 'Brace crossbeam')), ('8', '8', ('Звено подкоса', 'Brace link')),
-            ('19', '19', ('Датчик ДСК с кожухом', 'ДСК (ИВН-3) sensor with its cover')), ('16', '16', ('Телескопическая тяга', 'Telescopic rod')), ('17', '17', ('Демпфер с датчиком ДТА-4', 'Damper with the ДТА-4 sensor')), ('1', '1', ('Ось навески колёс', 'Wheel axle')), ('2', '2', ('Поворотная часть рычага с осью (3)', 'Steerable part of the lever with pin (3)')), ('6', '6', ('Рычаг', 'Lever')), ('7', '7', ('Звено', 'Link')),
+            ('19', '19', ('Датчик ДСК с кожухом', 'ДСК (ИВН-3) sensor with its cover')), ('16', '16', ('Телескопическая тяга', 'Telescopic rod')), ('17', '17', ('Демпфер с датчиком ДТА-4', 'Damper with the DTA-4 sensor')), ('1', '1', ('Ось навески колёс', 'Wheel axle')), ('2', '2', ('Поворотная часть рычага с осью (3)', 'Steerable part of the lever with pin (3)')), ('6', '6', ('Рычаг', 'Lever')), ('7', '7', ('Звено', 'Link')),
             ('ш', '', ('Шток амортизатора', 'Rod of the shock absorber')), ('12', '12', ('Раскос стойки', 'Diagonal strut')), ('14', '14', ('Амортизатор', 'Shock absorber')), ('9', '9', ('Балка стойки с цапфами', 'Strut beam with trunnions'))]],
         order=['13', '22', '15', '10', '12b', '11', '8', '19', '16', '17', '1', '2', '6', '7', 'ш', '12', '14']),
     tasks=[

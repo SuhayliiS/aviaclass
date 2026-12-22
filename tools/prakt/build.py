@@ -181,6 +181,7 @@ def build(n):
         if any(q['q'][0] == D['qr']['q'][0] for q in D['tasks']): e.append('вопрос QR повторяет задание')
     elif n != 18: e.append('нет задания для входа по QR')
     out['tasks'] = D.get('tasks', []); out['qr'] = D.get('qr'); out['links'] = D['links']; out['src'] = D['src']
+    if D.get('notype'): out['notype'] = 1  # самолёт под вопросом: в заголовке печати тип не пишется
     if not 1 <= len(D['links']) <= 3: e.append('links: нужна глава и связанный узел')
     for l in D['links']: two(e, l['t'], 'ссылка'); link(e, l['h'], 'ссылка')
     two(e, D['src'], 'источник')

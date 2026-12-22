@@ -34,7 +34,7 @@ D = dict(
         dict(v='b', hl=['A'], t=('Открывается щель', 'The slot opens'), x=('Между предкрылком и носком крыла появляется щель (A). Воздух идёт через неё снизу вверх и сдувает пограничный слой. Срыв потока начинается на большем угле атаки.', 'A slot (A) appears between the slat and the wing nose. Air passes up through it and blows away the boundary layer. The stall starts at a higher angle of attack.')),
         dict(v='d', hl=['15', '14', '13'], t=('Обогрев', 'Heating'), x=('В кружке I под обшивкой лежит нагреватель. Секции проволоки (15) уложены между слоями стеклоткани (14) под листами обшивки (13).', 'The heater lies under the skin in circle I. The wire sections (15) are laid between the glass-cloth layers (14) under the skin sheets (13).')),
     ]),
-    m3d=dict(lead=('Отсек предкрылка с носком крыла. Разнесение показывает, что с чем соединено.', 'A bay of the slat with the wing nose. The exploded view shows what is joined to what.'), orbit='115deg 72deg 100%', far=1.25,
+    m3d=dict(lead=('Отсек предкрылка с носком крыла. Разнесение показывает, что с чем соединено.', 'A bay of the slat with the wing nose. The exploded view shows what is joined to what.'), orbit='115deg 72deg 100%', far=1.45,
         parts=[dict(id=i, no=no, t=t, c=c) for i, no, t, c in [
             ('1', '1', ('Обшивка наружная', 'Outer skin'), '#a9b3ae'), ('10', '9', ('Нервюры', 'Ribs'), '#6f8f9c'), ('4', '4', ('Внутренняя обшивка с профилями', 'Inner skin with profiles'), '#8fa3a0'), ('2', '2', ('Рельс', 'Track'), '#c9a23c'),
             ('3', '3', ('Кронштейн подъёмника', 'Actuator bracket'), '#b5533a'), ('11', '11', ('Подъёмник', 'Actuator'), '#3f6fa8'), ('12', '12', ('Каретка', 'Carriage'), '#6f9a5b'), ('w', '', ('Носок крыла', 'Wing nose'), '#c3c9c6')]],

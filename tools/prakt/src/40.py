@@ -13,7 +13,7 @@ D = dict(
         '5': (('Рама тележки', 'Bogie beam'), ('Соединяет передние и задние колёса. Качается на оси подвески внизу стойки.', 'Connects the front and rear wheels. It swings on the bogie pivot at the bottom of the strut.')),
         '6': (('Стабилизирующий амортизатор', 'Bogie trim damper'), ('Держит тележку под заданным углом к самолёту. Подробно он показан на плакате 46.', 'Holds the bogie at a set angle to the aircraft. Poster 46 shows it in detail.')),
         '7': (('Амортизационная стойка', 'Shock strut'), ('Главная часть ноги: несёт вес самолёта и гасит удар при посадке.', 'The main part of the leg: it carries the aircraft and absorbs the landing impact.')),
-        '8': (('Электромеханизм МПШ-18МТ', 'МПШ-18МТ electric drive'), ('Приводит в движение подъёмник (3).', 'Drives the jack (3).')),
+        '8': (('Электромеханизм МПШ-18МТ', 'MPSh-18MT electric drive'), ('Приводит в движение подъёмник (3).', 'Drives the jack (3).')),
         '9': (('Верхний шарнир подкоса', 'Upper brace hinge'), ('Неподвижен. Он общий для оранжевой и синей линий.', 'Fixed. The orange and blue lines share it.')),
         '10': (('Верхний шарнир стойки', 'Upper strut hinge'), ('Неподвижен. Стойка поворачивается вокруг него при уборке и выпуске.', 'Fixed. The strut turns about it during retraction and extension.')),
         '11': (('Ось подвески тележки, нога выпущена', 'Bogie pivot, leg extended'), ('Отсюда начинается штрихпунктирная дуга.', 'The dash-dot arc starts here.')),
@@ -33,12 +33,12 @@ D = dict(
     ]),
     m3d=dict(lead=('Модель самой ноги без гондолы. Детали можно выделять и снимать по одной.', 'A model of the leg without the nacelle. Parts can be highlighted and removed one by one.'), orbit='215deg 74deg 95%', far=1.3,
         parts=[dict(id=i, no=no, t=t, c=C[i]) for i, no, t in [
-            ('к', '', ('Колёса', 'Wheels')), ('6', '6', ('Стабилизирующий амортизатор', 'Bogie trim damper')), ('ш', '', ('Шлиц-шарнир', 'Torque links')), ('5', '5', ('Рама тележки', 'Bogie beam')), ('8', '8', ('Электромеханизм МПШ-18МТ', 'МПШ-18МТ electric drive')), ('3', '3', ('Подъёмник', 'Jack')),
+            ('к', '', ('Колёса', 'Wheels')), ('6', '6', ('Стабилизирующий амортизатор', 'Bogie trim damper')), ('ш', '', ('Шлиц-шарнир', 'Torque links')), ('5', '5', ('Рама тележки', 'Bogie beam')), ('8', '8', ('Электромеханизм МПШ-18МТ', 'MPSh-18MT electric drive')), ('3', '3', ('Подъёмник', 'Jack')),
             ('4', '4', ('Замковый подкос', 'Lock brace')), ('р', '', ('Рычаг', 'Lever')), ('2', '2', ('Передний подкос', 'Front brace')), ('7', '7', ('Амортизационная стойка', 'Shock strut')), ('о', '', ('Узлы крепления к самолёту', 'Fittings on the aircraft'))]],
         order=['к', '6', '5', 'ш', '8', '3', '4', 'р', '2', '7']),
     tasks=[
         dict(id='hold', k='choice', lvl=1, v='a', q=('Что держит ногу в выпущенном положении?', 'What holds the leg in the extended position?'),
-             o=[('Стабилизирующий амортизатор (6)', 'The bogie trim damper (6)'), ('Передний и замковый подкосы (2, 4)', 'The front and lock braces (2, 4)'), ('Электромеханизм МПШ-18МТ (8)', 'The МПШ-18МТ electric drive (8)')], a=1,
+             o=[('Стабилизирующий амортизатор (6)', 'The bogie trim damper (6)'), ('Передний и замковый подкосы (2, 4)', 'The front and lock braces (2, 4)'), ('Электромеханизм МПШ-18МТ (8)', 'The MPSh-18MT electric drive (8)')], a=1,
              e=[('Он соединён с тележкой и держит её угол, а не угол самой стойки.', 'It is connected to the bogie and sets its angle, not the angle of the strut.'), '', ('Электромеханизм двигает ногу при уборке и выпуске. На земле нагрузку несут стержни.', 'The electric drive moves the leg during retraction and extension. On the ground the rods carry the load.')],
              hint=('Ищите стержни, которые упираются в стойку с двух сторон.', 'Look for the rods that meet the strut from two sides.'),
              why=('Стойка подвешена на шарнире и сама по себе могла бы качаться. Передний подкос (2) и замковый подкос (4) закрывают этот поворот.', 'The strut hangs on a hinge and could swing by itself. The front brace (2) and the lock brace (4) stop that rotation.')),

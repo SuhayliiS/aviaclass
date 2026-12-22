@@ -368,7 +368,7 @@
     });
     const o = document.createElement('div'); o.id = 'prprint'; o.setAttribute('data-noi18n', '');
     const nm = EN() ? (document.querySelector('.uhero h1') || {}).textContent || P[1] : P[1];
-    o.innerHTML = `<h1>${u('poster')} ${cur.n}. ${E(nm || '')}${P[3] ? ` · ${E(P[3])}` : ''}${key ? ` · ${u('key')}` : ''}</h1>${key ? '' : `<p>${u('fio')}: ______________________________ ${u('date')}: ____________</p>`}${rows.map(l => `<div class="prps">${l.v.map(id => pic(id, l.h)).join('')}</div>`).join('')}<ol>${out.join('')}</ol>${key && d.src ? `<p class="prs">${u('src')}: ${T(d.src)}</p>` : ''}<p class="prs">suhayliis.github.io/aviaclass/p/${cur.n}/</p>`;
+    o.innerHTML = `<h1>${u('poster')} ${cur.n}. ${E(nm || '')}${P[3] && !d.notype ? ` · ${E(P[3])}` : ''}${key ? ` · ${u('key')}` : ''}</h1>${key ? '' : `<p>${u('fio')}: ______________________________ ${u('date')}: ____________</p>`}${rows.map(l => `<div class="prps">${l.v.map(id => pic(id, l.h)).join('')}</div>`).join('')}<ol>${out.join('')}</ol>${key && d.src ? `<p class="prs">${u('src')}: ${T(d.src)}</p>` : ''}<p class="prs">suhayliis.github.io/aviaclass/p/${cur.n}/</p>`;
     document.body.appendChild(o); document.body.classList.add('prprinting');
     const end = () => { document.body.classList.remove('prprinting'); o.remove(); removeEventListener('afterprint', end); }; addEventListener('afterprint', end);
     Promise.all([...o.querySelectorAll('img')].map(i => i.decode ? i.decode().catch(() => { }) : 0)).then(() => window.print());

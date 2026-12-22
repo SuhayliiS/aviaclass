@@ -1,6 +1,6 @@
 D = dict(
     cmd=('Найдите общую кабину и сосчитайте в ней ряды.', 'Find the main cabin and count its rows.'),
-    views=[('a', ('Лист 1: продольный разрез и план', 'Sheet 1: side section and plan')), ('b', ('Лист 2: размеры и нагрузки', 'Sheet 2: dimensions and loads')), ('d', ('Лист 2: загрузка и центровка', 'Sheet 2: loading and balance'))],
+    views=[('a', ('Продольный разрез и план', 'Side section and plan')), ('b', ('Размеры и нагрузки', 'Dimensions and loads')), ('d', ('Загрузка и центровка', 'Loading and balance'))],
     min={'a': 820, 'b': 760, 'd': 520},
     drawn={'a': {'10': (.71, .57, .71, .57)}},
     pts={
