@@ -85,6 +85,7 @@ h2{font-size:19px;margin:26px 0 6px}
 <script type="module">
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -102,7 +103,7 @@ else if(wantS&&AC[wantS]){$('want').style.display='block';$('want').innerHTML=`�
 $('list').innerHTML=P.map(p=>`<figure class="${want.includes(p)?'hl':''}"><img src="targets/${p.poster}.jpg" alt="Плакат №${p.poster}" loading="lazy"><figcaption>№${p.poster} · ${esc(p.name)}</figcaption></figure>`).join('');
 
 let mind=null, cur=-1, big=false;
-const loader=new GLTFLoader(), cache={}, holders=[];
+const loader=new GLTFLoader().setDRACOLoader(new DRACOLoader().setDecoderPath('../vendor/draco/')), cache={}, holders=[]; // модели сжаты Draco
 function fit(obj){ // модель по ширине плаката, чуть перед ним
   const box=new THREE.Box3().setFromObject(obj), size=box.getSize(new THREE.Vector3()), c=box.getCenter(new THREE.Vector3());
   obj.position.sub(c);const pivot=new THREE.Group();pivot.add(obj);pivot.scale.setScalar(0.75/Math.max(size.x,size.y,size.z));return pivot;

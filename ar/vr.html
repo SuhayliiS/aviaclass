@@ -51,6 +51,7 @@ canvas{display:block;touch-action:none}
 <script type="module">
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
 import {XRControllerModelFactory} from 'three/addons/webxr/XRControllerModelFactory.js';
 
 const $=id=>document.getElementById(id);
@@ -127,7 +128,7 @@ function button3d(label,w,onClick){
   m.userData={onClick,setOn:draw,label};draw(false);buttons.push(m);return m;
 }
 
-const loader=new GLTFLoader();const prog=$('prog');let done=0;
+const loader=new GLTFLoader().setDRACOLoader(new DRACOLoader().setDecoderPath('../vendor/draco/')); /* модели сжаты Draco */const prog=$('prog');let done=0;
 const tick=()=>{done++;prog.textContent=`Загружаю ангар: ${done} из ${PLANES.length}`;if(done>=PLANES.length)setTimeout(()=>prog.remove(),400)};
 const spots={};
 // модели, у которых нос смотрит не в проход после поворота (проверено на скриншотах)

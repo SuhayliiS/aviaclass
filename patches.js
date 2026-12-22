@@ -44,3 +44,11 @@
   document.addEventListener('click',e=>{if(e.target.closest('#sbtn'))setTimeout(fixSearch,50)});
   document.addEventListener('keydown',e=>{if(e.key==='/')setTimeout(fixSearch,50)});
 })();
+/* Проверка доступности и вёрстки 21.12: заметная рамка фокуса у столбцов графика истории (SVG) */
+(()=>{const st=document.createElement('style');
+  st.textContent='svg [tabindex]:focus-visible{outline:3px solid light-dark(#b3231a,var(--red-l));outline-offset:1px}'+
+   /* узкий экран 320 px: плитки справочника и длинные неразрывные фразы из глав не выходят за край; тёмная тема: светлый текст оказывался на светлом фоне (лента истории, плашки глав, подписи схем, полоса «Учебные листы») */
+   '.spgrid{grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr))}#app p,#app li,#app td,#app button,#app figcaption{overflow-wrap:break-word}.phero .crumbs,.uhero .crumbs,.zhero .crumbs,.evhero .crumbs{color:var(--on-hero-m)!important}.hist p{color:light-dark(#d8e5f4,#3a3832)}.hist .tlx .d{color:light-dark(var(--on-hero-m),#3a3832)}.tlx a{color:light-dark(#fff,var(--bg))}.kon-tag{color:light-dark(#fff,var(--bg))}.chip.on .mute{color:light-dark(#cfe0f5,#3a3832)}'+
+   '.atlink{background:light-dark(#fff,var(--soft))}.ustage figcaption,.uthumbs button{color:#1c1b19}.ustage figcaption .mute{color:#5f5b53}'+
+   '.rvk.rvk{color:light-dark(var(--c),color-mix(in srgb,var(--c),#fff 55%));border-color:light-dark(var(--c),color-mix(in srgb,var(--c),#fff 40%))}.uhero .rvk{color:#fff;border-color:#ffffff80}';
+  document.head.appendChild(st)})();
