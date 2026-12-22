@@ -37,7 +37,7 @@ function plan(){
   const legend=Object.entries({ac:'Самолёты',...CAT}).map(([k,v])=>`<button type="button" class="rlg c-${k}" data-cat="${k}"><i></i>${v}</button>`).join('');
   const lists=W.map(([nm,L])=>`<details class="wlist"><summary>${nm} <span class="mute">· ${L.length}</span></summary><ul>${L.map(p=>`<li><a href="${p.h}" data-pk="${p.k}">${p.n?`<b>${p.n}</b> `:''}${esc(p.t)}${p.a?` <span class="mute">· ${esc(p.a)}</span>`:''}</a></li>`).join('')}</ul></details>`).join('');
   return `<section class="band"><div class="wrap">${crumbs('План аудитории 117')}<h1>План аудитории 117</h1>
-  <p class="note">Плакаты расставлены по номерам. Точная расстановка на стенах будет уточнена по фотографиям аудитории.</p>
+  <p class="note">Плакаты расставлены по номерам.</p>
   <div class="rtools"><label class="rfind">Номер плаката <input type="number" min="1" max="99" inputmode="numeric" data-rfind></label><div class="lgs">${legend}</div></div>
   <div class="rwrap">${svg}<div class="rinfo" data-rinfo>Наведите на плакат или нажмите на него.</div></div>
   <h2>Плакаты по стенам</h2>${lists}</div></section>`;
@@ -153,7 +153,7 @@ function lab(){
   </div></section>`;
 }
 // Массы — из таблиц характеристик на сайте; размахи — Русская Википедия (см. KLASS.SPAN_SRC).
-const LACS=[['il-28','Ил-28',23200,21.45],['tu-154','Ту-154 (Ту-154М)',100000,37.55],['an-24','Ан-24',21000,29.2],['mig-15','МиГ-15',6105,10.08],['a-20','A-20',13608,18.69],['p-63','P-63',4763,11.62],['yak-25','Як-25',9450,10.94],['a-27m','А-27М',750,10.12]];
+const LACS=[['il-28','Ил-28',23200,21.45],['tu-154','Ту-154 (Ту-154М)',100000,37.55],['an-24','Ан-24',21000,29.2],['mig-15','МиГ-15',6105,10.08],['a-20','A-20',13608,18.69],['p-63','P-63',4763,11.62],['yak-25','Як-25',10045,10.94],['a-27m','А-27М',750,10.12]];
 function calc(m,b,n,dist){
   const L=b/2,Y=n*m*G/2,N=60,Q=[],M=[];
   // q(z): равномерно q0, эллиптически q0·√(1−(z/L)²), z от корня
