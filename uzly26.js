@@ -167,4 +167,5 @@ const st=document.createElement('style');st.textContent=`
  .u26stage{max-height:none!important;overflow:visible!important}.u26teach,.u26tools,.chips{display:none!important}}`;
 document.head.appendChild(st);
 window.UZ26={render};
+{const t=document.createElement('script');t.src='uzlytx.js';t.defer=true;document.head.appendChild(t);}
 })();
