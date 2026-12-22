@@ -836,7 +836,7 @@ function testy(arg){
     S.tests.__itog=pool.slice(0,20).map(q=>[q[0]+' ('+q[4]+')',q[1],q[2],q[3],'',q[5]]);body=`<h2>Итоговый тест</h2>${lvbar('itog')}`+QZ('__itog')+`<p><a class="btn" href="#testy-itog-${lv}" data-retest="1">Новый набор вопросов</a></p>`}
   else if(slug&&T2.t[slug]){const key='__'+slug+'_'+lv;S.tests[key]=T2.t[slug][lv];const kc=S.course.find(c=>c.slug===slug);
     body=`<h2>${esc(T2.t[slug].title)}</h2>${lvbar(slug)}<p class="mute">${lv==='nach'?'Определения и названия частей.':lv==='sred'?'Как работают узлы и почему выбрана та или иная схема.':'Пути нагрузки, компромиссы конструкции, разбор конкретных самолётов.'}${kc?` Перед тестом можно открыть <a href="#kurs-${slug}">главу курса</a>.`:''}</p>`+QZ(key)}
-  return `<section class="band"><div class="wrap"><h1>Тестирование</h1>${tiles}<div id="tbody">${body?body+'<p class="small prl"><a href="#" data-print="all">Распечатать тест</a></p>':'<p class="note">Выберите главу или итоговый тест.</p>'}</div></div></section>`;
+  return `<section class="band"><div class="wrap"><h1>Тестирование</h1>${tiles}<div id="tbody">${body?body+'<p class="small prl" style="text-align:left"><a href="#" data-print="all">Распечатать тест</a></p>':'<p class="note">Выберите главу или итоговый тест.</p>'}</div></div></section>`;
 }
 function ptx(t){const m=t.match(/^(Натурн(?:ый аппарат|ая компоновка)|Проект и предположения|Предположение):\s*/);if(!m)return `<p>${esc(t)}</p>`;const f=/^Натурн/.test(m[1]);return `<p class="fr ${f?'fact':'rec'}"><span class="frl">${f?'Факт':'Предположение'}</span>${esc(t.slice(m[0].length))}</p>`}
 function home(){
@@ -1177,7 +1177,7 @@ function chapter(c){
   <div class="dwrap"><article class="dart">${c.slug==='obshchie'?liftLab():''}${c.slug==='operenie'?vtLab():''}${window.UCH?UCH.link(c.slug):''}${diaBlock(c.slug)}${vidBlock(c.slug)}${kon}${terms}${D.length?(K?'<h2 class="diph" id="dip">Примеры конструкций</h2>':'')+body+`<p class="note">${'Источник текста и иллюстраций: выпускная квалификационная работа «<a href="https://project13309195.tilda.ws/" target="_blank" rel="noopener">Виртуальный кабинет конструкции самолётов</a>», Самарский университет.'}</p>`
      :K?'':`<h2>Разделы</h2><ol>${c.parts.map(t=>`<li style="margin:6px 0">${esc(t)}</li>`).join('')}</ol><p class="note">Подробный текст этого раздела готовится.</p>`}${K?'<p class="note">Конспект подготовлен по учебникам Житомирского, Егера и Шульженко и проверен по самолётам класса.</p>':''}</article>
   <aside class="dtoc"><div class="aside"><h3>Содержание</h3>${toc.length?`<nav>${toc.map(([id,t])=>`<button data-to="${id}">${esc(t)}</button>`).join('')}</nav>`:`<p class="small mute">Появится вместе с текстом.</p>`}<p class="small mute" style="margin-top:12px">${PLW(ps.length,'плакат','плаката','плакатов')} по теме в классе.</p></div></aside></div>
-  <p class="small prl">${K&&D.length?'<a href="#" data-print="kon">Распечатать конспект</a> · <a href="#" data-print="all">Распечатать главу с примерами</a>':'<a href="#" data-print="all">Распечатать главу</a>'}</p>
+  <p class="small prl" style="text-align:left">${K&&D.length?'<a href="#" data-print="kon">Распечатать конспект</a> · <a href="#" data-print="all">Распечатать главу с примерами</a>':'<a href="#" data-print="all">Распечатать главу</a>'}</p>
   ${tourNav(c)}${ps.length?`<h2 style="margin-top:28px">Плакаты по теме</h2><div class="grid">${ps.slice(0,12).map(pcard).join('')}</div>`:''}</div></section>`;
 }
 const AG=[

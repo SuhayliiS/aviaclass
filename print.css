@@ -1,7 +1,7 @@
 /* print.css — вид страниц на бумаге (A4). Подключён в index.html последним, media="print".
    Расчёты (.rc) и страницы плакатов (.utwo, .u26) печатаются по своим правилам
    в index.html, calc.js и uzly26.js: для них здесь только поля, светлая тема,
-   чёрный заголовок и служебные панели. */
+   белая обложка с чёрным заголовком и служебные панели. */
 @page{margin:10mm}
 :root,:root[data-theme=dark]{color-scheme:light!important}
 html,body{background:#fff!important}
@@ -9,7 +9,8 @@ html,body{background:#fff!important}
 /* миниатюры сделаны фоном: без этого при выключенном фоне на листе остаются пустые места */
 .eth,.uth{print-color-adjust:exact;-webkit-print-color-adjust:exact}
 
-.phero h1,.uhero h1{color:#000!important}
+.phero,.uhero{background:#fff!important}
+#app :is(.phero,.uhero) :is(h1,p,a,.lead,.mute,.crumbs,.ueb){color:#000!important}
 
 body:not(:has(.rc,.utwo,.u26)){
   display:block;min-height:0;font-size:10.5pt;line-height:1.45;
@@ -71,7 +72,7 @@ body:not(:has(.rc,.utwo,.u26)){
   .v3w,.threev img,img.v3{filter:none!important}
 
   /* словарь и термины */
-  .kon,.aside{padding:2mm 0!important}
+  .kon,.aside{padding:2mm 0!important}.terms>p{display:none}.terms dl>:first-child{break-before:avoid}
 
   /* видео: превью с YouTube не печатается, вместо него адрес */
   .vthumb,.vidb>p,.vframe{display:none!important}
