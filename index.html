@@ -903,7 +903,8 @@ function sravnenie(first,emb){ if(first&&A(first)&&first!==CMPSEED){CMPSEED=firs
   const base=[['Тип',a=>a.type],['ОКБ, фирма',a=>(CLS[a.slug]||[])[0]||a.okb],['Страна',a=>(CLS[a.slug]||[])[1]],['Крыло',a=>(CLS[a.slug]||[])[2]],['Оперение',a=>(CLS[a.slug]||[])[3]],['Двигатели',a=>(CLS[a.slug]||[])[4]]];
   const sp=[...new Set(L.flatMap(a=>(a.specs||[]).map(s=>s[0])))].map(k=>[k,a=>((a.specs||[]).find(s=>s[0]===k)||[])[1],1]);
   const groups=[['Общие сведения',base],['Лётно-технические характеристики',sp]];
-  const row=([k,get,isSp])=>{const vals=L.map(a=>get(a)||'');if(CMPD&&L.length>1&&new Set(vals).size<2)return '';const nums=vals.map(numOf);const mx=isSp&&NUMK.includes(k)?Math.max(...nums.filter(n=>!isNaN(n))):NaN;
+  const row=([k,get,isSp])=>{const vals=L.map(a=>get(a)||'');if(CMPD&&L.length>1&&new Set(vals).size<2)return '';// без выделения «лучшего»: дальность, скорость и потолок даны при разных нагрузках, высотах и для разных версий
+    const nums=vals.map(numOf);const mx=NaN;
     return `<tr><th scope="row">${esc(k)}</th>${vals.map((v,i)=>`<td class="${isSp?'n ':''}${nums[i]===mx&&L.length>1?'best':''}">${v?esc(isSp?conv(v):v):'<span class="mute">—</span>'}</td>`).join('')}</tr>`};
   const body=groups.map(([g,rows])=>{const r=rows.map(row).join('');return r?`<tr class="cg"><th colspan="${L.length+1}">${g}</th></tr>${r}`:''}).join('');
   const pick=S.aircraft.filter(a=>a.specs).map(a=>`<button class="cpick${CMP.includes(a.slug)?' on':''}" data-cmp="${a.slug}" aria-pressed="${CMP.includes(a.slug)}">${a.img?`<img src="img/${a.slug}-sm.jpg" alt="" loading="lazy">`:['a-20','p-63'].includes(a.slug)?`<img src="img/photo/${a.slug}-c1.jpg" alt="" loading="lazy">`:'<span class="cph">✈</span>'}<span>${esc(a.name)}</span><i>${CMP.includes(a.slug)?'✓':'+'}</i></button>`).join('');
