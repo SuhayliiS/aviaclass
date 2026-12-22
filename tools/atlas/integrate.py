@@ -162,19 +162,19 @@ SHEETS5 = [
    f'{SHUN}: ' + sh(4, 'с. 4–6') + '.']),
  (35, 'Космический аппарат: служебная платформа и полезная нагрузка',
   [a(S + 'atlas.html#s39', 'лист 39', False)], [],
-  [f'{PUZN}: ' + pu(49, 'п. 2.1.1, с. 49–50') + '.', f'{VOLN}: ' + vo(30, 'с. 30–31') + ', ' + vo(120, 'с. 120–121') + '.', f'{KLYN}: ' + kl(14, 'с. 14–15') + '.']),
+  [f'{PUZN}: ' + pu(49, 'п. 2.1.1, с. 49–54') + ', рис. 2.1.', f'{VOLN}: ' + vo(56, 'с. 56') + ' и ' + vo(119, 'с. 119–121') + ' — «АИСТ-2Д»' + '.', f'{KLYN}: ' + kl(14, 'с. 14–15') + '.']),
  (36, 'Малые аппараты и формат CubeSat',
   [a(S + 'atlas.html#s35', 'лист 35', False)], [],
   [f'{BELN}: ' + be(40, 'с. 40') + '.', f'{KLYN}: ' + kl(14, 'с. 14') + '.', f'{KUZN}: ' + kz(139, 'табл. 1, с. 139–140') + '.']),
  (37, 'Орбиты и ориентация аппарата',
   [a(S + 'atlas.html#s35', 'лист 35', False)], [],
-  [f'{VOLN}: ' + vo(14, 'с. 14') + ', ' + vo(32, 'с. 32') + ', ' + vo(85, 'рис. 3.14, с. 85') + ', ' + vo(89, 'рис. 3.18–3.24, с. 89–95') + '.']),
+  [f'{VOLN}: ' + vo(14, 'с. 14') + ', ' + vo(32, 'с. 32') + ', ' + vo(85, 'рис. 3.14, с. 85–86') + ', ' + vo(89, 'рис. 3.18–3.24, с. 89–95') + '.']),
  (38, 'Солнечные батареи и терморегулирование',
   [a(S + 'atlas.html#s35', 'лист 35', False)], [],
   [f'{VOLN}: ' + vo(102, 'формула 3.4, с. 102') + '; ' + vo(111, 'с. 111–116') + ', рис. 3.42–3.43; ' + vo(135, 'пример 11, с. 135–136') + '.']),
  (39, 'Силовая конструкция аппарата: что общего с планером самолёта',
   [kurs('fyuzelyazh', 'Фюзеляж'), a(S + 'atlas.html#s8', 'лист 08', False), a(S + 'atlas.html#s16', 'лист 16', False)], [],
-  [f'{VOLN}: ' + vo(120, 'п. 3.7, рис. 3.48, с. 120–121') + '.', f'{PUZN}: ' + pu(49, 'с. 49–50') + ', ' + pu(101, 'с. 101–102') + '.']),
+  [f'{VOLN}: ' + vo(120, 'п. 3.7, рис. 3.48, с. 120–121') + '.', f'{PUZN}: ' + pu(49, 'с. 49–50') + '.']),
  (40, 'Практикум: компоновка аппарата',
   [a(S + 'atlas.html#s34', 'листы 34–39', False)], [],
   ['Фрагменты взяты с листов 34–39, источники указаны там. Задача В — по примеру 11: ' + vo(135, 'Волоцуев, Ткаченко, с. 135–136') + '.']),
@@ -210,6 +210,8 @@ def build(tag, sheets, ans, after):
     ids = [f'{x[0]:02d}' for x in sheets] + [f'{ans}-O']
     P = (f'<!--p{tag}--><p class="pdf pdf2"><b>Листы {first:02d}–{last:02d} и {ans}-О:</b> '
          f'<a download href="atlas/Aviaclass_{first:02d}-{last:02d}_A3.pdf">PDF A3</a><a download href="atlas/Aviaclass_{first:02d}-{last:02d}_A4.pdf">PDF A4</a></p>'
+         f'<p class="pdf pdf2"><b>Листы {first:02d}–{last:02d} без ответов:</b> '
+         f'<a download href="atlas/Aviaclass_{first:02d}-{last:02d}_bez-otvetov_A3.pdf">PDF A3</a><a download href="atlas/Aviaclass_{first:02d}-{last:02d}_bez-otvetov_A4.pdf">PDF A4</a></p>'
          '<p class="note">Отдельные SVG: ' + ', '.join(f'<a href="atlas/svg/Aviaclass-{x}.svg" download>{x}</a>' for x in ids)
          + f'. Все схемы листов {first:02d}–{last:02d} условные, без масштаба.</p><!--/p{tag}-->')
     if f'<!--p{tag}-->' in h:
@@ -228,6 +230,11 @@ build('1319', SHEETS2, 19, '<!--/b0712-->')
 build('2026', SHEETS3, 26, '<!--/b1319-->')
 build('2733', SHEETS4, 33, '<!--/b2026-->')
 build('3440', SHEETS5, 40, '<!--/b2733-->')
+# ключ ко всем практикумам — один файл
+KEY = ('<!--key--><p class="pdf pdf2"><b>Ответы к практикумам 12, 19, 26, 33 и 40:</b> '
+       '<a download href="atlas/Aviaclass_otvety_A3.pdf">PDF A3</a><a download href="atlas/Aviaclass_otvety_A4.pdf">PDF A4</a></p><!--/key-->')
+h = re.sub(r'<!--key-->.*?<!--/key-->', '', h, flags=re.S)
+h = h.replace('<!--/p3440-->', '<!--/p3440-->' + KEY, 1)
 # save(): имена с двумя цифрами
 h = h.replace("a.download='Aviaclass-0'+i+'.svg'", "a.download='Aviaclass-'+String(i).padStart(2,'0')+'.svg'")
 # CSS для подписей под листами
