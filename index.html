@@ -308,6 +308,7 @@ footer{background:var(--deep);color:var(--on-hero-m);margin-top:0}
 .spsec{margin-top:34px}.spcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}.spcard{display:flex;flex-direction:column;gap:6px;padding:16px 18px;border:1px solid var(--rule);border-left:4px solid var(--blue);border-radius:4px;color:inherit;text-decoration:none;transition:border-color .2s,transform .2s}.spcard:hover{border-color:var(--blue);transform:translateY(-2px)}.spcard h3{margin:0;font-size:18px}.spcard p{margin:0;font-size:14px;color:var(--mute)}.spcard .small{color:var(--blue);font-weight:600;margin-top:auto}.sptoc{margin-top:18px}.uhero .sptoc .chip{background:#ffffff14;color:#fff;border-color:#ffffff40}
 .sptext p{font-size:17px;line-height:1.65;max-width:42em}.fn a{font-size:12px;text-decoration:none;margin-left:2px}.splist{list-style:none;padding:0;margin:0}.splist li{padding:5px 0;border-bottom:1px solid var(--rule)}.splist li.on a{font-weight:700;color:var(--red)}.tblw{overflow-x:auto}.tbl{border-collapse:collapse;width:100%;font-size:14px}.tbl th,.tbl td{border-bottom:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top}.tbl th{background:var(--soft)}
 .lb{position:fixed;inset:0;z-index:200;background:rgba(4,10,20,.94);display:flex;align-items:center;justify-content:center}.lb figure{margin:0;display:flex;flex-direction:column;align-items:center;max-width:96vw}.lb img{max-width:96vw;max-height:84vh;object-fit:contain;border-radius:6px;background:#fff}
+.lb img{cursor:zoom-in}.lbz{top:14px;right:72px}.lb.big figure{display:block;position:absolute;inset:0;max-width:none;overflow:auto;overscroll-behavior:contain}.lb.big img{max-width:none;max-height:none;width:max(1400px,170vw);border-radius:0;cursor:zoom-out}.lb.big figcaption,.lb.big .lbp,.lb.big .lbn{display:none}.lb.big button,.lb.big button:hover{background:rgba(4,10,20,.75);z-index:1}
 .lb figcaption{color:#dfe7f1;font-size:14px;margin-top:10px;text-align:center}.lb figcaption span{display:block;color:#8ea3bd;font-size:12px}
 .lb button{position:absolute;border:0;background:rgba(255,255,255,.12);color:#fff;width:48px;height:48px;border-radius:50%;font-size:26px;cursor:pointer}.lb button:hover{background:rgba(255,255,255,.25)}.lbx{top:14px;right:14px;font-size:20px!important}.lbp{left:14px;top:50%;transform:translateY(-50%)}.lbn{right:14px;top:50%;transform:translateY(-50%)}
 .gal img{cursor:zoom-in}
@@ -933,12 +934,13 @@ function konstrHTML(a){
 }
 // полноэкранный просмотр фото
 function openLB(list,i){let k=i;const o=document.createElement('div');o.className='lb';o.setAttribute('role','dialog');o.setAttribute('aria-label','Просмотр фото');
-  const draw=()=>{const [src,cap,cr]=list[k];o.innerHTML=`<button class="lbx" data-lb="x" aria-label="Закрыть">✕</button>${list.length>1?'<button class="lbp" data-lb="-1" aria-label="Назад">‹</button><button class="lbn" data-lb="1" aria-label="Вперёд">›</button>':''}<figure><img src="${src}" alt="${esc(cap||'')}"><figcaption>${esc(cap||'')}${cr?`<span>${esc(cr)}</span>`:''}<span>${k+1} / ${list.length}</span></figcaption></figure>`};
+  const draw=()=>{const [src,cap,cr]=list[k];o.innerHTML=`<button class="lbx" data-lb="x" aria-label="Закрыть">✕</button>${list.length>1?'<button class="lbp" data-lb="-1" aria-label="Назад">‹</button><button class="lbn" data-lb="1" aria-label="Вперёд">›</button>':''}<button class="lbz" data-lb="z" aria-pressed="false" aria-label="${EN()?'Zoom in':'Крупнее'}">+</button><figure><img src="${src}" alt="${esc(cap||'')}"><figcaption>${esc(cap||'')}${cr?`<span>${esc(cr)}</span>`:''}<span>${k+1} / ${list.length}</span></figcaption></figure>`};
   const close=()=>{o.remove();removeEventListener('keydown',key)};
-  const go=d=>{k=(k+d+list.length)%list.length;draw()};
+  const go=d=>{o.classList.remove('big');k=(k+d+list.length)%list.length;draw()};
+  const big=(x,y)=>{const f=o.querySelector('figure'),i=f.querySelector('img'),r=i.getBoundingClientRect(),fx=x==null?.5:(x-r.left)/r.width,fy=y==null?.5:(y-r.top)/r.height,on=o.classList.toggle('big'),b=o.querySelector('.lbz');if(on){f.scrollLeft=i.offsetWidth*fx-f.clientWidth/2;f.scrollTop=i.offsetHeight*fy-f.clientHeight/2}b.textContent=on?'−':'+';b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?(EN()?'Zoom out':'Мельче'):(EN()?'Zoom in':'Крупнее'))};
   const key=e=>{if(e.key==='Escape')close();else if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1)};
-  o.addEventListener('click',e=>{const b=e.target.closest('[data-lb]');if(b){b.dataset.lb==='x'?close():go(+b.dataset.lb);return}if(e.target===o||e.target.tagName==='FIGURE')close()});
-  let x0=null;o.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});o.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(dx<0?1:-1);x0=null});
+  o.addEventListener('click',e=>{const b=e.target.closest('[data-lb]');if(b){const v=b.dataset.lb;v==='x'?close():v==='z'?big():go(+v);return}if(e.target.tagName==='IMG'){big(e.clientX,e.clientY);return}if(e.target===o||e.target.tagName==='FIGURE')close()});
+  let x0=null;o.addEventListener('touchstart',e=>x0=e.touches.length>1||o.classList.contains('big')?null:e.touches[0].clientX,{passive:true});o.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(dx<0?1:-1);x0=null});
   addEventListener('keydown',key);draw();document.body.appendChild(o);o.querySelector('.lbx').focus()}
 // поиск
 function searchIndex(){ const r=[];
@@ -1088,13 +1090,14 @@ function srcBlock(a){
 
 let sys='all', q='';
 let UZ=null,UZP=null;const UZB={};
-function uzLoad(){return UZP||(UZP=fetch('uzly-idx.json').then(r=>r.json()).then(d=>{UZ=d;return d}))}
+function uzLoad(){return UZP||(UZP=fetch('uzly-idx.json').then(r=>r.json()).then(d=>{UZ=window.UZ=d;return d}))}
 const uzOrd=k=>{const t=k.split('-')[1]||'';return /^\d+$/.test(t)?+t:/^3d(\d+)/.test(t)?100+ +t.slice(2):200};
 const uzKeys=n=>UZ?Object.keys(UZ.sch).filter(k=>+k.split('-')[0]===n).sort((x,y)=>uzOrd(x)-uzOrd(y)):[];
+const uzSheets=n=>(UZ&&UZ.s&&UZ.s[n])||1; // листов у нового плаката
 const uzURL=k=>(UZ&&UZ.f&&UZ.f[k])||`img/sch/${k}.svg`;
 const UZTH={18:'operenie',21:'operenie',23:'obshchie'};
 function uth(n){const t=UZ&&UZ.th[n];if(t==null)return `<div class="uth uph"><img ${PS(`img/uzly/${n}.jpg`)} alt="" loading="lazy"></div>`;const C=UZ.c,R=Math.ceil(Object.keys(UZ.th).length/C);return `<div class="uth" style="background-position:${(t%C)/(C-1)*100}% ${R>1?Math.floor(t/C)/(R-1)*100:0}%;background-size:${C*100}% ${R*100}%"></div>`}
-const ucard=p=>{const k=uzKeys(p[0]).length;return `<a class="ucard" href="#uzly-${p[0]}">${uth(p[0])}<div class="ub"><span class="pn">Плакат ${p[0]}</span><h3>${esc(p[1])}</h3><span class="ut">${p[3]?esc(p[3])+' · ':''}${esc(S.systems[p[2]])}${k>1?` · ${PLW(k,'схема','схемы','схем')}`:''}</span></div></a>`};
+const ucard=p=>{const k=uzKeys(p[0]).length;return `<a class="ucard" href="#uzly-${p[0]}">${uth(p[0])}<div class="ub"><span class="pn">Плакат ${p[0]}</span><h3>${esc(p[1])}</h3><span class="ut">${p[3]?esc(p[3])+' · ':''}${esc(S.systems[p[2]])}${uzSheets(p[0])>1?` · ${PLW(uzSheets(p[0]),'лист','листа','листов')}`:''}${k>1?` · ${PLW(k,'схема','схемы','схем')}`:''}</span></div></a>`};
 function uzly(){
   if(!UZ)uzLoad().then(()=>{if(/^#?uzly/.test(location.hash.slice(1))||location.hash==='#uzly')route()});
   const list=S.posters.filter(p=>(sys==='all'||p[2]===sys)&&(!q||(p[0]+' '+p[1]+' '+p[3]).toLowerCase().includes(q)));
@@ -1110,6 +1113,7 @@ function uzly(){
 }
 const parts24=['Амортизационная стойка (траверса-цилиндр)','Узлы крепления на заднем лонжероне крыла','Выдвижные цапфы','Болты фиксации цапф','Шаровые подшипники','Маслёнки','Трёхосная тележка','Ось тележки','Шток амортизатора','Шлиц-шарнир','Подкос-цилиндр уборки и выпуска','Качалка','Стабилизирующий амортизатор'];
 let UZI=0,UZN=0;
+const EN=()=>window.LANG==='en';
 function poster(n){
   const p=P(n); if(!p) return notfound(); const ch=UZTH[n]?S.course.find(c=>c.slug===UZTH[n]):S.course.find(c=>c.sys===p[2]);
   if(n===26&&window.UZ26&&UZ)return UZ26.render(p,ch);
@@ -1117,7 +1121,7 @@ function poster(n){
   if(UZN!==n){UZN=n;UZI=0}
   const ks=uzKeys(n), k=ks[UZI]||ks[0];
   const ord=S.posters.map(x=>x[0]).sort((x,y)=>x-y), oi=ord.indexOf(n), pv=ord[oi-1], nx=ord[oi+1];
-  const ac=S.aircraft.find(a=>a.name===p[3]), inf=(S.posterInfo||{})[n];
+  const ac=S.aircraft.find(a=>a.name===p[3]);
   const rel=S.posters.filter(x=>x[2]===p[2]&&x[0]!==n).slice(0,8);
   const stage=!UZ?`<div class="ustage"><p class="mute">Загружаю схему…</p></div>`
     :k?`<figure class="ustage"><img ${PS(uzURL(k))} alt="Схема: ${esc(UZ.sch[k][0])}" data-zoom><figcaption><span>Схема ${esc(k)} · ${esc(UZ.sch[k][0])}</span><span class="mute">нажмите, чтобы увеличить</span></figcaption></figure>`
@@ -1128,10 +1132,9 @@ function poster(n){
   <section class="band"><div class="wrap"><div class="two utwo"><div>${stage}
     ${ks.length>1?`<div class="uthumbs" role="tablist">${ks.map((x,i)=>`<button role="tab" aria-selected="${x===k}" class="${x===k?'on':''}" data-uzi="${i}"><img ${PS(uzURL(x))} alt=""><span>${esc(UZ.sch[x][0])}</span></button>`).join('')}</div>`:''}
     ${ks.length?`<details class="uphoto"><summary>Фото плаката на стене</summary><img ${PS(`img/uzly/${n}.jpg`)} alt="Фото плаката ${n}" loading="lazy" data-zoom></details>`:''}</div>
-    <aside class="aside uside"><h3>О плакате</h3><dl class="udl"><dt>Номер</dt><dd>${p[0]}</dd><dt>Система</dt><dd>${esc(S.systems[p[2]])}</dd>${p[3]?`<dt>Самолёт</dt><dd>${ac?`<a href="#${ac.slug}">${esc(p[3])}</a>`:esc(p[3])}</dd>`:''}<dt>Схем</dt><dd>${ks.length||'—'}</dd></dl>
+    <aside class="aside uside"><h3>О плакате</h3><dl class="udl"><dt>Номер</dt><dd>${p[0]}</dd><dt>Система</dt><dd>${esc(S.systems[p[2]])}</dd>${p[3]?`<dt>Самолёт</dt><dd>${ac?`<a href="#${ac.slug}">${esc(p[3])}</a>`:esc(p[3])}</dd>`:''}<dt data-noi18n>${EN()?'Poster sheets':'Листов плаката'}</dt><dd>${uzSheets(n)}</dd><dt data-noi18n>${EN()?'Original diagrams':'Исходных схем'}</dt><dd>${ks.length||'—'}</dd></dl>
     ${n===24?`<h3 style="margin-top:18px">Детали</h3><ol class="small" style="padding-left:22px;margin:0">${parts24.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>`:''}
-    ${inf?`<p class="small" style="margin-top:14px"><b>Тип самолёта по надписям на плакате:</b> ${esc(inf[0])}<br><span class="mute">${esc(inf[2])}; уверенность ${esc(inf[1])}.</span></p>`:''}
-    ${UZ&&UZ.d&&UZ.d[n]?`<details class="udata" style="margin-top:14px"><summary>Данные с плаката</summary>${UZ.d[n].map(([h,rows])=>`<h4 class="small" style="margin:10px 0 4px">${esc(h.charAt(0)+h.slice(1).toLowerCase())}</h4><dl class="udl">${rows.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`).join('')}<p class="small mute">Переписано с фотографии плаката; значения не перепроверялись по другим источникам.</p></details>`:''}
+    ${UZ&&UZ.d&&UZ.d[n]?`<details class="udata" style="margin-top:14px"><summary>Данные с плаката</summary>${UZ.d[n].map(([h,rows])=>`<h4 class="small" style="margin:10px 0 4px">${esc(h.charAt(0)+h.slice(1).toLowerCase())}</h4><dl class="udl">${rows.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`).join('')}</details>`:''}
     ${ac?`<p style="margin-top:16px"><a class="btn" href="#${ac.slug}-3d">3D-модель ${esc(ac.name)}</a></p>`:''}
     ${ch?`<p class="small" style="margin-top:14px">Теория: <a href="#kurs-${ch.slug}">${esc(ch.title)}</a></p>`:''}</aside></div>
     ${rel.length?`<h2 style="margin-top:40px">Ещё по теме «${esc(S.systems[p[2]])}»</h2><div class="ugrid usm">${rel.map(ucard).join('')}</div>`:''}
@@ -1292,7 +1295,7 @@ app.addEventListener('click',e=>{
   const phi=e.target.closest('[data-ph]'); if(phi){const sl=location.hash.slice(1).replace(/-foto$/,'');openLB((S.photos[sl]||[]).map(([f,c,cr])=>['img/photo/'+f,c,cr]),+phi.dataset.ph);return}
   const hsl=e.target.closest('[data-hs]'); if(hsl){sessionStorage.setItem('goHs',hsl.dataset.hs)}
   const to=e.target.closest('[data-to]'); if(to){const d=to.closest('.dtoc');d&&d.classList.remove('open');document.getElementById(to.dataset.to).scrollIntoView({behavior:'smooth'});return}
-  const z=e.target.closest('[data-zoom]'); if(z){const all=[...document.querySelectorAll('img[data-zoom]')].filter(i=>i.getAttribute('src'));openLB(all.map(i=>[i.getAttribute('src'),'']),Math.max(0,all.indexOf(z)));return}
+  const z=e.target.closest('[data-zoom]'); if(z){const g=z.dataset.zg||'',all=[...document.querySelectorAll('img[data-zoom]')].filter(i=>i.getAttribute('src')&&(i.dataset.zg||'')===g);openLB(all.map(i=>[i.dataset.full||i.getAttribute('src'),i.dataset.cap||'']),Math.max(0,all.indexOf(z)));return}
   const g=e.target.closest('[data-g]'); if(g){const el=document.getElementById('gal');el.scrollBy({left:+g.dataset.g*el.clientWidth*.8,behavior:'smooth'});return}
 });
 app.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value.trim().toLowerCase();const pos=e.target.selectionStart;app.innerHTML=uzly();const i=document.getElementById('q');i.focus();i.setSelectionRange(pos,pos)}});
@@ -1410,6 +1413,11 @@ if(!flag)return;
 function nm(s){return s.replace(/МиГ-15бис/,'МиГ-15').replace(/Су-15ТМ/,'Су-15').replace(/МиГ-23МЛ/,'МиГ-23').replace(/Ту-154М/,'Ту-154')}
 function qFor(a){const T=(SITE.tests2||{}).t;if(!T||!T.samolety)return null;const keys=[a.name.split(' ')[0],a.mod||a.name].map(nm);const all=[...T.samolety.nach,...T.samolety.sred];return all.find(q=>keys.some(k=>k&&q[0].includes(k)))||null}
 function esc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c])}
+/* Задание у плаката 18: по общему виду оперения и отдельному узлу с листа */
+function task18(){const en=window.LANG==='en',t=en?{al:'Il-28 tail, side view: fin 1, rudder 2, stabilizer 3, elevator 4, turret 5, guns 6, fuselage 7',q:'Find the stabilizer, number 3. Where does it join the aircraft?',o:['At the base of the fin, above the fuselage','At the top of the fin','Under the rear fuselage'],e:'The stabilizer (3) sits at the base of the fin (1), above the rear fuselage (7). Find the same place on the separate view of the tail:',al2:'Il-28 tail unit shown separately: fin 1, stabilizer 3, elevator 4, fuselage 7',c:'Tail, side view',c2:'Tail unit separately'}
+ :{al:'Хвост Ил-28, вид сбоку: киль 1, руль направления 2, стабилизатор 3, руль высоты 4, стрелковая установка 5, пушки 6, фюзеляж 7',q:'Найдите стабилизатор, номер 3. Где он соединяется с самолётом?',o:['У основания киля, над фюзеляжем','На вершине киля','Под хвостовой частью фюзеляжа'],e:'Стабилизатор (3) стоит у основания киля (1), над хвостовой частью фюзеляжа (7). Найдите это же место на отдельном узле:',al2:'Оперение Ил-28 отдельным узлом: киль 1, стабилизатор 3, руль высоты 4, фюзеляж 7',c:'Общий вид оперения',c2:'Отдельный узел'};
+ const im=(f,al,c,h)=>`<img src="img/uzly3/${f}.webp" width="900" height="${h}" alt="${al}" data-zoom data-zg="t18" data-cap="${c}" style="display:block;width:100%;max-width:440px;height:auto;margin:8px 0;background:#fff">`;
+ return `<div class="qz" data-noi18n>${im('18-vid',t.al,t.c,610)}<div class="qq" data-a="0"><p class="qn">${t.q}</p><div class="qo">${t.o.map((x,j)=>`<button type="button" data-j="${j}"><span>${(en?'ABC':'АБВ')[j]}</span>${x}</button>`).join('')}</div><div class="qe" hidden><p style="margin:0">${t.e}</p>${im('18-uzel',t.al2,t.c2,601)}</div></div><span class="qres" hidden style="display:none"></span><button type="button" class="qreset" hidden>${en?'Try again':'Ещё раз'}</button></div>`}
 function panel(){const h=location.hash.slice(1);const app=document.getElementById('app');if(!app)return;let html='';
  const a=(SITE.aircraft||[]).find(x=>h===x.slug||h.startsWith(x.slug+'-'));
  if(a){const c=(window.CLS&&window.CLS[a.slug])||[];const q=qFor(a);
@@ -1418,7 +1426,7 @@ function panel(){const h=location.hash.slice(1);const app=document.getElementByI
   (q?`<div class="qz"><div class="qq" data-a="${q[2]}"><p class="qn"><b>Вопрос.</b> ${esc(q[0])}</p><div class="qo">${q[1].map((x,j)=>`<button type="button" data-j="${j}"><span>${'АБВГ'[j]}</span>${esc(x)}</button>`).join('')}</div><p class="qe" hidden>${esc(q[3])}</p></div><div class="qres" hidden></div><button type="button" class="qreset" hidden>Ещё раз</button></div>`:'')+
   `<p class="small"><a href="ar/?s=${a.slug}&amp;cam=1">AR над плакатом</a> · <a href="#${a.slug}-3d">3D-модель</a> · <a href="ar/vr.html#${a.slug}">VR-ангар</a> · <a href="#${a.slug}-chertezhi">Чертежи</a> · <a href="#${a.slug}-foto">Фото</a> · <a href="#testy-samolety-nach">Тест по самолётам класса</a></p></div>`}
  else{const m=h.match(/^uzly-(\d+)$/);const p=m&&(SITE.posters||[]).find(x=>String(x[0])===m[1]);
-  if(p)html=`<div class="qrp"><p class="qrh">Открыто по QR-коду с плаката ${esc(p[0])}. Схему можно увеличить нажатием.</p></div>`}
+  if(p)html=`<div class="qrp"><p class="qrh">Открыто по QR-коду с плаката ${esc(p[0])}. Схему можно увеличить нажатием.</p>${m[1]==='18'?task18():''}</div>`}
  if(!html)return;const w=document.createElement('section');w.className='band qrband';w.innerHTML=`<div class="wrap">${html}</div>`;
  const first=app.querySelector('section.band:not(.phero):not(.ac-cover)')||app.firstElementChild;if(first)first.before(w)}
 let done=false;const mo=new MutationObserver(()=>{if(done)return;if(document.querySelector('#app section')){done=true;mo.disconnect();setTimeout(panel,50)}});

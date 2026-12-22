@@ -105,8 +105,12 @@
       s: [P('kor', 24, 'с. 24–25'), P('kor', 64, 'с. 64')], a: [24],
     },
     column: {
-      ru: ['На лёгких самолётах ставят ручку управления, на тяжёлых — штурвальную колонку: продольное движение колонки отклоняет руль высоты, поворот штурвала — элероны. Педали бывают с вертикальными и с горизонтальными рычагами.'],
-      en: ['Light aircraft have a control stick, heavy ones a control column: moving the column fore and aft deflects the elevator, turning the wheel deflects the ailerons. Pedals can have vertical or horizontal levers.'],
+      ru: ['У Ан-124 колонка служит двум каналам сразу. Лётчик наклоняет её вперёд или назад, и движение уходит в проводку руля высоты. Он поворачивает штурвал (11), и движение уходит в проводку элеронов.',
+        'Поворот штурвала спускается внутри колонки. Карданные валы (21, 23, 14) вращаются в изогнутой головке и трубе, поэтому наклон колонки не мешает повороту штурвала. Внизу вал поворачивает качалку (1) рычажного редуктора. Через качалку (2) и серьгу (3) движение приходит на качалку (4). При равных плечах L и R она отклоняется на угол вдвое меньше: α/2 вместо α.',
+        'Тяга с датчиком усилий (6) измеряет, с какой силой лётчик действует на колонку. Вибратор (9) предупреждает о приближении к сваливанию: электродвигатель (31) через шестерни (32, 33) вращает груз (35), и штурвал дрожит.'],
+      en: ['On the An-124 the column serves two channels at once. The pilot moves it fore and aft, and the motion goes to the elevator linkage. Turning the wheel (11) sends motion to the aileron linkage.',
+        'Wheel rotation is carried down inside the column. Universal-joint shafts (21, 23, 14) turn inside the bent head and the tube, so tilting the column does not hinder turning the wheel. At the bottom the shaft turns crank (1) of the lever reducer. Through crank (2) and shackle (3) the motion reaches crank (4). With equal arms L and R it turns through half the angle: α/2 instead of α.',
+        'The rod with a force sensor (6) measures how hard the pilot acts on the column. The stick shaker (9) warns of an approaching stall: an electric motor (31) spins a weight (35) through gears (32, 33), and the wheel shakes.'],
       s: [P('kor', 11, 'с. 11–13')], a: [22],
     },
     hilift: {
@@ -191,7 +195,7 @@
     59: ['hyd', ['На плакате — размещение гидроагрегатов на Ил-86.', 'The poster shows where the hydraulic units are placed on the Il-86.'], ['Почему насосы разных гидросистем ставят на разные двигатели?', 'Why are the pumps of different hydraulic systems mounted on different engines?']],
     60: ['spoil', ['На плакате — управление средними интерцепторами Ту-154: лётчик выпускает их рукояткой, а тросы и качалки передают движение к рулевым приводам РП-59 в крыле.', 'The poster shows the control of the Tu-154 middle spoilers: the pilot extends them with a lever, and cables and bellcranks carry the motion to the RP-59 actuators in the wing.'], ['Чем управление средними интерцепторами отличается от управления элерон-интерцепторами (плакат 77)?', 'How does the control of the middle spoilers differ from that of the aileron-spoilers (poster 77)?'], 'tu-154', [P('mor', 61, 'с. 61')]],
     61: ['layout', ['На плакате — компоновка пассажирских кабин и багажных помещений Ил-18В на 84 места.', 'The poster shows the cabin and baggage layout of the Il-18V with 84 seats.'], ['Сколько коммерческой нагрузки дают 84 пассажира с багажом по 25 кг?', 'What payload do 84 passengers with 25 kg of baggage each give?']],
-    62: ['column', ['На плакате — штурвальная колонка Ан-124.', 'The poster shows the control column of the An-124.'], ['Какое движение колонки отклоняет руль высоты, а какое — элероны?', 'Which movement of the column deflects the elevator and which the ailerons?']],
+    62: ['column', ['На плакате — штурвальная колонка Ан-124: общий вид, карданная передача, вибратор и рычажный редуктор. Номера в тексте те же, что на листе.', 'The poster shows the An-124 control column: general view, shaft drive, stick shaker and lever reducer. Numbers in the text match the sheet.'], ['Какое движение колонки отклоняет руль высоты, а какое — элероны?', 'Which movement of the column deflects the elevator and which the ailerons?']],
     63: ['wiring', ['На плакате — схема управления рулём высоты Ан-124.', 'The poster shows the elevator control of the An-124.'], ['Что такое смешанная проводка и где её применяют?', 'What is mixed linkage and where is it used?']],
     64: ['retract', ['На плакате — створки отсеков шасси Ил-86.', 'The poster shows the landing gear doors of the Il-86.'], ['Чем створки, закрывающиеся после выпуска, отличаются от створок на самой ноге?', 'How do doors that close after extension differ from doors attached to the leg?']],
     65: ['wing', ['На плакате — средняя часть крыла Ту-124.', 'The poster shows the middle part of the Tu-124 wing.'], ['По какому пути воздушная нагрузка доходит от обшивки до лонжерона?', 'By what path does the air load travel from the skin to the spar?']],
@@ -215,6 +219,8 @@
   };
   const ANS = { // короткие ответы на вопросы (для самопроверки)
     60: ['Средние интерцепторы выпускают отдельной рукояткой, а элерон-интерцепторы отклоняются вместе с элероном при повороте штурвала.', 'The middle spoilers are extended with a separate lever, while the aileron-spoilers move together with the aileron when the control wheel is turned.'],
+    39: ['По хвостовику указателя. При заторможенном тормозе он уходит внутрь по мере износа. Когда ход достиг 36 мм, изношенные диски меняют.', 'By the indicator pin. With the brake applied it moves inwards as the discs wear. When its travel reaches 36 mm, the worn discs are replaced.'],
+    62: ['Наклон колонки вперёд и назад отклоняет руль высоты, поворот штурвала — элероны.', 'Moving the column fore and aft deflects the elevator, turning the wheel deflects the ailerons.'],
     10: ['Предкрылок образует щель и сдувает пограничный слой; закрылок увеличивает кривизну профиля.', 'The slat forms a slot and blows the boundary layer away; the flap increases camber.'],
     32: ['Усилие пружины не зависит от скорости: на большой скорости управление кажется лёгким, и манёвр легко «перетянуть».', 'Spring force does not depend on speed: at high speed control feels light and the pilot may overdo a manoeuvre.'],
     61: ['84 · (75 + 25) = 8400 кг.', '84 · (75 + 25) = 8,400 kg.'],
@@ -263,14 +269,20 @@
   document.head.appendChild(st);
   /* Новые листы плакатов (22.12.2026, «Было и стало» v9): img/uzly3/N.webp */
   const NEW = [10,18,21,23,24,25,26,27,28,29,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,68,69,70,71,72,73,74,75,76,77,78,79,80,81,83,84];
-  const TWO = { 70: [2], 76: [2, 3], 78: [2] }; // второй лист плаката: img/uzly3/N-2.webp
+  const idx = () => window.UZ || {}; // uzly-idx.json: s — число листов, h — плакаты с крупным листом img/uzly3/full/
+  // отдельные исходные схемы, которые показываем рядом с листом
+  const SRC = { 39: ['39-iznos', 1620, 1800, 'Схема действия указателя износа дисков с исходного плаката', 'Brake disc wear indicator, diagram from the original poster'] };
   function sheet() {
     const m = /^#uzly-(\d+)$/.exec(location.hash); if (!m) return;
     const n = +m[1], app = document.getElementById('app');
     if (!app || !NEW.includes(n) || app.querySelector('.unew')) return;
     const en = window.LANG === 'en';
-    let fig = `<figure class="unew" data-noi18n style="margin:0 0 18px"><img src="img/uzly3/${n}.webp" width="1600" height="1133" alt="${en ? 'Poster' : 'Плакат'} ${n}, ${en ? 'current version' : 'новая версия'}" data-zoom style="width:100%;height:auto;border:1px solid var(--rule)"><figcaption class="small mute" style="margin-top:6px">${en ? 'Poster sheet, current version: diagrams drawn from 3D models of the parts. Click to enlarge.' : 'Лист плаката, новая версия: рисунки построены по 3D-моделям узлов. Нажмите, чтобы увеличить.'}</figcaption></figure>`;
-    fig += (TWO[n] || []).map(k => `<figure class="unew2" data-noi18n style="margin:0 0 18px"><img src="img/uzly3/${n}-${k}.webp" width="1600" height="1131" alt="${en ? 'Poster' : 'Плакат'} ${n}, ${en ? 'sheet' : 'лист'} ${k}" data-zoom loading="lazy" style="width:100%;height:auto;border:1px solid var(--rule)"><figcaption class="small mute" style="margin-top:6px">${en ? 'Sheet' : 'Лист'} ${k}</figcaption></figure>`).join('');
+    if (!idx().th) return; // страница перерисуется, когда загрузится uzly-idx.json
+    const cnt = (idx().s || {})[n] || 1, hi = (idx().h || []).includes(n);
+    const pic = (f, w, h, cap, btn, zg, full, lazy) => `<figure class="${zg === 'sheet' && !lazy ? 'unew' : 'unew2'}" data-noi18n style="margin:0 0 18px"><img src="img/uzly3/${f}.webp" width="${w}" height="${h}" alt="${cap}" data-zoom data-zg="${zg}" data-cap="${cap}"${full ? ` data-full="img/uzly3/full/${f}.webp"` : ''}${lazy ? ' loading="lazy"' : ''} style="width:100%;height:auto;border:1px solid var(--rule)"><figcaption class="small" style="margin-top:6px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center"><button type="button" class="btn small" data-enl>${btn}</button>${zg === 'src' || cnt > 1 ? `<span>${zg === 'src' ? cap : (en ? `Sheet ${f.split('-')[1] || 1} of ${cnt}` : `Лист ${f.split('-')[1] || 1} из ${cnt}`)}</span>` : ''}</figcaption></figure>`;
+    let fig = '';
+    for (let k = 1; k <= cnt; k++) fig += pic(k > 1 ? `${n}-${k}` : `${n}`, 1600, 1131, (en ? `Poster ${n}` : `Плакат ${n}`) + (cnt > 1 ? (en ? `, sheet ${k} of ${cnt}` : `, лист ${k} из ${cnt}`) : ''), en ? 'Enlarge poster' : 'Увеличить плакат', 'sheet', hi, k > 1);
+    if (SRC[n]) fig += pic(SRC[n][0], SRC[n][1], SRC[n][2], SRC[n][en ? 4 : 3], en ? 'Enlarge diagram' : 'Увеличить схему', 'src', false, true);
     const st = app.querySelector('.ustage');
     if (st) {
       const col = st.parentElement, d = document.createElement('details');
@@ -281,6 +293,7 @@
       const h = app.querySelector('.uexpl'); if (h) h.insertAdjacentHTML('beforebegin', fig);
     }
   }
+  document.addEventListener('click', e => { const b = e.target.closest('[data-enl]'); if (b) b.closest('figure').querySelector('img').click(); });
   window.UZTX = { G, X, html };
   { const t = document.createElement('script'); t.src = 'konstrx.js'; t.defer = true; document.head.appendChild(t); }
   const app = document.getElementById('app');
