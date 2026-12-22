@@ -80,6 +80,7 @@ h2{font-size:19px;margin:26px 0 6px}
 <div id="msg"></div>
 
 <script src="../data.js"></script>
+<script src="../revers.js"></script>
 <script src="../aircraft2.js"></script>
 <script src="../acfix.js"></script>
 <script src="posters.js"></script>
@@ -95,13 +96,13 @@ const strip=s=>String(s||'').replace(/<[^>]+>/g,'');
 const S=window.SITE||{}, AC=Object.fromEntries((S.aircraft||[]).map(a=>[a.slug,a]));
 const P=window.AR_POSTERS.map(p=>{const a=AC[p.slug]||{},m=(S.models||{})[p.slug]||{};
   return {...p,name:p.title||a.name||p.slug,type:a.type||'',lead:a.lead||'',specs:(a.specs||[]).slice(0,6),hot:(m.hotspots||[]).map(h=>[h[0],h[2]]),
-    credit:strip(m.credit)||'3D-модель самолёта. Без масштаба, не для снятия размеров.',src:'../'+String(m.src||`models/${p.slug}.json`).replace(/\.json$/,'.glb')}});
+    credit:[((S.modelVer||{})[p.slug]||{}).p,strip(m.credit)].filter(Boolean).join(' ')||'3D-модель самолёта. Без масштаба, не для снятия размеров.',src:'../'+String(m.src||`models/${p.slug}.json`).replace(/\.json$/,'.glb')}});
 
 // с какого плаката или самолёта пришли: ?p=06 или ?s=il-28 (кнопки на сайте и QR)
 const q=new URLSearchParams(location.search), wantP=q.get('p'), wantS=q.get('s');
 const want=P.filter(p=>p.poster===wantP||p.slug===wantS);
 if(want.length){$('want').style.display='block';$('want').textContent=`Наведите камеру на плакат ${want.map(p=>'№'+p.poster+' «'+p.name+'»').join(' или ')}.`}
-else if(wantS&&AC[wantS]){$('want').style.display='block';$('want').innerHTML=`У самолёта «${esc(AC[wantS].name)}» пока нет плаката с AR-меткой. Модель можно поставить в комнате со <a href="../#${esc(wantS)}-3d">страницы 3D-модели</a>.`}
+else if(wantS&&AC[wantS]){$('want').style.display='block';$('want').innerHTML=`У самолёта ${esc(AC[wantS].name.replace(/ «.*»/,""))} нет плаката с AR-меткой, распознавать нечего. Модель можно поставить на пол в любой комнате кнопкой AR на <a href="../#${esc(wantS)}-3d">странице 3D-модели</a> или посмотреть в натуральную величину в <a href="vr.html#${esc(wantS)}">VR-ангаре</a>.`;$('go').closest('p').hidden=true}
 $('list').innerHTML=P.map(p=>`<figure class="${want.includes(p)?'hl':''}"><img src="targets/${p.poster}.jpg" alt="Плакат №${p.poster}" loading="lazy"><figcaption>№${p.poster} · ${esc(p.name)}</figcaption></figure>`).join('');
 
 let mind=null, cur=-1, big=false;
@@ -126,7 +127,8 @@ $('bspec').onclick=()=>{const t=$('cs');t.style.display=t.style.display==='table
 $('bparts').onclick=()=>{const p=$('parts');p.style.display=p.style.display==='block'?'none':'block'};
 $('bbig').onclick=()=>{big=!big;$('bbig').textContent=big?'Как было':'Крупнее';holders.forEach(h=>h.scale.setScalar(big?1.8:1))};
 $('cx').onclick=()=>$('card').classList.remove('on');
-function fail(t){const a=AC[wantS]||AC[(want[0]||{}).slug];$('msg').style.display='block';$('msg').innerHTML=`${esc(t)} <a href="../#${a?esc(a.slug)+'-3d':'samolety'}" style="color:inherit">${a?'Открыть 3D-модель: '+esc(a.name):'Открыть 3D-модели самолётов'}</a>`}
+const back3d=(want[0]&&want[0].slug)||(AC[wantS]&&wantS)||'';
+function fail(t){$('msg').style.display='block';$('msg').textContent=t+' ';if(back3d){const a=document.createElement('a');a.href=`../#${back3d}-3d`;a.textContent='Открыть 3D-модель без камеры';$('msg').appendChild(a)}else{const a=document.createElement('a');a.href='vr.html';a.textContent='Открыть VR-ангар';$('msg').appendChild(a)}}
 
 async function start(){
   if(!isSecureContext||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){fail('Камера доступна только на странице, открытой по https. Откройте адрес сайта из QR-кода заново.');return}
@@ -161,7 +163,8 @@ async function start(){
   }
 }
 $('go').onclick=start;
-if(q.get('cam')==='1'&&(want.length||!wantS))start();
+if(q.get('cam')==='1'&&!(wantS&&!want.length))start();
+addEventListener('pagehide',()=>{try{mind&&mind.stop()}catch(e){}});
 $('stop').onclick=()=>{try{mind.renderer.setAnimationLoop(null);mind.stop()}catch(e){}location.replace(location.pathname+location.search.replace(/[?&]cam=1/,''))};
 let y0=null;$('card').addEventListener('touchstart',e=>y0=e.touches[0].clientY,{passive:true});
 $('card').addEventListener('touchend',e=>{if(y0!==null&&e.changedTouches[0].clientY-y0>60)$('card').classList.remove('on');y0=null});

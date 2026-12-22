@@ -678,7 +678,9 @@ new MutationObserver(()=>{if(!MVL&&document.querySelector('model-viewer'))mvLoad
 
 <script>
 const PX='data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
-const PS=u=>`src="${u}" loading="lazy" decoding="async"`;
+// в английской версии у схем свои файлы с переводом подписей (tools/dia-en.py)
+const DIAU=u=>window.LANG==='en'?u.replace(/^img\/dia\/(?!en\/)/,'img/dia/en/').replace('img/q/operenie.svg','img/q/operenie-en.svg'):u;
+const PS=u=>`src="${DIAU(u)}" loading="lazy" decoding="async"`;
 function pkURL(u){return Promise.resolve(u)}
 </script>
 <link rel="stylesheet" href="look.css">
@@ -713,6 +715,7 @@ function pkURL(u){return Promise.resolve(u)}
 <script src="klass.js"></script>
 <script src="aircraft2.js"></script>
 <script src="acfix.js"></script>
+<script src="ar/posters.js"></script>
 <script>
 {
 const S=window.SITE, app=document.getElementById('app');
@@ -740,7 +743,7 @@ const tl=()=>`<ul class="tlx">${S.timeline.map(([d,t,x,s])=>{const a=A(s);return
 const ICO={silovaya:'<circle cx="28" cy="28" r="18"/><circle cx="28" cy="28" r="4"/><path d="M28 24V10M31.5 30l12 7M24.5 30l-12 7"/>',sistemy:'<path d="M8 16h16v24h24M24 28h16"/><circle cx="8" cy="16" r="3"/><circle cx="48" cy="40" r="3"/><circle cx="40" cy="28" r="3"/>',obshchie:'<path d="M4 34l20-6 6-16 4 1-3 14 18-5 2 3-18 9 6 8-3 2-9-7-17 4z"/>',fyuzelyazh:'<rect x="6" y="20" width="44" height="16" rx="8"/><path d="M14 20v16M24 20v16M34 20v16M44 22v12"/>',krylo:'<path d="M6 32l44-14v6L10 38z"/><path d="M14 30l2 6M24 27l2 6M34 24l2 6M44 21l2 6"/>',operenie:'<path d="M20 44V12l14 20v12zM6 40h36l-4-6H10z"/>',shassi:'<path d="M28 6v24M20 30h16"/><circle cx="20" cy="40" r="7"/><circle cx="36" cy="40" r="7"/><path d="M28 14l-8 8"/>',upravlenie:'<path d="M28 44V20"/><circle cx="28" cy="14" r="6"/><path d="M14 44h28M20 30l8-4 8 4"/>'};
 const HERO=['il-28','mig-15','tu-154','an-24','su-17','su-15','mig-23'];
 const QT=s=>((S.tests||{})[s]||[]).length;
-const qMedia=m=>!m||typeof m!=='object'?'':m.m?`<div class="qm qm3"><model-viewer data-src="${m.m}" alt="3D-модель к вопросу" camera-controls auto-rotate rotation-per-second="18deg" interaction-prompt="none" camera-orbit="35deg 70deg 90%" environment-image="neutral" exposure="1.1" shadow-intensity="0" touch-action="pan-y"></model-viewer><span class="hint">↻ потяните, чтобы повернуть</span></div>`:`<figure class="qm${m.v?' qv':''}${m.p?' qs':''}"><img ${PS(m.i)}${m.f?` data-q="${m.i}" data-f="${m.f}"`:''} alt="Изображение к вопросу" data-zoom loading="lazy"></figure>`;
+const qMedia=m=>!m||typeof m!=='object'?'':m.m?`<div class="qm qm3"><model-viewer data-src="${m.m}" alt="3D-модель к вопросу" camera-controls auto-rotate rotation-per-second="18deg" interaction-prompt="none" camera-orbit="35deg 70deg 90%" environment-image="neutral" exposure="1.1" shadow-intensity="0" touch-action="pan-y"></model-viewer><span class="hint">↻ потяните, чтобы повернуть</span></div>`:`<figure class="qm${m.v?' qv':''}${m.p?' qs':''}"><img ${PS(m.i)}${m.f?` data-q="${DIAU(m.i)}" data-f="${DIAU(m.f)}"`:''} alt="Изображение к вопросу" data-zoom loading="lazy"></figure>`;
 // Самопроверка. Выбранные ответы хранятся до закрытия вкладки (sessionStorage): переход «назад» и смена языка их не стирают.
 const qGet=k=>{try{return JSON.parse(sessionStorage.getItem('qz:'+k))}catch(e){return null}},qSet=(k,v)=>{try{v==null?sessionStorage.removeItem('qz:'+k):sessionStorage.setItem('qz:'+k,JSON.stringify(v))}catch(e){}};
 const QL=()=>window.LANG==='en'?'ABCD':'АБВГ';
@@ -890,7 +893,6 @@ function specsHTML(a){ if(!a.specs) return '';
   <div class="specs">${a.specs.map(([k,v])=>`<div><span class="num">${esc(conv(v))}</span><span>${esc(k)}</span></div>`).join('')}</div>${a.specSrc?`<p class="small mute" style="margin-top:8px">Источник: ${esc(a.specSrc)}</p>`:''}${(a.specRef||[]).map(([t,rows,src])=>`<div class="specref"><h3 class="small">${esc(t)}</h3><div class="specs">${rows.map(([k,v])=>`<div><span class="num">${esc(v)}</span><span>${esc(k)}</span></div>`).join('')}</div><p class="small mute">${esc(src)}</p></div>`).join('')}` }
 function similar(a){ const l=S.aircraft.filter(x=>x.group===a.group&&x.slug!==a.slug).slice(0,4); return l.length?`<h2 style="margin-top:36px">Похожие самолёты</h2><div class="grid">${l.map(card).join('')}</div>`:'' }
 // сравнение
-var ARP=new Set(['il-28','mig-15','tu-154','su-17','yak-25','yak-26','a-20','su-15','mig-23','p-63']); // самолёты с AR-меткой, см. ar/posters.js
 let CMP=['il-28','mig-15','tu-154'];
 const NUMK=['Макс. скорость','Крейсерская скорость','Практический потолок','Дальность','Макс. взлётная масса','Боевая нагрузка'];
 const numOf=v=>{const m=String(v).replace(/[\s ]/g,'').match(/\d+(?:,\d+)?/);return m?parseFloat(m[0].replace(',','.'))*(/\d\s*т(?![а-яё])/.test(String(v))?1000:1):NaN};
@@ -901,8 +903,8 @@ function sravnenie(first,emb){ if(first&&A(first)&&first!==CMPSEED){CMPSEED=firs
   const base=[['Тип',a=>a.type],['ОКБ, фирма',a=>(CLS[a.slug]||[])[0]||a.okb],['Страна',a=>(CLS[a.slug]||[])[1]],['Крыло',a=>(CLS[a.slug]||[])[2]],['Оперение',a=>(CLS[a.slug]||[])[3]],['Двигатели',a=>(CLS[a.slug]||[])[4]]];
   const sp=[...new Set(L.flatMap(a=>(a.specs||[]).map(s=>s[0])))].map(k=>[k,a=>((a.specs||[]).find(s=>s[0]===k)||[])[1],1]);
   const groups=[['Общие сведения',base],['Лётно-технические характеристики',sp]];
-  const row=([k,get,isSp])=>{const vals=L.map(a=>get(a)||'');if(CMPD&&L.length>1&&new Set(vals).size<2)return '';const nums=vals.map(numOf);const cond=vals.some(v=>/груз|нагрузк|бомб|на высоте|у земли|\(на |перегрузк/i.test(v)); // при разных условиях наибольшее не выделяется
-    const mx=isSp&&NUMK.includes(k)&&!cond?Math.max(...nums.filter(n=>!isNaN(n))):NaN;
+  const row=([k,get,isSp])=>{const vals=L.map(a=>get(a)||'');if(CMPD&&L.length>1&&new Set(vals).size<2)return '';// без выделения «лучшего»: дальность, скорость и потолок даны при разных нагрузках, высотах и для разных версий
+    const nums=vals.map(numOf);const mx=NaN;
     return `<tr><th scope="row">${esc(k)}</th>${vals.map((v,i)=>`<td class="${isSp?'n ':''}${nums[i]===mx&&L.length>1?'best':''}">${v?esc(isSp?conv(v):v):'<span class="mute">—</span>'}</td>`).join('')}</tr>`};
   const body=groups.map(([g,rows])=>{const r=rows.map(row).join('');return r?`<tr class="cg"><th colspan="${L.length+1}">${g}</th></tr>${r}`:''}).join('');
   const pick=S.aircraft.filter(a=>a.specs).map(a=>`<button class="cpick${CMP.includes(a.slug)?' on':''}" data-cmp="${a.slug}" aria-pressed="${CMP.includes(a.slug)}">${a.img?`<img src="img/${a.slug}-sm.jpg" alt="" loading="lazy">`:['a-20','p-63'].includes(a.slug)?`<img src="img/photo/${a.slug}-c1.jpg" alt="" loading="lazy">`:'<span class="cph">✈</span>'}<span>${esc(a.name)}</span><i>${CMP.includes(a.slug)?'✓':'+'}</i></button>`).join('');
@@ -1083,7 +1085,8 @@ function aircraft(a,tab){
   } else if(tab==='3d'){
     const m=S.models[a.slug];
     const rr=(window.REV&&REV.related)?REV.related(a.slug):'';
-    const xr=`<p class="xrl">Эта модель в натуральную величину стоит в <a href="ar/vr.html#${a.slug}">VR-ангаре</a> (браузер компьютера или VR-очки). ${ARP.has(a.slug)?`<a href="ar/?s=${a.slug}">AR по плакату</a>: наведите телефон на плакат в аудитории 117. `:''}Кнопка AR в просмотрщике ставит модель на пол в любой комнате.</p>`;
+    const hasAR=(window.AR_POSTERS||[]).some(p=>p.slug===a.slug);
+    const xr=`<p class="xrl">Эта модель в натуральную величину стоит в <a href="ar/vr.html#${a.slug}">VR-ангаре</a> (браузер компьютера или VR-очки). `+(hasAR?`<a href="ar/?s=${a.slug}">AR по плакату</a>: наведите телефон на плакат в аудитории 117. Кнопка AR в просмотрщике ставит модель на пол в любой комнате.`:'')+`</p>`;
     body=m?viewerHTML(a,m)+((S.modelVer||{})[a.slug]?`<p class="note">${esc(S.modelVer[a.slug].p)}</p>`:'')+xr+rr
       :`<div class="aside"><h3>3D-модели нет</h3>${(S.drawings||[]).includes(a.slug)?`<a href="#${a.slug}-chertezhi">Посмотреть чертежи</a>`:`<a href="#il-28-3d">Посмотреть 3D-модель Ил-28</a>`}</div>`;
   } else if(tab==='chertezhi'){
@@ -1456,7 +1459,7 @@ function build(){const h=location.hash.slice(1);let html='';
   const look=[c[2]?`крыло: ${c[2]}`:'',c[3]?`оперение: ${c[3]}`:'',c[4]?`двигатели: ${c[4]}`:''].filter(Boolean).join('; ');
   html=`<div class="qrp"><p class="qrh"><span>Открыто по QR-коду с плаката</span> «<span>${esc(a.name)}</span>».</p>`+
   (q?`<div class="qz"><div class="qq" data-a="${q[2]}"><p class="qn"><b>Вопрос.</b> ${esc(q[0])}</p><div class="qo">${q[1].map((x,j)=>`<button type="button" data-j="${j}"><span>${(window.LANG==='en'?'ABCD':'АБВГ')[j]}</span>${esc(x)}</button>`).join('')}</div><p class="qe" hidden>${esc(q[3])}</p></div><p class="qlive" role="status"></p><div class="qres" hidden></div><button type="button" class="qreset" hidden>Ещё раз</button></div>`:'')+
-  `<p class="small">${ARP.has(a.slug)?`<a href="ar/?s=${a.slug}&amp;cam=1">AR над плакатом</a> · `:''}<a href="#${a.slug}-3d">3D-модель</a> · <a href="ar/vr.html#${a.slug}">VR-ангар</a> · <a href="#${a.slug}-chertezhi">Чертежи</a> · <a href="#${a.slug}-foto">Фото</a> · <a href="#testy-samolety-nach">Тест по самолётам класса</a></p></div>`}
+  `<p class="small">${(window.AR_POSTERS||[]).some(p=>p.slug===a.slug)?`<a href="ar/?s=${a.slug}&amp;cam=1">AR над плакатом</a> · `:''}<a href="#${a.slug}-3d">3D-модель</a> · <a href="ar/vr.html#${a.slug}">VR-ангар</a> · <a href="#${a.slug}-chertezhi">Чертежи</a> · <a href="#${a.slug}-foto">Фото</a> · <a href="#testy-samolety-nach">Тест по самолётам класса</a></p></div>`}
  else{const m=h.match(/^uzly-(\d+)$/);const p=m&&(SITE.posters||[]).find(x=>String(x[0])===m[1]);
   if(p)html=`<div class="qrp"><p class="qrh">Открыто по QR-коду с плаката ${esc(p[0])}. Схему можно увеличить нажатием.</p>${m[1]==='18'?task18()+'<p class="small"><a href="#zanyatiya-ekskursiya">Вертикальное оперение за 3 минуты</a></p>':''}</div>`}
  if(!html)return null;const w=document.createElement('section');w.className='band qrband';w.innerHTML=`<div class="wrap">${html}</div>`;return w}
