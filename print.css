@@ -31,7 +31,7 @@ body:not(:has(.rc,.utwo,.u26)){
   .crumbs{font-size:9pt;margin-bottom:2mm}
 
   /* то, что нужно только на экране */
-  .chips:not(.lvbar),.frow,.filters,.flab,.dtoc,.tour,.evnav,.esrch,.equick,.search,input[type=search],.phero .kband,nav.ktoc,.btns,.ktop,
+  .mzbar,#mzmap,#mzsel,.mzmore,.chips:not(.lvbar),.frow,.filters,.flab,.dtoc,.tour,.evnav,.esrch,.equick,.search,input[type=search],.phero .kband,nav.ktoc,.btns,.ktop,
   .galnav,.cpicks,.cx,.lvbar .chip:not(.on),.rtools,.rinfo,.xrl,.vset,.vcard,.hs,.vtour,.part summary .chip,
   .etiles,.hnav,h2:has(+.rvrel),.rvrel,.upnav,.qreset,[data-u],[data-retest],.part summary::after,label:has([data-cmp]),label:has(#cmpd){display:none!important}
 
