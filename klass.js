@@ -205,7 +205,23 @@ function praktikum(){
 function hub(){
   const T=[['auditoriya','План аудитории 117','Все плакаты на стенах. Нажатие открывает страницу плаката, как QR-код.'],['trenazher-oshibki','Найди ошибку','Девять схем и утверждений, в каждом одна ошибка.'],['laboratoriya-nagruzki','Путь нагрузки','Эпюры Q и M для крыла самолётов класса.'],['praktikum','Практикум по вариантам','Восемь вариантов расчёта крыла с критериями.']];
   return `<section class="band"><div class="wrap"><h1>Занятия в классе</h1><ul class="zlist">${T.map(([h,t,p])=>`<li><a href="#${h}"><b>${t}</b><span>${p}</span></a></li>`).join('')}</ul>
-  <p class="small">Тесты по уровням — в разделе <a href="#testy">Тесты</a>, учебные листы — в <a href="atlas.html">атласе</a>.</p></div></section>`;
+  <p class="small">Тесты по уровням — в разделе <a href="#testy">Тесты</a>, учебные листы — в <a href="atlas.html">атласе</a>.</p>${topics()}</div></section>`;
+}
+/* Занятия по темам: глава курса, плакаты в классе, листы атласа и тест одной строкой (22.12.2026) */
+function topics(){
+  const en=window.LANG==='en',L=(r,e)=>en?e:r;
+  const TP=[['obshchie','Общие сведения о самолёте','General aircraft data','kurs-obshchie',[23],[1,2,3,4,5,6]],
+    ['fyuzelyazh','Фюзеляж и компоновка','Fuselage and layout','kurs-fyuzelyazh',[61,70,75,78],[7,8]],
+    ['krylo','Крыло','Wing','kurs-krylo',[10,53,54,56,65,66,72,73,74,84],[9,10,13,14,15,16,17,19]],
+    ['operenie','Оперение','Tail unit','kurs-operenie',[18,21],[3,18]],
+    ['shassi','Шасси','Landing gear','kurs-shassi',[24,25,26,27,28,29,31,37,38,39,40,41,42,43,44,45,46,64,83],[11,12]],
+    ['upravlenie','Система управления','Flight controls','kurs-upravlenie',[32,33,34,35,36,47,48,49,50,51,52,57,58,60,62,63,71,76,77,79,80,81],[20,21,22,23,24,25,26]],
+    ['silovaya','Силовая установка','Powerplant','kurs-silovaya',[55],[27,28,29,30,31,32,33]],
+    ['sistemy','Бортовые системы','Aircraft systems','sp-sistemy',[59,68,69],[]]];
+  const two=n=>String(n).padStart(2,'0');
+  return `<div data-noi18n><h2 style="margin-top:36px">${L('Занятия по темам','Lessons by topic')}</h2>
+  <p>${L('Для каждой темы курса: глава с теорией, плакаты этой темы в аудитории 117 (на странице плаката есть объяснение и вопрос), листы атласа и тест начального уровня.','For each topic: the course chapter, the posters on this topic in room 117 (each poster page has an explanation and a question), atlas sheets and an entry-level test. Atlas sheets are in Russian.')}</p>
+  <ul class="ztopics">${TP.map(([k,r,e,ch,ps,at])=>`<li><b><a href="#${ch}">${L(r,e)}</a></b><br>${L('Плакаты','Posters')}: ${ps.map(n=>`<a href="#uzly-${n}">${n}</a>`).join(', ')}${at.length?`<br>${L('Листы атласа','Atlas sheets')}: ${at.map(n=>`<a href="atlas.html#s${n}">${two(n)}</a>`).join(', ')}`:''}<br><a href="#testy-${k}-nach">${L('Тест по теме','Topic test')}</a></li>`).join('')}</ul></div>`;
 }
 
 const R={zanyatiya:hub,auditoriya:plan,'trenazher-oshibki':oshibka,'laboratoriya-nagruzki':lab,praktikum};
@@ -259,7 +275,7 @@ const css=document.createElement('style');css.textContent=`
 .lpath li{margin:6px 0}
 .pvars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}.pvar{border:1px solid var(--rule);border-radius:3px;padding:16px}.pvar h2{font-size:20px;margin:0 0 10px}.pvar p,.ecase p,.zlist span{text-align:left;hyphens:manual}.pdat td,.pans td{white-space:nowrap}
 .pdat,.pans{border-collapse:collapse;width:100%;font-size:15px}.pdat th,.pdat td,.pans th,.pans td{border:1px solid var(--rule);padding:6px 8px;text-align:left}.pdat th,.pans th{font-weight:500;color:var(--mute)}
-.zlist{list-style:none;padding:0;margin:0;border-top:1px solid var(--rule)}.zlist a{display:grid;gap:4px;padding:16px 0;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink)}.zlist b{font-size:20px;font-weight:500}.zlist span{color:var(--mute)}.zlist a:hover b{color:var(--red-t)}
+.ztopics{list-style:none;padding:0;margin:0;border-top:1px solid var(--rule)}.ztopics li{padding:14px 0;border-bottom:1px solid var(--rule);line-height:1.7}.ztopics b{font-size:19px;font-weight:500}.zlist{list-style:none;padding:0;margin:0;border-top:1px solid var(--rule)}.zlist a{display:grid;gap:4px;padding:16px 0;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink)}.zlist b{font-size:20px;font-weight:500}.zlist span{color:var(--mute)}.zlist a:hover b{color:var(--red-t)}
 @media(max-width:860px){.lab{grid-template-columns:minmax(0,1fr)}.pvars{grid-template-columns:minmax(0,1fr)}.wlist ul{columns:1}}
 @media print{.ktop,.site-head,header,footer,nav{display:none!important}.pvar{break-inside:avoid}}`;
 document.head.appendChild(css);
