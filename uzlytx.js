@@ -261,6 +261,7 @@
   st.textContent = '.uexpl p{text-align:left;hyphens:manual}.uexpl summary{cursor:pointer}';
   document.head.appendChild(st);
   window.UZTX = { G, X, html };
+  { const t = document.createElement('script'); t.src = 'konstrx.js'; t.defer = true; document.head.appendChild(t); }
   const app = document.getElementById('app');
   if (app) new MutationObserver(() => apply()).observe(app, { childList: true });
   addEventListener('hashchange', () => setTimeout(apply, 60));
