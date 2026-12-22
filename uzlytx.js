@@ -301,6 +301,9 @@
   const idxLoad = () => { idxP = idxP || fetch('uzly-idx.json').then(r => r.json()).then(d => { window.UZ = window.UZ || d; sheet(); }).catch(() => { idxP = null; }); };
   // отдельные исходные схемы, которые показываем рядом с листом
   const SRC = { 39: ['39-iznos', 1620, 1800, 'Схема действия указателя износа дисков с исходного плаката', 'Brake disc wear indicator, diagram from the original poster'] };
+  // выбор другой схемы перерисовывает страницу: открытый список исходных схем оставляем открытым
+  let keep = false;
+  document.addEventListener('click', e => { if (e.target.closest('[data-uzi]')) { const d = document.querySelector('details.uold'); keep = !!(d && d.open); } }, true);
   function sheet() {
     const m = /^#uzly-(\d+)$/.exec(location.hash); if (!m) return;
     const n = +m[1], app = document.getElementById('app');
@@ -315,7 +318,7 @@
     const st = app.querySelector('.ustage');
     if (st) {
       const col = st.parentElement, d = document.createElement('details');
-      d.className = 'uold'; d.innerHTML = `<summary data-noi18n>${en ? 'Diagrams from the original poster' : 'Схемы с исходного плаката'}</summary>`;
+      d.className = 'uold'; d.open = keep; keep = false; d.innerHTML = `<summary data-noi18n>${en ? 'Diagrams from the original poster' : 'Схемы с исходного плаката'}</summary>`;
       [...col.children].forEach(c => d.appendChild(c));
       col.appendChild(d); col.insertAdjacentHTML('afterbegin', fig);
     } else {

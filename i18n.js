@@ -251,6 +251,15 @@
     btns();
     walk(document.body);
     note();
+    // название вкладки браузера: patches.js ставит его после каждой отрисовки, иногда до загрузки словаря
+    var fixTitle = function () {
+      var t0 = document.title; if (!t0 || !CY.test(t0)) return;
+      var t = T(t0) || t0.split(' — ').map(function (a) { return a.split(' · ').map(function (b) { return T(b) || b; }).join(' · '); }).join(' — ');
+      if (t && t !== t0) document.title = t;
+    };
+    fixTitle();
+    var tEl = document.querySelector('title');
+    if (tEl) new MutationObserver(fixTitle).observe(tEl, {childList: true, characterData: true, subtree: true});
     new MutationObserver(function (ms) {
       for (var i = 0; i < ms.length; i++) {
         var m = ms[i];

@@ -80,6 +80,7 @@ h2{font-size:19px;margin:26px 0 6px}
 <div id="msg"></div>
 
 <script src="../data.js"></script>
+<script src="../acfix.js"></script>
 <script src="posters.js"></script>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
 <script type="module">
@@ -155,7 +156,7 @@ async function start(){
     const n=e&&e.name;
     fail(n==='NotAllowedError'?'Доступ к камере запрещён. Разрешите камеру для этого сайта в настройках браузера и нажмите кнопку ещё раз.'
       :n==='NotFoundError'?'Камера не найдена. Откройте страницу на телефоне.'
-      :'Камера не запустилась: '+(e&&e.message||e));
+      :'Камера не запустилась.'+(e&&e.message?' '+e.message:' Закройте другие программы, которые её используют, и попробуйте ещё раз.'));
   }
 }
 $('go').onclick=start;

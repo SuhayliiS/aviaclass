@@ -176,7 +176,7 @@ nav.ktoc button{border-radius:2px!important}
 .kb{border-radius:0!important}
 .disp,.msoon{background:none!important;padding:0!important;border-radius:0!important;font-weight:400!important;color:var(--mute)!important;font-size:13px!important}
 .qz button[data-j]{background:transparent!important;border:1px solid color-mix(in srgb,var(--ink) 22%,transparent)!important;border-radius:2px!important;color:var(--ink)!important}
-.qz button[data-j]:hover{border-color:var(--ink)!important}
+.qz button[data-j]:hover:not([aria-disabled]){border-color:var(--ink)!important}
 /* поля ввода по всему сайту одинаковые */
 #app input[type=text],#app input[type=number],#app input[type=search],#app input:not([type]),#app select,#app textarea{background:var(--bg)!important;border:1px solid color-mix(in srgb,var(--ink) 30%,transparent)!important;border-radius:2px!important;color:var(--ink)!important}
 .qz button[data-j].ok{border:2px solid var(--ink)!important;font-weight:600}
@@ -184,7 +184,13 @@ nav.ktoc button{border-radius:2px!important}
 .qz button[data-j].bad{border-color:var(--red)!important;color:var(--red-t)!important}
 .qq .qe{background:transparent!important;border:0!important;padding:4px 0!important;border-radius:0!important}
 .qq.right .qe::before{color:var(--ink)!important}
+.qz button[data-j].bad::after{content:" — неверно";font-weight:400}
+.qz button[data-j]:is(.ok,.bad)::after{white-space:nowrap}
+.qz .qn,.qz .qe{text-align:left;hyphens:manual}
 html[lang=en] .qz button[data-j].ok::after{content:" — correct"}
+html[lang=en] .qz button[data-j].bad::after{content:" — wrong"}
+html[lang=en] .qq.right .qe::before{content:"Correct. "}
+html[lang=en] .qq.wrong .qe::before{content:"Wrong. "}
 
 /* 3D-просмотр: спокойные кнопки и номера, без красных заливок и свечения */
 .vw{border-radius:0!important;border-top:0!important}
@@ -203,3 +209,41 @@ html[lang=en] .qz button[data-j].ok::after{content:" — correct"}
 .uch img.ui{border-radius:0!important}
 .uch .ux{color:var(--ink)!important}
 nav.tour a{background:transparent!important;border:0!important;border-top:1px solid var(--ink)!important;border-radius:0!important;padding:10px 0!important}
+
+/* авиамузеи: карта, поиск, список */
+.mzbar{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.mzbar .search{flex:1 1 280px;min-width:0;max-width:none;margin:0}
+.mzbar select{flex:0 1 240px;min-width:0;min-height:44px;padding:0 10px;font:400 16px "Golos Text";color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:3px}
+#mzmap{position:relative;height:min(56vw,540px);min-height:300px;border:1px solid var(--rule);border-radius:3px;background:var(--bg);overflow:hidden;scroll-margin-top:90px}
+#mzreg{scroll-margin-top:90px}
+#mzsvg{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#mzsvg:active{cursor:grabbing}
+.mzland{fill:var(--soft);stroke:var(--mute);stroke-width:.8;vector-effect:non-scaling-stroke}
+.mzbord{fill:none;stroke:var(--mute);stroke-width:.5;stroke-opacity:.6;vector-effect:non-scaling-stroke}
+.mzpin{cursor:pointer}
+.mzpin .hit{fill:transparent}
+.mzpin .dot{fill:var(--ink);stroke:var(--bg);stroke-width:1.5}
+.mzpin text{fill:var(--bg);font:500 12px "Golos Text";text-anchor:middle;pointer-events:none}
+.mzpin:hover .dot,.mzpin.on .dot{fill:var(--red-t)}
+.mzpin:focus-visible{outline:none}
+.mzpin:focus-visible .dot{stroke:var(--red-t);stroke-width:3}
+.mzz{position:absolute;right:10px;top:10px;display:grid;gap:6px}
+.mzz button{width:44px;height:44px;padding:0;font:400 22px/1 "Golos Text";color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:3px;cursor:pointer}
+.mzz button:disabled{color:var(--mute);opacity:.6;cursor:default}
+#mzsel{margin-top:16px}
+#mzsel[hidden]{display:none}
+#mzn{margin:18px 0 0}
+#mzlist .zc:first-child{margin-top:12px}
+.mzl{display:flex;flex-wrap:wrap;gap:4px 16px;margin:8px 0 0!important;font-size:15px}
+.mzl a{padding:4px 0;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.mzl a:hover{color:var(--red-t)}
+.mzl span{padding:4px 0;color:var(--mute)}
+.mzmore{margin:14px 0 0}
+@media(max-width:700px){#mzreg{gap:6px}#mzreg .chip{padding:0 11px;font-size:14px}.mzbar select{flex:1 1 100%}}
+/* Панель после входа по QR-коду: без заливки и красной полосы, на телефоне стоит над обложкой самолёта */
+.qrp{border:0;border-radius:0;background:none;padding:0 0 18px}
+@media(max-width:900px){.qrband{padding-block:14px 0}.qrp .qn{margin:8px 0}.qrp .qo button{padding-block:9px}}
+
+/* Узкий экран: длинные слова в переходах «назад / вперёд» и история без растянутых пробелов */
+.tour a,.tour span,.evnav a,.evnav b,.evnav span{min-width:0;overflow-wrap:anywhere;hyphens:auto}
+@media(max-width:700px){main li.evl,main .evl p,main .tlx p,main .tlx li{text-align:left}}
