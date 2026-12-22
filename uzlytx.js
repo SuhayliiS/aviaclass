@@ -270,6 +270,9 @@
   /* Новые листы плакатов (22.12.2026, «Было и стало» v9): img/uzly3/N.webp */
   const NEW = [10,18,21,23,24,25,26,27,28,29,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,68,69,70,71,72,73,74,75,76,77,78,79,80,81,83,84];
   const idx = () => window.UZ || {}; // uzly-idx.json: s — число листов, h — плакаты с крупным листом img/uzly3/full/
+  // index.html из кэша браузера может быть старее этого файла и не отдать window.UZ: тогда читаем список сами
+  let idxP = null;
+  const idxLoad = () => { idxP = idxP || fetch('uzly-idx.json').then(r => r.json()).then(d => { window.UZ = window.UZ || d; sheet(); }).catch(() => { idxP = null; }); };
   // отдельные исходные схемы, которые показываем рядом с листом
   const SRC = { 39: ['39-iznos', 1620, 1800, 'Схема действия указателя износа дисков с исходного плаката', 'Brake disc wear indicator, diagram from the original poster'] };
   function sheet() {
@@ -277,7 +280,7 @@
     const n = +m[1], app = document.getElementById('app');
     if (!app || !NEW.includes(n) || app.querySelector('.unew')) return;
     const en = window.LANG === 'en';
-    if (!idx().th) return; // страница перерисуется, когда загрузится uzly-idx.json
+    if (!idx().th) { idxLoad(); return; }
     const cnt = (idx().s || {})[n] || 1, hi = (idx().h || []).includes(n);
     const pic = (f, w, h, cap, btn, zg, full, lazy) => `<figure class="${zg === 'sheet' && !lazy ? 'unew' : 'unew2'}" data-noi18n style="margin:0 0 18px"><img src="img/uzly3/${f}.webp" width="${w}" height="${h}" alt="${cap}" data-zoom data-zg="${zg}" data-cap="${cap}"${full ? ` data-full="img/uzly3/full/${f}.webp"` : ''}${lazy ? ' loading="lazy"' : ''} style="width:100%;height:auto;border:1px solid var(--rule)"><figcaption class="small" style="margin-top:6px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center"><button type="button" class="btn small" data-enl>${btn}</button>${zg === 'src' || cnt > 1 ? `<span>${zg === 'src' ? cap : (en ? `Sheet ${f.split('-')[1] || 1} of ${cnt}` : `Лист ${f.split('-')[1] || 1} из ${cnt}`)}</span>` : ''}</figcaption></figure>`;
     let fig = '';
