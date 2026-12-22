@@ -1,8 +1,8 @@
 D = dict(
     cmd=('Найдите вертикальное и горизонтальное оперение.', 'Find the vertical and the horizontal tail.'),
     views=[('a', ('Оперение на самолёте, вид сбоку', 'Tail on the aircraft, side view')), ('b', ('Каркас: обшивка снята', 'Framework with the skin removed')), ('c', ('Форма в плане', 'Planform'))],
-    names={'a': {0: '3', 1: '1', 2: '4', 3: '2'}, 'b': {0: '2', 1: '1', 2: '3', 3: '4'}},
-    tg={'a': {'2': (.325, .165)}, 'b': {'2': (.478, .65)}},
+    names={'a': {0: '2', 1: '1', 2: '4', 3: '3'}, 'b': {0: '2', 1: '1', 2: '3', 3: '4'}},
+    tg={'b': {'2': (.478, .65)}},
     pts={
         '1': (('Киль', 'Fin'), ('Неподвижная часть вертикального оперения.', 'The fixed part of the vertical tail.')),
         '2': (('Руль направления', 'Rudder'), ('Подвижная часть за килем. Горизонтальное оперение делит его на верхнюю и нижнюю части.', 'The movable part behind the fin. The horizontal tail divides it into an upper and a lower part.')),

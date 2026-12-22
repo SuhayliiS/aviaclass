@@ -7,7 +7,7 @@ D = dict(
     views=[('a', ('Узел навески', 'Flap support')), ('b', ('Закрылок убран', 'Flap retracted')), ('c', ('Закрылок выпущен', 'Flap extended')), ('d', ('Ролики на рельсе', 'Rollers on the rail'))],
     min={'b': 560, 'c': 560},
     names={'b': {2: '', 8: ''}, 'c': {3: '', 7: ''}, 'd': {4: ''}},
-    tg={'a': {'5': a(281, 558), '6': a(345, 684), '7': a(500, 765), '14': a(832, 744), '12': a(694, 863), '16': a(667, 986)},
+    tg={'a': {'5': a(281, 558), '6': a(345, 684), '7': a(500, 765), '14': a(832, 744), '12': a(694, 863), '16': a(667, 986), '15': (.265, .51), '17': (.6783, .7763), '18': (.67, .7983)},
         'b': {'11': b(1409, 792), '16': b(1712, 843)}, 'c': {'11': c(1447, 1080), '14': c(1676, 1121), '16': c(1663, 1183)}, 'd': {'7': d(710, 346), '6': d(658, 416)}},
     pts={
         '5': (('Кронштейн крыла', 'Wing bracket'), ('Крепит узел к крылу. Неподвижен.', 'Fixes the unit to the wing. It does not move.')),
@@ -22,8 +22,8 @@ D = dict(
         '14': (('Закрылок', 'Flap'), ('Выдвигается назад и отклоняется вниз.', 'Moves aft and deflects down.')),
         '15': (('Неподвижная часть обтекателя', 'Fixed part of the fairing'), ('Передняя часть обтекателя. Остаётся на месте.', 'The front part of the fairing. It stays in place.')),
         '16': (('Подвижная часть обтекателя', 'Movable part of the fairing'), ('Опускается вместе с закрылком и уступает ему место.', 'Goes down with the flap and makes room for it.')),
-        '17': (('Тяга привода подвижной части обтекателя', 'Drive rod of the movable fairing'), ('Скрыта внутри обтекателя. Её видно в модели ниже.', 'Hidden inside the fairing. It can be seen in the model below.')),
-        '18': (('Шлиц-шарнир крепления подвижной части', 'Torque link of the movable fairing'), ('Скрыт внутри обтекателя. Его видно в модели ниже.', 'Hidden inside the fairing. It can be seen in the model below.')),
+        '17': (('Тяга привода подвижной части обтекателя', 'Drive rod of the movable fairing'), ('Стоит внутри обтекателя, у конца балки. Целиком её видно в модели ниже.', 'Inside the fairing, at the end of the beam. The model below shows it in full.')),
+        '18': (('Шлиц-шарнир крепления подвижной части', 'Torque link of the movable fairing'), ('Стоит внутри обтекателя, у конца балки. Целиком его видно в модели ниже.', 'Inside the fairing, at the end of the beam. The model below shows it in full.')),
     },
     find=[
         dict(p='9', hint=('Деталь с роликами, на которой держится закрылок.', 'The part with rollers that carries the flap.'), miss={'7': ('По рельсу едут, а сам он стоит.', 'This is the rail. Others roll on it, it stays still.'), '10': ('Это траверса. Она стоит на нужной детали.', 'This is the crossbeam. It sits on the part you need.')}),
