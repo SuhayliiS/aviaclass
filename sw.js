@@ -1,5 +1,5 @@
 // Офлайн-кэш: страницы и скрипты — сначала сеть, картинки, модели и шрифты — сначала кэш.
-const C='aviaclass-v6';
+const C='aviaclass-v7';
 // Без сети вложенный адрес QR (a/…, p/…) нельзя отдать как index.html: относительные пути сломаются. Переводим на главную с нужным разделом.
 const QRT={'3d':'-3d',draw:'-chertezhi',foto:'-foto'};
 function offNav(u){const base=self.registration.scope,rel=new URL(u).href.slice(base.length).replace(/[?#].*$/,'');let m=rel.match(/^a\/([a-z0-9-]+)\/(?:(3d|draw|foto)\/)?(?:index\.html)?$/),h='';

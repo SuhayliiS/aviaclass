@@ -1,6 +1,6 @@
 # Генератор листов атласа «Введение в специальность», блок 07–12.
 # Пишет SVG в atlas/svg/Aviaclass-NN.svg. Оформление повторяет листы 01–06.
-import math, os, sys
+import math, os, re, sys
 
 W, H = 1200, 848.571
 INK, MUTE, RED, FILL, RULE, PANEL, WHITE = '#1c1b19', '#54534e', '#ad361a', '#ede8dc', '#cbc5b7', '#f7f5ef', '#ffffff'
@@ -11,6 +11,17 @@ def esc(s):
     return str(s).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
 
 
+def rich(txt, size):
+    """Нижний индекс: N_{ср}. Набирается тем же Golos Text, а не символами ₁ ᵢ, которых в шрифте нет."""
+    out, dy = '', 0
+    for i, part in enumerate(re.split(r'_\{(.+?)\}', str(txt))):
+        if i % 2:
+            out += f'<tspan font-size="{size * .7:g}" dy="{size * .22:g}">{esc(part)}</tspan>'; dy = size * .22
+        elif part:
+            out += f'<tspan dy="{-dy:g}">{esc(part)}</tspan>' if dy else esc(part); dy = 0
+    return out
+
+
 class S:
     def __init__(s, n, title, sub, label):
         s.n, s.title, s.sub, s.label = n, title, sub, label
@@ -18,7 +29,7 @@ class S:
         s.b = []
 
     def t(s, x, y, txt, size=16, fill=INK, anchor='start', w=400, style=''):
-        s.b.append(f'<text x="{x:g}" y="{y:g}" font-size="{size}" fill="{fill}" text-anchor="{anchor}" font-weight="{w}"{style}>{esc(txt)}</text>')
+        s.b.append(f'<text x="{x:g}" y="{y:g}" font-size="{size}" fill="{fill}" text-anchor="{anchor}" font-weight="{w}"{style}>{rich(txt, size)}</text>')
 
     def p(s, d, fill='none', stroke=INK, sw=1.65, dash=None, extra=''):
         da = f' stroke-dasharray="{dash}"' if dash else ''
@@ -75,8 +86,8 @@ class S:
             q, a = question
             top += [f'<path d="M40 685L1160 685L1160 767L40 767Z" fill="{PANEL}" stroke="none"/>',
                     f'<path d="M40 685L45 685L45 767L40 767Z" fill="{RED}" stroke="none"/>',
-                    f'<text x="63" y="715" font-size="18" fill="{INK}" text-anchor="start" font-weight="650">{esc(q)}</text>',
-                    f'<text x="63" y="745" font-size="16" fill="{MUTE}" text-anchor="start" font-weight="400">{esc(a)}</text>']
+                    f'<text x="63" y="715" font-size="18" fill="{INK}" text-anchor="start" font-weight="650">{rich(q, 18)}</text>',
+                    f'<text x="63" y="745" font-size="16" fill="{MUTE}" text-anchor="start" font-weight="400">{rich(a, 16)}</text>']
         return top
 
     def side(s, items):

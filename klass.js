@@ -33,7 +33,7 @@ function plan(){
     });
   });
   const lbl=`<text class="wl" x="${X0+RW/2}" y="${Y0-14}" text-anchor="middle">Стена 1</text><text class="wl" x="${X0+RW+30}" y="${Y0+RH/2}" text-anchor="middle" transform="rotate(90 ${X0+RW+30} ${Y0+RH/2})">Стена 2</text><text class="wl" x="${X0+RW/2}" y="${Y0+RH+34}" text-anchor="middle">Стена 3</text><text class="wl" x="${X0-30}" y="${Y0+RH/2}" text-anchor="middle" transform="rotate(-90 ${X0-30} ${Y0+RH/2})">Стена 4</text>`;
-  const svg=`<svg class="room" viewBox="0 0 1200 760" role="img" aria-label="План аудитории 117"><rect class="rm" x="${X0}" y="${Y0}" width="${RW}" height="${RH}"/>${lbl}<g class="desks">${[0,1,2,3].map(r=>[0,1,2].map(c=>`<rect x="${X0+250+c*230}" y="${Y0+170+r*85}" width="180" height="44"/>`).join('')).join('')}<rect x="${X0+420}" y="${Y0+92}" width="240" height="40"/></g>${g}</svg>`;
+  const svg=`<div class="roomw" tabindex="0" role="group" aria-label="План аудитории 117"><svg class="room" viewBox="0 0 1200 760" role="img" aria-label="План аудитории 117"><rect class="rm" x="${X0}" y="${Y0}" width="${RW}" height="${RH}"/>${lbl}<g class="desks">${[0,1,2,3].map(r=>[0,1,2].map(c=>`<rect x="${X0+250+c*230}" y="${Y0+170+r*85}" width="180" height="44"/>`).join('')).join('')}<rect x="${X0+420}" y="${Y0+92}" width="240" height="40"/></g>${g}</svg></div>`;
   const legend=Object.entries({ac:'Самолёты',...CAT}).map(([k,v])=>`<button type="button" class="rlg c-${k}" data-cat="${k}"><i></i>${v}</button>`).join('');
   const lists=W.map(([nm,L])=>`<details class="wlist"><summary>${nm} <span class="mute">· ${L.length}</span></summary><ul>${L.map(p=>`<li><a href="${p.h}" data-pk="${p.k}">${p.n?`<b>${p.n}</b> `:''}${esc(p.t)}${p.a?` <span class="mute">· ${esc(p.a)}</span>`:''}</a></li>`).join('')}</ul></details>`).join('');
   return `<section class="band"><div class="wrap">${crumbs('План аудитории 117')}<h1>План аудитории 117</h1>
@@ -125,9 +125,9 @@ const ERR=[
 function oshibka(){
   const cards=ERR.map((q,i)=>`<article class="ecase" id="o-${q.id}" data-e="${q.e}"><h2>${i+1}. ${q.t}</h2>${q.d?`<svg class="esvg" viewBox="0 0 520 300" font-family="Golos Text, sans-serif" role="img" aria-label="${esc(q.t)}">${D[q.d]()}</svg>`:''}
    <p class="qn">${q.d?'Какая подпись неверна?':'Какое утверждение неверно?'}</p><div class="qo">${q.L.map((x,j)=>`<button type="button" data-j="${j}"><span>${'АБВГД'[j]}</span>${esc(x)}</button>`).join('')}</div>
-   <p class="eres" hidden></p><p class="ans"${TEACH?'':' hidden'}><b>Ответ: ${'АБВГД'[q.e]}.</b> ${esc(q.a)}</p>
+   <p class="eres" role="status" hidden></p><p class="ans"${TEACH?'':' hidden'}><b>Ответ: ${'АБВГД'[q.e]}.</b> ${esc(q.a)}</p>
    <p class="small">Глава: <a href="#kurs-${q.ch}">${esc((S.course||[]).find(c=>c.slug===q.ch)?.title||'')}</a>${q.P.length?` · плакаты ${q.P.map(n=>`<a href="#uzly-${n}">${n}</a>`).join(', ')}`:''}</p></article>`).join('');
-  return `<section class="band"><div class="wrap">${crumbs('Найди ошибку')}<h1>Найди ошибку на схеме</h1><div class="ktop"><span class="mute" data-score>Отвечено 0 из ${ERR.length}</span>${teachBtn()}</div>${cards}</div></section>`;
+  return `<section class="band"><div class="wrap">${crumbs('Найди ошибку')}<h1>Найди ошибку на схеме</h1><div class="ktop"><span class="mute" data-score>Отвечено 0 из ${ERR.length}</span>${teachBtn()}</div>${cards}<p><button type="button" class="btn" data-eagain hidden>Пройти заново</button></p></div></section>`;
 }
 
 /* ---------- 3. Лаборатория «Путь нагрузки» ---------- */
@@ -326,7 +326,9 @@ document.addEventListener('click',e=>{
     const r=c.querySelector('.eres');r.hidden=false;r.textContent=c.closest('[data-noi18n]')?(ok?L('Верно.','Correct.'):L('Неверно.','Not correct.')):ok?'Верно.':'Неверно.';c.querySelector('.ans').hidden=false;
     const d=document.querySelectorAll('.ecase[data-done]').length,g=document.querySelectorAll('.ecase .qo button.ok:not(.no)').length;
     const right=[...document.querySelectorAll('.ecase[data-done]')].filter(x=>!x.querySelector('.no')).length;
-    const sc=document.querySelector('[data-score]');if(sc)sc.textContent=`Отвечено ${d} из ${ERR.length}, верно ${right}`;return}
+    const sc=document.querySelector('[data-score]');if(sc){sc.textContent=window.LANG==='en'?`Answered ${d} of ${ERR.length}, ${right} correct`:`Отвечено ${d} из ${ERR.length}, верно ${right}`;document.querySelector('[data-eagain]').hidden=false}return}
+  if(e.target.closest('[data-eagain]')){document.querySelectorAll('.ecase[data-done]').forEach(c=>{delete c.dataset.done;c.querySelectorAll('.qo button').forEach(b=>{b.disabled=false;b.classList.remove('ok','no')});c.querySelector('.eres').hidden=true;c.querySelector('.ans').hidden=!TEACH});
+    const sc=document.querySelector('[data-score]');sc.textContent=window.LANG==='en'?`Answered 0 of ${ERR.length}`:`Отвечено 0 из ${ERR.length}`;e.target.hidden=true;scrollTo(0,0);return}
   const lv=e.target.closest('[data-labv]');if(lv){sessionStorage.setItem('labv',lv.dataset.labv)}
   const lg=e.target.closest('[data-cat]');if(lg){const on=!lg.classList.contains('on');document.querySelectorAll('[data-cat]').forEach(b=>b.classList.remove('on'));const svg=document.querySelector('.room');if(on)lg.classList.add('on');if(svg){svg.dataset.f=on?lg.dataset.cat:''}}
 });
@@ -351,6 +353,7 @@ const css=document.createElement('style');css.textContent=`
 .ecase .qo{max-width:640px}.ecase .qo button.ok{border-color:#2e6b3a;background:#e7f1e8}.ecase .qo button.no{border-color:var(--red);background:#f7e4df}
 .eres{font-weight:600;margin:10px 0 4px}.ans{margin:8px 0;padding:10px 14px;border-left:3px solid var(--ink);background:var(--soft)}
 .room{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--rule);border-radius:3px}
+.roomw{overflow-x:auto}@media(max-width:700px){.roomw .room{width:860px;max-width:none}}@media print{.roomw .room{width:100%!important}}
 .room .rm{fill:#faf8f3;stroke:#222;stroke-width:3}.room .desks rect{fill:none;stroke:#b9b2a5;stroke-width:1.2}.room .wl{font:500 15px "Golos Text";fill:#6d675d}
 .pslot rect{fill:#fff;stroke:#222;stroke-width:1.2}.pslot text{font:600 13px "Golos Text";fill:#222;pointer-events:none}.pslot text.sm{font-size:10px;font-weight:500}
 .pslot:hover rect,.pslot:focus rect,.pslot.hl rect{fill:#222}.pslot:hover text,.pslot:focus text,.pslot.hl text{fill:#fff}

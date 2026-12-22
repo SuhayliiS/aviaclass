@@ -243,3 +243,7 @@ nav.tour a{background:transparent!important;border:0!important;border-top:1px so
 /* Панель после входа по QR-коду: без заливки и красной полосы, на телефоне стоит над обложкой самолёта */
 .qrp{border:0;border-radius:0;background:none;padding:0 0 18px}
 @media(max-width:900px){.qrband{padding-block:14px 0}.qrp .qn{margin:8px 0}.qrp .qo button{padding-block:9px}}
+
+/* Узкий экран: длинные слова в переходах «назад / вперёд» и история без растянутых пробелов */
+.tour a,.tour span,.evnav a,.evnav b,.evnav span{min-width:0;overflow-wrap:anywhere;hyphens:auto}
+@media(max-width:700px){main li.evl,main .evl p,main .tlx p,main .tlx li{text-align:left}}
