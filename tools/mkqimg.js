@@ -17,3 +17,4 @@ for(const n of L){const d=n.startsWith('dia/');
     return new XMLSerializer().serializeToString(v)},d);
   fs.writeFileSync(path.join(R,'img/q',n.split('/')[1]+'.svg'),s)}
 await b.close();console.log(L.length)})();
+// img/q/operenie-en.svg: копия img/q/operenie.svg с индексами δe и δr для английской версии.

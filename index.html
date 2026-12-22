@@ -678,7 +678,9 @@ new MutationObserver(()=>{if(!MVL&&document.querySelector('model-viewer'))mvLoad
 
 <script>
 const PX='data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
-const PS=u=>`src="${u}" loading="lazy" decoding="async"`;
+// в английской версии у схем свои файлы с переводом подписей (tools/dia-en.py)
+const DIAU=u=>window.LANG==='en'?u.replace(/^img\/dia\/(?!en\/)/,'img/dia/en/').replace('img/q/operenie.svg','img/q/operenie-en.svg'):u;
+const PS=u=>`src="${DIAU(u)}" loading="lazy" decoding="async"`;
 function pkURL(u){return Promise.resolve(u)}
 </script>
 <link rel="stylesheet" href="look.css">
@@ -740,7 +742,7 @@ const tl=()=>`<ul class="tlx">${S.timeline.map(([d,t,x,s])=>{const a=A(s);return
 const ICO={silovaya:'<circle cx="28" cy="28" r="18"/><circle cx="28" cy="28" r="4"/><path d="M28 24V10M31.5 30l12 7M24.5 30l-12 7"/>',sistemy:'<path d="M8 16h16v24h24M24 28h16"/><circle cx="8" cy="16" r="3"/><circle cx="48" cy="40" r="3"/><circle cx="40" cy="28" r="3"/>',obshchie:'<path d="M4 34l20-6 6-16 4 1-3 14 18-5 2 3-18 9 6 8-3 2-9-7-17 4z"/>',fyuzelyazh:'<rect x="6" y="20" width="44" height="16" rx="8"/><path d="M14 20v16M24 20v16M34 20v16M44 22v12"/>',krylo:'<path d="M6 32l44-14v6L10 38z"/><path d="M14 30l2 6M24 27l2 6M34 24l2 6M44 21l2 6"/>',operenie:'<path d="M20 44V12l14 20v12zM6 40h36l-4-6H10z"/>',shassi:'<path d="M28 6v24M20 30h16"/><circle cx="20" cy="40" r="7"/><circle cx="36" cy="40" r="7"/><path d="M28 14l-8 8"/>',upravlenie:'<path d="M28 44V20"/><circle cx="28" cy="14" r="6"/><path d="M14 44h28M20 30l8-4 8 4"/>'};
 const HERO=['il-28','mig-15','tu-154','an-24','su-17','su-15','mig-23'];
 const QT=s=>((S.tests||{})[s]||[]).length;
-const qMedia=m=>!m||typeof m!=='object'?'':m.m?`<div class="qm qm3"><model-viewer data-src="${m.m}" alt="3D-модель к вопросу" camera-controls auto-rotate rotation-per-second="18deg" interaction-prompt="none" camera-orbit="35deg 70deg 90%" environment-image="neutral" exposure="1.1" shadow-intensity="0" touch-action="pan-y"></model-viewer><span class="hint">↻ потяните, чтобы повернуть</span></div>`:`<figure class="qm${m.v?' qv':''}${m.p?' qs':''}"><img ${PS(m.i)}${m.f?` data-q="${m.i}" data-f="${m.f}"`:''} alt="Изображение к вопросу" data-zoom loading="lazy"></figure>`;
+const qMedia=m=>!m||typeof m!=='object'?'':m.m?`<div class="qm qm3"><model-viewer data-src="${m.m}" alt="3D-модель к вопросу" camera-controls auto-rotate rotation-per-second="18deg" interaction-prompt="none" camera-orbit="35deg 70deg 90%" environment-image="neutral" exposure="1.1" shadow-intensity="0" touch-action="pan-y"></model-viewer><span class="hint">↻ потяните, чтобы повернуть</span></div>`:`<figure class="qm${m.v?' qv':''}${m.p?' qs':''}"><img ${PS(m.i)}${m.f?` data-q="${DIAU(m.i)}" data-f="${DIAU(m.f)}"`:''} alt="Изображение к вопросу" data-zoom loading="lazy"></figure>`;
 // Самопроверка. Выбранные ответы хранятся до закрытия вкладки (sessionStorage): переход «назад» и смена языка их не стирают.
 const qGet=k=>{try{return JSON.parse(sessionStorage.getItem('qz:'+k))}catch(e){return null}},qSet=(k,v)=>{try{v==null?sessionStorage.removeItem('qz:'+k):sessionStorage.setItem('qz:'+k,JSON.stringify(v))}catch(e){}};
 const QL=()=>window.LANG==='en'?'ABCD':'АБВГ';
