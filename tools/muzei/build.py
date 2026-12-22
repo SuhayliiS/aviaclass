@@ -4,6 +4,7 @@
 Строка: название|город, страна|экспонаты|сайт|источник|широта,долгота|name EN|exhibits EN|примечание|виртуальный тур
 Источник: «ru:Статья» или «en:Article» (Википедия), «wd:Q…» (Викиданные) либо полный адрес.
 Пустые поля EN: название берётся как есть, обозначения в экспонатах транслитерируются.
+places.json: «название, город, страна» -> g: есть карта 2ГИС; pn: точка панорамы Яндекса и направление на музей; a: известен только район.
 Запуск из корня репозитория: python3 tools/muzei/build.py
 """
 import json, re, sys
@@ -12,6 +13,7 @@ from urllib.parse import quote
 
 HERE = Path(__file__).parent
 ROOT = HERE.parent.parent
+PLACE = json.loads((HERE / 'places.json').read_text('utf-8'))
 CITY = json.loads((HERE / 'cities-en.json').read_text('utf-8'))
 NOTE = {'посещение по записи': 'visits by appointment', 'посещение по заявке': 'visits on request',
         'онлайн: 3D-тур': 'online: 3D tour', 'онлайн: сторонние панорамы': 'online: third-party panoramas',
@@ -68,7 +70,9 @@ for line in (HERE / 'museums.txt').read_text('utf-8').splitlines():
     if note: m['o'], m['oe'] = note, NOTE.get(note, '')
     k = [i for i, q in enc if abs(q[0] - lat) < .012 and abs(q[1] - lon) < .012]
     if len(k) == 1: m['k'] = k[0]
+    m.update(PLACE.pop(f'{n}, {c}', {}))
     out.append(m)
+err += ['places.json: нет такого музея: ' + k for k in PLACE]
 if err:
     sys.exit('\n'.join(err))
 names = [(m['n'], m['c']) for m in out]

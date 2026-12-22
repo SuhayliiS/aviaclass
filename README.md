@@ -20,7 +20,8 @@
 | `revers.js` | раздел «Реверс-инжиниринг» (сканы СНКБ, модели «Форсажа») |
 | `tests*.js` | тесты трёх уровней |
 | `calc.js` | расчётный модуль `#raschet` |
-| `zavody.js`, `muzei.js`, `catalog.js` | авиазаводы, музеи, глоссарий и КБ |
+| `zavody.js`, `catalog.js` | авиазаводы, глоссарий и КБ |
+| `muzei.js`, `muzei-ui.js`, `muzei-map.json` | раздел `#muzei`: данные, карта с поиском, контуры суши. Данные собирает `tools/muzei/build.py` из `museums.txt` и `places.json` |
 | `models/**/*.glb` | 3D-модели (бинарный glTF) |
 | `img/*-pack.json` | пакеты мелких картинок (схемы, узлы, диаграммы) |
 | `vendor/` | model-viewer 3.5 и шрифт Golos Text (локально) |

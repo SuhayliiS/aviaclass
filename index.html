@@ -702,7 +702,6 @@ function pkURL(u){return Promise.resolve(u)}
 </div></footer>
 <script src="data.js"></script>
 <script src="zavody.js"></script>
-<script src="muzei.js"></script>
 <script src="catalog.js"></script>
 <script src="enc.js"></script>
 <script src="revers.js"></script>
@@ -716,14 +715,14 @@ function pkURL(u){return Promise.resolve(u)}
 const S=window.SITE, app=document.getElementById('app');
 /* Скорость: тяжёлые данные (главы курса, тексты о самолётах, тесты, справочник — ~240 КБ в сжатом виде) не блокируют первую отрисовку.
    Главная и список самолётов открываются сразу; странице, которой данные нужны, они догружаются перед показом; после загрузки страницы всё догружается в фоне. */
-const LZ={texts:['texts.js'],diploma:['diploma.js'],konspekt:['konspekt.js'],sprav:['sprav.js'],tests:['tests.js'],tests2:['tests2.js','tests3.js']},LZP={},LZD={};let LZT=0;
+const LZ={texts:['texts.js'],diploma:['diploma.js'],konspekt:['konspekt.js'],sprav:['sprav.js'],tests:['tests.js'],tests2:['tests2.js','tests3.js'],muzei:['muzei.js','muzei-ui.js']},LZP={},LZD={};let LZT=0;
 const lzJS=src=>new Promise(ok=>{const e=document.createElement('script');e.src=src;e.onload=e.onerror=ok;document.head.appendChild(e)});
-const lzOne=k=>LZP[k]||(LZP[k]=(prev=>LZ[k].reduce((p,src)=>p.then(()=>lzJS(src)),Promise.resolve()).then(()=>{if(prev&&S[k]&&S[k]!==prev)for(const x in prev)if(!(x in S[k]))S[k][x]=prev[x]}))(S[k]).then(()=>{ /* записи, которые другие скрипты (aircraft2.js) добавили до догрузки, сохраняются */LZD[k]=1;if(k==='diploma'&&typeof SIDX!=='undefined'&&SIDX)SIDX=searchIndex()}));
+const lzOne=k=>LZP[k]||(LZP[k]=(prev=>LZ[k].reduce((p,src)=>p.then(()=>lzJS(src)),Promise.resolve()).then(()=>{if(prev&&S[k]&&S[k]!==prev)for(const x in prev)if(!(x in S[k]))S[k][x]=prev[x]}))(S[k]).then(()=>{ /* записи, которые другие скрипты (aircraft2.js) добавили до догрузки, сохраняются */LZD[k]=1;if((k==='diploma'||k==='muzei')&&typeof SIDX!=='undefined'&&SIDX)SIDX=searchIndex()}));
 const lzAll=()=>Object.keys(LZ).reduce((p,k)=>p.then(()=>lzOne(k)),Promise.resolve());
 function lzNeed(h){if(h==='home'||h==='samolety')return [];
   const m=h.match(/^([a-z0-9-]+?)(?:-(opisanie|konstr|3d|chertezhi|foto|sravnenie))?$/);
   if(m&&S.aircraft.some(a=>a.slug===m[1])){const n=['texts'];if(m[2]==='konstr'||m[2]==='chertezhi')n.push('diploma');try{if(sessionStorage.getItem('qr')==='1')n.push('tests2')}catch(e){}return n}
-  return Object.keys(LZ)}
+  return Object.keys(LZ).filter(k=>(k==='muzei')===/^muzei(-|$)/.test(h))}
 addEventListener('load',()=>setTimeout(()=>(window.requestIdleCallback||setTimeout)(lzAll),1500));
 document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&t.srcset&&/-cut-1080\.webp/.test(t.currentSrc||''))t.removeAttribute('srcset')},true); // нет уменьшенного рендера (новый самолёт) — показываем полный
 function PLW(n,a,b,c){const m=Math.abs(n)%100,k=m%10;return n+' '+(m>10&&m<20?c:k>1&&k<5?b:k===1?a:c)}
@@ -742,16 +741,6 @@ const qMedia=m=>!m||typeof m!=='object'?'':m.m?`<div class="qm qm3"><model-viewe
 function QZ(s){const T=(S.tests||{})[s];if(!T||!T.length)return '';return `<div class="qz" id="quiz" data-qz="${s}"><h3>Проверь себя</h3><p class="small mute">${PLW(T.length,'вопрос','вопроса','вопросов')}. Выберите ответ, и сразу увидите, верно ли.</p>${T.map(([q,o,a,e,_,m],i)=>`<div class="qq" data-a="${a}"><p class="qn"><b>${i+1}.</b> ${esc(q)}</p>${qMedia(m)}<div class="qo">${o.map((x,j)=>`<button type="button" data-j="${j}"><span>${'АБВГ'[j]}</span>${esc(x)}</button>`).join('')}</div><p class="qe" hidden>${esc(e)}</p></div>`).join('')}<div class="qres" hidden></div><button type="button" class="qreset" hidden>Пройти заново</button></div>`}
 document.addEventListener('click',ev=>{const b=ev.target.closest('.qo button');if(b){const q=b.closest('.qq');if(q.classList.contains('done'))return;q.classList.add('done');const a=+q.dataset.a,j=+b.dataset.j;q.querySelectorAll('.qo button').forEach((x,k)=>{x.disabled=true;if(k===a)x.classList.add('ok')});if(j!==a)b.classList.add('bad');q.classList.add(j===a?'right':'wrong');q.querySelector('.qe').hidden=false;const Z=q.closest('.qz'),all=Z.querySelectorAll('.qq'),dn=Z.querySelectorAll('.qq.done');if(dn.length===all.length){const r=Z.querySelectorAll('.qq.right').length,R=Z.querySelector('.qres');R.hidden=false;R.textContent=`Результат: ${r} из ${all.length}. `+(r>=all.length*.9?'Отлично!':r>=all.length*.7?'Хорошо, но загляните в конспект.':'Стоит перечитать конспект главы.');Z.querySelector('.qreset').hidden=false}return}
 const r=ev.target.closest('.qreset');if(r){const Z=r.closest('.qz');Z.querySelectorAll('.qq').forEach(q=>{q.classList.remove('done','right','wrong');q.querySelector('.qe').hidden=true;q.querySelectorAll('button').forEach(x=>{x.disabled=false;x.classList.remove('ok','bad')})});Z.querySelector('.qres').hidden=true;r.hidden=true;Z.scrollIntoView({behavior:'smooth'})}});
-// раздел «Авиамузеи»
-function muzei(){
-  const M=S.muzei||[];const sam=M.filter(m=>/^Самара/.test(m.c)),ru=M.filter(m=>/Россия/.test(m.c)&&!/^Самара/.test(m.c)),w=M.filter(m=>!/Россия/.test(m.c));
-  const card=m=>`<article class="mcard"><span class="et">${esc(m.c)}</span><h3>${m.w?`<a href="${esc(m.w)}" target="_blank" rel="noopener">${esc(m.n)}</a>`:esc(m.n)}</h3><p>${esc(m.x)}</p><p class="mlinks">${m.w?`<a class="btn" href="${esc(m.w)}" target="_blank" rel="noopener">Сайт музея ↗</a>`:'<span class="mute small">Своего сайта нет, посещение по заявке</span>'}${m.t?`<a class="btn blue" href="${esc(m.t)}" target="_blank" rel="noopener">Виртуальный тур ↗</a>`:m.tn&&!/^нет/.test(m.tn)?`<span class="small mute">Онлайн: ${esc(m.tn)}</span>`:/по записи/.test(m.tn)?'<span class="small mute">Посещение по записи</span>':''}</p></article>`;
-  const sec=(t,L)=>L.length?`<h2 class="zc">${t}</h2><div class="zgrid">${L.map(card).join('')}</div>`:'';
-  return `<section class="band zhero"><div class="wrap"><h1>Авиамузеи</h1>
-  <p class="small mute">Ссылки ведут на сайты музеев и открываются в новой вкладке. Часть сайтов может открываться медленно или быть недоступна из-за ограничений сети. Самолёты из каталога по музеям: <a href="#katalog-muzei">Энциклопедия → музеи</a>.</p></div></section>
-  <section class="band"><div class="wrap">${sec('Самара',sam)}${sec('Россия',ru)}${sec('Мир',w)}
-  <h2 class="zc">360-панорамы самолётов и кабин</h2><ul class="mlist"><li><a href="https://www.airpano.com/" target="_blank" rel="noopener">AirPano</a> — сферические панорамы, в том числе авиационные.</li><li><a href="https://blog.360cities.net/2011/02/07/airplane-cockpits/" target="_blank" rel="noopener">360Cities: кабины самолётов</a> — подборка панорам кабин разных машин.</li><li>Яндекс Карты — панорамы залов многих музеев: найдите музей на карте и откройте режим панорам.</li></ul></div></section>`;
-}
 // раздел «Авиазаводы»
 let ZK='';
 function zLink(t){let h=esc(t);S.aircraft.forEach(a=>{const n=esc(a.name.replace(/^Бостон /,''));const re=new RegExp('(^|[\\s,(])('+n.replace(/[-]/g,'\\-')+')(?=[\\s,;)]|$)','g');h=h.replace(re,`$1<a href="#${a.slug}">$2</a>`)});return h}
@@ -950,10 +939,10 @@ function searchIndex(){ const r=[];
   Object.keys(S.okb||{}).forEach((k,i)=>r.push(['Конструкторы',S.okb[k].t+' '+S.okb[k].p.join(' '),S.okb[k].t,'#okb-'+i]));
   S.course.forEach(c=>{r.push(['Глава',c.title+' '+c.lead,c.title,'#kurs-'+c.slug]);((S.diploma||{})[c.slug]||[]).forEach(([k,t])=>{if(k==='h')r.push([c.title,t,t,'#kurs-'+c.slug])})});
   S.timeline.forEach(([d,t,x,s])=>r.push(['История '+d,t+' '+x,t,'#'+s]));
-  r.forEach(x=>x[1]=NRM(x[1])); if(window.ENC&&ENC.d) r.push(...ENC.searchItems()); return r }
+  r.forEach(x=>x[1]=NRM(x[1])); if(window.MUZEI) MUZEI.search().forEach(x=>r.push([x[0],NRM(x[1]),x[2],x[3]])); if(window.ENC&&ENC.d) r.push(...ENC.searchItems()); return r }
 const NRM=s=>String(s||'').toLowerCase().replace(/ё/g,'е').replace(/[\s\-–—«»"'.,()/]/g,'');
 let SIDX=null;
-function openSearch(){ if(!LZD.diploma)lzOne('diploma'); SIDX=SIDX||searchIndex(); let o=document.getElementById('srch'); if(!o){o=document.createElement('div');o.id='srch';o.className='srch';o.innerHTML=`<div class="sbox" role="dialog" aria-label="Поиск"><input id="sq" type="search" placeholder="Самолёт, узел, двигатель, конструктор: «амортизатор», «МиГ», «Туполев»…" autocomplete="off"><div id="sres"></div><p class="mute small">Esc — закрыть</p></div>`;document.body.appendChild(o);
+function openSearch(){ if(!LZD.diploma)lzOne('diploma'); if(!LZD.muzei)lzOne('muzei'); SIDX=SIDX||searchIndex(); let o=document.getElementById('srch'); if(!o){o=document.createElement('div');o.id='srch';o.className='srch';o.innerHTML=`<div class="sbox" role="dialog" aria-label="Поиск"><input id="sq" type="search" placeholder="Самолёт, узел, двигатель, конструктор: «амортизатор», «МиГ», «Туполев»…" autocomplete="off"><div id="sres"></div><p class="mute small">Esc — закрыть</p></div>`;document.body.appendChild(o);
    o.addEventListener('click',e=>{if(e.target===o||e.target.closest('#sres a'))o.hidden=true});
    o.querySelector('#sq').addEventListener('input',e=>{const q=NRM(e.target.value);const res=q.length<2?[]:SIDX.filter(x=>x[1].includes(q)).sort((a,b)=>(a[3].startsWith('#e-')?1:0)-(b[3].startsWith('#e-')?1:0)||(NRM(a[2]).startsWith(q)?0:1)-(NRM(b[2]).startsWith(q)?0:1)).slice(0,40);
      document.getElementById('sres').innerHTML=res.map(([k,,t,h])=>`<a href="${h}"><span class="mute small">${esc(k)}</span>${esc(t)}</a>`).join('')||(q.length>=2?'<p class="mute">Ничего не найдено</p>':'')})}
@@ -1249,7 +1238,7 @@ function route(){
   else if(h==='konstruktory'){html=okbList();sec='samolety'}
   else if(/^okb-\d+$/.test(h)){html=okbPage(+h.slice(4));sec='samolety'}
   else if(h==='o-klasse'){html=oklasse()+merch();sec='o-klasse'}
-  else if(h==='muzei'){html=muzei();sec='o-klasse'}
+  else if(h==='muzei'||h.startsWith('muzei-')){html=MUZEI.html();sec='o-klasse'}
   else if((h==='revers'||h.startsWith('revers-'))&&window.REV&&REV.render(h)){html=REV.render(h);sec='kurs'}
   else if(h==='aviazavody'){html=zavody();sec='pie'}
   else if(h==='testy'||h.startsWith('testy-')){html=testy(h.slice(6));sec='testy'}
@@ -1267,7 +1256,7 @@ function route(){
   if(window.__atl){const add=window.__atl,hh=h;window.__atl='';setTimeout(()=>{if(location.hash.slice(1)!==hh&&!(hh==='kurs'&&!location.hash))return;app.querySelectorAll('.atlink').forEach(x=>x.remove());const ph=app.querySelector(':scope > section.phero')||(app.firstElementChild&&app.firstElementChild.nextElementSibling&&getComputedStyle(app.firstElementChild).backgroundColor!=='rgba(0, 0, 0, 0)'&&!app.firstElementChild.querySelector('.uz26svg')?app.firstElementChild:null);const sec=(ph?ph.nextElementSibling:app.firstElementChild);const w=sec&&(sec.querySelector(':scope > .wrap')||sec);if(!w)return;const kc=w.querySelector(':scope > .kcover');(kc||null)?kc.insertAdjacentHTML('afterend',add):w.insertAdjacentHTML('afterbegin',add)},120)}
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.n===sec));
   {const on=document.querySelector('#nav a.on'),nv=document.getElementById('nav');if(on&&nv&&nv.scrollWidth>nv.clientWidth)nv.scrollTo({left:on.offsetLeft-nv.clientWidth/2+on.offsetWidth/2,behavior:'smooth'})}
-  window.scrollTo(0,0); reveal(); onScroll(); if(document.getElementById('hcut')) homeInit(); const bpx=document.querySelector('[data-bp]'); if(bpx) loadBP(bpx,`img/${bpx.dataset.bp}-3v.svg`); if(document.getElementById('mv')) mvLoad().then(()=>customElements.whenDefined('model-viewer')).then(()=>{if(document.getElementById('mv'))viewerInit()}); liftInit(); vtInit(); if(window.ENC){delete app.dataset.kb;ENC.after(h)}
+  window.scrollTo(0,0); reveal(); onScroll(); if(document.getElementById('hcut')) homeInit(); if(document.getElementById('mz')) MUZEI.init(h.slice(6)); const bpx=document.querySelector('[data-bp]'); if(bpx) loadBP(bpx,`img/${bpx.dataset.bp}-3v.svg`); if(document.getElementById('mv')) mvLoad().then(()=>customElements.whenDefined('model-viewer')).then(()=>{if(document.getElementById('mv'))viewerInit()}); liftInit(); vtInit(); if(window.ENC){delete app.dataset.kb;ENC.after(h)}
   const pk=[...document.querySelectorAll('img[data-src]')]; if(pk.length){const grp={};pk.forEach(i=>{const k=i.dataset.pack||h.slice(5);(grp[k]=grp[k]||[]).push(i)});Object.entries(grp).forEach(([k,L])=>fetch(`img/kurs-${k}.json`).then(r=>r.json()).then(P=>L.forEach(i=>{i.src=P[i.dataset.src]||i.dataset.src})).catch(()=>L.forEach(i=>i.src=i.dataset.src)))}
 }
 if(window.ENC) ENC.rerender=()=>route();
