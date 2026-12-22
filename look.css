@@ -194,3 +194,12 @@ html[lang=en] .qz button[data-j].ok::after{content:" — correct"}
 .vbtn[aria-pressed="true"]{background:#fff!important;color:var(--hero)!important}
 .hs{background:rgba(28,27,25,.78)!important;border:1.5px solid #fff!important;box-shadow:none!important;width:26px!important;height:26px!important;font-size:12px!important}
 .hs:hover,.hs.on{background:#fff!important;color:var(--hero)!important;transform:none!important}
+
+/* учебник кафедры: номера и оглавление без красного, текущий пункт читается */
+.un{color:var(--mute)!important}
+.utoc a{border-radius:0!important;color:var(--ink)!important}
+.utoc a:hover{background:none!important;text-decoration:underline}
+.utoc a.on{background:none!important;color:var(--ink)!important;box-shadow:inset 2px 0 0 var(--ink)}
+.uch img.ui{border-radius:0!important}
+.uch .ux{color:var(--ink)!important}
+nav.tour a{background:transparent!important;border:0!important;border-top:1px solid var(--ink)!important;border-radius:0!important;padding:10px 0!important}

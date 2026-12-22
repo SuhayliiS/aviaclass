@@ -697,7 +697,7 @@ function pkURL(u){return Promise.resolve(u)}
 <main id="app"></main>
 <footer><div class="wrap foot">
   <span><a href="https://ssau.ru/" target="_blank" rel="noopener">Самарский университет</a> · <a href="https://ssau.ru/info/struct/op/deps/kipla" target="_blank" rel="noopener">кафедра конструкции и проектирования летательных аппаратов</a></span>
-  <span data-noi18n>Разработка сайта: Ширинбегзода</span>
+  <span data-noi18n>Разработка сайта: <a href="https://t.me/SuhayliiS" target="_blank" rel="noopener">Ширинбегзода Сухайлии</a></span>
 </div></footer>
 <script src="data.js"></script>
 <script src="zavody.js"></script>
@@ -793,6 +793,7 @@ function ustroystvo(){
   <a class="sptile" href="#revers"><h2>Реверс-инжиниринг</h2><p>Сканы агрегатов класса, модели СНКБ для 3D-печати и модели, разобранные на детали с подвижными рулями.</p><span class="small mute">${(SITE.revers||{items:[]}).items.length} моделей</span></a>
   <a class="sptile" href="#skhemy"><h2>Схемы и анимации</h2><p>Как работают крыло, механизация, оперение, шасси, управление, двигатель и системы: подвижные схемы с подписями.</p><span class="small mute">${PLW(DIA.length,'схема','схемы','схем')}</span></a>
   <a class="sptile" href="#kurs"><h2>Курс конструкции</h2><p>Главы курса: конспекты, схемы, термины и тесты по каждой части самолёта.</p><span class="small mute">${S.course.length} глав</span></a>
+  <a class="sptile" href="#uchebnik"><h2>Учебник кафедры</h2><p>Электронный учебник «Виртуальный кабинет конструкции самолётов» А. В. Соловова и О. Н. Королькова с сайта cnit.ssau.ru: фюзеляж, крыло, оперение, шасси и силовая установка.</p><span class="small mute">6 разделов, 332 страницы</span></a>
   <a class="sptile" href="#uzly"><h2>Узлы и системы на плакатах</h2><p>Технические плакаты класса с перерисованными схемами.</p><span class="small mute">${PLW(S.posters.length,'плакат','плаката','плакатов')}</span></a></div></div></section>`;
 }
 function spSection(sl){
@@ -851,7 +852,7 @@ function home(){
       <div class="hpick" role="group" aria-label="Выбор модели">${HERO.map((s,i)=>`<button data-hm="${s}" class="${i?'':'on'}">${esc(A(s).name)}</button>`).join('')}</div></div>
   </div></section>
   <div class="marq" aria-hidden="true"><div>${names}${names}</div></div>
-  <section class="band"><div class="wrap"><div class="sec-h rise"><div><h2>Конструкция самолётов</h2></div><div class="btns"><a class="btn" href="#zanyatiya">Занятия в классе</a> <a class="btn blue" href="#kurs">Все главы</a></div></div>
+  <section class="band"><div class="wrap"><div class="sec-h rise"><div><h2>Конструкция самолётов</h2></div><div class="btns"><a class="btn" href="#zanyatiya">Занятия в классе</a> <a class="btn" href="#uchebnik">Учебник кафедры</a> <a class="btn blue" href="#kurs">Все главы</a></div></div>
     <ol class="ktoc">${S.course.map((c,i)=>`<li><a href="#kurs-${c.slug}"><span>${i+1}</span>${esc(c.title)}</a></li>`).join('')}</ol></div></div></section>
   <section class="band" style="background:var(--soft)"><div class="wrap"><div class="sec-h rise"><div><h2>Самолёты класса</h2></div><a class="btn blue" href="#samolety">Все самолёты</a></div>
     <div class="row">${S.aircraft.map(card).join('')}</div></div></section>
