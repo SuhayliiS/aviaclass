@@ -5,14 +5,14 @@
   let U=null, loading=null;
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const load=()=>loading||(loading=fetch('uch.json').then(r=>r.json()).then(d=>{U=d;return d}));
-  const CRED='Электронный учебник кафедры «Виртуальный кабинет конструкции самолётов», учебный мультимедиа-комплекс Самарского университета (авторы А. В. Соловов, О. Н. Корольков). Перенесён с сайта cnit.ssau.ru без сокращений; рисунки и нумерация сохранены.';
+  const CRED='Электронный учебник кафедры «Виртуальный кабинет конструкции самолётов», учебный мультимедиа-комплекс Самарского университета (авторы А. В. Соловов, О. Н. Корольков). Перенесён с сайта cnit.ssau.ru без сокращений; рисунки и нумерация сохранены. <a href="http://cnit.ssau.ru/" target="_blank" rel="noopener">Оригинал на cnit.ssau.ru</a>';
   const find=h=>{const m=h.match(/^uchebnik(?:-([a-z]+)(?:-([a-z0-9-]+))?)?$/);if(!m)return null;return {ch:m[1],pg:m[2]}};
   const shell=(crumbs,h1,lead,body)=>`<section class="band"><div class="wrap"><div class="crumbs" style="color:var(--mute)">${crumbs}</div><h1>${h1}</h1>${lead?`<p class="lead">${lead}</p>`:''}${body}</div></section>`;
   const toc=(c,cur)=>`<nav class="utoc">${c.pages.map(p=>`<a href="#uchebnik-${p.id}" class="lv${Math.min(p.lv,3)}${p.id===cur?' on':''}"${p.id===cur?' aria-current="page"':''}>${p.n?`<span class="un">${esc(p.n)}</span>`:''}${esc(p.t)}</a>`).join('')}</nav>`;
   function index(){
     return shell(`<a href="#kurs">Конструкция</a> / Учебник кафедры`,'Учебник кафедры',
       'Классический электронный учебник «Виртуальный кабинет конструкции самолётов»: шесть разделов, '+U.reduce((s,c)=>s+c.pages.length,0)+' страниц с рисунками, разбором конструкции Ил-28, МиГ-15, Ту-154, Су-15, Як-25, A-20 «Бостон», «Супер Аэро» и вопросами для самопроверки.',
-      `<div class="ugrid">${U.map((c,i)=>`<div class="ch rise in"><span class="pn">РАЗДЕЛ ${i+1}</span><h3><a href="#uchebnik-${c.d}">${esc(c.t)}</a></h3><p class="mute small">${c.pages.length} страниц · <a href="#kurs-${c.c}">глава курса</a></p><ol>${c.pages.filter(p=>p.lv===0).slice(0,9).map(p=>`<li><a href="#uchebnik-${p.id}">${esc(p.t)}</a></li>`).join('')}</ol></div>`).join('')}</div><p class="note">${CRED}</p>`);
+      `<div class="ugrid">${U.map((c,i)=>`<div class="ch rise in"><span class="pn">Раздел ${i+1}</span><h3><a href="#uchebnik-${c.d}">${esc(c.t)}</a></h3><p class="mute small">${c.pages.length} страниц · <a href="#kurs-${c.c}">глава курса</a></p><ol>${c.pages.filter(p=>p.lv===0).slice(0,9).map(p=>`<li><a href="#uchebnik-${p.id}">${esc(p.t)}</a></li>`).join('')}</ol></div>`).join('')}</div><p class="note">${CRED}</p>`);
   }
   function chap(c){
     return shell(`<a href="#kurs">Конструкция</a> / <a href="#uchebnik">Учебник кафедры</a> / ${esc(c.t)}`,esc(c.t),
