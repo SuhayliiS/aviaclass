@@ -1123,6 +1123,9 @@ function srcBlock(a){
 }
 
 let sys='all', q='';
+// фильтры списков переживают смену языка (страница при ней перезагружается)
+{const v=qGet('flt');qSet('flt',null);if(v&&v.h===location.hash){sys=v.sys;q=v.q;flt=v.flt;FS=v.FS;GRP=v.GRP}}
+document.addEventListener('click',e=>{if(e.target.closest('.lng-l button'))qSet('flt',{h:location.hash,sys,q,flt,FS,GRP})},true);
 let UZ=null,UZP=null;const UZB={};
 function uzLoad(){return UZP||(UZP=fetch('uzly-idx.json').then(r=>r.json()).then(d=>{UZ=window.UZ=d;return d}))}
 const uzOrd=k=>{const t=k.split('-')[1]||'';return /^\d+$/.test(t)?+t:/^3d(\d+)/.test(t)?100+ +t.slice(2):200};
@@ -1369,7 +1372,7 @@ function viewerHTML(a,m){
     <h4>Фон</h4><div class="seg" data-grp="bg">${[['dark','Тёмный'],['light','Светлый'],['sky','Небо']].map(([k,t])=>`<button data-k="${k}" class="${V.bg===k?'on':''}">${t}</button>`).join('')}</div>
     <h4>Ракурс</h4><div class="seg" data-grp="view">${[['35deg 72deg auto','3/4'],['90deg 90deg auto','Сбоку'],['0deg 0.1deg auto','Сверху'],['0deg 90deg auto','Спереди']].map(([k,t])=>`<button data-k="${k}">${t}</button>`).join('')}</div>
   </div></div>
-  <p class="mvinfo mute">Нажмите на номер на модели или листайте аннотации стрелками внизу. ${esc(m.note)}</p>${m.credit?`<p class="small mute">${m.credit}</p>`:''}`;
+  <p class="mvinfo mute"><span>Выберите номер детали.</span> <span>${esc(m.note)}</span></p>${m.credit?`<p class="small mute">${m.credit}</p>`:''}`;
 }
 function viewerInit(){
   const mv=document.getElementById('mv');
@@ -1436,7 +1439,7 @@ route();
 <script>
 /* Видео: на своём хостинге встраиваем плеер YouTube по клику; в песочнице claude.ai остаётся ссылка */
 document.addEventListener('click',ev=>{const a=ev.target.closest('a.vidc[data-yt]');if(!a||/claude/.test(location.hostname)||ev.ctrlKey||ev.metaKey)return;ev.preventDefault();
- const id=a.dataset.yt,w=document.createElement('div');w.className='vidc vframe';w.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${a.querySelector('b').textContent.replace(/"/g,'&quot;')}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>`;a.replaceWith(w)});
+ const id=a.dataset.yt,w=document.createElement('div');w.className='vidc vframe';const tx=a.querySelector('.vtx');w.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${a.querySelector('b').textContent.replace(/"/g,'&quot;')}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe><a class="vtx" href="${a.href}" target="_blank" rel="noopener">${tx?tx.innerHTML:''}</a>`;a.replaceWith(w)});
 </script>
 <style>a.vidc[data-yt]{flex-direction:column;align-items:stretch}.vframe{display:block}.vthumb{position:relative;display:block;aspect-ratio:16/9;background:#111 center/cover no-repeat;border-radius:4px;margin-bottom:8px}.vthumb .vplay{position:absolute;left:50%;top:50%;width:58px;height:40px;border-radius:4px;background:var(--red);transform:translate(-50%,-50%)}.vframe{padding:0!important}.vframe iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:4px;display:block}</style>
 <script>/* на телефоне: прокрутить меню и вкладки к активному пункту */
