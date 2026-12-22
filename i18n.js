@@ -106,6 +106,7 @@
     [/^вперёд на ([\d,.]+)%$/, function (m, n) { return 'forward by ' + n.replace(',', '.') + '%'; }], [/^назад на ([\d,.]+)%$/, function (m, n) { return 'aft by ' + n.replace(',', '.') + '%'; }],
     [/^РАЗДЕЛ (\d+)$/, 'SECTION $1'], [/^Ответ: ([А-Д])\.$/, function (m, l) { return 'Answer: ' + ({'А':'A','Б':'B','В':'C','Г':'D','Д':'E'})[l] + '.'; }],
     [/^Отвечено (\d+) из (\d+)$/, 'Answered $1 of $2'],
+    [/^(\d+) лист(?:а|ов)?$/, function (m, n) { return n + (n === '1' ? ' sheet' : ' sheets'); }],
     [/^(\d+) схем[аы]?$/, function (m, n) { return n + (n === '1' ? ' diagram' : ' diagrams'); }],
     [/^([\d.,]+) МБ$/, function (m, n) { return n.replace(',', '.') + ' MB'; }],
     [/^(\d+) част(?:ь|и|ей), анимация$/, '$1 parts, animation'],
