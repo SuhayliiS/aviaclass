@@ -15,11 +15,7 @@ HERE = Path(__file__).parent
 ROOT = HERE.parent.parent
 PLACE = json.loads((HERE / 'places.json').read_text('utf-8'))
 CITY = json.loads((HERE / 'cities-en.json').read_text('utf-8'))
-NOTE = {'посещение по записи': 'visits by appointment', 'посещение по заявке': 'visits on request',
-        'онлайн: 3D-тур': 'online: 3D tour', 'онлайн: сторонние панорамы': 'online: third-party panoramas',
-        'онлайн: Яндекс-панорамы': 'online: Yandex panoramas', 'онлайн: 3D-модели Smithsonian 3D': 'online: Smithsonian 3D models',
-        'онлайн: Google Arts & Culture': 'online: Google Arts & Culture', 'онлайн: 360-тур (pan3sixty)': 'online: 360° tour (pan3sixty)',
-        'онлайн: экспозиции': 'online exhibitions', 'онлайн: 360-туры кабин': 'online: 360° cockpit tours'}
+NOTE = {'посещение по записи': 'visits by appointment', 'посещение по заявке': 'visits on request'}
 TL = dict(zip('АБВГДЕЗИЙКЛМНОПРСТУФЭЫабвгдезийклмнопрстуфэы', 'ABVGDEZIYKLMNOPRSTUFEYabvgdeziyklmnoprstufey'))
 TL.update({'Ж': 'Zh', 'Х': 'Kh', 'Ц': 'Ts', 'Ч': 'Ch', 'Ш': 'Sh', 'Щ': 'Shch', 'Ю': 'Yu', 'Я': 'Ya', 'ж': 'zh', 'х': 'kh', 'ц': 'ts',
            'ч': 'ch', 'ш': 'sh', 'щ': 'shch', 'ю': 'yu', 'я': 'ya', 'ё': 'yo', 'ь': '', 'ъ': ''})
