@@ -904,19 +904,22 @@ function sravnenie(first,emb){ if(first&&A(first)&&first!==CMPSEED){CMPSEED=firs
 
 // Конструкция по частям: тексты и рисунки из глав диплома + аннотации 3D
 const DIP_PARTS={ // [глава, от, до) индексы в SITE.diploma
- 'a-20':{wing:[['krylo',5,7],['krylo',151,198]],tail:[['operenie',12,15]]},
- 'mig-15':{wing:[['krylo',8,10],['krylo',241,323]],tail:[['operenie',15,19]]},
- 'yak-25':{wing:[['krylo',323,326]]},
- 'yak-26':{wing:[['krylo',11,13]]},
- 'su-15':{wing:[['krylo',14,16]],tail:[['operenie',20,23]]},
- 'il-28':{wing:[['krylo',17,19],['krylo',326,339],['operenie',30,35]],tail:[['operenie',23,25]]},
- 'tu-154':{wing:[['krylo',339,370]],gear:[['shassi',231,338]]},
- 'p-63':{gear:[['shassi',413,444]]}
+ 'a-20':{wing:[['krylo',4,7],['krylo',152,192]],tail:[['operenie',11,14]]},
+ 'mig-15':{wing:[['krylo',7,10],['krylo',226,294]],tail:[['operenie',14,17]]},
+ 'yak-25':{wing:[['krylo',294,296]]},
+ 'yak-26':{wing:[['krylo',10,13]],tail:[['operenie',17,20]]},
+ 'su-15':{wing:[['krylo',13,16],['krylo',307,312]],tail:[['operenie',20,23]]},
+ 'il-28':{wing:[['krylo',16,19],['krylo',296,302],['operenie',32,37]],tail:[['operenie',23,26]]},
+ 'tu-154':{wing:[['krylo',302,307]],gear:[['shassi',206,302]]},
+ 'p-63':{gear:[['shassi',370,396]]}
 };
 const PARTS=[['nose','Носовая часть и кабина',/нос|фонар|кабин|воздухозаборн|обтекател/i],['fus','Фюзеляж',/фюзеляж/i],['wing','Крыло',/крыл|консол|элерон/i],['tail','Оперение (хвостовая часть)',/киль|стабилизатор|оперен/i],['eng','Силовая установка',/двигател|гондол|винт/i],['gear','Шасси',/шасси|опор/i],['arm','Вооружение и оборудование',/вооруж|пушк|оборудован/i]];
+const dTab=L=>`<table class="dtab">${L.map(([a,b])=>`<tr><th scope="row">${esc(a)}</th><td>${esc(b)}</td></tr>`).join('')}</table>`;
 function dipBlocks(ranges){const D=S.diploma||{};let h='';ranges.forEach(([c,a,b])=>{(D[c]||[]).slice(a,b).forEach(([k,t])=>{
   if(k==='img') h+=`<figure class="dfig"><img data-src="${t}" data-pack="${c}" alt="Иллюстрация к главе" data-zoom></figure>`;
-  else if(k==='h'&&!/^(Взлетная масса|Максимальная скорость|Дальность полета|Потолок|Год выпуска|Крейсерская скорость|Число пассажиров|Максимальная бомбовая нагрузка)/.test(t)) h+=`<h4>${esc(t)}</h4>`;
+  else if(k==='tab') h+=dTab(t);
+  else if(k==='h') h+=`<h4>${esc(t)}</h4>`;
+  else if(k==='li') h+=`<p class="dli">${esc(t)}</p>`;
   else h+=`<p>${esc(t)}</p>`})});return h}
 const SCH={"il-28": [["img/sch/18-1.svg", "Оперение Ил-28: киль и стабилизатор, вид сзади (силовой набор)", 18], ["img/sch/18-2.svg", "Хвостовая часть фюзеляжа Ил-28 с оперением, вид сбоку", 18]], "tu-154": [["img/sch/10.svg", "Внутренний предкрылок Ту-154", 10], ["img/sch/24.svg", "Основная опора шасси Ту-154", 24], ["img/sch/25-2.svg", "Передняя опора, разрезы", 25], ["img/sch/25-3.svg", "Передняя опора в нише", 25], ["img/sch/25-1.svg", "Передняя опора шасси, вид спереди", 25]], "yak-26": [["img/sch/21-1.svg", "Як-26 вид сбоку", 21]], "mig-23": [["img/sch/26-1.svg", "Основная опора шасси", 26]]};Object.assign(SCH,S.sch||{});
 const PARTIMG={'il-28':{tail:['il-28-tail','Хвостовое оперение Ил-28']},'mig-15':{tail:['mig-15-tail','Хвостовое оперение МиГ-15']},'su-15':{tail:['su-15-tail','Хвостовое оперение Су-15']},'tu-154':{tail:['tu-154-tail','Т-образное оперение Ту-154: киль, стабилизатор, рули']}};
@@ -1144,10 +1147,7 @@ function kurs(){
 function chapter(c){
   const ps=S.posters.filter(p=>p[2]===c.sys);
   if(ps.length&&!UZ){const hh=location.hash;uzLoad().then(()=>{if(location.hash===hh)route()})}
-  const DRAFT={operenie:new Set([26,35,36,37])};
-  let D=((S.diploma||{})[c.slug]||[]).filter((x,i)=>!(DRAFT[c.slug]&&DRAFT[c.slug].has(i)));
-  if(c.slug==='upravlenie') D=[];
-  {const ci=D.findIndex((x,i)=>x[1]==='Ресурсы'&&D[i+1]&&D[i+1][1]==='Книги'); if(ci>0) D=D.slice(0,ci);}
+  let D=((S.diploma||{})[c.slug]||[]);
   const K=(S.konspekt||{})[c.slug];
   const TM=(S.glossary||[]).filter(g=>g[2]===c.slug);
   const terms=TM.length?`<details class="kon terms" id="terms"><summary class="kon-tag" style="cursor:pointer">Термины главы (${TM.length})</summary><dl>${TM.map(g=>gItem(g)).join('')}</dl><p class="small"><a href="#slovar">Весь словарь</a></p></details>`:'';
@@ -1165,9 +1165,9 @@ function chapter(c){
     if(TM.length) toc.push(['terms','Термины главы']);
     if(D.length) toc.push(['dip','Примеры конструкций']);}
   const NM=x=>{x=String(x).replace(/\bМИГ-/g,'МиГ-').replace(/\bТУ-(\d)/g,'Ту-$1').replace(/\b[CС]У-(\d)/g,'Су-$1').replace(/\bЯК-(\d)/g,'Як-$1').replace(/\bИЛ-(\d)/g,'Ил-$1').replace(/\bАН-(\d)/g,'Ан-$1');if(x.length>6&&x===x.toUpperCase()&&/[А-Я]{4}/.test(x)){x=x.toLowerCase().replace(/^./,c=>c.toUpperCase()).replace(/«([а-я])/g,(m,c)=>'«'+c.toUpperCase()).replace(/"([а-я])/g,(m,c)=>'"'+c.toUpperCase()).replace(/\b(миг|ту|су|як|ил|ан)-/g,m=>({'миг-':'МиГ-','ту-':'Ту-','су-':'Су-','як-':'Як-','ил-':'Ил-','ан-':'Ан-'})[m])}return x};
-  D=D.map(([k,t])=>[k,k==='img'?t:NM(t)]);
+  D=D.map(([k,t])=>[k,k==='img'||k==='tab'?t:NM(t)]);
   const body=D.map(([k,t])=>{
-    if(k==='h'&&/^(Максимальная бомбовая нагрузка|Радиус действия|М = |Значения|Эти |Это |Отсутствие|Взлетная масса|Максимальная скорость|Дальность полета|Потолок|Год выпуска|Крейсерская скорость|Число пассажиров|Удлинение|Сужение|Относительная толщина|Конструкция элементов крыла включает|[а-яё])|\(\d+(,\d+)?кб\)/.test(t)) return `<p>${esc(t)}</p>`;
+    if(k==='tab') return dTab(t);
     if(k==='h'){const id='h'+(hi++);toc.push([id,t]);return `<h3 class="dh" id="${id}">${esc(t)}</h3>`}
     if(k==='img') return `<figure class="dfig"><img data-src="${t}" alt="Иллюстрация к главе" data-zoom></figure>`;
     if(k==='li') return `<p class="dli">${esc(t)}</p>`;

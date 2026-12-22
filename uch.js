@@ -9,6 +9,19 @@
   const find=h=>{const m=h.match(/^uchebnik(?:-([a-z]+)(?:-([a-z0-9-]+))?)?$/);if(!m)return null;return {ch:m[1],pg:m[2]}};
   const shell=(crumbs,h1,lead,body)=>`<section class="band"><div class="wrap"><div class="crumbs" style="color:var(--mute)">${crumbs}</div><h1>${h1}</h1>${lead?`<p class="lead">${lead}</p>`:''}${body}</div></section>`;
   const toc=(c,cur)=>`<nav class="utoc">${c.pages.map(p=>`<a href="#uchebnik-${p.id}" class="lv${Math.min(p.lv,3)}${p.id===cur?' on':''}"${p.id===cur?' aria-current="page"':''}>${p.n?`<span class="un">${esc(p.n)}</span>`:''}${esc(p.t)}</a>`).join('')}</nav>`;
+  // адрес той же страницы в прежнем кабинете cnit.ssau.ru (все 332 адреса проверены 22.12.2026)
+  const DIR={obsveden:'ob_sveden',fuzel:'fuzel',krilo:'krilo',operenie:'operenie',shassi:'shassi',su:'su'};
+  const orig=id=>{const m=id.match(/^([a-z]+)-(.+)$/);let d=DIR[m[1]],r=m[2];
+    if(m[1]==='krilo'){const k=r.match(/^(vved|boston|s-aero|mig15|yak25|il28|tu154|su15)-(.+)$/);d+='/'+k[1].replace('-','_');r=k[2]}
+    return `cnit.ssau.ru/${d}/${r.replace(/-/g,'_')}.htm`};
+  // разделы главы курса -> страницы учебника
+  const SEC={
+    obshchie:[['Общие сведения о самолёте','obsveden-sv1'],['Крыло','obsveden-sv1-1'],['Оперение','obsveden-sv1-2'],['Фюзеляж','obsveden-sv1-3'],['Шасси','obsveden-sv1-4'],['Система управления','obsveden-sv1-5'],['Классификация самолётов','obsveden-sv1-6']],
+    fyuzelyazh:[['Внешние формы','fuzel-f1-1'],['Нагрузки','fuzel-f1-2'],['Силовые схемы','fuzel-f1-3'],['Конструкция элементов','fuzel-f1-4'],['Крепление агрегатов','fuzel-f1-5'],['Вырезы','fuzel-f1-6'],['Гермоотсеки','fuzel-f1-7'],['Вопросы','fuzel-f1-8']],
+    krylo:[['Внешние формы','krilo-vved-d1-1'],['Нагрузки','krilo-vved-d1-2'],['Основные элементы','krilo-vved-d1-3'],['Силовая работа','krilo-vved-d1-4'],['Силовые схемы','krilo-vved-d1-5'],['Органы управления','krilo-vved-d1-6'],['Механизация','krilo-vved-d1-7'],['Стреловидные крылья','krilo-vved-d1-8'],['Треугольные крылья','krilo-vved-d1-9'],['Изменяемая стреловидность','krilo-vved-d1-10'],['Закрылки Ту-154','krilo-tu154-d7-8'],['Вопросы','krilo-vved-d1-11']],
+    operenie:[['Формы оперения','operenie-o1-2'],['Нагрузки','operenie-o1-3'],['Силовые схемы','operenie-o1-4'],['Стабилизаторы и кили','operenie-o1-5'],['Управляемый стабилизатор','operenie-o1-6'],['Рули и элероны','operenie-o1-7'],['Конструкция элементов: МиГ-15','operenie-o4-3'],['Вопросы','operenie-o1-8']],
+    shassi:[['Компоновочные схемы','shassi-sh1-1'],['Нагрузки','shassi-sh1-2'],['Силовые схемы','shassi-sh1-3'],['Основные элементы','shassi-sh1-4'],['Вопросы','shassi-sh1-5'],['Задания: P-63','shassi-sh5-3'],['Задания: Ту-4','shassi-sh7-4']],
+    upravlenie:[['Командные посты','su-su1-1'],['Проводка','su-su1-2'],['Кинематика','su-su1-3'],['Усилия','su-su1-4'],['Уменьшение усилий','su-su1-5'],['Бустерное управление','su-su1-6'],['Вопросы','su-su1-8']]};
   function index(){
     return shell(`<a href="#kurs">Конструкция</a> / Учебник кафедры`,'Учебник кафедры',
       'Классический электронный учебник «Виртуальный кабинет конструкции самолётов»: шесть разделов, '+U.reduce((s,c)=>s+c.pages.length,0)+' страниц с рисунками, разбором конструкции Ил-28, МиГ-15, Ту-154, Су-15, Як-25, A-20 «Бостон», «Супер Аэро» и вопросами для самопроверки.',
@@ -25,6 +38,7 @@
       `${p.n?`<span class="un">${esc(p.n)}</span> `:''}${esc(p.t)}`,'',
       `<div class="dwrap"><article class="dart uch">${p.h||'<p class="mute">Страница-раздел: выберите подраздел в оглавлении.</p>'}
       <nav class="tour" aria-label="Листать учебник">${pr?`<a href="#uchebnik-${pr.id}"><span class="mute small">← Назад</span>${esc(pr.t)}</a>`:'<span></span>'}${nx?`<a href="#uchebnik-${nx.id}" style="text-align:right"><span class="mute small">Дальше</span>${esc(nx.t)}</a>`:`<a href="#uchebnik" style="text-align:right"><span class="mute small">Раздел закончен</span>К оглавлению учебника</a>`}</nav>
+      <p class="small"><a href="http://${orig(p.id)}" target="_blank" rel="noopener">Эта страница в прежнем кабинете: <span data-noi18n>${orig(p.id)}</span></a></p>
       <p class="note">${CRED} <a href="#kurs-${c.c}">Глава курса «${esc(c.t)}»</a></p></article>
       <aside class="dtoc"><div class="aside"><h3>${esc(c.t)}</h3>${toc(c,p.id)}</div></aside></div>`);
   }
@@ -41,7 +55,7 @@
     },
     // ссылка из главы курса: slug курса -> раздел учебника
     link(course){const c=U?U.find(x=>x.c===course):null;const d={obshchie:'obsveden',fyuzelyazh:'fuzel',krylo:'krilo',operenie:'operenie',shassi:'shassi',upravlenie:'su'}[course];
-      return d?`<a class="ucard" href="#uchebnik-${d}"><span class="kon-tag">Учебник кафедры</span><b>Полный текст раздела в классическом учебнике</b><span class="small mute">Электронный учебник «Виртуальный кабинет конструкции самолётов» (А. В. Соловов, О. Н. Корольков): все страницы, рисунки и вопросы для самопроверки</span></a>`:''},
+      return d?`<a class="ucard" href="#uchebnik-${d}"><span class="kon-tag">Учебник кафедры</span><b>Полный текст раздела в классическом учебнике</b><span class="small mute">Электронный учебник «Виртуальный кабинет конструкции самолётов» (А. В. Соловов, О. Н. Корольков): все страницы, рисунки и вопросы для самопроверки</span></a><p class="small ulinks">По разделам: ${SEC[course].map(([t,id])=>`<a href="#uchebnik-${id}">${t}</a>`).join(' · ')}</p>`:''},
     // разделы учебника о конкретном самолёте (по заголовкам разделов): [[id,'Крыло',...]]
     RX:{'il-28':/ил-28/,'mig-15':/миг-15/,'tu-154':/ту-154/,'su-15':/су-15/,'yak-25':/як-25/,'yak-26':/як-26/,'a-20':/бостон/,'p-63':/р63|p-63|кингкобра/,'mig-23':/миг-23/},
     forPlane(slug){const rx=this.RX[slug];if(!U||!rx)return [];const out=[];
