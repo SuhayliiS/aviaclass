@@ -713,6 +713,7 @@ function pkURL(u){return Promise.resolve(u)}
 <script src="klass.js"></script>
 <script src="aircraft2.js"></script>
 <script src="acfix.js"></script>
+<script src="ar/posters.js"></script>
 <script>
 {
 const S=window.SITE, app=document.getElementById('app');
@@ -1081,7 +1082,8 @@ function aircraft(a,tab){
   } else if(tab==='3d'){
     const m=S.models[a.slug];
     const rr=(window.REV&&REV.related)?REV.related(a.slug):'';
-    const xr=`<p class="xrl">Эта модель в натуральную величину стоит в <a href="ar/vr.html#${a.slug}">VR-ангаре</a> (браузер компьютера или VR-очки). <a href="ar/?s=${a.slug}">AR по плакату</a>: наведите телефон на плакат в аудитории 117. Кнопка AR в просмотрщике ставит модель на пол в любой комнате.</p>`;
+    const hasAR=(window.AR_POSTERS||[]).some(p=>p.slug===a.slug);
+    const xr=`<p class="xrl">Эта модель в натуральную величину стоит в <a href="ar/vr.html#${a.slug}">VR-ангаре</a> (браузер компьютера или VR-очки). `+(hasAR?`<a href="ar/?s=${a.slug}">AR по плакату</a>: наведите телефон на плакат в аудитории 117. Кнопка AR в просмотрщике ставит модель на пол в любой комнате.`:'')+`</p>`;
     body=m?viewerHTML(a,m)+((S.modelVer||{})[a.slug]?`<p class="note">${esc(S.modelVer[a.slug].p)}</p>`:'')+xr+rr
       :`<div class="aside"><h3>3D-модели нет</h3>${(S.drawings||[]).includes(a.slug)?`<a href="#${a.slug}-chertezhi">Посмотреть чертежи</a>`:`<a href="#il-28-3d">Посмотреть 3D-модель Ил-28</a>`}</div>`;
   } else if(tab==='chertezhi'){
@@ -1454,7 +1456,7 @@ function build(){const h=location.hash.slice(1);let html='';
   const look=[c[2]?`крыло: ${c[2]}`:'',c[3]?`оперение: ${c[3]}`:'',c[4]?`двигатели: ${c[4]}`:''].filter(Boolean).join('; ');
   html=`<div class="qrp"><p class="qrh"><span>Открыто по QR-коду с плаката</span> «<span>${esc(a.name)}</span>».</p>`+
   (q?`<div class="qz"><div class="qq" data-a="${q[2]}"><p class="qn"><b>Вопрос.</b> ${esc(q[0])}</p><div class="qo">${q[1].map((x,j)=>`<button type="button" data-j="${j}"><span>${(window.LANG==='en'?'ABCD':'АБВГ')[j]}</span>${esc(x)}</button>`).join('')}</div><p class="qe" hidden>${esc(q[3])}</p></div><p class="qlive" role="status"></p><div class="qres" hidden></div><button type="button" class="qreset" hidden>Ещё раз</button></div>`:'')+
-  `<p class="small"><a href="ar/?s=${a.slug}&amp;cam=1">AR над плакатом</a> · <a href="#${a.slug}-3d">3D-модель</a> · <a href="ar/vr.html#${a.slug}">VR-ангар</a> · <a href="#${a.slug}-chertezhi">Чертежи</a> · <a href="#${a.slug}-foto">Фото</a> · <a href="#testy-samolety-nach">Тест по самолётам класса</a></p></div>`}
+  `<p class="small">${(window.AR_POSTERS||[]).some(p=>p.slug===a.slug)?`<a href="ar/?s=${a.slug}&amp;cam=1">AR над плакатом</a> · `:''}<a href="#${a.slug}-3d">3D-модель</a> · <a href="ar/vr.html#${a.slug}">VR-ангар</a> · <a href="#${a.slug}-chertezhi">Чертежи</a> · <a href="#${a.slug}-foto">Фото</a> · <a href="#testy-samolety-nach">Тест по самолётам класса</a></p></div>`}
  else{const m=h.match(/^uzly-(\d+)$/);const p=m&&(SITE.posters||[]).find(x=>String(x[0])===m[1]);
   if(p)html=`<div class="qrp"><p class="qrh">Открыто по QR-коду с плаката ${esc(p[0])}. Схему можно увеличить нажатием.</p>${m[1]==='18'?task18()+'<p class="small"><a href="#zanyatiya-ekskursiya">Вертикальное оперение за 3 минуты</a></p>':''}</div>`}
  if(!html)return null;const w=document.createElement('section');w.className='band qrband';w.innerHTML=`<div class="wrap">${html}</div>`;return w}
