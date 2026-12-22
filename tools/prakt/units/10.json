@@ -1,0 +1,71 @@
+{
+ "blend": "../site-praktikum/blend/10.blend",
+ "coll": "^C_install$",
+ "tris": 60000,
+ "parts": {
+  "1": {
+   "re": "^(skin1|skin1_lip)$",
+   "ex": [
+    0,
+    -0.12,
+    0.22
+   ]
+  },
+  "10": {
+   "re": "^(srib10|srib_lat|rib_flange|flange|stiff)$",
+   "ex": [
+    0,
+    -0.36,
+    0
+   ]
+  },
+  "4": {
+   "re": "^(skin4|prof6|prof8)$",
+   "ex": [
+    0,
+    -0.05,
+    -0.3
+   ]
+  },
+  "2": {
+   "re": "^(rail2|rail_end)$",
+   "ex": [
+    0.25,
+    -0.05,
+    0.05
+   ]
+  },
+  "3": {
+   "re": "^(br3|br3pin)$",
+   "ex": [
+    -0.28,
+    0,
+    -0.12
+   ]
+  },
+  "11": {
+   "re": "^(lifter11|collar|lift_pin|drive_boss)$",
+   "ex": [
+    -0.42,
+    0,
+    -0.1
+   ]
+  },
+  "12": {
+   "re": "^(carriage12|carr_pivot|roller|roller_axle)$",
+   "ex": [
+    0.45,
+    0.1,
+    0.1
+   ]
+  },
+  "w": {
+   "re": "^(wing_rib|wskin_lo|wskin_up|spar_cap|spar_fit|spar_web)$",
+   "ex": [
+    0,
+    0.35,
+    0
+   ]
+  }
+ }
+}

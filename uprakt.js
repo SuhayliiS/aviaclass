@@ -9,6 +9,8 @@
   const L = t => t == null ? '' : Array.isArray(t) ? (EN() ? t[1] || t[0] : t[0]) : String(t);
   const E = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const T = t => E(L(t));
+  // «Сила P» внутри фразы: «сила P», «РП-59» не меняется
+  const low = t => { const x = L(t); return E(/^[A-ZА-ЯЁ][a-zа-яё]/.test(x) ? x[0].toLowerCase() + x.slice(1) : x); };
   const U = {
     h: ['Практикум', 'Practice'], learn: ['Изучить', 'Study'], check: ['Проверить себя', 'Test yourself'],
     find: ['Найдите на схеме', 'Find it on the diagram'], how: ['Проследите работу', 'Follow how it works'], dis: ['Разберите узел', 'Take the unit apart'], solve: ['Решите', 'Solve'],
@@ -45,6 +47,8 @@
   const numOf = p => p.no || p.id;
 
   /* ---------- рисунок с номерами ---------- */
+  // номера листа уже соединены с деталями; у номеров, которые ставит сайт, линию рисуем сами
+  const lines = (vid, hl) => { const l = []; (cur.d.pts || []).forEach(p => (p.at || []).forEach(a => { if (a.v === vid && (p.mark || a.mark) && a.tx != null) l.push(`<line x1="${a.x * 100}" y1="${a.y * 100}" x2="${a.tx * 100}" y2="${a.ty * 100}"${hl.includes(p.id) ? ' class="on"' : ''}/>`); })); return l.length ? `<svg class="prln" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${l.join('')}</svg>` : ''; };
   function stage(vid, key, hl, zoom) {
     const v = view(vid), ps = (cur.d.pts || []).filter(p => (p.at || []).some(a => a.v === v.id));
     const marks = ps.map(p => p.at.filter(a => a.v === v.id).map(a => {
@@ -52,7 +56,8 @@
       return (p.mark || a.mark ? `<i class="prn${on ? ' on' : ''}" style="${st(a.x, a.y)}">${E(numOf(p))}</i>` : on ? `<i class="prr" style="${st(a.x, a.y)}"></i>` : '')
         + (on && a.tx != null ? `<i class="prt" style="${st(a.tx, a.ty)}"></i>` : '');
     }).join('')).join('');
-    return `<div class="prstage" data-stage="${key}" data-v="${v.id}"><div class="prpic" style="width:calc(${zoom} * min(100%, ${(v.w / v.h * 78).toFixed(1)}vh))${v.min ? `;min-width:${v.min * zoom}px` : ''}"><img src="${v.img}" width="${v.w}" height="${v.h}" alt="${T(v.cap)}" loading="lazy" draggable="false">${marks}</div></div>`;
+    const ln = lines(v.id, hl);
+    return `<div class="prstage" data-stage="${key}" data-v="${v.id}"><div class="prpic" style="width:calc(${zoom} * min(100%, ${(v.w / v.h * 78).toFixed(1)}vh))${v.min ? `;min-width:${v.min * zoom}px` : ''}"><img src="${v.img}" width="${v.w}" height="${v.h}" alt="${T(v.cap)}" loading="lazy" draggable="false">${ln}${marks}</div></div>`;
   }
   // ближайший к нажатию номер (или деталь под ним): метки не перекрывают друг друга, зона касания около 44 px
   function hit(stg, ev) {
@@ -82,7 +87,7 @@
       if (a.pick) hl = [a.pick]; if (a.ok || a.sol) hl = [f.p];
       const ch = a.pick && pt(a.pick);
       const miss = a.pick && !a.ok ? `${u('chosen')} ${E(numOf(ch))}: ${T(ch.t)}. ${f.miss && f.miss[a.pick] ? T(f.miss[a.pick]) : ch.d ? T(ch.d) : ''}` : '';
-      side = `<p class="small mute">${i + 1} / ${F.length}. ${u('pick2')}</p><p class="prq">${f.q ? T(f.q) : (EN() ? 'Find: ' : 'Найдите: ') + T(good.t).toLowerCase()}</p>
+      side = `<p class="small mute">${i + 1} / ${F.length}. ${u('pick2')}</p><p class="prq">${f.q ? T(f.q) : (EN() ? 'Find: ' : 'Найдите: ') + low(good.t)}</p>
         <div class="prnums">${ps.map(q => `<button type="button" data-pr="fpick" data-x="${q.id}" class="${hl.includes(q.id) ? 'on' : ''}"${a.ok ? ' disabled' : ''}>${E(numOf(q))}</button>`).join('')}</div>
         ${a.ok ? msg(1, `${E(numOf(good))}: ${T(good.t)}. ${T(f.why || good.d)}`) : a.pick ? msg(0, miss) : ''}
         ${a.hint && !a.ok ? `<p class="prnote">${T(f.hint)}</p>` : ''}${a.sol && !a.ok ? `<p class="prnote" role="status">${E(numOf(good))}: ${T(good.t)}. ${T(f.why || good.d)}</p>` : ''}
@@ -118,7 +123,8 @@
     const { d, s } = cur, m = d.m3d, me = cur; s.m = { k: 0, sel: '', iso: false, nodes: null };
     paint('dis'); const w = cur.el.querySelector('.pr3w');
     if (!gl()) { w.innerHTML = `<p class="prmsg">${u('nogl')}</p>`; return; }
-    w.innerHTML = `<model-viewer class="pr3" loading="eager" src="${m.src}" alt="${T(m.t || cur.d.cmd)}" camera-controls touch-action="pan-y" interaction-prompt="none" camera-orbit="${m.orbit || '35deg 72deg 105%'}" min-camera-orbit="auto auto 10%" max-camera-orbit="auto auto 400%" environment-image="neutral" tone-mapping="neutral" exposure="${m.exp || .85}" shadow-intensity="0"></model-viewer><p class="small mute pr3l" role="status">${u('load3')}</p>`;
+    w.innerHTML = `<p class="small mute pr3l" role="status">${u('load3')}</p><model-viewer class="pr3" loading="eager" src="${m.src}" alt="${T(m.t || cur.d.cmd)}" camera-controls touch-action="pan-y" interaction-prompt="none" camera-orbit="${w.clientWidth < 500 ? (m.orbit || '35deg 72deg 105%').replace(/[\d.]+%$/, '110%') : m.orbit || '35deg 72deg 105%'}" min-camera-orbit="auto auto 10%" max-camera-orbit="auto auto 400%" environment-image="neutral" tone-mapping="neutral" exposure="${m.exp || .85}" shadow-intensity="0"></model-viewer>`;
+    cur.el.querySelector('[data-sec="dis"]').scrollIntoView({ block: 'start' }); // кнопка заменена моделью: показываем её начало, а не середину
     const mv = w.querySelector('model-viewer'), lab = w.querySelector('.pr3l');
     mv.addEventListener('error', () => { lab.textContent = L(U.fail); });
     mv.addEventListener('load', () => {
@@ -349,9 +355,9 @@
     const line = n => '<p class="prl"></p>'.repeat(n);
     const used = [...new Set(F.map(f => pt(f.p).at[0].v).concat(Q.map(q => q.v).filter(Boolean)))].slice(0, 3);
     const rows = []; used.forEach(id => { const v = view(id), r = v.w / v.h, l = rows[rows.length - 1]; if (l && l.s + r < 3.5) { l.s += r; l.v.push(id); } else rows.push({ s: r, v: [id] }); });
-    rows.forEach(l => { l.h = Math.min(rows.length > 1 ? 66 : 84, (176 - 6 * (l.v.length - 1)) / l.s, l.v.length < 2 && l.s > 2.7 ? 34 : 99); }); // общая высота рисунков ряда, мм
-    const pic = (id, h) => { const v = view(id), ps = (d.pts || []).filter(p => p.at.some(a => a.v === id) && (p.mark || p.at.some(a => a.mark))); return `<div class="prpp" style="height:${h.toFixed(1)}mm;width:${(h * v.w / v.h).toFixed(1)}mm"><img src="${v.img}" alt="">${ps.map(p => p.at.filter(a => a.v === id).map(a => `<i class="prn" style="left:${a.x * 100}%;top:${a.y * 100}%">${E(numOf(p))}</i>`).join('')).join('')}</div>`; };
-    F.forEach(f => { k++; const p = pt(f.p); out.push(`<li><p>${f.q ? T(f.q) : (EN() ? 'Find the number of: ' : 'Найдите номер: ') + T(p.t).toLowerCase()}${key ? '' : ' ______'}</p>${key ? `<p class="prk">${u('ans')}: ${E(numOf(p))}, ${T(p.t).toLowerCase()}. ${T(f.why || p.d)}</p>` : ''}</li>`); });
+    rows.forEach(l => { l.h = Math.min(rows.length > 1 ? 66 : l.s < .7 ? 110 : 84, (176 - 6 * (l.v.length - 1)) / l.s, l.v.length < 2 && l.s > 2.7 ? 34 : 99); }); // общая высота рисунков ряда, мм
+    const pic = (id, h) => { const v = view(id), ps = (d.pts || []).filter(p => p.at.some(a => a.v === id) && (p.mark || p.at.some(a => a.mark))); return `<div class="prpp" style="height:${h.toFixed(1)}mm;width:${(h * v.w / v.h).toFixed(1)}mm"><img src="${v.img}" alt="">${lines(id, [])}${ps.map(p => p.at.filter(a => a.v === id).map(a => `<i class="prn" style="left:${a.x * 100}%;top:${a.y * 100}%">${E(numOf(p))}</i>`).join('')).join('')}</div>`; };
+    F.forEach(f => { k++; const p = pt(f.p); out.push(`<li><p>${f.q ? T(f.q) : (EN() ? 'Find the number of: ' : 'Найдите номер: ') + low(p.t)}${key ? '' : ' ______'}</p>${key ? `<p class="prk">${u('ans')}: ${E(numOf(p))}, ${low(p.t)}. ${T(f.why || p.d)}</p>` : ''}</li>`); });
     Q.forEach(q => {
       k++; const a = cur.s.t[q.id] || {}, S = setOf(q, a), us = units(q); let b = '', an = '';
       if (q.k === 'choice') { b = q.o.map(o => `<div>□ ${T(o)}</div>`).join(''); an = T(q.o[q.a]); }
@@ -362,7 +368,7 @@
     });
     const o = document.createElement('div'); o.id = 'prprint'; o.setAttribute('data-noi18n', '');
     const nm = EN() ? (document.querySelector('.uhero h1') || {}).textContent || P[1] : P[1];
-    o.innerHTML = `<h1>${u('poster')} ${cur.n}. ${E(nm || '')}${P[3] ? ` · ${E(P[3])}` : ''}${key ? ` · ${u('key')}` : ''}</h1>${key ? '' : `<p>${u('fio')}: ______________________________ ${u('date')}: ____________</p>`}${rows.map(l => `<div class="prps">${l.v.map(id => pic(id, l.h)).join('')}</div>`).join('')}<ol>${out.join('')}</ol>${key && d.src ? `<p class="prs">${u('src')}: ${T(d.src)}</p>` : ''}<p class="prs">suhayliis.github.io/aviaclass/p/${cur.n}/</p>`;
+    o.innerHTML = `<h1>${u('poster')} ${cur.n}. ${E(nm || '')}${P[3] && !d.notype ? ` · ${E(P[3])}` : ''}${key ? ` · ${u('key')}` : ''}</h1>${key ? '' : `<p>${u('fio')}: ______________________________ ${u('date')}: ____________</p>`}${rows.map(l => `<div class="prps">${l.v.map(id => pic(id, l.h)).join('')}</div>`).join('')}<ol>${out.join('')}</ol>${key && d.src ? `<p class="prs">${u('src')}: ${T(d.src)}</p>` : ''}<p class="prs">suhayliis.github.io/aviaclass/p/${cur.n}/</p>`;
     document.body.appendChild(o); document.body.classList.add('prprinting');
     const end = () => { document.body.classList.remove('prprinting'); o.remove(); removeEventListener('afterprint', end); }; addEventListener('afterprint', end);
     Promise.all([...o.querySelectorAll('img')].map(i => i.decode ? i.decode().catch(() => { }) : 0)).then(() => window.print());
@@ -375,6 +381,7 @@
 .prtabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.prtabs .chip{white-space:normal;text-align:left}
 .prcols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px 28px;align-items:start}@media(max-width:860px){.prcols{grid-template-columns:minmax(0,1fr)}}
 .prstage{overflow:auto;border:1px solid var(--rule);background:#fff;max-height:80vh}.prstage[data-stage=find]{cursor:pointer}.prstage[data-stage=q]{max-width:640px;margin:8px 0}.prpic{position:relative;margin:0 auto}.prpic img{display:block;width:100%;height:auto;user-select:none}
+.prln{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.prln line{stroke:#16181b;stroke-width:1.5;vector-effect:non-scaling-stroke}.prln .on{stroke:#b5401d;stroke-width:2.5}
 .prpic i,.prpp i{position:absolute;transform:translate(-50%,-50%);font-style:normal;pointer-events:none;box-sizing:border-box}
 .prr{width:34px;height:34px;border:4px solid #b5401d;border-radius:50%}.prt{width:16px;height:16px;border:4px solid #b5401d;border-radius:50%;background:#fff}
 .prn{min-width:26px;height:26px;padding:0 5px;border-radius:13px;background:#16181b;color:#fff;font:600 14px/26px "Golos Text",sans-serif;text-align:center;border:0}.prn.on{background:#b5401d;outline:3px solid #fff}
@@ -387,7 +394,7 @@
 .prmsg{margin:10px 0}.prmsg.ok b{color:light-dark(#1e7a44,#7fd0a0)}.prmsg.bad b{color:var(--red-t,var(--red))}.prnote{margin:10px 0;max-width:760px}
 .prm{display:grid;gap:8px}.prm label{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px;align-items:center;border-bottom:1px solid var(--rule);padding-bottom:8px}.prm label.ok span::after{content:" ✓"}.prm label.bad span::after{content:" ✕"}@media(max-width:560px){.prm label{grid-template-columns:minmax(0,1fr)}}
 .pror{margin:0 0 10px;padding-left:1.6em}.prlinks{display:flex;flex-wrap:wrap;gap:8px 24px;margin:20px 0 8px}
-.pr3{width:100%;height:min(62vh,520px);background:var(--soft)}
+.pr3w{position:relative}.pr3l{position:absolute;left:12px;top:8px;z-index:1;margin:0!important}[data-sec=dis]{scroll-margin-top:72px}@media(max-width:760px){[data-sec=dis]{scroll-margin-top:112px}}.pr3{width:100%;height:min(62vh,520px);background:var(--soft)}
 #prprint{display:none}
 @media print{body.prprinting>*:not(#prprint){display:none!important}body.prprinting #prprint{display:block!important;font:10.5pt/1.32 "Golos Text",sans-serif;color:#000;background:#fff}#prprint h1{font-size:15pt;margin:0 0 6pt}#prprint p{margin:3pt 0;text-align:left;hyphens:manual}#prprint li{margin:0 0 6pt;break-inside:avoid}#prprint .prps{display:flex;gap:6mm;margin:3mm 0}#prprint .prpp{position:relative;flex:none}#prprint .prpp img{display:block;width:100%;height:100%;filter:grayscale(1) contrast(1.1)}#prprint .prn{background:#fff;color:#000;border:1.5pt solid #000;min-width:20px;height:20px;font-size:11px;line-height:17px;padding:0 3px}#prprint .prs{font-size:9pt}#prprint .prk{border-left:0;font-size:10pt;font-weight:500}#prprint .prl{border-bottom:.6pt solid #000;height:7mm;margin:0}@page{size:A4;margin:12mm 14mm}}
 @media(prefers-reduced-motion:no-preference){.prlist button{transition:background .12s}}`;

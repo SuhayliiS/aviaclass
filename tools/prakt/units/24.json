@@ -1,0 +1,127 @@
+{
+ "blend": "../site-praktikum/blend/24.blend",
+ "coll": "^A_gear$",
+ "tris": 100000,
+ "parts": {
+  "kl": {
+   "re": "^$",
+   "ex": [
+    0,
+    0.75,
+    0
+   ],
+   "box": [
+    -2,
+    2,
+    0.19,
+    0.8,
+    -2.7,
+    -1.3
+   ]
+  },
+  "kr": {
+   "re": "^$",
+   "ex": [
+    0,
+    -0.75,
+    0
+   ],
+   "box": [
+    -2,
+    2,
+    -0.8,
+    -0.19,
+    -2.7,
+    -1.3
+   ]
+  },
+  "8": {
+   "re": "^(axle8|axle8_nut)$",
+   "ex": [
+    0,
+    0,
+    -0.75
+   ]
+  },
+  "7": {
+   "re": "^(beam7|axle_sleeve|axle_web|pivot_sleeve|pivot_web|lug13|brake_rod)$",
+   "ex": [
+    0,
+    0,
+    -0.4
+   ]
+  },
+  "9": {
+   "re": "^(rod9|rod_end|fork|fork_bridge|lug10_lo|pivot7|pivot7_nut)$",
+   "ex": [
+    0.25,
+    0,
+    -0.1
+   ]
+  },
+  "10": {
+   "re": "^(link10_lo|link10_up|pin10|pinK|pinK_nut)$",
+   "ex": [
+    -0.3,
+    0.3,
+    0
+   ]
+  },
+  "12": {
+   "re": "^(rocker12|pin12|stop12)$",
+   "ex": [
+    -0.5,
+    -0.35,
+    0
+   ]
+  },
+  "13": {
+   "re": "^(d13_|pin13)",
+   "ex": [
+    -0.6,
+    0,
+    -0.25
+   ]
+  },
+  "11": {
+   "re": "^(c11_|bb_(ball|bush|eye|neck|pin|nut|washer|cotter|nip)$)",
+   "ex": [
+    -0.4,
+    0,
+    0.12
+   ]
+  },
+  "b": {
+   "re": "^bb_(base|bolts|fork)$",
+   "ex": [
+    -0.6,
+    0,
+    0.4
+   ]
+  },
+  "2": {
+   "re": "^(fit2_|brg5|nip6)",
+   "ex": [
+    0,
+    0,
+    0.45
+   ]
+  },
+  "3": {
+   "re": "^trun3",
+   "ex": [
+    0.5,
+    0,
+    0.2
+   ]
+  },
+  "1": {
+   "re": "^(cyl1|cyl_head|cyl1_gland|crown|band|lug10_up|trav_|bolt4|I_|brake_line)",
+   "ex": [
+    0.25,
+    0,
+    0.12
+   ]
+  }
+ }
+}

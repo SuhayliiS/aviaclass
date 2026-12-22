@@ -1,5 +1,5 @@
 {
- "blend": "/tmp/w/b26/26 МиГ-23 основная опора 3D.blend",
+ "blend": "../site-praktikum/blend/26.blend",
  "coll": "^Рис.1",
  "tris": 90000,
  "parts": {

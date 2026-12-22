@@ -1,0 +1,79 @@
+{
+ "blend": "../site-praktikum/blend/29.blend",
+ "skip": "^(wing_root|fuselage_side|leg_door|door_bkt|flange_hole|front_spar_web|root_rib_web|rivet|cap_h|cap_v|stiffener|rib_flange|Cube)",
+ "tris": 90000,
+ "parts": {
+  "u": {
+   "re": "^(axis_beam|axis_hanger|beam_tie|cyl_fork|flange)$",
+   "ex": [
+    0,
+    0,
+    0.4
+   ]
+  },
+  "2": {
+   "re": "^(axis2|axis2b)$",
+   "ex": [
+    0,
+    -0.35,
+    0.12
+   ]
+  },
+  "1": {
+   "re": "^(cyl1|rod1)$",
+   "ex": [
+    0.45,
+    0,
+    0.05
+   ]
+  },
+  "3": {
+   "re": "^(shock3|rod3)$",
+   "ex": [
+    -0.4,
+    0,
+    0.1
+   ]
+  },
+  "4": {
+   "re": "^(tube|lower_cast|fork_cheek|weld|head|window|clamp|low_lug1|lug3)$",
+   "ex": [
+    0,
+    0,
+    0
+   ]
+  },
+  "6": {
+   "re": "^(tow_loop|tow_web)$",
+   "ex": [
+    0.35,
+    0,
+    -0.1
+   ]
+  },
+  "5": {
+   "re": "^(lever5|axle|axle_boss)$",
+   "ex": [
+    0,
+    0,
+    -0.35
+   ]
+  },
+  "t": {
+   "re": "^(brake_plate|brake_cyl)$",
+   "ex": [
+    -0.1,
+    0.3,
+    -0.4
+   ]
+  },
+  "7": {
+   "re": "^(wheel_tyre|wheel_rim)$",
+   "ex": [
+    0,
+    -0.45,
+    -0.35
+   ]
+  }
+ }
+}

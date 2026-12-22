@@ -30,7 +30,7 @@ D = dict(
         dict(v='b', hl=['21', '20', '19'], t=('Пакет сжат', 'Pack compressed'), x=('Нажимной диск (21) прижимает вращающиеся диски (20) к неподвижным (19). Трение между ними тормозит колесо, энергия движения переходит в тепло.', 'The pressure plate (21) presses rotating discs (20) against fixed discs (19). Friction between them brakes the wheel and the energy of motion turns into heat.')),
         dict(v='c', hl=[], t=('Диски износились', 'Discs worn'), x=('Изношенный пакет тоньше, поэтому нажимной диск уходит дальше. Вместе с ним уходит внутрь хвостовик указателя. На плакате предел хода 36 мм: тогда диски пора менять.', 'A worn pack is thinner, so the pressure plate travels further. The indicator pin moves inwards with it. The poster gives a travel limit of 36 mm: then the discs are due for replacement.')),
     ]),
-    m3d=dict(lead=('Модель колеса с тормозом, разделённая на детали.', 'A model of the wheel with its brake, divided into parts.'),
+    m3d=dict(lead=('Модель колеса с тормозом, разделённая на детали.', 'A model of the wheel with its brake, divided into parts.'), far=2.1,
         parts=[
             dict(id='16', no='16', t=('Съёмная полуреборда', 'Removable flange')), dict(id='1', no='1', t=('Барабан', 'Drum'), d=('Вращается на подшипниках (13).', 'Rotates on bearings (13).')),
             dict(id='18', no='18', t=('Опорный фланец', 'Backing flange'), d=('Неподвижная опора пакета с другой стороны.', 'Fixed support on the other side of the pack.')),
@@ -61,5 +61,5 @@ D = dict(
             hint=('Посмотрите, от какой линии до какой идёт размер.', 'See which two lines the dimension connects.'),
             why=('Когда ход указателя при заторможенном колесе достигает 36 мм, изношенные диски меняют.', 'When the indicator travel reaches 36 mm with the brake applied, the worn discs are replaced.')),
     links=[dict(h='atlas.html#s11', t=('Лист атласа «Схемы шасси»', 'Atlas sheet on landing gear layouts (in Russian)')), dict(h='#uzly-40', t=('Плакат 40: основная нога шасси Ту-114', 'Poster 40: main landing gear leg of the Tu-114'))],
-    src=('плакат 39 «Тормозное колесо КТ-85/2», Ту-114, лист 1, и исходная схема указателя износа дисков', 'poster 39, KT-85/2 brake wheel of the Tu-114, sheet 1, and the original wear indicator diagram'),
+    src=('плакат 39 «Тормозное колесо КТ-85/2», лист 1, и исходный плакат с эмблемой «Ту-114» и схемой указателя износа дисков', 'poster 39, KT-85/2 brake wheel, sheet 1, and the original poster with the Tu-114 emblem and the wear indicator diagram'),
 )

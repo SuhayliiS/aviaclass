@@ -1,5 +1,5 @@
 {
- "blend": "/tmp/w/b39/39-real.blend",
+ "blend": "../site-praktikum/blend/39.blend",
  "coll": "^(Колесо|Ступица|Тормоз|Датчик)$",
  "tris": 120000,
  "parts": {

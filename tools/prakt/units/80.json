@@ -1,0 +1,119 @@
+{
+ "blend": "3d-61-84/_done/80/80 Рабочая модель.blend",
+ "coll": "^(Механизм выпущено|Обтекатель-борт выпущено)$",
+ "tris": 90000,
+ "parts": {
+  "14": {
+   "re": "^(flap|fitting_boss)",
+   "ex": [
+    0.6,
+    0.4,
+    1.6
+   ]
+  },
+  "5": {
+   "re": "^(wing_bracket|bracket_lug)",
+   "ex": [
+    -0.7,
+    0,
+    0.5
+   ]
+  },
+  "11": {
+   "re": "^(ball_screw|gearbox|torque|u_joint|flange|screw_bearing|ball_nut)",
+   "ex": [
+    0,
+    0,
+    0.9
+   ]
+  },
+  "10": {
+   "re": "^traverse",
+   "ex": [
+    0,
+    0,
+    0.55
+   ]
+  },
+  "9": {
+   "re": "^(carriage|axle|bushing|nut_web|rod_lug)",
+   "ex": [
+    0,
+    0,
+    0.3
+   ]
+  },
+  "8": {
+   "re": "^roller",
+   "ex": [
+    0,
+    -0.45,
+    0.3
+   ]
+  },
+  "7": {
+   "re": "^rail",
+   "ex": [
+    0,
+    0,
+    0.15
+   ]
+  },
+  "6": {
+   "re": "^(beam|crank_bracket|scissor_bracket)",
+   "ex": [
+    0,
+    0,
+    0
+   ]
+  },
+  "12": {
+   "re": "^rod_(carriage|flap)",
+   "ex": [
+    0,
+    -0.7,
+    0
+   ]
+  },
+  "13": {
+   "re": "^crank_[ABCs]",
+   "ex": [
+    0.5,
+    -0.4,
+    -0.1
+   ]
+  },
+  "17": {
+   "re": "^rod_fairing",
+   "ex": [
+    0.9,
+    -0.6,
+    0
+   ]
+  },
+  "18": {
+   "re": "^scissor_[12]",
+   "ex": [
+    0.9,
+    0,
+    -0.3
+   ]
+  },
+  "15": {
+   "re": "^(fairing_fix|rivets_fix)",
+   "ex": [
+    -0.5,
+    0,
+    -1
+   ]
+  },
+  "16": {
+   "re": "^(fairing_mov|rivets_mov|fair_bracket)",
+   "ex": [
+    0.4,
+    0,
+    -1.5
+   ]
+  }
+ }
+}

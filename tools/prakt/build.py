@@ -166,7 +166,7 @@ def build(n):
             have, ids = glb_parts(R(f)), [p['id'] for p in m['parts']]
             if set(ids) - have or have - set(ids): e.append(f'модель: в файле {sorted(have)}, в списке {ids}')
             if set(m['order']) - set(ids) or not m['order']: e.append('модель: порядок содержит лишнее')
-            b = os.path.getsize(R(f)) / 1e6; m['mb'] = [f'{b:.1f}'.replace('.', ','), f'{b:.1f}']
+            b = os.path.getsize(R(f)) / 1e6; t = f'{b:.1f}' if b >= .095 else f'{max(b, .01):.2f}'; m['mb'] = [t.replace('.', ','), t]
             if b > 6: e.append(f'модель тяжёлая: {b:.1f} МБ')
         for p in m['parts']:
             two(e, p['t'], 'деталь ' + p['id'])
@@ -181,6 +181,7 @@ def build(n):
         if any(q['q'][0] == D['qr']['q'][0] for q in D['tasks']): e.append('вопрос QR повторяет задание')
     elif n != 18: e.append('нет задания для входа по QR')
     out['tasks'] = D.get('tasks', []); out['qr'] = D.get('qr'); out['links'] = D['links']; out['src'] = D['src']
+    if D.get('notype'): out['notype'] = 1  # самолёт под вопросом: в заголовке печати тип не пишется
     if not 1 <= len(D['links']) <= 3: e.append('links: нужна глава и связанный узел')
     for l in D['links']: two(e, l['t'], 'ссылка'); link(e, l['h'], 'ссылка')
     two(e, D['src'], 'источник')

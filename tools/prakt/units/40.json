@@ -1,0 +1,95 @@
+{
+ "blend": "../site-praktikum/blend/40.blend",
+ "tris": 110000,
+ "parts": {
+  "2": {
+   "re": "^(frontstrut|rodend)$",
+   "ex": [
+    -0.9,
+    0,
+    0.3
+   ]
+  },
+  "р": {
+   "re": "^lever$",
+   "ex": [
+    -0.55,
+    0,
+    0
+   ]
+  },
+  "8": {
+   "re": "^(gearbox|gbneck|motor|connector)$",
+   "ex": [
+    -0.5,
+    0,
+    1.2
+   ]
+  },
+  "3": {
+   "re": "^(jack|jackrod|eye|tierod)$",
+   "ex": [
+    -0.45,
+    0,
+    0.6
+   ]
+  },
+  "4": {
+   "re": "^(lock1|lock2|knee)$",
+   "ex": [
+    0.7,
+    0,
+    0.2
+   ]
+  },
+  "6": {
+   "re": "^(damper|damperrod|dbeye|dteye)$",
+   "ex": [
+    -0.9,
+    0,
+    -0.2
+   ]
+  },
+  "7": {
+   "re": "^(strut|gland|trunnion|lug|piston|fork)$",
+   "ex": [
+    0,
+    0,
+    0
+   ]
+  },
+  "ш": {
+   "re": "^link$",
+   "ex": [
+    -0.35,
+    0,
+    -0.35
+   ]
+  },
+  "5": {
+   "re": "^(beam|pivot|saddle|axle|dbbracket|brakerod)$",
+   "ex": [
+    0,
+    0,
+    -0.7
+   ]
+  },
+  "к": {
+   "re": "^(tyre|bead|rim|web|hole|hub|brake)$",
+   "ex": [
+    0,
+    -1.6,
+    -0.7
+   ]
+  },
+  "о": {
+   "re": "^(trunnion_fit|node1_|locknode|jacknode)",
+   "ex": [
+    0,
+    0,
+    0.8
+   ]
+  }
+ },
+ "skip": "(frame|bay|nacelle|stringer|section|seam|lip|roof|wall_chord|jack_pad|post|kr_|rivet|uzel|^rib|node1_pad|lock_|Plane|lever_|collar|brace_e|bolt_A|castle|cotter|bolt_head|link_lug|node_b|pin_|pinL)"
+}
