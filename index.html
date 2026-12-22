@@ -657,7 +657,7 @@ h2::before,.sec-h h2::before{content:none!important;display:none!important}
 .tab.on{border-color:var(--bg)}}
 .ktoc{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}.ktoc button{font:500 14px "Golos Text";padding:7px 12px;border:1px solid rgba(255,255,255,.3);border-radius:4px;background:transparent!important;color:#fff!important;cursor:pointer}.ktoc button:hover{border-color:#fff}
 .qrband{padding-block:20px 0}.qrp{border:1px solid var(--rule);border-left:4px solid var(--red);border-radius:4px;padding:16px 20px;background:var(--soft)}.qrp h2{font-size:22px;margin:0 0 8px}.qrp .qrh{margin:0;font-weight:500}.qrp .qz{margin:12px 0 0!important;padding:0!important;border:0!important;background:none!important}.qrp .qq{margin:0!important;padding:0!important}.qrp ol{margin:0 0 12px;padding-left:20px}.qrp li{margin:4px 0}.qrp,.qrp p,.qrp li{text-align:left;hyphens:manual}
-@media print{header,#nav,footer,.rc-tabs,.rc-grp,.rc-intro,.rc-ai,.rc-row,.qrband,.ktoc,.tabs,.vbar,.vtop .vbtn,.btn{display:none!important}body{background:#fff!important;color:#000!important}.band{padding:8px 0!important}.rc{display:block!important}.rc-box{break-inside:avoid;border:1px solid #999!important;margin-bottom:8px}a{color:#000}}
+@media print{header,#nav,footer,.rc-tabs,.rc-grp,.rc-intro,.rc-ai,.rc-row,.qrband,.ktoc,.tabs,.vbar,.vtop .vbtn,.btn,.urel,.upnav,[data-enl],.lb,.uold:not([open]),.udata:not([open]){display:none!important}img[data-zg=src]{width:52%!important}body{background:#fff!important;color:#000!important}.band{padding:8px 0!important}.rc{display:block!important}.rc-box{break-inside:avoid;border:1px solid #999!important;margin-bottom:8px}a{color:#000}}
 .mdet summary{cursor:pointer;list-style:none}.mdet summary::-webkit-details-marker{display:none}.mdet summary::before{content:"▸ ";color:var(--red)}.mdet[open] summary::before{content:"▾ "}
 .estat{display:inline-block;font-size:14px;padding:4px 10px;border:1px solid var(--rule);border-radius:4px;color:var(--mute);margin:6px 0 10px}.estat.ok{border-color:var(--red);color:var(--ink)}
 @media(max-width:760px){img.v3{filter:drop-shadow(0 0 .45px #0b1a2e) drop-shadow(0 0 .45px #0b1a2e) drop-shadow(0 0 .3px #0b1a2e)}}
@@ -954,13 +954,15 @@ function konstrHTML(a){
 // полноэкранный просмотр фото
 function openLB(list,i){let k=i;const o=document.createElement('div');o.className='lb';o.setAttribute('role','dialog');o.setAttribute('aria-label','Просмотр фото');
   const draw=()=>{const [src,cap,cr]=list[k];o.innerHTML=`<button class="lbx" data-lb="x" aria-label="Закрыть">✕</button>${list.length>1?'<button class="lbp" data-lb="-1" aria-label="Назад">‹</button><button class="lbn" data-lb="1" aria-label="Вперёд">›</button>':''}<button class="lbz" data-lb="z" aria-pressed="false" aria-label="${EN()?'Zoom in':'Крупнее'}">+</button><figure><img src="${src}" alt="${esc(cap||'')}"><figcaption>${esc(cap||'')}${cr?`<span>${esc(cr)}</span>`:''}<span>${k+1} / ${list.length}</span></figcaption></figure>`};
-  const close=()=>{o.remove();removeEventListener('keydown',key)};
+  // просмотр занимает свой шаг истории: «Назад» закрывает его и оставляет на той же странице и схеме
+  const shut=()=>{o.remove();removeEventListener('keydown',key);removeEventListener('popstate',shut);removeEventListener('hashchange',shut)};
+  const close=()=>{shut();if(history.state&&history.state.lb)history.back()};
   const go=d=>{o.classList.remove('big');k=(k+d+list.length)%list.length;draw()};
   const big=(x,y)=>{const f=o.querySelector('figure'),i=f.querySelector('img'),r=i.getBoundingClientRect(),fx=x==null?.5:(x-r.left)/r.width,fy=y==null?.5:(y-r.top)/r.height,on=o.classList.toggle('big'),b=o.querySelector('.lbz');if(on){f.scrollLeft=i.offsetWidth*fx-f.clientWidth/2;f.scrollTop=i.offsetHeight*fy-f.clientHeight/2}b.textContent=on?'−':'+';b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?(EN()?'Zoom out':'Мельче'):(EN()?'Zoom in':'Крупнее'))};
   const key=e=>{if(e.key==='Escape')close();else if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1)};
   o.addEventListener('click',e=>{const b=e.target.closest('[data-lb]');if(b){const v=b.dataset.lb;v==='x'?close():v==='z'?big():go(+v);return}if(e.target.tagName==='IMG'){big(e.clientX,e.clientY);return}if(e.target===o||e.target.tagName==='FIGURE')close()});
   let x0=null;o.addEventListener('touchstart',e=>x0=e.touches.length>1||o.classList.contains('big')?null:e.touches[0].clientX,{passive:true});o.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(dx<0?1:-1);x0=null});
-  addEventListener('keydown',key);draw();document.body.appendChild(o);o.querySelector('.lbx').focus();if(innerWidth<700&&/img\/dia\//.test(list[k][0])){const i=o.querySelector('figure img');i.decode().then(()=>{if(i.isConnected&&!o.classList.contains('big')){const r=i.getBoundingClientRect();big(r.left,r.top)}}).catch(()=>{})}}
+  addEventListener('keydown',key);history.pushState({lb:1},'');addEventListener('popstate',shut);addEventListener('hashchange',shut);draw();document.body.appendChild(o);o.querySelector('.lbx').focus();if(innerWidth<700&&/img\/dia\//.test(list[k][0])){const i=o.querySelector('figure img');i.decode().then(()=>{if(i.isConnected&&!o.classList.contains('big')){const r=i.getBoundingClientRect();big(r.left,r.top)}}).catch(()=>{})}}
 // поиск
 function searchIndex(){ const r=[];
   S.aircraft.forEach(a=>r.push(['Самолёт',a.name+' '+a.type+' '+a.okb,a.name,'#'+a.slug]));
@@ -1171,7 +1173,7 @@ function poster(n){
     ${UZ&&UZ.d&&UZ.d[n]?`<details class="udata" style="margin-top:14px"><summary>Данные с плаката</summary>${UZ.d[n].map(([h,rows])=>`<h4 class="small" style="margin:10px 0 4px">${esc(h.charAt(0)+h.slice(1).toLowerCase())}</h4><dl class="udl">${rows.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`).join('')}</details>`:''}
     ${ac?`<p style="margin-top:16px"><a class="btn" href="#${ac.slug}-3d">3D-модель ${esc(ac.name)}</a></p>`:''}
     ${ch?`<p class="small" style="margin-top:14px">Теория: <a href="#kurs-${ch.slug}">${esc(ch.title)}</a></p>`:''}</aside></div>
-    ${rel.length?`<h2 style="margin-top:40px">Ещё по теме «${esc(S.systems[p[2]])}»</h2><div class="ugrid usm">${rel.map(ucard).join('')}</div>`:''}
+    ${rel.length?`<h2 class="urel" style="margin-top:40px">Ещё по теме «${esc(S.systems[p[2]])}»</h2><div class="ugrid usm urel">${rel.map(ucard).join('')}</div>`:''}
   </div></section>`;
 }
 function kurs(){
