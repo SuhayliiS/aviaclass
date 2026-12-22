@@ -158,7 +158,7 @@
     25: ['nose', ['На плакате — передняя стойка шасси Ту-154: вид спереди, разрезы и положение в нише.', 'The poster shows the Tu-154 nose gear: front view, sections and the leg in its well.'], ['Зачем на передней опоре демпфер шимми, если есть шлиц-шарнир?', 'Why does a nose gear need a shimmy damper if it already has torque links?'], 'tu-154'],
     26: ['gear', ['На плакате — основная опора МиГ-23. Выше на странице — схема с номерами и задание.', 'The poster shows the MiG-23 main gear leg. The numbered diagram and a task are above.'], ['Что из обозначенного на схеме двигает ногу, а что только фиксирует её положение?', 'Which of the numbered parts moves the leg and which only locks it?'], 'mig-23'],
     27: ['gear', ['На плакате — узлы основной опоры Су-9, ось колеса и тормоз.', 'The poster shows the Su-9 main gear units, wheel axle and brake.'], ['Куда уходит энергия удара при посадке?', 'Where does the landing impact energy go?']],
-    28: ['gear', ['На плакате — основная опора P-63: колесо, тормоз и механизм разворота колеса.', 'The poster shows the P-63 main gear: wheel, brake and the wheel turning mechanism.'], ['Что заполняет верхнюю и нижнюю полости амортизатора?', 'What fills the upper and lower chambers of the shock strut?'], 'p-63'],
+    28: ['gear', ['На плакате — основная опора P-63: колесо с тормозом в разрезе и червячный механизм уборки и выпуска, который вращает электромотор; для аварийного выпуска есть ручная лебёдка.', 'The poster shows the P-63 main gear: a section of the wheel and brake and the worm-gear retraction mechanism driven by an electric motor; a hand winch serves for emergency extension.'], ['Что заполняет верхнюю и нижнюю полости амортизатора?', 'What fills the upper and lower chambers of the shock strut?'], 'p-63'],
     29: ['gear', ['На плакате — основная опора МиГ-9.', 'The poster shows the MiG-9 main gear leg.'], ['Как выпустить шасси, если основная система уборки и выпуска отказала?', 'How can the gear be extended if the main retraction system has failed?']],
     31: ['retract', ['На плакате — основная опора Ил-10 и её кинематика: нога выпущена и убрана.', 'The poster shows the Il-10 main gear and its kinematics, extended and retracted.'], ['Сколько степеней подвижности у механизма уборки и что это значит?', 'How many degrees of freedom does the retraction linkage have, and what does that mean?']],
     32: ['springs', ['На плакате — пружинная тяга руля высоты и график её характеристики. На Ту-154 пружинные тяги включены и в проводку элеронов: они сохраняют поперечное управление, если один элерон заклинило или отказал его рулевой привод.', 'The poster shows the elevator spring rod and its characteristic. On the Tu-154 spring rods are also fitted in the aileron linkage: they keep roll control if one aileron jams or its actuator fails.'], ['Чем пружинная загрузка неудобна на большой скорости полёта?', 'What is wrong with plain spring feel at high speed?'], null, [P('mor', 31, 'с. 31')]],
@@ -166,7 +166,7 @@
     34: ['springs', ['На плакате — взлётно-посадочный пружинный загружатель руля высоты и его характеристика.', 'The poster shows the take-off and landing spring feel unit of the elevator and its characteristic.'], ['Что даёт излом на характеристике загружателя?', 'What does the kink in the feel unit characteristic give?']],
     35: ['springs', ['На плакате — полётный загружатель руля направления. На Ту-154 он подключается автоматически при уборке закрылков, примерно за 13 секунд.', 'The poster shows the in-flight rudder feel unit. On the Tu-154 it is engaged automatically when the flaps are retracted, in about 13 seconds.'], ['Зачем после уборки закрылков подключают более жёсткий загружатель руля направления?', 'Why is a stiffer rudder feel unit engaged after the flaps are retracted?'], 'tu-154', [P('mor', 29, 'с. 29')]],
     36: ['springs', ['На плакате — взлётно-посадочный загружатель руля направления. На Ту-154 механизм триммерного эффекта снимает нагрузку с педалей при отклонении руля до ±5°30′.', 'The poster shows the take-off and landing rudder feel unit. On the Tu-154 the trim-effect mechanism removes pedal force for rudder deflections up to ±5°30′.'], ['Как снять длительное усилие с педалей, если триммера на руле нет?', 'How is a steady pedal force removed if the rudder has no trim tab?'], 'tu-154', [P('mor', 29, 'с. 29')]],
-    37: ['nose', ['На плакате — передняя опора шасси Ил-14.', 'The poster shows the Il-14 nose gear leg.'], ['Что такое шимми и чем его гасят?', 'What is shimmy and how is it damped?']],
+    37: ['nose', ['На плакате — передняя опора шасси Ту-4 с двумя колёсами 950×350 мм и демпфером шимми. Натурный образец опоры есть в классе.', 'The poster shows the Tu-4 nose gear with two 950×350 mm wheels and a shimmy damper. A real nose gear of this type is in the classroom.'], ['Что такое шимми и чем его гасят?', 'What is shimmy and how is it damped?']],
     38: ['shock', ['На плакате — схема работы амортизатора главной ноги Ту-134: прямой и обратный ход.', 'The poster shows how the Tu-134 main gear shock absorber works on compression and extension.'], ['Зачем игла в отверстии амортизатора сделана конусной?', 'Why is the metering pin in the orifice tapered?']],
     39: ['brake', ['На плакате — тормозное колесо КТ-85/2 Ту-114: общий вид, разрез и указатель износа дисков.', 'The poster shows the KT-85/2 brake wheel of the Tu-114: general view, section and disc wear indicator.'], ['Как по указателю понять, что диски тормоза износились?', 'How does the indicator show that the brake discs are worn?']],
     40: ['gear', ['На плакате — основная нога шасси Ту-114, узел А и нога в нише.', 'The poster shows the Tu-114 main gear leg, detail A and the leg in its well.'], ['Зачем убираемой ноге замки выпущенного и убранного положения?', 'Why does a retractable leg need down- and up-locks?']],
@@ -205,7 +205,7 @@
     74: ['wing', ['На плакате — конструкция центроплана. Тип самолёта не подтверждён.', 'The poster shows a centre section structure. The aircraft type is not confirmed.'], ['Почему центроплан делают намного жёстче фюзеляжа в зоне стыка?', 'Why is the centre section much stiffer than the fuselage at the joint?']],
     75: ['joints', ['На плакате — технологические разъёмы передней части фюзеляжа Ту-124.', 'The poster shows the production joints of the Tu-124 forward fuselage.'], ['Чем технологический разъём отличается от эксплуатационного?', 'How does a production joint differ from a service joint?']],
     76: ['spoil', ['На плакате — управление элеронами и спойлерами Ил-86.', 'The poster shows the aileron and spoiler control of the Il-86.'], ['Почему на большом крыле элероны дополняют интерцепторами?', 'Why are ailerons supplemented by spoilers on a large wing?']],
-    77: ['spoil', ['На плакате — управление элеронами и элерон-интерцепторами Ту-154. Элерон-интерцепторы отклоняются только вверх и только когда элерон отклонён вверх больше чем на 1,5°; наибольший угол — 45°.', 'The poster shows the Tu-154 aileron and aileron-spoiler control. The aileron-spoilers deflect only upwards and only when the aileron is up by more than 1.5°; the maximum angle is 45°.'], ['На каком крыле отклоняется элерон-интерцептор при крене вправо?', 'On which wing does the aileron-spoiler rise in a right roll?'], 'tu-154', [P('mor', 31, 'с. 31')]],
+    77: ['spoil', ['На плакате — управление элеронами и элерон-интерцепторами Ту-154. По регулировочным данным плаката элерон-интерцепторы отклоняются только вверх, до 45° при подъёме элерона на 20°; пока элерон поднят меньше чем на 8°, они неподвижны.', 'The poster shows the Tu-154 aileron and aileron-spoiler control. According to the rigging data on the poster, the aileron-spoilers deflect only upwards, up to 45° when the aileron is raised 20°; while the aileron is raised less than 8° they stay still.'], ['На каком крыле отклоняется элерон-интерцептор при крене вправо?', 'On which wing does the aileron-spoiler rise in a right roll?'], 'tu-154'],
     78: ['layout', ['На плакате — компоновка Ту-134 на 64 пассажирских места.', 'The poster shows the Tu-134 layout with 64 passenger seats.'], ['Сколько весит коммерческая нагрузка 64 пассажиров с багажом по 20 кг?', 'What is the payload of 64 passengers with 20 kg of baggage each?']],
     79: ['spoil', ['На плакате — управление элеронами и интерцепторами-элеронами Ан-124.', 'The poster shows the aileron and roll-spoiler control of the An-124.'], ['Что делает интерцептор с подъёмной силой своей половины крыла?', 'What does a spoiler do to the lift on its half of the wing?']],
     80: ['hilift', ['На плакате — механизм навески закрылков Ан-124.', 'The poster shows the flap support mechanism of the An-124.'], ['Зачем закрылок выдвигают назад и образуют щель, а не просто отклоняют вниз?', 'Why is a flap moved aft to open a slot rather than just deflected down?']],
@@ -260,10 +260,29 @@
   const st = document.createElement('style');
   st.textContent = '.uexpl p{text-align:left;hyphens:manual}.uexpl summary{cursor:pointer}';
   document.head.appendChild(st);
+  /* Новые листы плакатов (22.12.2026, «Было и стало» v9): img/uzly3/N.webp */
+  const NEW = [10,18,21,23,25,26,27,28,29,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,68,69,70,71,72,73,74,75,76,77,78,79,80,81,83,84];
+  function sheet() {
+    const m = /^#uzly-(\d+)$/.exec(location.hash); if (!m) return;
+    const n = +m[1], app = document.getElementById('app');
+    if (!app || !NEW.includes(n) || app.querySelector('.unew')) return;
+    const en = window.LANG === 'en';
+    const fig = `<figure class="unew" data-noi18n style="margin:0 0 18px"><img src="img/uzly3/${n}.webp" width="1600" height="1133" alt="${en ? 'Poster' : 'Плакат'} ${n}, ${en ? 'current version' : 'новая версия'}" data-zoom style="width:100%;height:auto;border:1px solid var(--rule)"><figcaption class="small mute" style="margin-top:6px">${en ? 'Poster sheet, current version: diagrams drawn from 3D models of the parts. Click to enlarge.' : 'Лист плаката, новая версия: рисунки построены по 3D-моделям узлов. Нажмите, чтобы увеличить.'}</figcaption></figure>`;
+    const st = app.querySelector('.ustage');
+    if (st) {
+      const col = st.parentElement, d = document.createElement('details');
+      d.className = 'uold'; d.innerHTML = `<summary data-noi18n>${en ? 'Diagrams from the original poster' : 'Схемы с исходного плаката'}</summary>`;
+      [...col.children].forEach(c => d.appendChild(c));
+      col.appendChild(d); col.insertAdjacentHTML('afterbegin', fig);
+    } else {
+      const h = app.querySelector('.uexpl'); if (h) h.insertAdjacentHTML('beforebegin', fig);
+    }
+  }
   window.UZTX = { G, X, html };
   { const t = document.createElement('script'); t.src = 'konstrx.js'; t.defer = true; document.head.appendChild(t); }
   const app = document.getElementById('app');
-  if (app) new MutationObserver(() => apply()).observe(app, { childList: true });
-  addEventListener('hashchange', () => setTimeout(apply, 60));
-  setTimeout(apply, 60);
+  const run = () => { apply(); sheet(); };
+  if (app) new MutationObserver(run).observe(app, { childList: true });
+  addEventListener('hashchange', () => setTimeout(run, 60));
+  setTimeout(run, 60);
 })();
