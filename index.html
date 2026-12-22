@@ -717,7 +717,7 @@ const S=window.SITE, app=document.getElementById('app');
    Главная и список самолётов открываются сразу; странице, которой данные нужны, они догружаются перед показом; после загрузки страницы всё догружается в фоне. */
 const LZ={texts:['texts.js'],diploma:['diploma.js'],konspekt:['konspekt.js'],sprav:['sprav.js'],tests:['tests.js'],tests2:['tests2.js','tests3.js']},LZP={},LZD={};let LZT=0;
 const lzJS=src=>new Promise(ok=>{const e=document.createElement('script');e.src=src;e.onload=e.onerror=ok;document.head.appendChild(e)});
-const lzOne=k=>LZP[k]||(LZP[k]=LZ[k].reduce((p,src)=>p.then(()=>lzJS(src)),Promise.resolve()).then(()=>{LZD[k]=1;if(k==='diploma'&&typeof SIDX!=='undefined'&&SIDX)SIDX=searchIndex()}));
+const lzOne=k=>LZP[k]||(LZP[k]=(prev=>LZ[k].reduce((p,src)=>p.then(()=>lzJS(src)),Promise.resolve()).then(()=>{if(prev&&S[k]&&S[k]!==prev)for(const x in prev)if(!(x in S[k]))S[k][x]=prev[x]}))(S[k]).then(()=>{ /* записи, которые другие скрипты (aircraft2.js) добавили до догрузки, сохраняются */LZD[k]=1;if(k==='diploma'&&typeof SIDX!=='undefined'&&SIDX)SIDX=searchIndex()}));
 const lzAll=()=>Object.keys(LZ).reduce((p,k)=>p.then(()=>lzOne(k)),Promise.resolve());
 function lzNeed(h){if(h==='home'||h==='samolety')return [];
   const m=h.match(/^([a-z0-9-]+?)(?:-(opisanie|konstr|3d|chertezhi|foto|sravnenie))?$/);
