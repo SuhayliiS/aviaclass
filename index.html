@@ -164,6 +164,7 @@ input.search{width:100%;max-width:380px;min-height:46px;font:16px "Golos Text";p
 .dart{max-width:760px}.dart p{margin:0 0 12px;line-height:1.6}.dart .dli{padding-left:18px;position:relative}.dart .dli::before{content:"";position:absolute;left:4px;top:.65em;width:6px;height:6px;border-radius:50%;background:var(--red)}
 .dh{font:500 22px "Golos Text";margin:30px 0 10px;scroll-margin-top:90px}
 .dfig{margin:16px 0 20px;background:#fff;border:1px solid var(--rule);border-radius:4px;padding:10px}.dfig img{display:block;max-width:100%;max-height:520px;margin:0 auto;cursor:zoom-in}
+.dtab{border-collapse:collapse;width:100%;max-width:620px;margin:12px 0;font-size:15px}.dtab th,.dtab td{border-bottom:1px solid var(--rule);padding:7px 12px 7px 0;text-align:left;vertical-align:top;font-weight:400}.dtab th{color:var(--mute)}.dtab td{font-variant-numeric:tabular-nums}
 .dtoc{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto}.dtoc nav{display:flex;flex-direction:column}.dtoc button{all:unset;cursor:pointer;padding:5px 0;font-size:14px;color:var(--blue);border-top:1px solid var(--rule)}.dtoc button:hover{color:var(--red)}
 .zoom{position:fixed;inset:0;background:rgba(5,12,24,.9);display:flex;align-items:center;justify-content:center;z-index:100;cursor:zoom-out}.zoom img{max-width:94vw;max-height:92vh;background:#fff;border-radius:3px}
 @media (max-width:900px){.dwrap{grid-template-columns:1fr}.dtoc{position:static;max-height:none;order:-1}}
@@ -740,7 +741,7 @@ const HERO=['il-28','mig-15','tu-154','an-24','su-17','su-15','mig-23'];
 const QT=s=>((S.tests||{})[s]||[]).length;
 const qMedia=m=>!m||typeof m!=='object'?'':m.m?`<div class="qm qm3"><model-viewer data-src="${m.m}" alt="3D-модель к вопросу" camera-controls auto-rotate rotation-per-second="18deg" interaction-prompt="none" camera-orbit="35deg 70deg 90%" environment-image="neutral" exposure="1.1" shadow-intensity="0" touch-action="pan-y"></model-viewer><span class="hint">↻ потяните, чтобы повернуть</span></div>`:`<figure class="qm${m.v?' qv':''}${m.p?' qs':''}"><img ${PS(m.i)} alt="Изображение к вопросу" data-zoom loading="lazy"></figure>`;
 function QZ(s){const T=(S.tests||{})[s];if(!T||!T.length)return '';return `<div class="qz" id="quiz" data-qz="${s}"><h3>Проверь себя</h3><p class="small mute">${PLW(T.length,'вопрос','вопроса','вопросов')}. Выберите ответ, и сразу увидите, верно ли.</p>${T.map(([q,o,a,e,_,m],i)=>`<div class="qq" data-a="${a}"><p class="qn"><b>${i+1}.</b> ${esc(q)}</p>${qMedia(m)}<div class="qo">${o.map((x,j)=>`<button type="button" data-j="${j}"><span>${'АБВГ'[j]}</span>${esc(x)}</button>`).join('')}</div><p class="qe" hidden>${esc(e)}</p></div>`).join('')}<div class="qres" hidden></div><button type="button" class="qreset" hidden>Пройти заново</button></div>`}
-document.addEventListener('click',ev=>{const b=ev.target.closest('.qo button');if(b){const q=b.closest('.qq');if(q.classList.contains('done'))return;q.classList.add('done');const a=+q.dataset.a,j=+b.dataset.j;q.querySelectorAll('.qo button').forEach((x,k)=>{x.disabled=true;if(k===a)x.classList.add('ok')});if(j!==a)b.classList.add('bad');q.classList.add(j===a?'right':'wrong');q.querySelector('.qe').hidden=false;const Z=q.closest('.qz'),all=Z.querySelectorAll('.qq'),dn=Z.querySelectorAll('.qq.done');if(dn.length===all.length){const r=Z.querySelectorAll('.qq.right').length,R=Z.querySelector('.qres');R.hidden=false;R.textContent=`Результат: ${r} из ${all.length}. `+(r>=all.length*.9?'Отлично!':r>=all.length*.7?'Хорошо, но загляните в конспект.':'Стоит перечитать конспект главы.');Z.querySelector('.qreset').hidden=false}return}
+document.addEventListener('click',ev=>{const b=ev.target.closest('.qo button');if(b){const q=b.closest('.qq');if(!q)return;if(q.classList.contains('done'))return;q.classList.add('done');const a=+q.dataset.a,j=+b.dataset.j;q.querySelectorAll('.qo button').forEach((x,k)=>{x.disabled=true;if(k===a)x.classList.add('ok')});if(j!==a)b.classList.add('bad');q.classList.add(j===a?'right':'wrong');q.querySelector('.qe').hidden=false;const Z=q.closest('.qz'),all=Z.querySelectorAll('.qq'),dn=Z.querySelectorAll('.qq.done');if(dn.length===all.length){const r=Z.querySelectorAll('.qq.right').length,R=Z.querySelector('.qres');R.hidden=false;R.textContent=`Результат: ${r} из ${all.length}. `+(r>=all.length*.9?'Отлично!':r>=all.length*.7?'Хорошо, но загляните в конспект.':'Стоит перечитать конспект главы.');Z.querySelector('.qreset').hidden=false}return}
 const r=ev.target.closest('.qreset');if(r){const Z=r.closest('.qz');Z.querySelectorAll('.qq').forEach(q=>{q.classList.remove('done','right','wrong');q.querySelector('.qe').hidden=true;q.querySelectorAll('button').forEach(x=>{x.disabled=false;x.classList.remove('ok','bad')})});Z.querySelector('.qres').hidden=true;r.hidden=true;Z.scrollIntoView({behavior:'smooth'})}});
 // раздел «Авиамузеи»
 function muzei(){
@@ -904,19 +905,22 @@ function sravnenie(first,emb){ if(first&&A(first)&&first!==CMPSEED){CMPSEED=firs
 
 // Конструкция по частям: тексты и рисунки из глав диплома + аннотации 3D
 const DIP_PARTS={ // [глава, от, до) индексы в SITE.diploma
- 'a-20':{wing:[['krylo',5,7],['krylo',151,198]],tail:[['operenie',12,15]]},
- 'mig-15':{wing:[['krylo',8,10],['krylo',241,323]],tail:[['operenie',15,19]]},
- 'yak-25':{wing:[['krylo',323,326]]},
- 'yak-26':{wing:[['krylo',11,13]]},
- 'su-15':{wing:[['krylo',14,16]],tail:[['operenie',20,23]]},
- 'il-28':{wing:[['krylo',17,19],['krylo',326,339],['operenie',30,35]],tail:[['operenie',23,25]]},
- 'tu-154':{wing:[['krylo',339,370]],gear:[['shassi',231,338]]},
- 'p-63':{gear:[['shassi',413,444]]}
+ 'a-20':{wing:[['krylo',4,7],['krylo',152,192]],tail:[['operenie',11,14]]},
+ 'mig-15':{wing:[['krylo',7,10],['krylo',226,294]],tail:[['operenie',14,17]]},
+ 'yak-25':{wing:[['krylo',294,296]]},
+ 'yak-26':{wing:[['krylo',10,13]],tail:[['operenie',17,20]]},
+ 'su-15':{wing:[['krylo',13,16],['krylo',307,312]],tail:[['operenie',20,23]]},
+ 'il-28':{wing:[['krylo',16,19],['krylo',296,302],['operenie',32,37]],tail:[['operenie',23,26]]},
+ 'tu-154':{wing:[['krylo',302,307]],gear:[['shassi',206,302]]},
+ 'p-63':{gear:[['shassi',370,396]]}
 };
 const PARTS=[['nose','Носовая часть и кабина',/нос|фонар|кабин|воздухозаборн|обтекател/i],['fus','Фюзеляж',/фюзеляж/i],['wing','Крыло',/крыл|консол|элерон/i],['tail','Оперение (хвостовая часть)',/киль|стабилизатор|оперен/i],['eng','Силовая установка',/двигател|гондол|винт/i],['gear','Шасси',/шасси|опор/i],['arm','Вооружение и оборудование',/вооруж|пушк|оборудован/i]];
+const dTab=L=>`<table class="dtab">${L.map(([a,b])=>`<tr><th scope="row">${esc(a)}</th><td>${esc(b)}</td></tr>`).join('')}</table>`;
 function dipBlocks(ranges){const D=S.diploma||{};let h='';ranges.forEach(([c,a,b])=>{(D[c]||[]).slice(a,b).forEach(([k,t])=>{
   if(k==='img') h+=`<figure class="dfig"><img data-src="${t}" data-pack="${c}" alt="Иллюстрация к главе" data-zoom></figure>`;
-  else if(k==='h'&&!/^(Взлетная масса|Максимальная скорость|Дальность полета|Потолок|Год выпуска|Крейсерская скорость|Число пассажиров|Максимальная бомбовая нагрузка)/.test(t)) h+=`<h4>${esc(t)}</h4>`;
+  else if(k==='tab') h+=dTab(t);
+  else if(k==='h') h+=`<h4>${esc(t)}</h4>`;
+  else if(k==='li') h+=`<p class="dli">${esc(t)}</p>`;
   else h+=`<p>${esc(t)}</p>`})});return h}
 const SCH={"il-28": [["img/sch/18-1.svg", "Оперение Ил-28: киль и стабилизатор, вид сзади (силовой набор)", 18], ["img/sch/18-2.svg", "Хвостовая часть фюзеляжа Ил-28 с оперением, вид сбоку", 18]], "tu-154": [["img/sch/10.svg", "Внутренний предкрылок Ту-154", 10], ["img/sch/24.svg", "Основная опора шасси Ту-154", 24], ["img/sch/25-2.svg", "Передняя опора, разрезы", 25], ["img/sch/25-3.svg", "Передняя опора в нише", 25], ["img/sch/25-1.svg", "Передняя опора шасси, вид спереди", 25]], "yak-26": [["img/sch/21-1.svg", "Як-26 вид сбоку", 21]], "mig-23": [["img/sch/26-1.svg", "Основная опора шасси", 26]]};Object.assign(SCH,S.sch||{});
 const PARTIMG={'il-28':{tail:['il-28-tail','Хвостовое оперение Ил-28']},'mig-15':{tail:['mig-15-tail','Хвостовое оперение МиГ-15']},'su-15':{tail:['su-15-tail','Хвостовое оперение Су-15']},'tu-154':{tail:['tu-154-tail','Т-образное оперение Ту-154: киль, стабилизатор, рули']}};
@@ -1146,10 +1150,7 @@ function kurs(){
 function chapter(c){
   const ps=S.posters.filter(p=>p[2]===c.sys);
   if(ps.length&&!UZ){const hh=location.hash;uzLoad().then(()=>{if(location.hash===hh)route()})}
-  const DRAFT={operenie:new Set([26,35,36,37])};
-  let D=((S.diploma||{})[c.slug]||[]).filter((x,i)=>!(DRAFT[c.slug]&&DRAFT[c.slug].has(i)));
-  if(c.slug==='upravlenie') D=[];
-  {const ci=D.findIndex((x,i)=>x[1]==='Ресурсы'&&D[i+1]&&D[i+1][1]==='Книги'); if(ci>0) D=D.slice(0,ci);}
+  let D=((S.diploma||{})[c.slug]||[]);
   const K=(S.konspekt||{})[c.slug];
   const TM=(S.glossary||[]).filter(g=>g[2]===c.slug);
   const terms=TM.length?`<details class="kon terms" id="terms"><summary class="kon-tag" style="cursor:pointer">Термины главы (${TM.length})</summary><dl>${TM.map(g=>gItem(g)).join('')}</dl><p class="small"><a href="#slovar">Весь словарь</a></p></details>`:'';
@@ -1157,6 +1158,7 @@ function chapter(c){
   const md=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
   let kon='';
   if(DIA.some(d=>d[2]===c.slug))toc.push(['dia','Схемы и анимации']);
+  const TMA=c.slug==='operenie'&&window.KLASS&&KLASS.theme?KLASS.theme():'';if(TMA)toc.push(['tema','Разбор темы']);
   if(K){toc.push(['kon','Конспект главы']);
     kon=`<div class="kon" id="kon"><div class="kon-tag">Конспект главы</div>${K.s.map(([h,b])=>{const id='h'+(hi++);toc.push([id,h]);
       let html='',ul=false;b.forEach(([k,t])=>{if(k==='li'){if(!ul){html+='<ul>';ul=true}html+=`<li>${md(t)}</li>`}else{if(ul){html+='</ul>';ul=false}html+=`<p>${md(t)}</p>`}});if(ul)html+='</ul>';
@@ -1167,18 +1169,18 @@ function chapter(c){
     if(TM.length) toc.push(['terms','Термины главы']);
     if(D.length) toc.push(['dip','Примеры конструкций']);}
   const NM=x=>{x=String(x).replace(/\bМИГ-/g,'МиГ-').replace(/\bТУ-(\d)/g,'Ту-$1').replace(/\b[CС]У-(\d)/g,'Су-$1').replace(/\bЯК-(\d)/g,'Як-$1').replace(/\bИЛ-(\d)/g,'Ил-$1').replace(/\bАН-(\d)/g,'Ан-$1');if(x.length>6&&x===x.toUpperCase()&&/[А-Я]{4}/.test(x)){x=x.toLowerCase().replace(/^./,c=>c.toUpperCase()).replace(/«([а-я])/g,(m,c)=>'«'+c.toUpperCase()).replace(/"([а-я])/g,(m,c)=>'"'+c.toUpperCase()).replace(/\b(миг|ту|су|як|ил|ан)-/g,m=>({'миг-':'МиГ-','ту-':'Ту-','су-':'Су-','як-':'Як-','ил-':'Ил-','ан-':'Ан-'})[m])}return x};
-  D=D.map(([k,t])=>[k,k==='img'?t:NM(t)]);
+  D=D.map(([k,t])=>[k,k==='img'||k==='tab'?t:NM(t)]);
   const body=D.map(([k,t])=>{
-    if(k==='h'&&/^(Максимальная бомбовая нагрузка|Радиус действия|М = |Значения|Эти |Это |Отсутствие|Взлетная масса|Максимальная скорость|Дальность полета|Потолок|Год выпуска|Крейсерская скорость|Число пассажиров|Удлинение|Сужение|Относительная толщина|Конструкция элементов крыла включает|[а-яё])|\(\d+(,\d+)?кб\)/.test(t)) return `<p>${esc(t)}</p>`;
+    if(k==='tab') return dTab(t);
     if(k==='h'){const id='h'+(hi++);toc.push([id,t]);return `<h3 class="dh" id="${id}">${esc(t)}</h3>`}
     if(k==='img') return `<figure class="dfig"><img data-src="${t}" alt="Иллюстрация к главе" data-zoom></figure>`;
     if(k==='li') return `<p class="dli">${esc(t)}</p>`;
     return `<p>${esc(t)}</p>`}).join('');
   return `<section class="band"><div class="wrap"><div class="crumbs" style="color:var(--mute)"><a href="#kurs">Конструкция</a> / ${esc(c.title)}</div><h1>${esc(c.title)}</h1>${(()=>{const L=toc.filter(([id])=>!/^h\d+$/.test(id));return L.length>1?`<nav class="ktoc" aria-label="Разделы главы">${L.map(([id,t])=>`<button type="button" data-to="${id}">${esc(t)}${id==='dip'?' (дополнительно)':''}</button>`).join('')}</nav>`:''})()}
-  <div class="dwrap"><article class="dart">${c.slug==='obshchie'?liftLab():''}${c.slug==='operenie'?vtLab():''}${window.UCH?UCH.link(c.slug):''}${diaBlock(c.slug)}${vidBlock(c.slug)}${kon}${terms}${D.length?(K?'<h2 class="diph" id="dip">Примеры конструкций</h2>':'')+body+`<p class="note">${'Источник текста и иллюстраций: выпускная квалификационная работа «<a href="https://project13309195.tilda.ws/" target="_blank" rel="noopener">Виртуальный кабинет конструкции самолётов</a>», Самарский университет.'}</p>`
+  <div class="dwrap"><article class="dart">${c.slug==='obshchie'?liftLab():''}${c.slug==='operenie'?vtLab():''}${window.UCH?UCH.link(c.slug):''}${diaBlock(c.slug)}${vidBlock(c.slug)}${TMA}${kon}${terms}${D.length?(K?'<h2 class="diph" id="dip">Примеры конструкций</h2>':'')+body+`<p class="note">${'Источник текста и иллюстраций: выпускная квалификационная работа «<a href="https://project13309195.tilda.ws/" target="_blank" rel="noopener">Виртуальный кабинет конструкции самолётов</a>», Самарский университет.'}</p>`
      :K?'':`<h2>Разделы</h2><ol>${c.parts.map(t=>`<li style="margin:6px 0">${esc(t)}</li>`).join('')}</ol>`}${K?'<p class="note">Конспект подготовлен по учебникам Житомирского, Егера и Шульженко и проверен по самолётам класса.</p>':''}</article>
   <aside class="dtoc"><div class="aside"><h3>Содержание</h3>${toc.length?`<nav>${toc.map(([id,t])=>`<button data-to="${id}">${esc(t)}</button>`).join('')}</nav>`:`<p class="small mute">Появится вместе с текстом.</p>`}<p class="small mute" style="margin-top:12px">${PLW(ps.length,'плакат','плаката','плакатов')} по теме в классе.</p></div></aside></div>
-  ${tourNav(c)}${ps.length?`<h2 style="margin-top:28px">Плакаты по теме</h2><div class="grid">${ps.slice(0,12).map(pcard).join('')}</div>`:''}</div></section>`;
+  ${QT(c.slug)?`<p><a class="btn" href="#testy-${c.slug}-nach">Тест по теме</a></p>`:''}${tourNav(c)}${ps.length?`<h2 style="margin-top:28px">Плакаты по теме</h2><div class="grid">${ps.slice(0,12).map(pcard).join('')}</div>`:''}</div></section>`;
 }
 const AG=[
  ['Аудитория 117','Самолётный класс кафедры конструкции и проектирования летательных аппаратов Самарского университета: корпус 10, аудитория 117. Здесь изучают устройство самолёта.'],
