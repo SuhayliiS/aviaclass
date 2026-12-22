@@ -1,0 +1,96 @@
+{
+ "blend": "/tmp/w/b26/26 МиГ-23 основная опора 3D.blend",
+ "coll": "^Рис.1",
+ "tris": 90000,
+ "parts": {
+  "1": {
+   "re": "^(flap|lip|stiff|hingebr|hingestrip|horn)$",
+   "ex": [
+    -0.55,
+    0,
+    0.35
+   ]
+  },
+  "2": {
+   "re": "^(bellcrank|bcbracket|pushrod|flaplink|flaplug)$",
+   "ex": [
+    -0.35,
+    -0.45,
+    0.05
+   ]
+  },
+  "3": {
+   "re": "^(rod|gland|barrel|cylbr|topblock)$",
+   "ex": [
+    0,
+    0,
+    0.7
+   ]
+  },
+  "4": {
+   "re": "^(pivot|pivothead|bossR|valve)$",
+   "ex": [
+    0.55,
+    0,
+    0.15
+   ]
+  },
+  "5": {
+   "re": "^(beam|beam2|bossL|pinL|gusset|stop|lockbr)$",
+   "ex": [
+    0,
+    0,
+    0
+   ]
+  },
+  "6": {
+   "re": "^spring$",
+   "ex": [
+    0.1,
+    -0.5,
+    -0.1
+   ],
+   "box": [
+    0.76,
+    1.1,
+    -0.06,
+    0.06,
+    0.84,
+    0.97
+   ]
+  },
+  "7": {
+   "re": "^(scale|tick|pointer)$",
+   "ex": [
+    0,
+    -0.55,
+    -0.05
+   ]
+  },
+  "8": {
+   "re": "^(semifork|knuckle|neck|axleboss|legfoot|axle|seam|locklug)$",
+   "ex": [
+    0,
+    0,
+    -0.45
+   ]
+  },
+  "k": {
+   "re": "^(tyre|rim|web|hub|cap|brake|brakehub|torquelug)$",
+   "ex": [
+    -0.75,
+    0,
+    -0.45
+   ]
+  },
+  "h": {
+   "re": "^(fitting|pipe|pipe_up|tube)$",
+   "ex": [
+    0.35,
+    -0.75,
+    0
+   ],
+   "own": 1
+  }
+ }
+}
