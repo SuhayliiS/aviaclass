@@ -261,13 +261,15 @@
   st.textContent = '.uexpl p{text-align:left;hyphens:manual}.uexpl summary{cursor:pointer}';
   document.head.appendChild(st);
   /* Новые листы плакатов (22.12.2026, «Было и стало» v9): img/uzly3/N.webp */
-  const NEW = [10,18,21,23,25,26,27,28,29,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,68,69,70,71,72,73,74,75,76,77,78,79,80,81,83,84];
+  const NEW = [10,18,21,23,24,25,26,27,28,29,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,68,69,70,71,72,73,74,75,76,77,78,79,80,81,83,84];
+  const TWO = { 70: [2], 78: [2] }; // второй лист плаката: img/uzly3/N-2.webp
   function sheet() {
     const m = /^#uzly-(\d+)$/.exec(location.hash); if (!m) return;
     const n = +m[1], app = document.getElementById('app');
     if (!app || !NEW.includes(n) || app.querySelector('.unew')) return;
     const en = window.LANG === 'en';
-    const fig = `<figure class="unew" data-noi18n style="margin:0 0 18px"><img src="img/uzly3/${n}.webp" width="1600" height="1133" alt="${en ? 'Poster' : 'Плакат'} ${n}, ${en ? 'current version' : 'новая версия'}" data-zoom style="width:100%;height:auto;border:1px solid var(--rule)"><figcaption class="small mute" style="margin-top:6px">${en ? 'Poster sheet, current version: diagrams drawn from 3D models of the parts. Click to enlarge.' : 'Лист плаката, новая версия: рисунки построены по 3D-моделям узлов. Нажмите, чтобы увеличить.'}</figcaption></figure>`;
+    let fig = `<figure class="unew" data-noi18n style="margin:0 0 18px"><img src="img/uzly3/${n}.webp" width="1600" height="1133" alt="${en ? 'Poster' : 'Плакат'} ${n}, ${en ? 'current version' : 'новая версия'}" data-zoom style="width:100%;height:auto;border:1px solid var(--rule)"><figcaption class="small mute" style="margin-top:6px">${en ? 'Poster sheet, current version: diagrams drawn from 3D models of the parts. Click to enlarge.' : 'Лист плаката, новая версия: рисунки построены по 3D-моделям узлов. Нажмите, чтобы увеличить.'}</figcaption></figure>`;
+    fig += (TWO[n] || []).map(k => `<figure class="unew2" data-noi18n style="margin:0 0 18px"><img src="img/uzly3/${n}-${k}.webp" width="1600" height="1131" alt="${en ? 'Poster' : 'Плакат'} ${n}, ${en ? 'sheet' : 'лист'} ${k}" data-zoom loading="lazy" style="width:100%;height:auto;border:1px solid var(--rule)"><figcaption class="small mute" style="margin-top:6px">${en ? 'Sheet' : 'Лист'} ${k}</figcaption></figure>`).join('');
     const st = app.querySelector('.ustage');
     if (st) {
       const col = st.parentElement, d = document.createElement('details');
