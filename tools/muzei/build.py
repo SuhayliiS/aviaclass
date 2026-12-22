@@ -16,6 +16,8 @@ ROOT = HERE.parent.parent
 PLACE = json.loads((HERE / 'places.json').read_text('utf-8'))
 CITY = json.loads((HERE / 'cities-en.json').read_text('utf-8'))
 NOTE = {'посещение по записи': 'visits by appointment', 'посещение по заявке': 'visits on request'}
+# рядом в энциклопедии другой музей: Зал славы астронавтов, Planes of Fame
+NOT_ENC = {'Kennedy Space Center Visitor Complex', 'Yanks Air Museum'}
 TL = dict(zip('АБВГДЕЗИЙКЛМНОПРСТУФЭЫабвгдезийклмнопрстуфэы', 'ABVGDEZIYKLMNOPRSTUFEYabvgdeziyklmnoprstufey'))
 TL.update({'Ж': 'Zh', 'Х': 'Kh', 'Ц': 'Ts', 'Ч': 'Ch', 'Ш': 'Sh', 'Щ': 'Shch', 'Ю': 'Yu', 'Я': 'Ya', 'ж': 'zh', 'х': 'kh', 'ц': 'ts',
            'ч': 'ch', 'ш': 'sh', 'щ': 'shch', 'ю': 'yu', 'я': 'ya', 'ё': 'yo', 'ь': '', 'ъ': ''})
@@ -64,11 +66,14 @@ for line in (HERE / 'museums.txt').read_text('utf-8').splitlines():
     if s: m['i'] = src(s)
     if tour: m['t'] = tour
     if note: m['o'], m['oe'] = note, NOTE.get(note, '')
-    k = [i for i, q in enc if abs(q[0] - lat) < .012 and abs(q[1] - lon) < .012]
-    if len(k) == 1: m['k'] = k[0]
     m.update(PLACE.pop(f'{n}, {c}', {}))
     out.append(m)
 err += ['places.json: нет такого музея: ' + k for k in PLACE]
+# страница энциклопедии достаётся ближайшему музею, не дальше ~1 км
+for i, q in enc:
+    d, m = min(((abs(q[0] - m['p'][0]) + abs(q[1] - m['p'][1]), n) for n, m in enumerate(out) if m['n'] not in NOT_ENC))
+    if d < .015:
+        out[m]['k'] = i
 if err:
     sys.exit('\n'.join(err))
 names = [(m['n'], m['c']) for m in out]

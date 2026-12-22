@@ -51,7 +51,7 @@ function ecard(o){
   const r=(o.r||[]).map(RL).slice(0,2).join(', ')||(o.t==='e'?(o.et||''):o.t==='m'?(o.loc||''):o.t==='o'?(o.made.length?'продукция в каталоге: '+o.made.length:''):o.t==='p'?(o.des.length?'машин в каталоге: '+o.des.length:''):'');
   const im=o.s&&acImg(o.s);
   const th=!im&&o.th?`<span class="eth" style="${thSt(o.th)}" role="img" aria-label="Фото: ${esc(o.n)}"></span>`:'';
-  return `<a class="ecard${th?' hasth':''}${o.s?' cls':''}" href="#e-${o.id}">${im?`<img src="${im}" alt="" loading="lazy">`:th}<span class="et">${esc(sub)}</span><b>${esc(o.n)}</b>${r?`<span class="er">${esc(r)}</span>`:''}${o.b?`<span class="er">построено: ${fmtN(o.b)}</span>`:''}${o.s?'<span class="badge">в самолётном классе</span>':''}${o.ar&&!o.s?'<span class="er">есть подробная статья</span>':''}</a>`;
+  return `<a class="ecard${th?' hasth':''}${o.s?' cls':''}" href="#e-${o.id}">${im?`<img src="${im}" alt="" loading="lazy">`:th}<span class="et">${esc(sub)}</span><b>${esc(o.n)}</b>${r?`<span class="er">${esc(r)}</span>`:''}${o.b&&!o.bn?`<span class="er">построено: ${fmtN(o.b)}</span>`:''}${o.s?'<span class="badge">в самолётном классе</span>':''}${o.ar&&!o.s?'<span class="er">есть подробная статья</span>':''}</a>`;
 }
 const crumbs=(...p)=>`<p class="crumbs"><a href="#enc">Энциклопедия</a>${p.map(([h,t])=>` › ${h?`<a href="${h}">${esc(t)}</a>`:esc(t)}`).join('')}</p>`;
 const loading=()=>`<section class="band"><div class="wrap">${crumbs()}<h1>Энциклопедия</h1><p class="mute">Загружаем каталог…</p></div></section>`;
@@ -77,7 +77,7 @@ ENC.render=h=>{
   if(/^e-q\d+$/.test(h)){const o=E(h.slice(2));return o?entity(o):`<section class="band"><div class="wrap">${crumbs()}<h1>Не найдено</h1><p>В каталоге нет такой записи. <a href="#katalog">Открыть каталог</a></p></div></section>`}
   return '';
 };
-ENC.after=h=>{ if(/^e-q\d+$/.test(h)&&ENC.d){const o=E(h.slice(2));if(o&&o.ar)ENC.loadArt().then(t=>{const el=document.getElementById('warts'),a=t[o.id];if(!el||!a)return;el.innerHTML=a.s.map(([hd,tx])=>`<details class="eart"${a.s.length<4?' open':''}><summary>${esc(hd)}</summary>${tx.split(/\n+/).map(p=>`<p>${esc(p)}</p>`).join('')}</details>`).join('')+`<p class="small mute">Разделы статьи «<a href="https://ru.wikipedia.org/w/index.php?oldid=${a.rev}" target="_blank" rel="noopener">${esc(a.t)}</a>» Русской Википедии (версия ${a.rev}), авторы — участники Википедии, лицензия <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ru" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Выбраны разделы об истории, конструкции и эксплуатации; длинные разделы сокращены по границе предложения, в остальном текст не изменён. Факты не проверялись редакцией сайта.</p>`});if(o&&o.w)ENC.loadTx().then(t=>{const el=document.getElementById('wq');if(el&&t[o.id]!==undefined)el.innerHTML=t[o.id].split(/\n+/).map(p=>`<p>${esc(p)}</p>`).join('')})}
+ENC.after=h=>{ if(/^e-q\d+$/.test(h)&&ENC.d){const o=E(h.slice(2));if(o&&o.ar)ENC.loadArt().then(t=>{const el=document.getElementById('warts'),a=t[o.id];if(!el||!a)return;el.innerHTML=a.s.map(([hd,tx])=>`<details class="eart"${a.s.length<4?' open':''}><summary>${esc(hd)}</summary>${tx.split(/\n+/).map(p=>`<p>${esc(p)}</p>`).join('')}</details>`).join('')+`<p class="small mute">Разделы статьи «<a href="https://ru.wikipedia.org/w/index.php?oldid=${a.rev}" target="_blank" rel="noopener">${esc(a.t)}</a>» Русской Википедии (версия ${a.rev}), авторы — участники Википедии, лицензия <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ru" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Выбраны разделы об истории, конструкции и эксплуатации; длинные разделы сокращены по границе предложения, в остальном текст не изменён.</p>`});if(o&&o.w)ENC.loadTx().then(t=>{const el=document.getElementById('wq');if(el&&t[o.id]!==undefined)el.innerHTML=t[o.id].split(/\n+/).map(p=>`<p>${esc(p)}</p>`).join('')})}
   if((h==='katalog'||h.startsWith('katalog-'))&&ENC.d) bindKat();
   if(h.startsWith('enc-sravnenie')&&ENC.d) bindCmp();
 };
@@ -99,7 +99,6 @@ function landing(){
   <div class="egrid sm">${L.filter(o=>o.ar&&!o.s).sort((a,b)=>(a.t==='e')-(b.t==='e')||(a.y||0)-(b.y||0)).map(ecard).join('')}</div>
   <h2 class="grph">Откуда данные</h2>
   <p>Основа каталога — открытая база <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Викиданные</a> (лицензия CC0) и вступления статей Русской Википедии (лицензия CC BY-SA 4.0, у каждой выдержки указана статья). Фотографии — с Викисклада: миниатюры показаны только для файлов со свободной лицензией, автор и лицензия подписаны под фото на странице записи. Подробнее, а также какие идеи взяты у музейных каталогов и авиационных энциклопедий, — на странице <a href="#enc-istochniki">«Источники и лицензии»</a>.</p>
-  <p class="note">Каталог собран автоматически и будет пополняться. Данные открытых баз могут содержать неточности; характеристики машин самолётного класса сверены отдельно и приведены на их страницах.</p>
   </div></section>`;
 }
 ENC.go=q=>{CF.q=q||'';CF.t='';CF.page=1;if(location.hash==='#katalog'&&ENC.rerender)ENC.rerender();else location.hash='katalog'};
@@ -127,7 +126,6 @@ function katalog(){
   const title=CF.t?T[CF.t][1]:'Каталог';
   return `<section class="band"><div class="wrap">${crumbs([null,title])}
   <h1>${esc(title)}</h1>
-  <p class="estat">Справочный каталог из открытых данных (Wikidata, Википедия). Записи кафедрой не проверялись; проверенные материалы — в разделах «Самолёты класса» и «Конструкция».</p>
   <div class="kbar"><input id="eq" type="search" value="${esc(CF.q)}" placeholder="Название, конструктор, завод, тип…" aria-label="Поиск в каталоге" autocomplete="off"></div>
   <details class="filters"${innerWidth>700?' open':''}><summary>Фильтры${CF.r||CF.k||CF.dec||CF.ec?' (выбраны)':''}</summary><div class="frow"><span class="flab">Раздел</span><div class="chips"><button class="chip${!CF.t?' on':''}" data-kt="">Все</button>${Object.keys(T).map(t=>`<button class="chip${CF.t===t?' on':''}" data-kt="${t}">${T[t][1]}</button>`).join('')}</div></div>
   ${Object.keys(rc).length?`<div class="frow"><span class="flab">Назначение</span><div class="chips"><button class="chip${!CF.r?' on':''}" data-kr="">Любое</button>${Object.entries(rc).sort((a,b)=>b[1]-a[1]).map(([r,n])=>`<button class="chip${CF.r===r?' on':''}" data-kr="${r}">${esc(RL(r))} <span class="cn">${n}</span></button>`).join('')}</div></div>`:''}
@@ -168,7 +166,7 @@ function summary(o){
     p.push(`${o.n} — ${r.length?r.slice(0,2).join(', ')+(noun?'':' '+T[o.t][0].toLowerCase()):T[o.t][0].toLowerCase()}${o.k?` (${o.k})`:''}.`);
     if(o.y) p.push(`Первый полёт — ${o.y} год${o.y2?`, в эксплуатации с ${o.y2} года`:''}${o.y3?`, снят с эксплуатации в ${o.y3} году`:''}.`);
     else if(o.y2) p.push(`В эксплуатации с ${o.y2} года.`);
-    if(o.b) p.push(`Построено: ${fmtN(o.b)} экз. (Викиданные)${o.bn?`; ${o.bn}`:''}.`.replace('.).','.)').replace('экз. (Викиданные).','экз. (по Викиданным).'));
+    if(o.b&&!o.bn) p.push(`Построено: ${fmtN(o.b)} экз.`);
     if((o.g||[]).length) p.push(`${o.g.length>1?'Двигатели':'Двигатель'}: ${o.g.map(g=>E(g).n).join(', ')}.`);
     if((o.d||[]).length) p.push(`Конструктор${o.d.length>1?'ы':''}: ${o.d.map(g=>E(g).n).join(', ')}.`);
   } else if(o.t==='e'){
@@ -194,7 +192,7 @@ function facts(o){
   const R=[];const add=(k,v)=>{if(v!==undefined&&v!==null&&v!==''&&v!==false)R.push(`<dt>${k}</dt><dd>${v}</dd>`)};
   add('Раздел',`<a href="#katalog-${T[o.t][2]}">${T[o.t][1]}</a>`);
   if(o.t==='p'){add('Годы жизни',yrs(o))}
-  else if(o.t==='a'||o.t==='h'||o.t==='g'){add('Первый полёт',o.y);add('Начало эксплуатации',o.y2);add('Снят с эксплуатации',o.y3);add('Построено',o.b&&fmtN(o.b));
+  else if(o.t==='a'||o.t==='h'||o.t==='g'){add('Первый полёт',o.y);add('Начало эксплуатации',o.y2);add('Снят с эксплуатации',o.y3);add('Построено',o.b&&!o.bn&&fmtN(o.b));
     if(o.sp){const v=o.sp,f=(x,k=1)=>x==null?'':fmtN(+(x*k).toFixed(x*k<100?1:0));add('Размах крыла',v[0]!=null&&f(v[0])+' м');add('Длина',v[1]!=null&&f(v[1])+' м');add('Высота',v[2]!=null&&f(v[2])+' м');add('Макс. скорость',v[3]!=null&&f(v[3],3.6)+' км/ч');add('Масса',v[4]!=null&&f(v[4])+' кг');add('Дальность',v[5]!=null&&f(v[5],0.001)+' км');R.push('<dd class="spn">Характеристики — из Викиданных; если указано несколько значений (для разных модификаций), показано наибольшее.</dd>')}}
   else if(o.t==='e'){add('Тип',o.ec&&`<a href="#katalog-${T.e[2]}" data-setec="${o.ec}">${esc(ECL[o.ec])}</a>`);add('Год',o.y);add('Построено',o.b&&fmtN(o.b));
     if(o.es){const v=o.es,f=(x,d=0)=>fmtN(+x.toFixed(d));
@@ -207,7 +205,7 @@ function facts(o){
       R.push('<dd class="spn">Характеристики — из Викиданных (тяга, мощность, масса, длина, диаметр), пересчитаны в СИ; кгс и л. с. (метрическая) — для сравнения со старыми справочниками. Для разных режимов и модификаций показано наибольшее значение.</dd>')}}
   else if(o.t==='o'||o.t==='m'){add(o.t==='m'?'Открыт':'Основана',o.y);add('Закрыта',o.y2)}
   else add('Год',o.y);
-  add('Страна',o.k?esc(o.k)+(o.ki?' <span class="mute small">(по стране изготовителя)</span>':''):'');
+  add('Страна',o.k?esc(o.k):'');
   if((o.r||[]).length) add('Назначение',o.r.map(r=>`<a href="#katalog-${T[o.t][2]}" data-setr="${r}">${esc(RL(r))}</a>`).join(', '));
   if((o.sup||[]).length) add('Класс в Викиданных',esc(o.sup.join('; ')));
   if((o.al||[]).length) add('Другие обозначения',o.al.map(esc).join(', ')+' <span class="mute small">(НАТО — Викиданные)</span>');
@@ -222,7 +220,7 @@ const cmu=t=>`https://commons.wikimedia.org/wiki/Category:${encodeURIComponent(t
 function museumBlock(o){
   if(!(o.mu||[]).length) return '';
   const by={};o.mu.forEach(([m,t,n])=>{(by[m]=by[m]||[]).push([t,n])});
-  return `<div class="erel"><h3>В музеях <span class="mute small">${Object.keys(by).length}</span></h3><ul class="mul">${Object.entries(by).map(([m,L])=>`<li>${link(m)}${E(m).loc?` <span class="mute small">· ${esc(E(m).loc)}</span>`:E(m).k?` <span class="mute small">· ${esc(E(m).k)}</span>`:''}<br><span class="small">${L.map(([t,n])=>`<a href="${cmu(t)}" target="_blank" rel="noopener">фото экспоната${/\(([^)]+)\)/.test(t)?' '+esc(t.match(/\(([^)]+)\)/)[1]):''}${n?` (${n})`:''}</a>`).join(', ')}</span></li>`).join('')}</ul><p class="small mute">Экспонаты найдены по категориям Викисклада вида «тип at музей»; фото открываются на Викискладе, у каждого файла свой автор и лицензия. Список неполный: показаны только экспонаты, для которых на Викискладе есть отдельная категория.</p></div>`;
+  return `<div class="erel"><h3>В музеях <span class="mute small">${Object.keys(by).length}</span></h3><ul class="mul">${Object.entries(by).map(([m,L])=>`<li>${link(m)}${E(m).loc?` <span class="mute small">· ${esc(E(m).loc)}</span>`:E(m).k?` <span class="mute small">· ${esc(E(m).k)}</span>`:''}<br><span class="small">${L.map(([t,n])=>`<a href="${cmu(t)}" target="_blank" rel="noopener">фото экспоната${/\(([^)]+)\)/.test(t)?' '+esc(t.match(/\(([^)]+)\)/)[1]):''}${n?` (${n})`:''}</a>`).join(', ')}</span></li>`).join('')}</ul></div>`;
 }
 function rel(title,ids,max){return ids&&ids.length?`<div class="erel"><h3>${title} <span class="mute small">${ids.length}</span></h3><p>${links(ids,max||60)}</p></div>`:''}
 function relCards(title,ids,max=24){return ids&&ids.length?`<div class="erel"><h3>${title} <span class="mute small">${ids.length}</span></h3><div class="egrid sm">${ids.slice(0,max).map(i=>ecard(E(i))).join('')}</div>${ids.length>max?`<p class="small mute">Показаны первые ${max}. Остальные: ${links(ids.slice(max),200)}</p>`:''}</div>`:''}
@@ -239,7 +237,7 @@ function entity(o){
     const fam=o.fa?[o.fa]:[];const sib=o.fa?E(o.fa).fam.filter(x=>x!==o.id):[];
     const famUsed=[...new Set([...o.fam,...sib,...fam].flatMap(x=>E(x).used))].filter(x=>!o.used.includes(x));
     R+=rel('Разработчик / производитель',o.m)+rel('Базовый двигатель',fam)+relCards('Модификации и развитие',o.fam)+rel('Другие модификации того же двигателя',sib)
-      +(o.used.length?relCards('Где применялся',o.used,36):`<div class="erel"><h3>Где применялся</h3><p class="mute small">В каталоге пока нет машин, у которых в Викиданных указан этот двигатель.</p></div>`)+relCards('Машины с другими двигателями этого семейства',famUsed,24);
+      +(o.used.length?relCards('Где применялся',o.used,36):`<div class="erel"><h3>Где применялся</h3><p class="mute small">В каталоге нет машин с этим двигателем.</p></div>`)+relCards('Машины с другими двигателями этого семейства',famUsed,24);
   } else if(o.t==='p'){
     R+=relCards('Машины',o.des,36);
     const orgs=[...new Set(o.des.flatMap(i=>E(i).m||[]))];R+=rel('Эти машины выпускали',orgs);
@@ -249,7 +247,7 @@ function entity(o){
     const ppl=[...new Set(o.made.flatMap(i=>E(i).d||[]))];R+=rel('Конструкторы этих машин',ppl);
   }
   const accs=o.accs.map(i=>ENC.d.acc[i]);
-  const accH=accs.length?`<div class="erel"><h3>Авиационные происшествия <span class="mute small">${accs.length}</span></h3><ul class="evl acl">${accs.slice(0,25).map(x=>accli(x,false)).join('')}</ul>${accs.length>25?`<p class="small mute">Показаны первые 25 по дате.</p>`:''}<p class="small mute">Список — по Викиданным (происшествия, о которых есть статья в Русской Википедии); ссылки ведут на статьи. Связь с типом машины установлена по Викиданным или по названию типа в заголовке статьи.</p></div>`:'';
+  const accH=accs.length?`<div class="erel"><h3>Авиационные происшествия <span class="mute small">${accs.length}</span></h3><ul class="evl acl">${accs.slice(0,25).map(x=>accli(x,false)).join('')}</ul>${accs.length>25?`<p class="small mute">Показаны первые 25 по дате.</p>`:''}</div>`:'';
   const evH=evs.length?`<div class="erel"><h3>События</h3><ul class="evl">${evs.map(evli).join('')}</ul></div>`:'';
   const art=o.ar?`<div class="ewiki"><h2>История и конструкция</h2><div id="warts"><p class="mute">Загружаем разделы статьи…</p></div></div>`:'';
   const wq=o.w?`<div class="ewiki"><h2>Из Википедии</h2><div id="wq" class="wq"><p class="mute">Загружаем текст…</p></div><p class="small mute">Текст: вступление статьи «<a href="https://ru.wikipedia.org/wiki/${encodeURIComponent(o.w.replace(/ /g,'_'))}" target="_blank" rel="noopener">${esc(o.w)}</a>» Русской Википедии, авторы — участники Википедии, лицензия <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ru" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Текст приведён без изменений, сокращён до вступления.</p></div>`:'';
@@ -259,10 +257,10 @@ function entity(o){
    ${o.w?`<li><a href="https://ru.wikipedia.org/wiki/${encodeURIComponent(o.w.replace(/ /g,'_'))}" target="_blank" rel="noopener">Википедия: «${esc(o.w)}»</a> (CC BY-SA 4.0)</li>`:o.w0?`<li><a href="https://ru.wikipedia.org/wiki/${encodeURIComponent(o.w0.replace(/ /g,'_'))}" target="_blank" rel="noopener">Википедия: «${esc(o.w0)}»</a></li>`:''}
    ${o.im?`<li>Фото: <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(o.im.replace(/ /g,'_'))}" target="_blank" rel="noopener">Викисклад, «${esc(o.im)}»</a>${o.ia?`, автор — ${esc(o.ia)}`:''}${o.il?`, лицензия ${esc(o.il)}`:''}. Подробности — на странице файла.</li>`:''}
    ${o.s?`<li>Страница самолётного класса: <a href="#${o.s}">${esc(o.n)}</a> — сверенные характеристики, источники по машине</li>`:''}
-   </ul><p class="small mute">Сводка вверху страницы составлена автоматически по данным Викиданных и может быть неполной.</p></div>`;
+   </ul></div>`;
   const im=o.s&&acImg(o.s);
   return `<section class="band"><div class="wrap">${crumbs([`#katalog-${T[o.t][2]}`,T[o.t][1]],[null,o.n])}
-  <div class="ehead">${im?`<img src="${im}" alt="${esc(o.n)}, вид сбоку">`:o.th?`<figure class="eph"><span class="eth" style="${thSt(o.th)}" role="img" aria-label="${esc(o.n)}"></span><figcaption>Фото: ${o.ia?esc(o.ia)+', ':''}${esc(o.il)}, <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(o.im.replace(/ /g,'_'))}" target="_blank" rel="noopener">Викисклад</a></figcaption></figure>`:''}<div><span class="et">${esc(T[o.t][0])}${o.cl&&o.t==='a'?' · семейство модификаций':''}</span><h1>${esc(o.n)}</h1><p class="estat ${o.s?'ok':''}">${o.s?'Самолёт учебного класса: основные данные сверены с карточкой на сайте.':'Данные открытого каталога (Wikidata, Википедия). Кафедрой не проверялись.'}</p><p class="lead">${esc(summary(o))}</p>
+  <div class="ehead">${im?`<img src="${im}" alt="${esc(o.n)}, вид сбоку">`:o.th?`<figure class="eph"><span class="eth" style="${thSt(o.th)}" role="img" aria-label="${esc(o.n)}"></span><figcaption>Фото: ${o.ia?esc(o.ia)+', ':''}${esc(o.il)}, <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(o.im.replace(/ /g,'_'))}" target="_blank" rel="noopener">Викисклад</a></figcaption></figure>`:''}<div><span class="et">${esc(T[o.t][0])}${o.cl&&o.t==='a'?' · семейство модификаций':''}</span><h1>${esc(o.n)}</h1><p class="lead">${esc(summary(o))}</p>
   ${o.s?`<p><a class="btn blue" href="#${o.s}">Страница в самолётном классе: описание, 3D, чертежи</a></p>`:''}${canCmp(o)?`<p><a class="btn" href="#enc-sravnenie-${cmpAdd(o.id)}">Сравнить с другими</a></p>`:''}</div></div>
   <div class="two"><div>${wq}${art}${R||''}${evH}${accH}</div><aside>${facts(o)}${src}</aside></div>
   </div></section>`;
@@ -292,7 +290,7 @@ function sobytie(i){
   ${ff.length?`<h2 style="margin-top:32px">Первые полёты ${y} года</h2><p>${ff.map(o=>`<a href="#e-${o.id}"${o.s?' class="cls"':''}>${esc(o.n)}</a>`).join(', ')}</p>`:''}
   <nav class="evnav">${pv?`<a href="#sobytie-${pv.i}"><span class="small mute">← ${evDate(pv)}</span><b>${esc(pv.n)}</b></a>`:'<span></span>'}${nx?`<a href="#sobytie-${nx.i}" style="text-align:right"><span class="small mute">${evDate(nx)}</span><b>${esc(nx.n)}</b></a>`:''}</nav>
   </div><aside class="aside"><h3>Период истории</h3><p>${h?`<a href="#istoriya-aviatsii">${esc(h[1])}</a><br><span class="small mute">${esc(h[4])}</span>`:'—'}</p>${(ev.th||[]).length?`<h3>Темы</h3><p>${ev.th.map(t=>{const x=TEMY.find(z=>z[1]===t);return x?`<a href="#tema-${x[0]}">${esc(x[2])}</a>`:''}).join(' · ')}</p>`:''}<p class="small"><a href="#khronologiya">Вся хронология</a></p></aside></div></div></section>
-  <section class="band srcband"><div class="wrap"><h2>Источники</h2><ul>${ev.src.map(s=>`<li>${evsrc(s)}</li>`).join('')}${LX?LX.s.filter(u=>!ev.src.some(x=>x==='url:'+u)).map(u=>`<li>${evsrc('url:'+u)}</li>`).join(''):''}</ul><p class="small mute">Текст события написан редакцией сайта по этим источникам.</p></div></section>`;
+  <section class="band srcband"><div class="wrap"><h2>Источники</h2><ul>${ev.src.map(s=>`<li>${evsrc(s)}</li>`).join('')}${LX?LX.s.filter(u=>!ev.src.some(x=>x==='url:'+u)).map(u=>`<li>${evsrc('url:'+u)}</li>`).join(''):''}</ul></div></section>`;
 }
 
 const wl=t=>`https://ru.wikipedia.org/wiki/${encodeURIComponent(t.replace(/ /g,'_'))}`;
@@ -331,7 +329,7 @@ function khron(){
   <p class="small mute">Эпоха</p><div class="chips kdec">${ERAS.map(e=>chip('ke',e[0],e[1],KE)).join('')}</div>
   <div class="ksel"><label>Страна <select id="kc"><option value="">Все страны</option>${cs.map(c=>`<option${c===KC?' selected':''}>${esc(c)}</option>`).join('')}</select></label>${KT||KE||KC?'<button class="btn" data-kreset="1">Сбросить</button>':''}</div>
   </details>
-  <p class="small mute">Найдено записей: ${fmtN(cnt)}. Ключевые события (${ENC.d.ev.length}) отобраны вручную, у каждого указан источник. Первые полёты и ввод в эксплуатацию — по Викиданным для массовых (от 300 построенных), отечественных машин и машин со статьёй в Википедии. Происшествия — по Викиданным, ${fmtN((ENC.d.acc||[]).length)} случаев со статьёй в Русской Википедии.</p>
+  <p class="small mute">Найдено записей: ${fmtN(cnt)}.</p>
   ${years.length?`<ul class="ktl">${years.map(y=>{const it=items[y];it.ff.sort((a,b)=>(b.s?1:0)-(a.s?1:0)||(b.b||0)-(a.b||0));it.sv.sort((a,b)=>(b.b||0)-(a.b||0));
     const ln=o=>`<a href="#e-${o.id}"${o.s?' class="cls"':''}>${esc(o.n)}</a>`;
     return `<li><span class="ky">${y}</span><div>${it.ev.length?`<ul class="evl">${it.ev.map(evli).join('')}</ul>`:''}${it.ff.length?`<p class="kff"><span class="mute small">Первый полёт:</span> ${it.ff.map(ln).join(', ')}</p>`:''}${it.sv.length?`<p class="kff"><span class="mute small">Начало эксплуатации:</span> ${it.sv.map(ln).join(', ')}</p>`:''}${it.ac.length?`<details class="kac"${KT==='acc'?' open':''}><summary>Авиационные происшествия: ${it.ac.length}</summary><ul class="evl acl">${it.ac.map(x=>accli(x,true)).join('')}</ul></details>`:''}</div></li>`}).join('')}</ul>`:'<p class="mute">Нет событий для выбранных фильтров.</p>'}
@@ -356,13 +354,13 @@ const COLL=[
  ['mezhvoennye','Между войнами','Машины 1919–1938 годов: металлические монопланы, рекордные перелёты, первые авиалинии.',o=>AIR(o)&&o.y>=1919&&o.y<=1938,'pop'],
  ['vtoraya-mirovaya','Вторая мировая','Машины с первым полётом в 1939–1945 годах.',o=>AIR(o)&&o.y>=1939&&o.y<=1945,'pop'],
  ['pervye-reaktivnye','Первые реактивные','Самолёты с турбореактивными двигателями, поднявшиеся до 1952 года.',o=>o.t==='a'&&o.y&&o.y<1952&&engT(o).some(c=>c==='trd'||c==='trdf'),'y'],
- ['sverkhzvukovye','Сверхзвуковые','Максимальная скорость по Викиданным больше 1235 км/ч (скорость звука у земли).',o=>AIR(o)&&o.sp&&o.sp[3]>343,'spd'],
+ ['sverkhzvukovye','Сверхзвуковые','Максимальная скорость больше 1235 км/ч (скорость звука у земли).',o=>AIR(o)&&o.sp&&o.sp[3]>343,'spd'],
  ['turbovintovye','Турбовинтовые','Самолёты с турбовинтовыми двигателями.',o=>o.t==='a'&&engT(o).includes('tvd'),'pop'],
  ['reaktivnye-passazhirskie','Реактивные пассажирские','Пассажирские самолёты с ТРД и ТРДД.',o=>o.t==='a'&&(o.r||[]).includes('pas')&&engT(o).some(c=>c==='trd'||c==='trdd'),'y'],
  ['sovetskie-passazhirskie','Советские пассажирские','Пассажирские самолёты СССР.',o=>o.t==='a'&&o.k==='СССР'&&(o.r||[]).includes('pas'),'y'],
  ['gidrosamolety','Гидросамолёты и амфибии','Машины, которые взлетают с воды.',o=>AIR(o)&&(o.r||[]).includes('gidro'),'y'],
  ['vertolety-kamova','Вертолёты соосной схемы','Вертолёты ОКБ Камова: два несущих винта на одной оси, без хвостового винта.',o=>o.t==='h'&&/^Ка-/.test(o.n),'y'],
- ['tyazhelye','Самые тяжёлые','Наибольшая масса по Викиданным — от 100 тонн.',o=>AIR(o)&&o.sp&&o.sp[4]>=1e5,'mass'],
+ ['tyazhelye','Самые тяжёлые','Наибольшая масса — от 100 тонн.',o=>AIR(o)&&o.sp&&o.sp[4]>=1e5,'mass'],
  ['massovye','Самые массовые','Построено больше 5000 экземпляров.',o=>AIR(o)&&o.b>=5000,'b'],
  ['bespilotnye','Беспилотные','Беспилотные летательные аппараты.',o=>AIR(o)&&(o.r||[]).includes('bpla'),'y'],
  ['dvigateli-porshnevye','Поршневые двигатели','Авиационные поршневые двигатели.',o=>o.t==='e'&&o.ec==='pd','pop'],
@@ -380,7 +378,7 @@ function podborka(id){
   const c=COLL.find(x=>x[0]===id);if(!c)return `<section class="band"><div class="wrap">${crumbs(['#podborki','Подборки'])}<h1>Не найдено</h1></div></section>`;
   const L=cl(c);
   return `<section class="band"><div class="wrap">${crumbs(['#podborki','Подборки'],[null,c[1]])}<h1>${esc(c[1])}</h1>
-  <p class="small mute">В подборке ${fmtN(L.length)} ${pl(L.length,'запись','записи','записей')}. Отбор — по данным Викиданных в карточках; если у машины не указаны двигатель, назначение или характеристики, она в подборку не попадёт.</p>
+  <p class="small mute">В подборке ${fmtN(L.length)} ${pl(L.length,'запись','записи','записей')}.</p>
   <div class="egrid">${L.slice(0,240).map(ecard).join('')}</div>${L.length>240?`<p class="small mute">Показаны первые 240.</p>`:''}</div></section>`;
 }
 
@@ -433,7 +431,7 @@ function tema(slug){
   ${dsg.length?`<div class="aside esrc"><h3>Конструкторы машин темы</h3><p>${dsg.slice(0,30).map(o=>link(o.id)).join(', ')}</p></div>`:''}
   ${orgs.length?`<div class="aside esrc"><h3>Производители и ОКБ</h3><p>${orgs.slice(0,30).map(o=>link(o.id)).join(', ')}</p></div>`:''}
   ${MU.length?`<div class="aside esrc"><h3>Где увидеть</h3><ul class="mul">${MU.map(([m,n])=>`<li>${link(m.id)} <span class="mute small">· ${n} ${pl(n,'экспонат','экспоната','экспонатов')} темы</span></li>`).join('')}</ul></div>`:''}
-  <div class="aside esrc"><h3>Источники событий</h3><ul class="small">${src.map(s=>`<li>${evsrc(s)}</li>`).join('')}</ul><p class="small mute">Тексты событий написаны редакцией по этим статьям. Даты первых полётов сверены с Викиданными.</p></div>
+  <div class="aside esrc"><h3>Источники событий</h3><ul class="small">${src.map(s=>`<li>${evsrc(s)}</li>`).join('')}</ul></div>
   </aside></div>
   <h2>Машины и двигатели темы</h2>
   <div class="egrid">${mach.map(ecard).join('')}</div>
@@ -475,10 +473,10 @@ function about(){
   <h2>Откуда берутся данные</h2>
   <p><b>Викиданные</b> — открытая база структурированных данных фонда Викимедиа. Из неё взяты названия, годы первого полёта и эксплуатации, число построенных машин, страна, изготовители, конструкторы, двигатели, связи «семейство — модификация» и «создан на основе». Данные Викиданных распространяются по лицензии CC0 (общественное достояние). У каждой карточки есть ссылка на запись-источник.</p>
   <p><b>Русская Википедия</b> — вступления статей приведены дословно, с названием статьи и ссылкой на неё. Лицензия CC BY-SA 4.0: авторы — участники Википедии; при повторном использовании нужно указать источник и сохранить лицензию.</p>
-  <p><b>Викисклад</b> — у записей указан файл фотографии с автором и лицензией из метаданных файла (у некоторых файлов автор в метаданных не указан). Точные условия — на странице файла. В сам сайт снимки из каталога пока не встроены.</p>
+  <p><b>Викисклад</b> — у записей указан файл фотографии с автором и лицензией из метаданных файла (у некоторых файлов автор в метаданных не указан). Точные условия — на странице файла.</p>
   <p><b>Собственные материалы самолётного класса</b> — описания, 3D-модели, чертежи и фотографии 13 машин класса. Источники по каждой машине — на её странице. Модели по описаниям (например, самолёт Можайского) помечены отдельно от документальных фактов.</p>
   <h2>Как помечаются спорные сведения</h2>
-  <p>Если источники расходятся, событие помечено меткой <span class="disp">спорно</span>, а в тексте сказано, в чём расхождение. Страна, определённая не напрямую, а по стране изготовителя, подписана «по стране изготовителя». Автоматическая сводка в начале карточки строится только из полей Викиданных.</p>
+  <p>Если источники расходятся, событие помечено меткой <span class="disp">спорно</span>, а в тексте сказано, в чём расхождение.</p>
   <h2>Что взято у аналогов</h2>
   <ul>
    <li><b>Музейные онлайн-каталоги</b> (например, коллекция Национального музея авиации и космонавтики США): поиск с фильтрами по типу, стране и периоду, отдельная карточка на каждый предмет со ссылкой на источник и правами на изображение.</li>
@@ -486,8 +484,6 @@ function about(){
    <li><b>Викиданные</b>: связи между записями в обе стороны — от двигателя к машинам, от конструктора к его машинам, от семейства к модификациям.</li>
    <li><b>Музейные экспозиции</b> (Монино, Вадим Задорожный и др.): раздел музеев с местом и координатами — чтобы знать, где машину можно увидеть вживую.</li>
   </ul>
-  <h2>Как пополняется каталог</h2>
-  <p>Каталог собирается скриптом из выгрузки Викиданных и Википедии, затем к нему добавляются собственные материалы класса. Повторная выгрузка обновит записи и добавит новые. Скрипт сборки и исходные выгрузки хранятся вместе с проектом сайта.</p>
   </div><aside class="aside"><h3>Лицензии кратко</h3><ul class="small">
    <li>Факты из Викиданных — <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.ru" target="_blank" rel="noopener">CC0</a></li>
    <li>Тексты Википедии — <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ru" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
@@ -563,7 +559,7 @@ function istAv(){
     </section>`}).join('');
   return `<section class="band"><div class="wrap">${crumbs([null,'История авиации'])}
   <h1>История авиации: от первых опытов до XXI века</h1>${location.hash==='#istoriya'?`<p class="small"><a href="#samolety">Самолёты самолётного класса</a> выделены в списках.</p>`:''}
-  <p class="lead">Рассказ по периодам: что изменилось в каждом, главные события с датами и источниками и главные машины. Можно выбрать страну (Россия и СССР, США, Великобритания, Германия, Франция, Япония и другие), только военную или только гражданскую авиацию и историю одного КБ или фирмы.</p>
+  <p class="lead">Рассказ по периодам: что изменилось в каждом, главные события с датами и источниками и главные машины. Можно выбрать страну (Россия и СССР, США, Великобритания, Германия, Франция, Япония и другие), только военную или только гражданскую авиацию и историю одного КБ или фирмы.</p><p class="kband"><a href="#khronologiya">Хронология авиации</a></p>
   ${scope}
   ${histChart()}
   <p class="small">Подробнее по темам: ${TEMY.map(x=>`<a href="#tema-${x[0]}">${esc(x[2])}</a>`).join(' · ')}.</p>
@@ -596,8 +592,7 @@ function strany(){
   return `<section class="band"><div class="wrap">${crumbs([null,'Техника по странам'])}<h1>Техника по странам</h1>
   
   <div class="kgrid">${big.map(card).join('')}</div>
-  ${small.length?`<h2 class="grph">Другие страны</h2><p>${small.map(m=>`<a href="#strana-${KSL(m.k)}">${esc(m.k)}</a> <span class="mute small">${m.n}</span>`).join(' · ')}</p>`:''}
-  <p class="note">Страна — по данным Викиданных о стране происхождения машины. Для машин СССР, России и Российской империи страна указана по месту разработки.</p></div></section>`;
+  ${small.length?`<h2 class="grph">Другие страны</h2><p>${small.map(m=>`<a href="#strana-${KSL(m.k)}">${esc(m.k)}</a> <span class="mute small">${m.n}</span>`).join(' · ')}</p>`:''}</div></section>`;
 }
 function strana(sl){
   const m=kStat().find(x=>KSL(x.k)===sl); if(!m) return `<section class="band"><div class="wrap">${crumbs(['#strany','Техника по странам'])}<h1>Страна не найдена</h1></div></section>`;

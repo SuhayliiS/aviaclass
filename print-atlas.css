@@ -1,0 +1,12 @@
+/* print-atlas.css — печать atlas.html. Без якоря печатаются все листы A3 (правила в самом файле).
+   Открыт адрес листа (#s13) — печатается только он; открыт список источников (#sources, #r10) — список на A4. */
+@page spisok{size:A4 portrait;margin:14mm}
+main:has(>.sheet:target)>.sheet:not(:target){display:none!important}
+main>.sheet:target{break-after:auto!important}
+main:has(#sources:target,#sources :target)>.sheet{display:none!important}
+main:has(#sources:target,#sources :target)>#sources{display:block!important;page:spisok;font-size:10pt;line-height:1.4}
+#sources .filter,#sources button{display:none}
+#sources #refs{display:block}
+#sources #refs article{padding:2mm 0;background:none}
+#sources :is(h2,h3){break-after:avoid;font-size:13pt}
+#sources #refs h3 a[href^=http]::after{content:attr(href);display:block;font-size:8pt;font-weight:400;overflow-wrap:anywhere}

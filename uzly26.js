@@ -53,7 +53,7 @@ function taskHTML(){
   const qq=(arr,pre)=>arr.map((x,i)=>{const k=pre+i,r=ans[k],d=done[pre];return `<fieldset class="u26q"><legend>${esc(x.q)}</legend>${x.o.map((o,j)=>`<label><input type="radio" name="${k}" value="${j}" ${r===j?'checked':''} ${d?'disabled':''}> ${esc(o)}</label>`).join('')}${d?`<p class="small ${r===x.a?'ok':'bad'}">${r===x.a?'Верно.':'Неверно.'} ${esc(x.r)}</p>`:''}</fieldset>`}).join('');
   return `<section class="band u26task" id="u26task"><div class="wrap">
   <h2>Задание к плакату 26</h2>
-  <p class="small mute">${VER}. Задание выполняется на этой странице; ответы никуда не отправляются и не сохраняются, регистрация не нужна. Эффективность задания не проверялась: варианты 1 и 2 подготовлены, чтобы сравнить результат до и после занятия.</p>
+  <p class="small mute">${VER}. Задание выполняется на этой странице; ответы никуда не отправляются и не сохраняются, регистрация не нужна. Варианты 1 и 2 позволяют сравнить результат до и после занятия.</p>
   <div class="chips" role="group" aria-label="Вариант"><button class="chip${variant===1?' on':''}" data-u26v="1" aria-pressed="${variant===1}">Вариант 1 — входная проверка</button><button class="chip${variant===2?' on':''}" data-u26v="2" aria-pressed="${variant===2}">Вариант 2 — итоговая проверка</button></div>
   <h3>Измеряемые умения</h3><ul class="small"><li>У1 — находить элемент конструкции по названию на схеме;</li><li>У2 — различать привод (создаёт движение) и фиксацию (удерживает положение);</li><li>У3 — переносить это различие на другой агрегат.</li></ul>
   <h3>Часть 1. Найдите элементы (У1)</h3><p class="small">Нажмите «выбрать на схеме», затем номер на схеме выше. Для честной проверки преподаватель может скрыть обозначения.</p><ol class="u26find">${fi}</ol>
@@ -91,11 +91,10 @@ function render(p,ch){
     <div class="u26bar" role="tablist" aria-label="Вид">${[['s','Схема с плаката'],['a','3D, вид 1'],['b','3D, вид 2'],['p','Фото с плаката']].map(([k,t])=>`<button type="button" role="tab" aria-selected="${view===k}" class="chip${view===k?' on':''}" data-u26view="${k}">${t}</button>`).join('')}
      <span class="u26tools">${view==='s'?`<button type="button" class="chip" data-u26z="-1" aria-label="Уменьшить">−</button><button type="button" class="chip" data-u26z="1" aria-label="Увеличить">+</button>`:''}<button type="button" class="chip" data-u26full aria-pressed="${full}">${full?'Закрыть':'Во весь экран'}</button><button type="button" class="chip" data-u26reset>Сбросить</button></span></div>
     <div class="u26stage" id="u26stage">${stageHTML()}</div>
-    <p class="small mute">Схема перерисована с плаката; номера стоят там, где на оригинале были подписи с выносками. Подсветка работает на схеме; на 3D-видах номера нанесены на рендер.</p>
+    <p class="small mute">Нажмите номер на схеме, чтобы выделить деталь.</p>
    </div>
    <aside class="u26side"><h2 class="small">Обозначения</h2><div id="u26leg">${legendHTML()}</div><div id="u26info">${infoHTML()}</div>
-    ${d.length?`<details class="udata"><summary>Параметры самолёта с плаката</summary><dl class="udl">${d[0][1].map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl><p class="small mute">Переписано с фотографии плаката.</p></details>`:''}
-    <details class="udata"><summary>Как проверены позиции</summary><ul class="small"><li>1, 2, 3, 5, 6, 7, 8 — конец выноски совпадает с подписью на оригинале (фрагмент 26-1).</li><li>4 — на оригинале «ось вращения» — штрихпунктирная линия к правому узлу крепления; на 3D-виде 2 номер 4 указывает на этот узел. Направление оси на рендере условное.</li><li>На 3D-видах номера 1–8 сверены с оригиналом по месту; форма деталей в 3D упрощена.</li></ul></details>
+    ${d.length?`<details class="udata"><summary>Параметры самолёта с плаката</summary><dl class="udl">${d[0][1].map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></details>`:''}
     <p class="small"><a href="#mig-23">МиГ-23 на сайте</a>${ch?` · Теория: <a href="#kurs-${ch.slug}">${esc(ch.title)}</a>`:''}</p>
     <details class="uphoto"><summary>Фото схемы на стене</summary><img ${PS('img/uzly/26.jpg')} alt="Фото схемы плаката 26 на стене" loading="lazy" data-zoom></details>
    </aside></div></div></section>${taskHTML()}`}

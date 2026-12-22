@@ -42,6 +42,8 @@ const css=`
 .rc-ok,.rc-no,.rc-warn{display:flex;gap:10px;align-items:baseline;padding:10px 14px;border-radius:4px;margin:6px 0 12px;font-weight:500}
 .rc-ok{background:color-mix(in srgb,#2e7d4f 14%,var(--bg));color:light-dark(#1f5c39,#8fd3aa)}
 .rc-no{background:color-mix(in srgb,var(--red) 14%,var(--bg));color:var(--red-t)}
+.rc-e{display:block;color:light-dark(#a3271b,#ff9b8f)!important;font-size:.85em;margin-top:3px}
+#rc input.bad{border-color:light-dark(#a3271b,#ff9b8f)!important;outline:1px solid light-dark(#a3271b,#ff9b8f)}
 .rc-warn{background:color-mix(in srgb,#c99a12 16%,var(--bg));color:light-dark(#6d5300,#f1cf6b)}
 .rc-steps{margin:0;padding-left:22px;font-variant-numeric:tabular-nums}
 .rc-steps li{margin:4px 0}
@@ -63,7 +65,8 @@ document.head.insertAdjacentHTML('beforeend',`<style id="rc-css">${css}</style>`
 const fmt=(x,d)=>{if(!isFinite(x))return '—';const a=Math.abs(x);if(d==null)d=a>=1000?0:a>=100?1:a>=10?2:a>=1?3:a>=0.01?4:6;
   let s=x.toFixed(d);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');
   const [i,f]=s.split('.');return i.replace(/\B(?=(\d{3})+(?!\d))/g,' ').replace('-','\u2212')+(f?','+f:'')};
-const num=v=>{const x=parseFloat(String(v).replace(/\s| /g,'').replace(',','.'));return isFinite(x)?x:NaN};
+/* Строгий разбор: всё поле должно быть одним числом (12abc, 1,2,3 и пустое — не число). Запятая или точка как десятичный знак. */
+const num=v=>{const t=String(v==null?'':v).replace(/[\s\u00a0\u202f]/g,'').replace(/^[\u2212\u2013]/,'-');if(!/^[+-]?(\d+([.,]\d+)?|[.,]\d+)$/.test(t))return NaN;const x=parseFloat(t.replace(',','.'));return isFinite(x)?x:NaN};
 
 /* ---------- материалы (ориентировочные справочные значения) ---------- */
 const MAT={
@@ -83,7 +86,7 @@ const DEF={shape:'ibeam',b:40,h:80,H:120,B:60,tf:8,tw:4,D:60,t:3,I:500,ym:60,A:1
   wm:23200,wn:4,wf:1.5,wl:9,wd:'ell',ac:'il-28',
   V:902,Hh:0,vq:39000,vS:6,vf:1.5};
 let ST={...DEF};
-try{Object.assign(ST,JSON.parse(localStorage.getItem('rc-state')||'{}'))}catch(e){}
+try{const o=JSON.parse(localStorage.getItem('rc-state')||'{}');if(!('lac' in o))delete o.lm;Object.assign(ST,o)}catch(e){}
 const save=()=>{try{localStorage.setItem('rc-state',JSON.stringify(ST))}catch(e){}};
 
 /* ---------- сечение: набор горизонтальных полос [y0,y1,ширина] снизу вверх, мм ---------- */
@@ -135,9 +138,11 @@ function check(sigE,kind){
   const f=num(ST.f),base=allow(),lim=kind==='tau'?0.6*base:base,sr=Math.abs(sigE)*f,n=lim/sr;
   const sym=kind==='tau'?'τ':'σ';
   let box;
-  if(!(sr>0))box='';
+  if(sr===0)box=`<div class="rc-warn">Нагрузка равна нулю: напряжений нет, запас прочности не определяется.</div>`;
+  else if(!(sr>0))box='';
+  else if(sr===lim)box=`<div class="rc-ok">✓ Условие прочности выполняется на границе: ${sym}расч = [${sym}] = ${fmt(lim)} МПа, запаса нет</div>`;
   else if(n>=1)box=`<div class="rc-ok">✓ Условие прочности выполняется: ${sym}расч = ${fmt(sr)} МПа ≤ [${sym}] = ${fmt(lim)} МПа</div>`;
-  else box=`<div class="rc-no">✕ Условие прочности не выполняется: ${sym}расч = ${fmt(sr)} МПа > [${sym}] = ${fmt(lim)} МПа</div>`;
+  else box=`<div class="rc-no">✕ Условие прочности по выбранному критерию не выполняется: ${sym}расч = ${fmt(sr)} МПа > [${sym}] = ${fmt(lim)} МПа</div>`;
   return {f,base,lim,sr,n,box};
 }
 function why(c,extra){
@@ -291,7 +296,7 @@ Object.assign(DEF,{Mk:15,kB:400,kH:120,kd:1.5,kds:2.5,kL:3,
   ob:120,od:1.5,oT:'szh',oK:'4',os:20,
   jP:12,jd:4,jn:8,ji:'1',jdl:1.5,jt:190,js:550,jf:1.5,
   vV:500,vg:60,vm:6000,
-  lm:23200,lvy:3,ls:300,le:0.7,lk:'2'});
+  lm:20000,lac:'',lvy:3,ls:300,le:0.7,lk:'2'});
 for(const k in DEF)if(!(k in ST))ST[k]=DEF[k];
 
 C.kruchenie={t:'Кручение кессона',f:'τ = Mк / (2·Ω·δ)',sec:false,mat:true,
@@ -346,7 +351,7 @@ C.soedinenie={t:'Заклёпочный шов',f:'τ = P / (n·i·πd²/4)',sec
   lead:'Проверка заклёпочного или болтового соединения на срез и на смятие листа. Так соединяют обшивку со стрингерами, стенки с поясами, стыкуют панели.',
   where:'Планер металлического самолёта собран на сотнях тысяч заклёпок. Соединение может разрушиться двумя путями: заклёпки срежутся по плоскости между листами или заклёпка продавит (сомнёт) край отверстия в тонком листе. Шаг, диаметр и число рядов заклёпок подбирают так, чтобы шов был не слабее соединяемых листов.',lk:['krylo','fyuz'],
   form:()=>fld('jP','Сила на соединение P','кН','Эксплуатационная.')+fld('jd','Диаметр заклёпки d','мм','Типичные: 2,6; 3; 3,5; 4; 5; 6 мм.')+fld('jn','Число заклёпок n','шт')+sel('ji','Плоскостей среза',[['1','Одна (внахлёстку)'],['2','Две (с двумя накладками)']])+fld('jdl','Толщина самого тонкого листа δ','мм')+fld('jt','Разрушающее напряжение среза заклёпки τср','МПа','Д18П ≈ 190 МПа, В65 ≈ 250 МПа.')+fld('js','Разрушающее напряжение смятия листа σсм','МПа','Для Д16Т примерно 1,3·σв ≈ 550 МПа.')+fld('jf','Коэффициент безопасности f',''),
-  calc(){const P=num(ST.jP)*1e3,d=num(ST.jd),n=Math.round(num(ST.jn)),i=num(ST.ji),dl=num(ST.jdl),tt=num(ST.jt),ss=num(ST.js),f=num(ST.jf);const bad=[];[['jP',P],['jd',d],['jn',n],['jdl',dl],['jt',tt],['js',ss]].forEach(([k,v])=>{if(!(v>0))bad.push(k)});if(!(f>=1))bad.push('jf');if(bad.length)return {err:bad};
+  calc(){const P=num(ST.jP)*1e3,d=num(ST.jd),n=num(ST.jn),i=num(ST.ji),dl=num(ST.jdl),tt=num(ST.jt),ss=num(ST.js),f=num(ST.jf);const bad=[];[['jP',P],['jd',d],['jn',n],['jdl',dl],['jt',tt],['js',ss]].forEach(([k,v])=>{if(!(v>0))bad.push(k)});if(n>0&&!Number.isInteger(n))bad.push('jn');if(!(f>=1))bad.push('jf');if(bad.length)return {err:bad};
     const Ac=Math.PI*d*d/4,tau=f*P/(n*i*Ac),sm=f*P/(n*d*dl),n1=tt/tau,n2=ss/sm,nn=Math.min(n1,n2),need=Math.ceil(n/nn);
     const box=nn>=1?`<div class="rc-ok">✓ Соединение выдерживает расчётную нагрузку (определяет ${n1<n2?'срез заклёпок':'смятие листа'})</div>`:`<div class="rc-no">✕ Соединение не выдерживает: разрушится по ${n1<n2?'срезу заклёпок':'смятию листа'}. Нужно не меньше ${need} заклёпок.</div>`;
     return {c:{f,lim:0,sr:0,n:nn},html:`<div class="rc-res"><div><span>τ среза в заклёпке</span><b>${fmt(tau)}</b><i>МПа</i></div><div><span>σ смятия листа</span><b>${fmt(sm)}</b><i>МПа</i></div><div><span>Запас по срезу</span><b>${fmt(n1,2)}</b></div><div><span>Запас по смятию</span><b>${fmt(n2,2)}</b></div></div>${box}
@@ -376,7 +381,7 @@ C.virazh={t:'Перегрузка в вираже',f:'n = 1 / cos γ',sec:false,
 C.posadka={t:'Посадочный удар',f:'nэ = Vy² / (2·g·η·s)',sec:false,mat:false,
   lead:'Перегрузка и сила на опору шасси при посадке: кинетическая энергия вертикального снижения поглощается амортизатором на его ходе.',
   where:'При касании полосы самолёт имеет вертикальную скорость 2–3,5 м/с. Её энергию за доли секунды должен поглотить амортизатор основной опоры: газ и жидкость в цилиндре сжимаются, жидкость продавливается через отверстия и превращает энергию в тепло. Чем больше ход амортизатора и его коэффициент полноты, тем мягче удар и легче конструкция.',lk:['shassi','skhemy'],
-  form:()=>sel('ac','Самолёт класса (подставить массу)',[['','— не выбран —'],...acList()])+fld('lm','Посадочная масса m','кг')+fld('lvy','Вертикальная скорость касания Vy','м/с','По нормам обычно 2,5–3,7 м/с.')+fld('ls','Ход амортизатора s','мм')+fld('le','Коэффициент полноты диаграммы η','','0,5 — пружина, 0,7–0,85 — жидкостно-газовый амортизатор.')+sel('lk','Число основных опор',[['2','2'],['3','3'],['4','4']]),
+  form:()=>sel('lac','Самолёт класса',[['','— не выбран —'],...acList()])+fld('lm','Посадочная масса m','кг',ST.lac&&String(ST.lm).trim()===''?'Для этого самолёта на сайте нет подтверждённой посадочной массы. Введите её сами, например по руководству по лётной эксплуатации; максимальная взлётная масса сюда не подставляется.':'')+fld('lvy','Вертикальная скорость касания Vy','м/с','По нормам обычно 2,5–3,7 м/с.')+fld('ls','Ход амортизатора s','мм')+fld('le','Коэффициент полноты диаграммы η','','0,5 — пружина, 0,7–0,85 — жидкостно-газовый амортизатор.')+sel('lk','Число основных опор',[['2','2'],['3','3'],['4','4']]),
   calc(){const m=num(ST.lm),vy=num(ST.lvy),s=num(ST.ls)/1000,e=num(ST.le),k=num(ST.lk);const bad=[];if(!(m>0))bad.push('lm');if(!(vy>0))bad.push('lvy');if(!(s>0))bad.push('ls');if(!(e>0&&e<=1))bad.push('le');if(bad.length)return {err:bad};
     const A=m*vy*vy/2,P=A/(e*s),n=P/(m*g),Pk=P/k,tm=2*s/vy;
     return {c:null,html:`<div class="rc-res"><div><span>Перегрузка nэ</span><b>${fmt(n,2)}</b></div><div><span>Сила на все опоры</span><b>${fmt(P/1e3)}</b><i>кН</i></div><div><span>Сила на одну опору</span><b>${fmt(Pk/1e3)}</b><i>кН</i></div><div><span>Энергия удара</span><b>${fmt(A/1e3)}</b><i>кДж</i></div></div>
@@ -490,7 +495,7 @@ function page(id){
   <section class="band" style="padding-block:12px 0"><div class="wrap rc-intro"><div class="rc-box" id="rc-anim">${AN[id]?AN[id]():''}</div><div class="rc-box"><h3>Что это такое</h3><div class="rc-f">${c.f}</div><p>${WHAT[id]||''}</p></div></div></section>
   <section class="band" style="padding-top:16px"><div class="wrap rc" id="rc" data-id="${id}">
   <div><div class="rc-box"><h3>${c.t}</h3><p class="small mute" style="margin:0 0 8px">${c.lead}</p>${c.form()}</div>${c.mat?matBox(c.mat):''}
-    <div class="rc-row"><button class="btn blue" data-rc-run>Рассчитать</button><button class="btn" data-rc-reset>Сбросить значения</button><button class="btn" type="button" onclick="window.print()">Распечатать решение</button></div></div>
+    <div class="rc-row"><button class="btn blue" data-rc-run>Рассчитать</button><button class="btn" data-rc-reset>Сбросить значения</button><button class="btn" type="button" data-rc-print onclick="window.print()">Распечатать решение</button></div></div>
   <div><div class="rc-box" id="rc-out" aria-live="polite"></div>
     <div class="rc-box"><h3>Где это в конструкции</h3><p>${c.where}</p>${links(c.lk)}</div>
     <div class="rc-box rc-ai"><details><summary>Условие задачи с вашими числами</summary><p class="rc-note">Готовый текст условия и результата. Его можно скопировать в отчёт или отправить преподавателю.</p><textarea id="rc-ai" readonly></textarea><div class="rc-row"><button class="btn" data-rc-copy>Скопировать</button></div></details></div>
@@ -498,14 +503,26 @@ function page(id){
 }
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
 function animInit(){document.querySelectorAll('#rc-anim svg').forEach(s=>{if(RM.matches&&s.pauseAnimations){s.setCurrentTime(1.5);s.pauseAnimations()}})}
+function errMsg(k,v){const t=String(v).trim();if(t==='')return k==='lm'?'Введите посадочную массу.':'Введите значение.';
+  if(isNaN(num(t)))return 'Не число. Введите одно число с запятой или точкой, например 1,5 или 1.5.';
+  if(k==='jn')return 'Число заклёпок: целое, не меньше 1.';
+  if(k==='f'||k==='wf'||k==='jf')return 'Коэффициент безопасности: не меньше 1.';
+  if(k==='le')return 'Коэффициент полноты: больше 0 и не больше 1.';
+  if(k==='N'||k==='Q')return 'Сила не может быть равна нулю. Знак задаёт направление.';
+  if(k==='yq')return 'Точка должна лежать в сечении: от 0 до полной высоты; −1 — нейтральная ось.';
+  if(SHAPES[ST.shape]&&SHAPES[ST.shape].f.some(x=>x[0]===k))return 'Размер не согласован с сечением: нужно число больше нуля, стенка не толще полки, полки не перекрывают высоту.';
+  return 'Нужно число больше нуля.'}
 function run(){
   const box=$('#rc');if(!box)return;const id=box.dataset.id,c=C[id];
-  box.querySelectorAll('input.bad').forEach(i=>i.classList.remove('bad'));
-  let r;try{r=c.calc()}catch(e){r={err:['?']}}
+  box.querySelectorAll('input.bad').forEach(i=>i.classList.remove('bad'));box.querySelectorAll('.rc-e').forEach(x=>x.remove());
+  const fe=[...box.querySelectorAll('input[data-k]')].filter(i=>i.value.trim()!==''&&isNaN(num(i.value))).map(i=>i.dataset.k);
+  let r;if(fe.length)r={err:fe};else{try{r=c.calc()}catch(e){r={err:['?']}}}
   const out=$('#rc-out');
   if(id==='virazh'){const A_=$('#rc-anim');if(A_&&A_.dataset.g!==String(ST.vg)){A_.dataset.g=ST.vg;A_.innerHTML=AN.virazh();animInit()}}
-  if(r.err){r.err.forEach(k=>{const i=box.querySelector(`[data-k="${k}"]`);if(i)i.classList.add('bad')});
-    out.innerHTML=`<h3>Результат</h3><div class="rc-warn">Проверьте данные: значения должны быть положительными числами, а размеры сечения — согласованы между собой (например, стенка не толще полки, полки не перекрывают высоту).</div>`;return}
+  const pb=box.querySelector('[data-rc-print]');if(pb)pb.disabled=!!r.err;box.classList.toggle('rc-bad',!!r.err);
+  box.querySelectorAll('[aria-invalid]').forEach(i=>i.removeAttribute('aria-invalid'));
+  if(r.err){const ai0=$('#rc-ai');if(ai0)ai0.value='';r.err.forEach(k=>{const i=box.querySelector(`[data-k="${k}"]`);if(!i)return;i.classList.add('bad');i.setAttribute('aria-invalid','true');if(i.tagName==='INPUT')i.insertAdjacentHTML('afterend',`<small class="rc-e" role="alert">${errMsg(k,i.value)}</small>`)});
+    out.innerHTML=`<h3>Результат</h3><div class="rc-warn">Исправьте отмеченные поля. Пока данные неверны, результат и ход решения не показываются и не печатаются.</div>`;return}
   out.innerHTML=`<h3>Результат</h3>${r.html}${r.why?`<h3 style="margin-top:14px">Что это значит</h3>${r.why}`:''}`;
   const ai=$('#rc-ai');if(ai)ai.value=`Учебный расчёт: ${r.ai}.${r.c?` Материал ${matv().n}, f = ${fmt(r.c.f)}, [${id==='sdvig'?'τ':'σ'}] = ${fmt(r.c.lim)} МПа, запас прочности n = ${fmt(r.c.n,2)}.`:''}\nИсточник: сайт «Виртуальный кабинет конструкции самолётов», раздел «Расчёты».`;
 }
@@ -515,7 +532,8 @@ const app=document.getElementById('app');
 let tm=0;
 app.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k||!$('#rc'))return;ST[k]=e.target.value;save();clearTimeout(tm);tm=setTimeout(run,150)});
 app.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k||!$('#rc'))return;ST[k]=e.target.value;if(e.target.tagName!=='SELECT'&&k!=='N'){save();return}
-  if(k==='ac'&&ST.ac){const v=acVal(ST.ac,/Макс\. скорость/),m=acVal(ST.ac,/взлётная масса/);if(isFinite(v))ST.V=v;if(isFinite(m)){ST.wm=m;ST.lm=m}}
+  if(k==='ac'&&ST.ac){const v=acVal(ST.ac,/Макс\. скорость/),m=acVal(ST.ac,/взлётная масса/);if(isFinite(v))ST.V=v;if(isFinite(m))ST.wm=m}
+  if(k==='lac'&&ST.lac){const lm=acVal(ST.lac,/[Пп]осадочная масса/);ST.lm=isFinite(lm)?lm:''}
   save();const y=scrollY;rerender();scrollTo(0,y)});
 app.addEventListener('click',e=>{
   if(e.target.closest('[data-rc-run]')){run();return}

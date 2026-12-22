@@ -12,7 +12,11 @@
   const after=()=>{
     if(/Загружаем/.test(app.textContent.slice(0,300)))return;           // ENC still loading
     const h1=app.querySelector('h1'), name=h1?(h1.querySelector('.ln')?[...h1.querySelectorAll('.ln')].map(x=>x.textContent).join(' '):h1.innerText).replace(/\s+/g,' ').trim():''; // строки заголовка (.ln) — через пробел
-    document.title=name&&name!==BASE?name+' — '+BASE:BASE;
+    // у самолёта в названии вкладки раздел («МиГ-15 · Чертежи»), у теста — тема и уровень, у расчёта — вид расчёта
+    const tx=q=>{const e=app.querySelector(q);return e?(e.innerText||'').split('\n')[0].trim():''}, hh=location.hash;
+    const sub=/^#testy-./.test(hh)?[tx('#tbody h2'),tx('.lvbar .on')].filter(Boolean).join(', '):/^#raschet-./.test(hh)?tx('.rc-tabs .on'):/-(konstr|3d|chertezhi|foto|sravnenie)$/.test(hh)?tx('.tabs .on, .tab.on'):'';
+    let base=BASE;if(window.LANG==='en')try{base=window.__i18nT(BASE)||BASE}catch(e){} // словарь ещё не загружен
+    document.title=name&&name!==BASE&&name!==base?name+(sub?' · '+sub:'')+' — '+base:base;
     document.querySelectorAll('#nav a').forEach(a=>a.classList.contains('on')?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
     app.querySelectorAll('img[data-zoom]:not([tabindex])').forEach(i=>{i.tabIndex=0;i.setAttribute('role','button');i.setAttribute('aria-label',(i.alt||'Схема')+': открыть крупно')});
     app.querySelectorAll('.dtoc .aside h3:not([tabindex])').forEach(h=>{h.tabIndex=0;h.setAttribute('role','button');h.setAttribute('aria-expanded',h.closest('.dtoc').classList.contains('open'))});
