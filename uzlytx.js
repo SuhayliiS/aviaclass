@@ -250,8 +250,6 @@
 
   // Задания с выбором ответа: [номер верного, варианты, объяснение]; вопрос берётся из X. Проверку делает общий обработчик .qo
   const TASK = {
-    73: [0, [['Узлы навески (14), затем задний лонжерон (2)', 'Hinge fittings (14), then the rear spar (2)'], ['Съёмный носок (7), затем передний лонжерон (1)', 'Detachable leading edge (7), then the front spar (1)'], ['Концевой обтекатель, затем стрингеры (5)', 'Tip fairing, then the stringers (5)']],
-      ['Элерон держится на узлах навески (14), а они стоят на заднем лонжероне (2). Носок находится у переднего лонжерона и с элероном не связан. Обтекатель закрывает торец крыла.', 'The aileron is held by the hinge fittings (14), which are mounted on the rear spar (2). The leading edge is at the front spar and is not connected to the aileron. The fairing closes the wing tip.']],
     74: [1, [['В обшивке фюзеляжа', 'In the fuselage skin'], ['В лонжеронах и панелях центроплана (1, 2, 4, 5)', 'In the spars and panels of the centre section (1, 2, 4, 5)'], ['В узлах крепления двигателей (9)', 'In the engine mounts (9)']],
       ['Моменты слева и справа направлены навстречу друг другу и замыкаются в центроплане: при изгибе вверх верхние панели сжаты, нижние растянуты. Обшивка фюзеляжа для этого слишком тонкая. Узлы (9) передают только силы от двигателей.', 'The left and right moments act against each other and close within the centre section: with upward bending the upper panels are compressed and the lower ones stretched. The fuselage skin is too thin for this. Fittings (9) pass only the engine loads.']],
   };
@@ -280,7 +278,7 @@
     const task = tk ? `<div class="qz"><div class="qq" data-a="${tk[0]}"><p class="qn">${esc(x[2][i])}</p><div class="qo">${tk[1].map((o, j) => `<button type="button" data-j="${j}"><span>${L[j]}</span>${esc(o[i])}</button>`).join('')}</div><p class="qe" hidden>${esc(tk[2][i])}</p></div><span class="qres" hidden style="display:none"></span><button type="button" class="qreset" hidden>${en ? 'Try again' : 'Ещё раз'}</button></div>` : `<p>${esc(x[2][i])}</p>${ans}`;
     return `<div class="uexpl" data-noi18n style="max-width:760px;margin:40px 0 8px;text-align:left;hyphens:manual">`
       + `<h2>${en ? 'How it works' : 'Как это работает'}</h2>${paras}<p>${esc(x[1][i])}</p>`
-      + `<h3 style="margin-top:22px">${en ? 'Check yourself' : 'Вопрос для самопроверки'}</h3>${task}`
+      + `<div data-selfq><h3 style="margin-top:22px">${en ? 'Check yourself' : 'Вопрос для самопроверки'}</h3>${task}</div>`
       + `<p class="small" style="margin-top:18px">${en ? 'Sources (in Russian unless FAA)' : 'Источники'}: ${srcs(g.s.concat(x[4] || []))}.</p>`
       + (atl ? `<p class="small">${en ? 'Atlas sheets (in Russian)' : 'Листы атласа'}: ${atl}${ac}</p>` : (ac ? `<p class="small">${ac.slice(3)}</p>` : ''))
       + `</div>`;
@@ -329,7 +327,7 @@
   }
   document.addEventListener('click', e => { const b = e.target.closest('[data-enl]'); if (b) b.closest('figure').querySelector('img').click(); });
   window.UZTX = { G, X, html };
-  { const t = document.createElement('script'); t.src = 'konstrx.js'; t.defer = true; document.head.appendChild(t); }
+  for (const f of ['konstrx.js', 'uprakt.js']) { const t = document.createElement('script'); t.src = f; t.defer = true; document.head.appendChild(t); }
   const app = document.getElementById('app');
   const run = () => { apply(); sheet(); };
   if (app) new MutationObserver(run).observe(app, { childList: true });
