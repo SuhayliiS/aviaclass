@@ -209,3 +209,7 @@ html[lang=en] .qq.wrong .qe::before{content:"Wrong. "}
 .uch img.ui{border-radius:0!important}
 .uch .ux{color:var(--ink)!important}
 nav.tour a{background:transparent!important;border:0!important;border-top:1px solid var(--ink)!important;border-radius:0!important;padding:10px 0!important}
+
+/* Панель после входа по QR-коду: без заливки и красной полосы, на телефоне стоит над обложкой самолёта */
+.qrp{border:0;border-radius:0;background:none;padding:0 0 18px}
+@media(max-width:900px){.qrband{padding-block:14px 0}.qrp .qn{margin:8px 0}.qrp .qo button{padding-block:9px}}
