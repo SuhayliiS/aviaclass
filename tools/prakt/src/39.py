@@ -61,5 +61,5 @@ D = dict(
             hint=('Посмотрите, от какой линии до какой идёт размер.', 'See which two lines the dimension connects.'),
             why=('Когда ход указателя при заторможенном колесе достигает 36 мм, изношенные диски меняют.', 'When the indicator travel reaches 36 mm with the brake applied, the worn discs are replaced.')),
     links=[dict(h='atlas.html#s11', t=('Лист атласа «Схемы шасси»', 'Atlas sheet on landing gear layouts (in Russian)')), dict(h='#uzly-40', t=('Плакат 40: основная нога шасси Ту-114', 'Poster 40: main landing gear leg of the Tu-114'))],
-    src=('плакат 39 «Тормозное колесо КТ-85/2», Ту-114, лист 1, и исходная схема указателя износа дисков', 'poster 39, KT-85/2 brake wheel of the Tu-114, sheet 1, and the original wear indicator diagram'),
+    src=('плакат 39 «Тормозное колесо КТ-85/2», лист 1, и исходный плакат с эмблемой «Ту-114» и схемой указателя износа дисков', 'poster 39, KT-85/2 brake wheel, sheet 1, and the original poster with the Tu-114 emblem and the wear indicator diagram'),
 )

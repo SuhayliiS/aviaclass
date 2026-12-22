@@ -118,7 +118,8 @@
     const { d, s } = cur, m = d.m3d, me = cur; s.m = { k: 0, sel: '', iso: false, nodes: null };
     paint('dis'); const w = cur.el.querySelector('.pr3w');
     if (!gl()) { w.innerHTML = `<p class="prmsg">${u('nogl')}</p>`; return; }
-    w.innerHTML = `<model-viewer class="pr3" loading="eager" src="${m.src}" alt="${T(m.t || cur.d.cmd)}" camera-controls touch-action="pan-y" interaction-prompt="none" camera-orbit="${m.orbit || '35deg 72deg 105%'}" min-camera-orbit="auto auto 10%" max-camera-orbit="auto auto 400%" environment-image="neutral" tone-mapping="neutral" exposure="${m.exp || .85}" shadow-intensity="0"></model-viewer><p class="small mute pr3l" role="status">${u('load3')}</p>`;
+    w.innerHTML = `<p class="small mute pr3l" role="status">${u('load3')}</p><model-viewer class="pr3" loading="eager" src="${m.src}" alt="${T(m.t || cur.d.cmd)}" camera-controls touch-action="pan-y" interaction-prompt="none" camera-orbit="${w.clientWidth < 500 ? (m.orbit || '35deg 72deg 105%').replace(/[\d.]+%$/, '110%') : m.orbit || '35deg 72deg 105%'}" min-camera-orbit="auto auto 10%" max-camera-orbit="auto auto 400%" environment-image="neutral" tone-mapping="neutral" exposure="${m.exp || .85}" shadow-intensity="0"></model-viewer>`;
+    cur.el.querySelector('[data-sec="dis"]').scrollIntoView({ block: 'start' }); // кнопка заменена моделью: показываем её начало, а не середину
     const mv = w.querySelector('model-viewer'), lab = w.querySelector('.pr3l');
     mv.addEventListener('error', () => { lab.textContent = L(U.fail); });
     mv.addEventListener('load', () => {
@@ -387,7 +388,7 @@
 .prmsg{margin:10px 0}.prmsg.ok b{color:light-dark(#1e7a44,#7fd0a0)}.prmsg.bad b{color:var(--red-t,var(--red))}.prnote{margin:10px 0;max-width:760px}
 .prm{display:grid;gap:8px}.prm label{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px;align-items:center;border-bottom:1px solid var(--rule);padding-bottom:8px}.prm label.ok span::after{content:" ✓"}.prm label.bad span::after{content:" ✕"}@media(max-width:560px){.prm label{grid-template-columns:minmax(0,1fr)}}
 .pror{margin:0 0 10px;padding-left:1.6em}.prlinks{display:flex;flex-wrap:wrap;gap:8px 24px;margin:20px 0 8px}
-.pr3{width:100%;height:min(62vh,520px);background:var(--soft)}
+.pr3w{position:relative}.pr3l{position:absolute;left:12px;top:8px;z-index:1;margin:0!important}[data-sec=dis]{scroll-margin-top:72px}@media(max-width:760px){[data-sec=dis]{scroll-margin-top:112px}}.pr3{width:100%;height:min(62vh,520px);background:var(--soft)}
 #prprint{display:none}
 @media print{body.prprinting>*:not(#prprint){display:none!important}body.prprinting #prprint{display:block!important;font:10.5pt/1.32 "Golos Text",sans-serif;color:#000;background:#fff}#prprint h1{font-size:15pt;margin:0 0 6pt}#prprint p{margin:3pt 0;text-align:left;hyphens:manual}#prprint li{margin:0 0 6pt;break-inside:avoid}#prprint .prps{display:flex;gap:6mm;margin:3mm 0}#prprint .prpp{position:relative;flex:none}#prprint .prpp img{display:block;width:100%;height:100%;filter:grayscale(1) contrast(1.1)}#prprint .prn{background:#fff;color:#000;border:1.5pt solid #000;min-width:20px;height:20px;font-size:11px;line-height:17px;padding:0 3px}#prprint .prs{font-size:9pt}#prprint .prk{border-left:0;font-size:10pt;font-weight:500}#prprint .prl{border-bottom:.6pt solid #000;height:7mm;margin:0}@page{size:A4;margin:12mm 14mm}}
 @media(prefers-reduced-motion:no-preference){.prlist button{transition:background .12s}}`;
