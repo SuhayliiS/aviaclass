@@ -11,7 +11,7 @@
   let wantFocus=false,t=0;
   const after=()=>{
     if(/Загружаем/.test(app.textContent.slice(0,300)))return;           // ENC still loading
-    const h1=app.querySelector('h1'), name=h1?h1.innerText.replace(/\s+/g,' ').trim():'';
+    const h1=app.querySelector('h1'), name=h1?(h1.querySelector('.ln')?[...h1.querySelectorAll('.ln')].map(x=>x.textContent).join(' '):h1.innerText).replace(/\s+/g,' ').trim():''; // строки заголовка (.ln) — через пробел
     document.title=name&&name!==BASE?name+' — '+BASE:BASE;
     document.querySelectorAll('#nav a').forEach(a=>a.classList.contains('on')?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
     app.querySelectorAll('img[data-zoom]:not([tabindex])').forEach(i=>{i.tabIndex=0;i.setAttribute('role','button');i.setAttribute('aria-label',(i.alt||'Схема')+': открыть крупно')});
