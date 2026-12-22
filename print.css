@@ -1,0 +1,113 @@
+/* print.css — вид страниц на бумаге (A4). Подключён в index.html последним, media="print".
+   Расчёты (.rc) и страницы плакатов (.utwo, .u26) печатаются по своим правилам
+   в index.html, calc.js и uzly26.js: для них здесь только поля, светлая тема,
+   чёрный заголовок и служебные панели. */
+@page{margin:10mm}
+:root,:root[data-theme=dark]{color-scheme:light!important}
+html,body{background:#fff!important}
+.skip,#readprog,.lb,.prl,.psnap{display:none!important}
+/* миниатюры сделаны фоном: без этого при выключенном фоне на листе остаются пустые места */
+.eth,.uth{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+
+.phero h1,.uhero h1{color:#000!important}
+
+body:not(:has(.rc,.utwo,.u26)){
+  display:block;min-height:0;font-size:10.5pt;line-height:1.45;
+  .wrap{max-width:none;padding-inline:0!important}
+  .band,.phero,.uhero,.zhero,.evhero{padding:0 0 4mm!important}
+  .band:last-child{padding-bottom:0!important}.wlist:last-child{border-bottom:0;padding-bottom:0}
+  p,.lead,.note{max-width:none}
+  p,li,dd,figcaption{orphans:3;widows:3;text-align:left!important}
+
+  /* тёмные обложки: чёрный текст на белом */
+  .phero,.uhero,.zhero,.evhero,.khero,.hero,.hist,.ac-cover,.quiz,.srcband,.vw{background:#fff!important;color:#000!important}
+  :is(.phero,.uhero,.zhero,.evhero,.khero,.hero,.hist,.ac-cover,.quiz) :is(h1,h2,h3,p,a,li,span,b,strong,.crumbs){color:#000!important}
+  :is(.phero,.uhero,.zhero,.evhero,.khero)::before,.bp{display:none!important}
+  .phero,.uhero,.zhero,.evhero{overflow:visible}
+  h1,.ac-cover h1,.ac-cover h1.long{font-size:22pt!important;line-height:1.15;margin:0 0 3mm;max-width:none}
+  h2{font-size:15pt!important;margin:6mm 0 2.5mm!important}
+  h3{font-size:12pt!important;margin:4mm 0 1.5mm!important}
+  .crumbs{font-size:9pt;margin-bottom:2mm}
+
+  /* то, что нужно только на экране */
+  .chips:not(.lvbar),.frow,.filters,.flab,.dtoc,.tour,.evnav,.esrch,.equick,.search,input[type=search],.phero .kband,nav.ktoc,.btns,.ktop,
+  .galnav,.cpicks,.cx,.lvbar .chip:not(.on),.rtools,.rinfo,.xrl,.vset,.vcard,.hs,.vtour,.part summary .chip,
+  .etiles,.hnav,h2:has(+.rvrel),.rvrel,.upnav,.qreset,[data-u],[data-retest],.part summary::after,label:has([data-cmp]),label:has(#cmpd){display:none!important}
+
+  nav.utoc{display:block!important;columns:2}
+  /* история: из фильтров остаются только выбранные */
+  .hscope{display:none}.hscope:has(.chip.on~.chip.on,.chip:not(.on)~.chip.on){display:block}.hscope .chip:not(.on),.hkb{display:none}
+
+  /* переносы между листами */
+  h1,h2,h3,h4,.qn,summary,.sec-h,.kon-tag,.hhead{break-after:avoid;break-inside:avoid}
+  figure,.card,.ecard,.ucard,.ttile,.sptile,.spcard,.tile,.ch,.gi,.qq,.ecase,.pvar,.zlist li,.ztopics li,.evl li,.vidc,.bookc,
+  .specs>div,.cmp tr,.pans,.pdat,.lout,.lres,.room,.okbbox,.efacts,.wlist li,tr,img,svg{break-inside:avoid}
+  .cmp thead{display:table-header-group}
+  .cmpw,.rwrap,.gal{overflow:visible!important}
+  .cmp{min-width:0;font-size:9.5pt}.cmp th,.cmp td{padding:1.2mm 2mm}
+
+  /* колонки и сетки */
+  .two,.dwrap,.uwrap{display:block!important}
+  .two>aside{margin-top:5mm}
+  .ehead{grid-template-columns:55mm minmax(0,1fr)!important;gap:6mm}.ehead img{max-height:45mm;width:100%;object-fit:contain}
+  .grid,.ugrid,.egrid,.egrid.sm,.gal{display:grid!important;grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4mm!important}
+  .egrid,.egrid.sm{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:3mm!important;font-size:9pt}
+  .ugrid:has(>.ch),.spgrid,.vidgrid,.course{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:3mm 6mm!important}
+  .tgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .gal img{aspect-ratio:3/2}
+  .dgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:4mm}.dgrid img{height:55mm}.dgrid figcaption a{white-space:nowrap}
+  .specs{grid-template-columns:repeat(4,minmax(0,1fr))!important}.specs div{padding:1.5mm 2.5mm!important}
+  :is(.sptile,.spcard,.tile,.ttile){padding:2mm 0 3mm!important}
+
+  /* рисунки */
+  .ac-cover .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);padding-block:0}
+  .ac-cover .wrap.tw{display:none}
+  .ac-cover img.fly,.ac-cover img.acph{max-height:48mm;width:100%;object-fit:contain;margin:0;box-shadow:none}
+  .kcover img{max-height:50mm;width:auto;max-width:100%}
+  .dia{margin:0 0 5mm}.dia img{max-height:85mm;width:auto;max-width:100%;margin:0 auto;display:block}
+  .dfig{margin:2mm 0 3mm;padding:1mm;border:0}.dfig img{max-height:62mm}
+  .dfig+.dfig,.dfig:has(+.dfig){display:inline-block;width:48.5%;vertical-align:middle}
+  .uch img.ui{max-height:85mm;margin:2mm auto}
+  .v3w,.threev img,img.v3{filter:none!important}
+
+  /* словарь и термины */
+  .kon,.aside{padding:2mm 0!important}
+
+  /* видео: превью с YouTube не печатается, вместо него адрес */
+  .vthumb,.vidb>p,.vframe{display:none!important}
+  .vidc{display:block!important;padding:1.5mm 0!important}.vidc::after{content:attr(href);display:block;font-size:8.5pt;color:#444}
+  .bookc{flex-wrap:wrap;padding:1.5mm 0!important;row-gap:0!important}.bookc .vtx{flex:1}.bookc::after{flex-basis:100%;content:attr(data-purl)!important}
+  a[data-purl]::after{content:" (" attr(data-purl) ")";font-size:8.5pt;color:#444;overflow-wrap:anywhere}
+
+  /* тесты и «Найди ошибку» */
+  .tgrid:has(~#tbody .qz){display:none!important}
+  .qz{background:#fff;padding:0;margin:3mm 0}.qz>p.small{display:none}
+  .qq{margin:0;padding:2.5mm 0;border-top:1px solid #bbb}
+  .qo{gap:.5mm!important}
+  .qo button{border:0!important;background:none!important;color:#000!important;opacity:1!important;padding:.4mm 0!important;font-size:10.5pt}
+  .qo button.ok{font-weight:600}.qo button.ok::after{content:"✓"}.qo button:is(.bad,.no)::after{content:"✗"}
+  .qm img,.qq img,.qq svg{max-height:52mm;width:auto;max-width:100%}
+  .qm:has(model-viewer){display:none}
+  .lvbar{display:block!important;margin:0}.lvbar .chip.on{display:inline!important;border:0;padding:0;background:none;color:#000}
+  .ecase{padding:3mm 0}.ecase h2{margin-top:0!important}.esvg{max-height:52mm;width:auto}
+
+  /* практикум и лаборатория */
+  .pvars{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4mm}.pvar{padding:3mm}.pvar h2{margin-top:0!important}.pvar>p.small{display:none}.pans,.pdat{width:calc(100% - 1px)}
+  .lab{display:block!important;background:none;padding:0}
+  .lctl{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:3mm 5mm}
+  .lctl input[type=range]{display:none}.lctl output{display:block;font-weight:500}
+  .lsvg{max-height:100mm;width:auto;max-width:100%;display:block;margin:4mm auto}
+
+  /* план аудитории: обычная ширина листа, списки плакатов в две колонки */
+  .room{width:100%;min-width:0}.wlist ul{columns:2;font-size:9.5pt}
+
+  /* 3D: вместо просмотрщика снимок того вида, который был на экране (print.js) */
+  .vw,.vw>model-viewer{height:auto!important;min-height:0!important}
+  model-viewer,.vtop h3{display:none!important}
+  .vw .psnap{display:block!important;width:100%;max-height:110mm;object-fit:contain}
+  .vtop{position:static;padding:0}.vtop small{opacity:1}
+  .rvcard:has(model-viewer){display:none}
+}
+/* «Распечатать конспект»: глава без дополнительных примеров */
+.pr-kon .diph,.pr-kon .diph~*{display:none!important}
+.pr-kon .wrap>h2:has(+.grid),.pr-kon .wrap>h2+.grid{display:none!important}
