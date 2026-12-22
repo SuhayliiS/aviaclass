@@ -176,7 +176,7 @@ nav.ktoc button{border-radius:2px!important}
 .kb{border-radius:0!important}
 .disp,.msoon{background:none!important;padding:0!important;border-radius:0!important;font-weight:400!important;color:var(--mute)!important;font-size:13px!important}
 .qz button[data-j]{background:transparent!important;border:1px solid color-mix(in srgb,var(--ink) 22%,transparent)!important;border-radius:2px!important;color:var(--ink)!important}
-.qz button[data-j]:hover{border-color:var(--ink)!important}
+.qz button[data-j]:hover:not([aria-disabled]){border-color:var(--ink)!important}
 /* поля ввода по всему сайту одинаковые */
 #app input[type=text],#app input[type=number],#app input[type=search],#app input:not([type]),#app select,#app textarea{background:var(--bg)!important;border:1px solid color-mix(in srgb,var(--ink) 30%,transparent)!important;border-radius:2px!important;color:var(--ink)!important}
 .qz button[data-j].ok{border:2px solid var(--ink)!important;font-weight:600}
@@ -184,7 +184,11 @@ nav.ktoc button{border-radius:2px!important}
 .qz button[data-j].bad{border-color:var(--red)!important;color:var(--red-t)!important}
 .qq .qe{background:transparent!important;border:0!important;padding:4px 0!important;border-radius:0!important}
 .qq.right .qe::before{color:var(--ink)!important}
+.qz button[data-j].bad::after{content:" — неверно";font-weight:400}
 html[lang=en] .qz button[data-j].ok::after{content:" — correct"}
+html[lang=en] .qz button[data-j].bad::after{content:" — wrong"}
+html[lang=en] .qq.right .qe::before{content:"Correct. "}
+html[lang=en] .qq.wrong .qe::before{content:"Wrong. "}
 
 /* 3D-просмотр: спокойные кнопки и номера, без красных заливок и свечения */
 .vw{border-radius:0!important;border-top:0!important}
