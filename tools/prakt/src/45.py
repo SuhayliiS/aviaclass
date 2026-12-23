@@ -4,7 +4,7 @@ D = dict(
     views=[('b', ('Схема работы: розовым масло АМГ-10, жёлтым азот', 'Working diagram: pink is AMG-10 oil, yellow is nitrogen')), ('a', ('Амортизатор в разрезе', 'The shock absorber in section'))],
     names={'b': {2: ''}},
     tg={'b': {'13': (.587, .345), '10': (.672, .409), '11': (.709, .422), '9': (.617, .506), '8': (.655, .654)},
-        'a': {'8': (.429, .479), '19': (.772, .24), '13': (.677, .363), '10': (.468, .37), '12': (.451, .38), '11': (.483, .393), '20': (.687, .582), '14': (.312, .62), '21': (.677, .612), '15': (.298, .652), '16': (.296, .659), '17': (.28, .667), '9': (.495, .757), '18': (.392, .841)}},
+        'a': {'8': (.429, .479), '19': (.772, .24), '13': (.677, .363), '10': (.468, .37), '12': (.451, .38), '11': (.483, .393), '20': (.687, .582), '14': (.312, .62), '21': (.692, .613), '15': (.298, .652), '16': (.296, .659), '17': (.28, .667), '9': (.495, .757), '18': (.392, .841)}},
     marks={'b': [('22', .186, .82), ('22', .698, .74), ('23', .161, .165), ('23', .723, .235)]},
     pts={
         '8': (('Поршень', 'Piston'), ('Отделяет масло от азота внутри штока.', 'Separates the oil from the nitrogen inside the rod.')),
@@ -19,8 +19,8 @@ D = dict(
         '17': (('Гайка', 'Nut'), ('Крепит детали на нижнем конце цилиндра.', 'Fastens the parts at the lower end of the cylinder.')),
         '18': (('Сливная трубка', 'Drain tube'), ('Трубка внутри нижней части штока.', 'A tube inside the lower part of the rod.')),
         '19': (('Зарядный клапан', 'Charging valve'), ('Клапан в верхней части цилиндра.', 'A valve in the upper part of the cylinder.')),
-        '20': (('Стравливающий клапан', 'Bleed valve'), ('Один из двух клапанов сбоку цилиндра.', 'One of the two valves on the side of the cylinder.')),
-        '21': (('Клапан', 'Valve'), ('Второй клапан сбоку цилиндра.', 'The second valve on the side of the cylinder.')),
+        '20': (('Стравливающий клапан', 'Bleed valve'), ('Стоит сбоку цилиндра, над пресс-масленкой (21).', 'Placed on the side of the cylinder, above grease fitting (21).')),
+        '21': (('Пресс-масленка', 'Grease fitting'), ('Через неё подают смазку. Стоит сбоку цилиндра, под стравливающим клапаном (20).', 'Grease is supplied through it. Placed on the side of the cylinder, below bleed valve (20).')),
         '22': (('Полость азота', 'Nitrogen chamber'), ('Газ пружинит: при обжатии его объём уменьшается, давление растёт.', 'The gas acts as a spring: on compression its volume falls and its pressure rises.')),
         '23': (('Полость масла', 'Oil chamber'), ('Масло почти не сжимается. При ходе штока оно перетекает через клапан (11).', 'Oil is almost incompressible. As the rod moves, it flows through valve (11).')),
     },
@@ -37,7 +37,7 @@ D = dict(
     ]),
     m3d=dict(lead=('Модель амортизатора в разрезе. Поднимите цилиндр и посмотрите на детали штока.', 'A sectioned model of the shock absorber. Lift off the cylinder and look at the parts of the rod.'), orbit='-20deg 68deg 90%', far=1.2,
         parts=[dict(id=i, no=no, t=t, c=C[i]) for i, no, t in [
-            ('19', '19', ('Зарядный клапан', 'Charging valve')), ('20', '20', ('Клапаны (20) и (21) с коробкой', 'Valves (20) and (21) with their box')), ('13', '13', ('Цилиндр', 'Cylinder')), ('10', '10', ('Крышка, клапан и гайка', 'Cover, valve and nut')), ('7', '7', ('Уплотнение на штоке: обоймы, манжета, пружина', 'Seal on the rod: cages, cup seal, spring')), ('8', '8', ('Поршень между маслом и азотом', 'Piston between the oil and the nitrogen')), ('14', '14', ('Букса, кольца и гайка', 'Bush, rings and nut')), ('18', '18', ('Сливная трубка', 'Drain tube')), ('9', '9', ('Шток', 'Rod'))]],
+            ('19', '19', ('Зарядный клапан', 'Charging valve')), ('20', '20', ('Стравливающий клапан (20) и пресс-масленка (21) с коробкой', 'Bleed valve (20) and grease fitting (21) with their box')), ('13', '13', ('Цилиндр', 'Cylinder')), ('10', '10', ('Крышка, клапан и гайка', 'Cover, valve and nut')), ('7', '7', ('Уплотнение на штоке: обоймы, манжета, пружина', 'Seal on the rod: cages, cup seal, spring')), ('8', '8', ('Поршень между маслом и азотом', 'Piston between the oil and the nitrogen')), ('14', '14', ('Букса, кольца и гайка', 'Bush, rings and nut')), ('18', '18', ('Сливная трубка', 'Drain tube')), ('9', '9', ('Шток', 'Rod'))]],
         order=['19', '20', '13', '10', '7', '8', '14', '18']),
     tasks=[
         dict(id='gas', k='choice', lvl=1, v='b', q=('Амортизатор обжимается. Что происходит с азотом?', 'The shock absorber is being compressed. What happens to the nitrogen?'),
