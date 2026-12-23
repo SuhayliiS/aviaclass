@@ -166,14 +166,15 @@ for u in np.arange(4.6, 8.9, 0.5): F.rib('Нервюра киля', float(u), 0.
 F.solid('Руль направления', 4.5, 8.7, 0.72, 0.995, METAL[2], parent=group('Руль направления', (-0.6, 0, 0), g_emp))
 ZS = 8.95
 gst = group('Стабилизатор и рули высоты', (0, 0, 1.0), g_emp)
-STAB = [(0.05, 27.95, 3.75, ZS, 0.09), (4.5, 31.98, 1.64, ZS, 0.08), (4.66, 32.15, 1.4, ZS, 0.08)]
+SY, ST = 5.72, 5.90  # размах стабилизатора серийного Ту-134 11,8 м
+STAB = [(0.05, 27.95, 3.75, ZS, 0.09), (SY, 27.95 + 4.03 * SY / 4.5, 1.64, ZS, 0.08), (ST, 27.95 + 4.2 * ST / 4.66, 1.4, ZS, 0.08)]
 TS = {}
 for side in (1, -1):
     S = Surf(STAB, side=side); TS[side] = S
-    S.spar('Лонжерон стабилизатора', 0.25, 0.05, 4.55, STL, parent=gst); S.spar('Задний лонжерон', 0.66, 0.05, 4.55, FR, parent=gst)
-    for u in np.arange(0.4, 4.6, 0.45): S.rib('Нервюра стабилизатора', float(u), 0.03, 0.66, FR, parent=gst)
-    S.solid('Руль высоты', 0.15, 4.5, 0.68, 0.995, METAL[2], parent=gst)
-revolve('Обтекатель-«пуля» на киле', [(26.6, 0.0), (27.6, 0.3), (30.5, 0.33), (32.6, 0.05)], (0, ZS + 0.02), METAL[0], seg=28, parent=gst, cap1=True)
+    S.spar('Лонжерон стабилизатора', 0.25, 0.05, SY + 0.05, STL, parent=gst); S.spar('Задний лонжерон', 0.66, 0.05, SY + 0.05, FR, parent=gst)
+    for u in np.arange(0.4, SY + 0.1, 0.45): S.rib('Нервюра стабилизатора', float(u), 0.03, 0.66, FR, parent=gst)
+    S.solid('Руль высоты', 0.15, SY, 0.68, 0.995, METAL[2], parent=gst)
+revolve('Обтекатель-«пуля» на киле', [(26.6, 0.0), (27.6, 0.3), (30.8, 0.34), (33.2, 0.05)], (0, ZS + 0.02), METAL[0], seg=28, parent=gst, cap1=True)
 HS.append(('Т-образное оперение', TS[1].pt(2.5, 0.5, 1), 'Стабилизатор стоит на вершине киля, выше струи двигателей и спутного следа крыла. Его угол установки меняется в полёте.'))
 HS.append(('Киль', F.pt(6.5, 0.4, 1), 'Стреловидный киль с тремя лонжеронами и рулём направления.'))
 
@@ -233,7 +234,7 @@ for side in (1, -1):
         revolve('Гондола шасси', [(15.6, 0.05), (16.3, 0.42), (18.0, 0.52), (20.0, 0.44), (21.0, 0.08)], (side * YG, zw - 0.18), WHITE[0] if False else METAL[1], seg=28, parent=root, explode=(0, side * 0.6, -0.6), cap1=True)
 skin_surface(F, 'Обшивка киля', [(4.15, 6.5), (6.5, 8.8)], 0.72, WHITE, g_skin, g_cut, cut_faces=(1,), tip=9.0)
 for side in (1, -1):
-    skin_surface(TS[side], f'Обшивка стабилизатора: {"левая" if side > 0 else "правая"} половина', [(0.05, 4.5)], 0.68, METAL, g_skin, g_cut, cut_faces=((1,) if side > 0 else ()), tip=4.66, nx=16)
+    skin_surface(TS[side], f'Обшивка стабилизатора: {"левая" if side > 0 else "правая"} половина', [(0.05, SY)], 0.68, METAL, g_skin, g_cut, cut_faces=((1,) if side > 0 else ()), tip=ST, nx=16)
 for side in (1, -1):
     for root, cut in ((g_skin, False), (g_cut, True)):
         if cut and side > 0: continue
