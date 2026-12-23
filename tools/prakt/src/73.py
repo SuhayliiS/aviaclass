@@ -64,5 +64,5 @@ D = dict(
             hint=('Подумайте, где плечо силы относительно сечения больше.', 'Think where the arm of the force about the section is longer.'),
             why=('К корню собирается нагрузка со всей консоли, и плечи сил там самые большие. Поэтому крыло у корня толще.', 'The load of the whole panel comes to the root and the arms are longest there. That is why the wing is thicker at the root.')),
     links=[dict(h='atlas.html#s15', t=('Лист атласа «Путь нагрузки в крыле»', 'Atlas sheet on the load path in a wing (in Russian)')), dict(h='#uzly-74', t=('Плакат 74: центроплан, где моменты двух половин встречаются', 'Poster 74: the centre section, where the moments of both halves meet'))],
-    src=('плакат 73 «Консольная часть крыла», лист 1', 'poster 73, outer wing panel, sheet 1'),
+    src=('плакат 73 «Консольная часть крыла», Ту-114, лист 1', 'poster 73, Tu-114 outer wing panel, sheet 1'),
 )

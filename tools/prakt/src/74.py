@@ -6,8 +6,8 @@ D = dict(
     cmd=('Найдите левый и правый стыки центроплана.', 'Find the left and right joints of the centre section.'),
     views=[('a', ('Центроплан', 'Centre section')), ('b', ('Стык со средней частью крыла', 'Joint with the middle part of the wing')), ('c', ('Нервюра № 4', 'Rib 4')), ('d', ('Узлы крепления', 'Attachment fittings'))],
     names={'a': {}},
-    tg={'a': {'4': (.394, 0.2780), '6': (.342, 0.4248), '7': (.472, 0.6842), '1': (.54, 0.6858), '5': (.563, 0.4936), '2': (.667, 0.6074), '3': (.648, 0.6780), '10': (.729, 0.7458), '8': (.758, 0.8170), '9': (.621, 0.9541)}},
-    marks={'a': [('I', .15, 0.1171, .285, 0.1171), ('II', .87, 0.9072, .77, 0.8536)]},
+    tg={'a': {'4': (.272, .455), '6': (.324, .625), '5': (.596, .511), '2': (.67, .552), '1': (.562, .646), '7': (.562, .71), '3': (.714, .628), '10': (.766, .638), '8': (.886, .671), '9': (.822, .906)}},
+    marks={'a': [('I', .04, .2, .1, .355), ('II', .95, .33, .898, .63)]},
     drawn={'b': {'8': b(918, 867, 771, 867), '11': b(791, 1006, 791, 876)}, 'c': {'1': c(911, 247, 911, 333), '2': c(1064, 247, 1064, 288)}, 'd': {'1': d(46, 833, 162, 833), '10': d(230, 997, 230, 952)}},
     pts={
         '1': (('Передний лонжерон', 'Front spar'), ('Проходит через весь центроплан от стыка до стыка.', 'Runs through the whole centre section from joint to joint.')),
@@ -25,7 +25,7 @@ D = dict(
         'II': (('Левый стык', 'Left joint'), ('Левый, если смотреть по полёту. Здесь видны профили разъёма (8).', 'Left as seen by the pilot. The joint profiles (8) are visible here.')),
     },
     find=[
-        dict(p='I', q=('Найдите правый стык, если смотреть по направлению полёта.', 'Find the right joint as seen in the direction of flight.'), hint=('Самолёт летит носком крыла вперёд. Мысленно сядьте лицом к носку (6) и найдите правую руку.', 'The aircraft flies leading edge first. Imagine facing the leading edge (6) and find your right hand.'), miss={'II': ('Это левый стык. Носок крыла направлен влево и вниз по рисунку, поэтому правая рука указывает вверх по листу.', 'This is the left joint. The leading edge faces down and to the left, so your right hand points up the sheet.')}),
+        dict(p='I', q=('Найдите правый стык, если смотреть по направлению полёта.', 'Find the right joint as seen in the direction of flight.'), hint=('Самолёт летит носком крыла вперёд. Мысленно сядьте лицом к носку (6) и найдите правую руку.', 'The aircraft flies leading edge first. Imagine facing the leading edge (6) and find your right hand.'), miss={'II': ('Это левый стык. Носок крыла на рисунке обращён вниз, поэтому правая рука указывает влево по листу.', 'This is the left joint. The leading edge faces down in the picture, so your right hand points left on the sheet.')}),
         dict(p='11', hint=('Соединяет две части крыла. Откройте вид стыка.', 'It connects two parts of the wing. Open the joint view.'), miss={'8': ('Это профиль. Его стягивает другая деталь.', 'This is the profile. Another part clamps it.')}),
         dict(p='2', hint=('Продольная балка со стороны задней кромки.', 'The spanwise beam on the trailing edge side.'), miss={'1': ('Этот лонжерон стоит у носка.', 'This spar is near the leading edge.'), '3': ('Нервюры стоят поперёк. Лонжерон идёт вдоль крыла.', 'Ribs stand across. A spar runs along the wing.')}),
     ],
@@ -65,5 +65,5 @@ D = dict(
             hint=('Согните ладонь пальцами вверх и посмотрите на кожу с внутренней стороны.', 'Bend your palm with the fingers up and look at the skin on the inner side.'),
             why=('Верх оказывается на внутренней стороне изгиба и сжимается, низ растягивается.', 'The top is on the inner side of the bend and is compressed, the bottom is stretched.')),
     links=[dict(h='atlas.html#s17', t=('Лист атласа «Стык крыла с фюзеляжем»', 'Atlas sheet on the wing-to-fuselage joint (in Russian)')), dict(h='#uzly-73', t=('Плакат 73: консоль крыла, откуда приходит момент', 'Poster 73: the outer wing panel, where the moment comes from'))],
-    src=('плакат 74 «Конструкция центроплана», лист 1', 'poster 74, wing centre section, sheet 1'),
+    src=('плакат 74 «Конструкция центроплана», Ан-24, лист 1', 'poster 74, An-24 wing centre section, sheet 1'),
 )
