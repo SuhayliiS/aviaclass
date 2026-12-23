@@ -189,12 +189,12 @@ function loadPlane(slug){
           const m=[];for(let j=0;j<N;j++)if(hi[j]>lo[j])m.push((lo[j]+hi[j])/2);const av=m.reduce((p,q)=>p+q,0)/m.length;return m.reduce((p,q)=>p+(q-av)*(q-av),0)/m.length};
         const b0=inner.rotation.y;let best=b0,bs=score(b0);for(let d=-25;d<=25;d+=.5){const t=b0+d*Math.PI/180,A=score(t);if(A<bs){bs=A;best=t}}inner.rotation.y=best;
       }
-      let box=new THREE.Box3().setFromObject(inner);const k=scaled(slug)?DIM[slug][0]/box.getSize(new THREE.Vector3()).z:1;o.scale.multiplyScalar(k);
-      box=new THREE.Box3().setFromObject(inner);const c=box.getCenter(new THREE.Vector3());inner.position.set(-c.x,-box.min.y,-c.z);
+      let box=new THREE.Box3().setFromObject(inner,true);const k=scaled(slug)?DIM[slug][0]/box.getSize(new THREE.Vector3()).z:1;o.scale.multiplyScalar(k);
+      box=new THREE.Box3().setFromObject(inner,true);const c=box.getCenter(new THREE.Vector3());inner.position.set(-c.x,-box.min.y,-c.z);
       holder.userData.slug=slug;holder.position.set(cx,0,z);env.add(holder);spots[slug].model=holder;spots[slug].noseFix=north?0:Math.PI;
       holder.rotation.y=north?0:Math.PI;   // направление носа уточняется по оси (см. FLIP)
       if(FLIP[slug])holder.rotation.y+=Math.PI;
-      const sz=new THREE.Box3().setFromObject(inner).getSize(new THREE.Vector3()),f=v=>v.toFixed(1).replace('.',',');
+      const sz=new THREE.Box3().setFromObject(inner,true).getSize(new THREE.Vector3());spots[slug].size=[sz.z,sz.x,sz.y];const f=v=>v.toFixed(1).replace('.',',');
       const spec=(a.specs||[]).filter(r=>/скорост|дальн|потол|экипаж|масс|пассаж/i.test(r[0])).slice(0,3).map(r=>r[0]+': '+r[1]);
       const ver=((S.modelVer||{})[slug]||{}).p||(a.mod&&a.mod!==a.name?'Модификация: '+a.mod:'');
       const bd=board([a.name,[a.type,a.okb].filter(Boolean).join(' · '),...spec,`Модель: длина ${f(sz.z)} м, размах ${f(sz.x)} м`,ver].filter(Boolean),2.8);
