@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Собирает muzei.js из tools/muzei/museums.txt.
 
-Строка: название|город, страна|экспонаты|сайт|источник|широта,долгота|name EN|exhibits EN|примечание|виртуальный тур
+Строка: название|город, страна|экспонаты|сайт|источник|широта,долгота|name EN|exhibits EN|примечание|виртуальный тур|материал об экспозиции
 Источник: «ru:Статья» или «en:Article» (Википедия), «wd:Q…» (Викиданные) либо полный адрес.
 Пустые поля EN: название берётся как есть, обозначения в экспонатах транслитерируются.
 places.json: «название, город, страна» -> g: есть карта 2ГИС; pn: точка панорамы Яндекса и направление на музей; a: известен только район.
@@ -15,7 +15,7 @@ HERE = Path(__file__).parent
 ROOT = HERE.parent.parent
 PLACE = json.loads((HERE / 'places.json').read_text('utf-8'))
 CITY = json.loads((HERE / 'cities-en.json').read_text('utf-8'))
-NOTE = {'посещение по записи': 'visits by appointment', 'посещение по заявке': 'visits on request'}
+NOTE = {'посещение по записи': 'visits by appointment', 'посещение по заявке': 'visits on request', 'откроется в 2028 году': 'opens in 2028'}
 # рядом в энциклопедии другой музей: Зал славы астронавтов, Planes of Fame
 NOT_ENC = {'Kennedy Space Center Visitor Complex', 'Yanks Air Museum'}
 TL = dict(zip('АБВГДЕЗИЙКЛМНОПРСТУФЭЫабвгдезийклмнопрстуфэы', 'ABVGDEZIYKLMNOPRSTUFEYabvgdeziyklmnoprstufey'))
@@ -43,8 +43,8 @@ for line in (HERE / 'museums.txt').read_text('utf-8').splitlines():
     if line[0] == '#':
         reg = line[1:]
         continue
-    f = (line.split('|') + [''] * 10)[:10]
-    n, c, x, w, s, xy, ne, xe, note, tour = f
+    f = (line.split('|') + [''] * 11)[:11]
+    n, c, x, w, s, xy, ne, xe, note, tour, page = f
     lat, lon = map(float, xy.split(','))
     city, country = c.rsplit(', ', 1)
     if city not in CITY or country not in CITY:
@@ -65,6 +65,7 @@ for line in (HERE / 'museums.txt').read_text('utf-8').splitlines():
     if w: m['w'] = w
     if s: m['i'] = src(s)
     if tour: m['t'] = tour
+    if page: m['d'] = page
     if note: m['o'], m['oe'] = note, NOTE.get(note, '')
     m.update(PLACE.pop(f'{n}, {c}', {}))
     out.append(m)
