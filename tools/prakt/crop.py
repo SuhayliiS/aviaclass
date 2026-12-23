@@ -52,6 +52,7 @@ for n in sys.argv[1:]:
         R = p.rect; x0, y0, x1, y1 = c['box']
         clip = pymupdf.Rect(R.width * x0, R.height * y0, R.width * x1, R.height * y1)
         z = 3508 / R.width
+        if c.get('raster'): z = max(z, c.get('w', 1200) / clip.width)  # картинка в листе крупнее, чем её место
         px = p.get_pixmap(matrix=pymupdf.Matrix(z, z), clip=clip, alpha=False)
         im = np.frombuffer(px.samples, 'uint8').reshape(px.h, px.w, px.n)[:, :, ::-1].copy()
         for ex in c.get('hide', []):  # закрыть белым чужие подписи: доли фрагмента
