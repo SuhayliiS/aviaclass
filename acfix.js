@@ -187,6 +187,52 @@ S.modelVer={
 'tu-104':{p:'Модель показывает Ту-104 с коротким фюзеляжем, длиной около 39 м. Характеристики в карточке даны для удлинённого Ту-104Б, 40,06 м.',d:'Модель показывает Ту-104 с коротким фюзеляжем, длиной около 39 м. Характеристики в карточке даны для удлинённого Ту-104Б, 40,06 м.'},
 'tu-134':{p:'Модель показывает первый Ту-134 с коротким фюзеляжем, длиной около 34 м. Характеристики в карточке даны для Ту-134А, он длиннее: 37,1 м.',d:'Модель показывает первый Ту-134 с коротким фюзеляжем, длиной около 34 м. Характеристики в карточке даны для Ту-134А, он длиннее: 37,1 м.'}};
 for(const i of ((S.revers||{}).items||[])){const v=/-blender$/.test(i.id)&&S.modelVer[i.ac];if(v&&i.txt&&i.txt[0]!==v.d)i.txt.unshift(v.d)}
+/* Фотографии с Викисклада: [файл в img/photo, подпись, автор и лицензия, страница файла]. На снимках та же версия, что в карточке. */
+const PH={
+'mig-9':[
+ ["mig-9-w1.webp", "МиГ-9 в музее ВВС, Монино", "Mike1979 Russia, 2011, CC BY-SA 3.0, Wikimedia Commons", "https://commons.wikimedia.org/wiki/File:MiG-9_VVS_museum.jpg"],
+ ["mig-9-w2.webp", "МиГ-9 спереди: круглый воздухозаборник, Монино", "Peter Garwood, 1993, CC BY 4.0, Wikimedia Commons", "https://commons.wikimedia.org/wiki/File:MiG-9_%22Fargo%22,_Monino,_Russia,_Sep93_(51572906253).jpg"],
+ ["mig-9-w3.webp", "Тот же МиГ-9 с бортовым номером 01, Монино", "Pavel Adzhigildaev, 2006, CC BY-SA 3.0, Wikimedia Commons", "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B8%D0%BA%D0%BE%D1%8F%D0%BD-%D0%93%D1%83%D1%80%D0%B5%D0%B2%D0%B8%D1%87_%D0%9C%D0%B8%D0%93-9_114010,_%D0%9C%D0%BE%D0%BD%D0%B8%D0%BD%D0%BE_-_%D0%BC%D1%83%D0%B7%D0%B5%D0%B9_%D0%92%D0%92%D0%A1_RP813.jpg"]],
+'su-9':[
+ ["su-9-w1.webp", "Су-9 выпуска 1959 года в музее ВВС, Монино", "Mike1979 Russia, 2011, CC BY-SA 3.0, Wikimedia Commons", "https://commons.wikimedia.org/wiki/File:Su-9B_VVS_museum.jpg"],
+ ["su-9-w2.webp", "Су-9 с ракетами на подкрыльевых пилонах, Монино", "Alan Wilson, 2017, CC BY-SA 2.0, Wikimedia Commons", "https://commons.wikimedia.org/wiki/File:Sukhoi_Su-9_%E2%80%9868_red%E2%80%99_(24512013257).jpg"],
+ ["su-9-w3.webp", "Су-9 с бортовым номером 68, Монино", "SDASM, общественное достояние, Wikimedia Commons", "https://commons.wikimedia.org/wiki/File:Sukhoi_SU-9.jpg"]],
+'il-10':[
+ ["il-10-w1.webp", "Ил-10 в Китайском авиационном музее, Пекин", "Flavio Mucia, CC BY 2.0, Wikimedia Commons", "https://commons.wikimedia.org/wiki/File:Ilyushin_Il-10_(China_Aviation_Museum).jpg"],
+ ["il-10-w2.webp", "Ил-10 на открытой стоянке Китайского авиационного музея", "danmairen, 2007, CC BY-SA 3.0, Wikimedia Commons", "https://commons.wikimedia.org/wiki/File:Ilyushin_Il-10,_China_Aviation_Museum.jpg"],
+ ["il-10-w3.webp", "Ил-10 ВВС КНДР в разрушенном ангаре, аэродром Кимпхо, 21 сентября 1950 года", "ВМС США, 1950, общественное достояние, Wikimedia Commons", "https://commons.wikimedia.org/wiki/File:Il-10_damaged_Kimpo_Korea_1950.jpeg"],
+ ["il-10-w4.webp", "Захваченный Ил-10 на аэродроме Кимпхо, сентябрь 1950 года", "Национальный архив США, 1950, общественное достояние, Wikimedia Commons", "https://commons.wikimedia.org/wiki/File:North_Korean_Il-10_Kimpo_September_1950.jpg"]],
+'il-14':[
+ ["il-14-w1.webp", "Ил-14П в музее техники, Зинсхайм", "Hugh Llewelyn, 2011, CC BY-SA 2.0, Wikimedia Commons", "https://commons.wikimedia.org/wiki/File:Ilyushin_Il-14P_(6018759581).jpg"],
+ ["il-14-w2.webp", "Ил-14П LZ-ILE в аэропорту Бургаса", "Ad Meskens, 2017, CC BY-SA 4.0, Wikimedia Commons", "https://commons.wikimedia.org/wiki/File:Burgas_Ilyushin_IL-14P_LZ-ILE_02.jpg"],
+ ["il-14-w3.webp", "Ил-14П в аэропорту Праги, 1959 год", "Míla Daniel, 1959, CC BY-SA 4.0, Wikimedia Commons", "https://commons.wikimedia.org/wiki/File:Deutsche_Lufthansa_Ilyushin_Il-14P_at_Prague_Airport.jpg"],
+ ["il-14-w4.webp", "Кабина экипажа Ил-14П, Зинсхайм", "Valder137, 2013, CC BY 2.0, Wikimedia Commons", "https://commons.wikimedia.org/wiki/File:Ilyushin_Il-14P_Crate_Bulgarian_Air_Transport_Cockpit_SATM_05June2013_(14414226487).jpg"],
+ ["il-14-w5.webp", "Салон Ил-14П без кресел, Зинсхайм", "Valder137, 2013, CC BY 2.0, Wikimedia Commons", "https://commons.wikimedia.org/wiki/File:Ilyushin_Il-14P_Crate_Bulgarian_Air_Transport_Cabin_LookingForward_SATM_05June2013_(14414097049).jpg"]],
+'tu-104':[
+ ["tu-104-w1.webp", "Ту-104Б с тормозным парашютом на посадке, Арланда, 1968 год", "Lars Söderström, 1968, CC BY-SA 3.0, Wikimedia Commons", "https://commons.wikimedia.org/wiki/File:Aeroflot_Tupolev_Tu-104B_at_Arlanda,_July_1968.jpg"],
+ ["tu-104-w2.webp", "Ту-104Б СССР-42471, Арланда, 1968 год", "Lars Söderström, 1968, CC BY-SA 3.0, Wikimedia Commons", "https://commons.wikimedia.org/wiki/File:Aeroflot_Tupolev_Tu-104B_CCCP-42471.jpg"],
+ ["tu-104-w3.webp", "Ту-104Б на постаменте у аэропорта Внуково, 2004 год", "Dmitry Avdeev, 2004, CC BY-SA 3.0, Wikimedia Commons", "https://commons.wikimedia.org/wiki/File:Tupolev_Tu-104B,_Aeroflot_AN0497164.jpg"],
+ ["tu-104-w4.webp", "Ту-104Б СССР-42403, Манчестер, 1974 год", "Ken Fielding, 1974, CC BY-SA 3.0, Wikimedia Commons", "https://commons.wikimedia.org/wiki/File:CCCP-42403_Tu-104B_Aeroflot_MAN_03AUG74_(6936264991).jpg"],
+ ["tu-104-w5.webp", "Памятник Ту-104Б у аэропорта Внуково, 2010 год", "parfaits, 2010, CC BY-SA 3.0, Wikimedia Commons", "https://commons.wikimedia.org/wiki/File:Tupolev_Tu-104B,_Vnukovo_AN1724527.jpg"]],
+'tu-114':[
+ ["tu-114-w1.webp", "Кабина экипажа Ту-114, Монино", "Mike1979 Russia, 2011, CC BY-SA 3.0, Wikimedia Commons", "https://commons.wikimedia.org/wiki/File:Tupolev_Tu-114_Cockpit.jpg"],
+ ["tu-114-w2.webp", "Пассажирский салон Ту-114, Монино", "Mike1979 Russia, 2011, CC BY-SA 3.0, Wikimedia Commons", "https://commons.wikimedia.org/wiki/File:Tupolev_Tu-114_Cabin.jpg"],
+ ["tu-114-w3.webp", "Ту-114 СССР-Л5611 в музее ВВС, Монино", "Alan Wilson, 2012, CC BY-SA 2.0, Wikimedia Commons", "https://commons.wikimedia.org/wiki/File:Tupolev_Tu-114_Cleat_CCCP-L5611_(9873564156).jpg"],
+ ["tu-114-w4.webp", "Соосные винты и нос Ту-114", "Vlad Volkov, 2010, CC BY 2.0, Wikimedia Commons", "https://commons.wikimedia.org/wiki/File:Tupolev_Tu-114,_Ulyanovsk_Aircraft_Museum.jpg"],
+ ["tu-114-w5.webp", "Памятник Ту-114 у аэропорта Домодедово, 2005 год", "Dmitry Avdeev, 2005, CC BY-SA 3.0, Wikimedia Commons", "https://commons.wikimedia.org/wiki/File:Tupolev_Tu-114,_Aeroflot_AN1536665.jpg"]],
+'tu-124':[
+ ["tu-124-w1.webp", "Ту-124В в полёте, Арланда", "Lars Söderström, CC BY-SA 3.0, Wikimedia Commons", "https://commons.wikimedia.org/wiki/File:Aeroflot_Tupolev_Tu-124V_at_Arlanda,_April_1967.jpg"],
+ ["tu-124-w2.webp", "Ту-124В СССР-45092, Арланда, 1967 год", "Lars Söderström, 1967, CC BY-SA 3.0, Wikimedia Commons", "https://commons.wikimedia.org/wiki/File:Aeroflot_Tupolev_Tu-124V_CCCP-45092.jpg"],
+ ["tu-124-w3.webp", "Ту-124В чехословацкой авиакомпании ЧСА, 1967 год", "Lars Söderström, 1967, CC BY-SA 3.0, Wikimedia Commons", "https://commons.wikimedia.org/wiki/File:CSA_Tupolev_Tu-124_Soderstrom-1.jpg"],
+ ["tu-124-w4.webp", "Ту-124 на ВДНХ, 1963 год", "Fortepan / Lencse Zoltán, 1963, CC BY-SA 3.0, Wikimedia Commons", "https://commons.wikimedia.org/wiki/File:N%C3%A9pgazdas%C3%A1g_Eredm%C3%A9nyeinek_Ki%C3%A1ll%C3%ADt%C3%A1sa_(ma_%C3%96sszoroszorsz%C3%A1gi_Ki%C3%A1ll%C3%ADt%C3%A1si_K%C3%B6zpont),_Tu-124V_t%C3%ADpus%C3%BA_utassz%C3%A1ll%C3%ADt%C3%B3_rep%C3%BCl%C5%91g%C3%A9p._Fortepan_60914.jpg"],
+ ["tu-124-w5.webp", "Ту-124В СССР-45072 на авиасалоне в Ле-Бурже, 1965 год. За ним Ан-22", "RuthAS, 1965, CC BY 3.0, Wikimedia Commons", "https://commons.wikimedia.org/wiki/File:Tupolev_Tu-124_CCCP-45072_SU_LEB_19.06.65_edited-3.jpg"]],
+'tu-134':[
+ ["tu-134-w1.webp", "Ту-134А в Музее польской авиации, Краков", "Igor123121, 2025, CC BY 4.0, Wikimedia Commons", "https://commons.wikimedia.org/wiki/File:Tupolew_Tu-134A,_Polish_Aviation_Museum,_39_Jana_Paw%C5%82a_II_Avenue,_Krak%C3%B3w,_Poland.jpg"],
+ ["tu-134-w2.webp", "Остеклённый нос Ту-134А SP-LHB, Краков", "Zala, 2024, CC BY-SA 4.0, Wikimedia Commons", "https://commons.wikimedia.org/wiki/File:Tupolew_Tu-134A_MLP_10.jpg"],
+ ["tu-134-w3.webp", "Ту-134А СССР-65077 «Аэрофлота», Варшава, 1992 год", "kitmasterbloke, 1992, CC BY 2.0, Wikimedia Commons", "https://commons.wikimedia.org/wiki/File:CCCP-65077_Tupolev_Tu-134A_Aeroflot_WAW_190392.jpg"],
+ ["tu-134-w4.webp", "Ту-134А DDR-SCK авиакомпании «Интерфлюг», музей в Хермескайле", "kitmasterbloke, 2013, CC BY 2.0, Wikimedia Commons", "https://commons.wikimedia.org/wiki/File:Interflug_Tu-134A_DDR-SCK.jpg"],
+ ["tu-134-w5.webp", "Ту-134А OK-IFN авиакомпании ЧСА, Арланда, 1989 год", "kitmasterbloke, 1989, CC BY 2.0, Wikimedia Commons", "https://commons.wikimedia.org/wiki/File:OK-IFN_Tupolev_Tu-134A_CSA_ARN_220989.jpg"]]};
+for(const k in PH)(S.photos=S.photos||{})[k]=(S.photos[k]||[]).concat(PH[k]);
 S.acfix=F;
 /* Дальность: одинаковое название строки = одинаковые условия полёта. По этим названиям таблица сравнения (index.html, sravnenie) ставит значения рядом,
    поэтому новую дальность вписывать под одним из них, а условия, которых в источнике нет, не додумывать. */
