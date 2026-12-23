@@ -6,8 +6,8 @@ D = dict(
     drawn={
         'a': {'14': (0.188, 0.24, 0.327, 0.202), '1': (0.188, 0.402, 0.372, 0.402), '15': (0.188, 0.69, 0.478, 0.69), '2': (0.839, 0.24, 0.507, 0.186), '6': (0.839, 0.533, 0.599, 0.533)},
         'b': {'6': (0.058, 0.581, 0.4, 0.579), '7': (0.058, 0.673, 0.32, 0.641), '1': (0.058, 0.765, 0.182, 0.723), '13': (0.851, 0.48, 0.681, 0.4), '8': (0.851, 0.572, 0.591, 0.426), '4': (0.189, 0.075, 0.189, 0.715), '3': (0.2, 0.936, 0.201, 0.718), '5': (0.254, 0.936, 0.222, 0.712)},
-        'c': {'6': (0.052, 0.298, 0.218, 0.295), '3': (0.052, 0.462, 0.463, 0.459), '21': (0.052, 0.683, 0.29, 0.68), '22': (0.869, 0.703, 0.725, 0.701)},
-        'd': {'10': (0.18, 0.253, 0.5, 0.251), '9': (0.18, 0.331, 0.424, 0.296), '6': (0.909, 0.13, 0.56, 0.128), '12': (0.909, 0.208, 0.724, 0.131), '11': (0.909, 0.286, 0.622, 0.145)},
+        'c': {'6': (0.052, 0.298, 0.218, 0.295), '3': (0.052, 0.462, 0.463, 0.459), '21': (0.052, 0.683, 0.29, 0.68)},
+        'd': {'10': (0.18, 0.253, 0.5, 0.251), '9': (0.18, 0.331, 0.424, 0.296), '6': (0.909, 0.13, 0.56, 0.128), '12': (0.909, 0.208, 0.724, 0.131), '11': (0.909, 0.286, 0.622, 0.145), '22': (0.181, 0.736, 0.332, 0.736)},
     },
     pts={
         '1': (('Колонка управления', 'Control column'), ('Лётчик наклоняет её вперёд или на себя.', 'The pilot tilts it forward or back.')),
@@ -26,7 +26,7 @@ D = dict(
         '14': (('Головка колонки', 'Column head'), ('Соединяет колонку с горизонтальной трубой (2) через кардан.', 'Joins the column to the horizontal tube (2) through a universal joint.')),
         '15': (('Основание колонки, опоры', 'Column base and supports'), ('Здесь ось, на которой колонка наклоняется.', 'The axis on which the column tilts is here.')),
         '21': (('Тяга к колонке правого пилота', 'Rod to the right pilot’s column'), ('Связывает качалку (3) со второй колонкой.', 'Links the crank (3) to the second column.')),
-        '22': (('Тяга третьего плеча', 'Rod of the third arm'), ('Соединяет качалку (3) с остальной проводкой.', 'Connects the crank (3) to the rest of the linkage.')),
+        '22': (('Наклонная тяга', 'Inclined rod'), ('Соединяет герметический узел рулей с качалкой на узле «Б».', 'Connects the pressure seal unit of the control surfaces to the crank of unit «Б».')),
     },
     find=[
         dict(p='15', q=('Найдите место, вокруг которого наклоняется колонка.', 'Find the place about which the column tilts.'), hint=('Это неподвижная часть внизу.', 'It is a fixed part at the bottom.'), miss={'14': ('Головка наверху движется вместе с колонкой.', 'The head at the top moves with the column.')}),
@@ -35,13 +35,13 @@ D = dict(
     ],
     steps=dict(h=('От колонки до руля высоты', 'From the column to the elevator'), list=[
         dict(v='a', hl=['1', '15', '6'], t=('Наклон колонки', 'Column tilt'), x=('Колонка (1) поворачивается на опорах (15). Рычаг внизу толкает или тянет тягу (6).', 'The column (1) turns on its supports (15). The lever at the bottom pushes or pulls the rod (6).')),
-        dict(v='c', hl=['6', '21', '3', '22'], t=('Две колонки вместе', 'Two columns together'), x=('К качалке (3) подходят тяги (6) и (21) от двух колонок. Третье плечо связано тягой (22) с остальной проводкой.', 'Rods (6) and (21) come to the crank (3) from the two columns. The third arm is connected by rod (22) to the rest of the linkage.')),
+        dict(v='c', hl=['6', '21', '3'], t=('Две колонки вместе', 'Two columns together'), x=('К качалке (3) подходят тяги (6) и (21) от двух колонок. Третье плечо передаёт движение остальной проводке.', 'Rods (6) and (21) come to the crank (3) from the two columns. The third arm passes the motion to the rest of the linkage.')),
         dict(v='b', hl=['6', '7', '8'], t=('Вдоль фюзеляжа', 'Along the fuselage'), x=('Жёсткие тяги (6) идут на роликовых направляющих (7) и через узел (8) входят в хвост.', 'Rigid rods (6) run on roller guides (7) and enter the tail through unit (8).')),
-        dict(v='d', hl=['10', '12'], t=('На стабилизаторе', 'On the stabilizer'), x=('Через секторную качалку (10) и тяги движение приходит к карданному валу (12), а он поворачивает руль высоты.', 'Through the sector crank (10) and rods the motion reaches the universal-joint shaft (12), which turns the elevator.')),
+        dict(v='d', hl=['22', '10', '12'], t=('На стабилизаторе', 'On the stabilizer'), x=('Наклонная тяга (22) приходит от герметического узла рулей. Через секторную качалку (10) и тяги движение приходит к карданному валу (12), а он поворачивает руль высоты.', 'The inclined rod (22) comes from the pressure seal unit. Through the sector crank (10) and rods the motion reaches the universal-joint shaft (12), which turns the elevator.')),
     ]),
     m3d=dict(lead=('Модель трёхплечей качалки, узел «А». Снимите тяги и сравните три плеча.', 'A model of the three-arm crank, unit «А». Remove the rods and compare the three arms.'),
         orbit='-30deg 65deg 78%', far=1.5,
-        parts=[dict(id='6', no='6', t=('Тяга управления', 'Control rod'), c='#d6a93c'), dict(id='21', no='21', t=('Тяга к колонке правого пилота', 'Rod to the right pilot’s column'), c='#c07a35'), dict(id='22', no='22', t=('Тяга третьего плеча', 'Rod of the third arm'), c='#6f9a5b'), dict(id='o', no='О', t=('Ось', 'Axle'), c='#4a5a58'), dict(id='k', no='К', t=('Опора качалки', 'Crank support'), c='#8fa3a0'), dict(id='3', no='3', t=('Трёхплечая качалка', 'Three-arm crank'), c='#3f6fa8')],
+        parts=[dict(id='6', no='6', t=('Тяга управления', 'Control rod'), c='#d6a93c'), dict(id='21', no='21', t=('Тяга к колонке правого пилота', 'Rod to the right pilot’s column'), c='#c07a35'), dict(id='22', no='Т', t=('Тяга третьего плеча', 'Rod of the third arm'), c='#6f9a5b'), dict(id='o', no='О', t=('Ось', 'Axle'), c='#4a5a58'), dict(id='k', no='К', t=('Опора качалки', 'Crank support'), c='#8fa3a0'), dict(id='3', no='3', t=('Трёхплечая качалка', 'Three-arm crank'), c='#3f6fa8')],
         order=['6', '21', '22', 'o', 'k']),
     tasks=[
         dict(id='match', k='match', lvl=1, q=('Соедините движение лётчика и то, что изменится у самолёта.', 'Match the action of the pilot with what changes on the aircraft.'),
@@ -66,7 +66,7 @@ D = dict(
     ],
     qr=dict(id='qr', k='choice', v='c', q=('Посчитайте плечи качалки (3). Зачем ей третье плечо?', 'Count the arms of the crank (3). Why does it need the third one?'),
             o=[('Два плеча для двух колонок, третье для общей проводки', 'Two arms for the two columns, the third for the common linkage'), ('Третье плечо запасное, на случай поломки', 'The third arm is a spare in case of failure'), ('Третье плечо управляет элеронами', 'The third arm controls the ailerons')], a=0,
-            e=['', ('К третьему плечу тоже подходит тяга (22), оно работает всегда.', 'Rod (22) is attached to the third arm too, so it always works.'), ('Элеронами управляет поворот штурвала, это другая проводка.', 'The ailerons are controlled by turning the wheel, through another linkage.')],
+            e=['', ('К третьему плечу тоже подходит тяга, оно работает всегда.', 'A rod is attached to the third arm too, so it always works.'), ('Элеронами управляет поворот штурвала, это другая проводка.', 'The ailerons are controlled by turning the wheel, through another linkage.')],
             hint=('Посмотрите, куда ведёт каждая из трёх тяг.', 'See where each of the three rods leads.'),
             why=('Две тяги идут к колонкам, третья к остальной проводке. Так любой из двух пилотов отклоняет один и тот же руль.', 'Two rods go to the columns, the third to the rest of the linkage. So either pilot moves the same elevator.')),
     links=[dict(h='atlas.html#s22', t=('Лист атласа «Командные рычаги и кинематика»', 'Atlas sheet on flight controls and kinematics (in Russian)')), dict(h='#uzly-48', t=('Плакат 48: поворот штурвала и элероны', 'Poster 48: wheel rotation and the ailerons'))],
