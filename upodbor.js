@@ -1,7 +1,7 @@
 /* upodbor.js — подбор практикума в каталоге плакатов #uzly: поиск по номеру, узлу и самолёту, темы, признаки заданий, ссылка на подборку.
    Признаки (курс, расчёт, 3D-разборка) лежат в prakt/podbor.json; их собирает tools/prakt/build.py из самих заданий и моделей.
    Выбор хранится в адресе (?kurs=1,2&est=raschet,3d&tema=gear&q=…#uzly) и в sessionStorage вкладки, на сервер ничего не уходит.
-   Карточку плаката (ucard) и порядок показа страниц даёт index.html. */
+   Отметка плакатов для листа занятия и сам лист — ulist.js. Карточку плаката (ucard) и порядок показа страниц даёт index.html. */
 (() => {
   const EN = () => window.LANG === 'en', L = (r, e) => EN() ? e : r;
   const E = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -79,9 +79,9 @@
     <input class="search" id="uzq" type="search" autocomplete="off" enterkeyhint="search" placeholder="${L('№ 53, шасси, Ту-154', 'No. 53, landing gear, Tu-154')}" value="${E(st.q)}" aria-label="${L('Поиск по номеру, узлу или самолёту', 'Search by number, unit or aircraft')}">
     <div class="chips upsys" role="group" aria-label="${L('Тема', 'Topic')}">${chip('sys', 'all', L('Все', 'All'))}${Object.keys(X.S.systems).map(k => chip('sys', k, sysName(k))).join('')}</div>
     <div class="chips upfeat" role="group" aria-label="${L('Задания практикума', 'Practice tasks')}">${FEAT.map(([k, r, e]) => chip('f', k, L(r, e))).join('')}</div>
-    <div class="uprow"><p role="status" id="uzn"></p><span class="upact"><button type="button" class="btn small" data-uf="reset">${L('Сбросить', 'Reset')}</button><button type="button" class="btn small" data-uf="copy">${L('Ссылка на подборку', 'Link to this selection')}</button></span></div>
+    <div class="uprow"><p role="status" id="uzn"></p><button type="button" class="btn small" data-ul="mode" aria-pressed="false">${L('Собрать лист занятия', 'Make a lesson sheet')}</button><span class="upact"><button type="button" class="btn small" data-uf="reset">${L('Сбросить', 'Reset')}</button><button type="button" class="btn small" data-uf="copy">${L('Ссылка на подборку', 'Link to this selection')}</button></span></div>
     <p class="upcopy" hidden><label for="uzlink"></label><input id="uzlink" class="search" type="text" readonly><a class="btn small" id="uzopen" target="_blank" rel="noopener" href="#uzly">${L('Открыть в новой вкладке', 'Open in a new tab')}</a></p></div>
-  <div id="uzres">${results()}</div></div></section>`;
+  <div id="uzres">${results()}</div>${ULIST.bar()}</div></section>`;
   }
   const plural = (n, a, b, c) => { const m = n % 100, k = m % 10; return m > 10 && m < 20 ? c : k === 1 ? a : k > 1 && k < 5 ? b : c; };
   // строка на карточке: на каком курсе есть расчёт и разбирается ли узел
@@ -90,7 +90,7 @@
     const t = [f.r.length ? L('Расчёт: ', 'Calculation: ') + f.r.map(k => L(...FEAT[k - 1].slice(1))).join(', ') : '', f.d ? L('3D-разборка', '3D disassembly') : ''].filter(Boolean).join(' · ');
     return t ? `<span class="ut upf" data-noi18n>${t}</span>` : '';
   }
-  const card = p => X.ucard(p).replace('</div></a>', facts(p) + '</div></a>');
+  const card = p => ULIST.card(p[0], X.ucard(p).replace('</div></a>', facts(p) + '</div></a>'));
   const need = s => FEAT.some(([k]) => s[k]);
   function results() {
     if (need(st) && !F) return `<p class="mute" data-noi18n>${bad ? L('Признаки заданий не загрузились. Проверьте связь и обновите страницу.', 'The task data did not load. Check the connection and refresh the page.') : L('Загружаем…', 'Loading…')}</p>`;
@@ -118,7 +118,7 @@
     box.querySelector('#uzn').textContent = wait ? (bad ? '' : L('Загружаем…', 'Loading…')) : L(`Найдено: ${n} из ${all}`, `Found: ${n} of ${all}`);
     box.querySelector('.upact').hidden = !on; box.querySelector('#uzopen').href = link(); box.querySelector('.upcopy').hidden = true;
   }
-  function paint() { const r = document.getElementById('uzres'); if (!r || !X) return; r.innerHTML = results(); panel(); back(); }
+  function paint() { const r = document.getElementById('uzres'); if (!r || !X) return; r.innerHTML = results(); panel(); ULIST.sync(); back(); }
 
   /* ---------- возврат из карточки ---------- */
   const POS = 'uz-pos'; let ret = null;
@@ -133,7 +133,7 @@
   // вызывается из route() после показа любой страницы
   function after(h) {
     strip();
-    if (h === 'uzly') { panel(); const p = get(POS); if (p && p.card) ret = p; put(POS, null); back(); return; }
+    if (h === 'uzly') { panel(); ULIST.sync(); const p = get(POS); if (p && p.card) ret = p; put(POS, null); back(); return; }
     const p = get(POS); if (!p) return;
     if (/^uzly-\d+$/.test(h)) { p.card = 1; put(POS, p); } else if (!/^raschet/.test(h)) put(POS, null); // расчёт открывается из практикума и возвращает на плакат
   }

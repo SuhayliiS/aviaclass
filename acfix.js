@@ -196,7 +196,7 @@ const PH={
 'su-9':[
  ["su-9-w1.webp", "Су-9 выпуска 1959 года в музее ВВС, Монино", "Mike1979 Russia, 2011, CC BY-SA 3.0, Wikimedia Commons", "https://commons.wikimedia.org/wiki/File:Su-9B_VVS_museum.jpg"],
  ["su-9-w2.webp", "Су-9 с ракетами на подкрыльевых пилонах, Монино", "Alan Wilson, 2017, CC BY-SA 2.0, Wikimedia Commons", "https://commons.wikimedia.org/wiki/File:Sukhoi_Su-9_%E2%80%9868_red%E2%80%99_(24512013257).jpg"],
- ["su-9-w3.webp", "Су-9 с бортовым номером 68, Монино", "SDASM, общественное достояние, Wikimedia Commons", "https://commons.wikimedia.org/wiki/File:Sukhoi_SU-9.jpg"]],
+ ["su-9-w3.webp", "Су-9 с бортовым номером 68 (архив Музея авиации и космонавтики Сан-Диего)", "SDASM, общественное достояние, Wikimedia Commons", "https://commons.wikimedia.org/wiki/File:Sukhoi_SU-9.jpg"]],
 'il-10':[
  ["il-10-w1.webp", "Ил-10 в Китайском авиационном музее, Пекин", "Flavio Mucia, CC BY 2.0, Wikimedia Commons", "https://commons.wikimedia.org/wiki/File:Ilyushin_Il-10_(China_Aviation_Museum).jpg"],
  ["il-10-w2.webp", "Ил-10 на открытой стоянке Китайского авиационного музея", "danmairen, 2007, CC BY-SA 3.0, Wikimedia Commons", "https://commons.wikimedia.org/wiki/File:Ilyushin_Il-10,_China_Aviation_Museum.jpg"],

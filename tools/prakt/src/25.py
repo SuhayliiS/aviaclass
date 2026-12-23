@@ -41,7 +41,7 @@ D = dict(
         order=['1', '5', '6', '4', '3', '12', '12r', '11', '7', '7r']),
     tasks=[
         dict(id='role', k='match', lvl=1, q=('Что делает каждый механизм?', 'What does each unit do?'),
-             l=[('Механизм (5)', 'Unit (5)'), ('Цилиндр (6)', 'Actuator (6)'), ('Механизм (4)', 'Linkage (4)')],
+             l=[('Механизм с гидроприводом (5)', 'Hydraulic unit (5)'), ('Цилиндр (6)', 'Actuator (6)'), ('Механизм (4)', 'Linkage (4)')],
              r=[('Убирает и выпускает опору', 'Retracts and extends the leg'), ('Удерживает средний шарнир подкоса', 'Holds the middle joint of the brace'), ('Поворачивает колёса на земле', 'Turns the wheels on the ground')], a=[2, 0, 1],
              hint=('Посмотрите, к чему присоединена каждая деталь: к колёсам, к подкосу или к рычагу стойки.', 'See what each unit is joined to: the wheels, the brace or the lever of the leg.'),
              why=('Механизм (5) стоит у колёс и поворачивает их. Цилиндр (6) связан с рычагами стойки и подкоса и двигает всю опору. Механизм (4) держит средний шарнир подкоса.', 'Unit (5) is near the wheels and turns them. Actuator (6) is joined to the levers of the leg and the brace and moves the whole leg. Linkage (4) holds the middle joint of the brace.')),

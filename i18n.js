@@ -161,6 +161,7 @@
   var CRED = [['общественное достояние', 'public domain'], ['автор не указан', 'author unknown'], ['фотограф не указан', 'photographer unknown'], ['музей', 'museum'], ['и др.', 'et al.']];
   function cred(k) {
     if (!/Wikimedia Commons|russianplanes\.net|airwar\.ru|modelist-konstruktor|aviamuseum|^·/.test(k)) return null;
+    var k0 = k.replace(/\s*·$/, ''); if (k0 !== k && D[k0] != null) return D[k0] + ' ·'; // подпись перед ссылкой «источник»
     for (var i = 0; i < CRED.length; i++) k = k.split(CRED[i][0]).join(CRED[i][1]);
     return tr(k).replace(/«|»/g, '"');
   }

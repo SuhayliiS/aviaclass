@@ -720,6 +720,7 @@ function pkURL(u){return Promise.resolve(u)}
 <script src="uch.js"></script>
 <script src="uzly26.js"></script>
 <script src="upodbor.js"></script>
+<script src="ulist.js"></script>
 <script src="hpilot.js"></script>
 <script src="klass.js"></script>
 <script src="aircraft2.js"></script>
@@ -734,7 +735,7 @@ const LZ={texts:['texts.js'],diploma:['diploma.js'],konspekt:['konspekt.js'],spr
 const lzJS=src=>new Promise(ok=>{const e=document.createElement('script');e.src=src;e.onload=e.onerror=ok;document.head.appendChild(e)});
 const lzOne=k=>LZP[k]||(LZP[k]=(prev=>LZ[k].reduce((p,src)=>p.then(()=>lzJS(src)),Promise.resolve()).then(()=>{if(prev&&S[k]&&S[k]!==prev)for(const x in prev)if(!(x in S[k]))S[k][x]=prev[x]}))(S[k]).then(()=>{ /* записи, которые другие скрипты (aircraft2.js) добавили до догрузки, сохраняются */LZD[k]=1;if((k==='diploma'||k==='muzei')&&typeof SIDX!=='undefined'&&SIDX)SIDX=searchIndex()}));
 const lzAll=()=>Object.keys(LZ).reduce((p,k)=>p.then(()=>lzOne(k)),Promise.resolve());
-function lzNeed(h){if(h==='home'||h==='samolety'||/^uzly-\d+$/.test(h))return []; // страница плаката: хватает uzly-idx и prakt/N.json, остальное догрузится в фоне
+function lzNeed(h){if(h==='home'||h==='samolety'||/^(uzly-\d+|list-[\d-]+(-k[12])?)$/.test(h))return []; // страница плаката: хватает uzly-idx и prakt/N.json, остальное догрузится в фоне
   const m=h.match(/^([a-z0-9-]+?)(?:-(opisanie|konstr|3d|chertezhi|foto|sravnenie))?$/);
   if(m&&S.aircraft.some(a=>a.slug===m[1])){const n=['texts'];if(m[2]==='konstr'||m[2]==='chertezhi')n.push('diploma');try{if(sessionStorage.getItem('qr')==='1')n.push('tests2')}catch(e){}return n}
   return Object.keys(LZ).filter(k=>(k==='muzei')===/^muzei(-|$)/.test(h))}
@@ -1269,6 +1270,7 @@ function route(){
   else if(h==='istoriya-tu-154-kuybyshev'&&window.HPILOT){html=HPILOT();sec='istoriya'}
   else if(h==='samolety'){html=samolety();sec='samolety'}
   else if(h==='uzly'){html=uzly();sec='kurs'}
+  else if(/^list(-|$)/.test(h)){html=ULIST.html(h,{S,uth});sec='kurs';if(!UZ)uzLoad().then(()=>ULIST.paint())}
   else if(h==='skhemy'){html=skhemy();sec='kurs'}
   else if(h==='proizvodstvo'){html=pie();sec='pie'}
   else if(/^uzly-\d+$/.test(h)){html=poster(+h.slice(5));sec='kurs'}
