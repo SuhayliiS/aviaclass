@@ -247,3 +247,18 @@ nav.tour a{background:transparent!important;border:0!important;border-top:1px so
 /* Узкий экран: длинные слова в переходах «назад / вперёд» и история без растянутых пробелов */
 .tour a,.tour span,.evnav a,.evnav b,.evnav span{min-width:0;overflow-wrap:anywhere;hyphens:auto}
 @media(max-width:700px){main li.evl,main .evl p,main .tlx p,main .tlx li{text-align:left}}
+
+/* 23.12: строка практикума в тёмной шапке плаката была тёмной на тёмном */
+.uhero .prcmd,.uphero .prcmd{color:var(--on-hero-m)!important}
+.uhero .prcmd .btn,.uphero .prcmd .btn{color:#fff!important;border-color:rgba(255,255,255,.55)!important;background:none!important}
+/* обозначения на странице плаката: строки списка вместо белых карточек */
+.u26leg{gap:0!important}
+.u26leg button{background:none!important;border:0!important;border-bottom:1px solid var(--rule)!important;border-radius:0!important;padding:8px 2px!important}
+.u26leg b{border-width:1.5px!important;min-width:26px!important;height:26px!important;font-size:13px!important}
+.u26leg button.on{background:none!important;box-shadow:inset 2px 0 0 var(--ink)!important;padding-left:10px!important}
+.u26leg button.on b{background:var(--ink)!important;border-color:var(--ink)!important}
+/* практикум по вариантам: варианты списком под линией, таблицы без сетки */
+.pvar{border:0!important;border-top:1px solid var(--ink)!important;border-radius:0!important;padding:14px 0 0!important}
+#app table.pdat,#app table.pans{border-left:0!important;border-right:0!important;border-top:0!important;background:none!important}
+#app .pdat td,#app .pans td,#app .pdat th,#app .pans th{border-left:0!important;border-right:0!important;padding-left:0!important}
+#app table.pdat{margin-bottom:8px!important}
