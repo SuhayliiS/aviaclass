@@ -30,7 +30,7 @@ D = dict(
         dict(v='c', hl=[], t=('Ряд кресел', 'A row of seats'), x=('В полном ряду пять мест: А и Б по одну сторону прохода, В, Г и Д по другую.', 'A full row has five seats: two on one side of the aisle and three on the other.')),
     ]),
     tasks=[
-        dict(id='seats', k='num', lvl=1, sheet=1, v='c', q=('Посчитайте по плану места: {s}.', 'Count the seats on the plan: {s}.'),
+        dict(id='seats', k='num', lvl=1, count=1, sheet=1, v='c', q=('Посчитайте по плану места: {s}.', 'Count the seats on the plan: {s}.'),
              ans=('Мест', 'Seats'), nounit=1, tol=.4,
              sets=[dict(t=('Второй салон', 'Second cabin'), p={'s': ('второй салон, ряды 5–14', 'second cabin, rows 5–14')}, a=50, sol=('Рядов 14 − 5 + 1 = 10, в каждом 5 мест: 10 · 5 = 50.', 'Rows: 14 − 5 + 1 = 10, five seats each: 10 · 5 = 50.'), wrong=[[45, ('Вы взяли 9 рядов. С 5-го по 14-й ряд их десять, считая оба крайних.', 'You took 9 rows. From row 5 to row 14 there are ten, counting both ends.')]]),
                    dict(t=('Третий салон', 'Third cabin'), p={'s': ('третий салон, ряды 15–17', 'third cabin, rows 15–17')}, a=14, sol=('Ряды 15 и 16 полные, в ряду 17 нет места В: 5 + 5 + 4 = 14.', 'Rows 15 and 16 are full, row 17 has one seat fewer: 5 + 5 + 4 = 14.'), wrong=[[15, ('Последний ряд неполный. Посмотрите, все ли места в нём есть.', 'The last row is not full. Check whether all its seats are there.')]]),
