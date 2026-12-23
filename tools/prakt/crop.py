@@ -1,7 +1,8 @@
 """Фрагменты листов для практикума: PDF листов -> img/prakt/N-<вид>.webp и координаты номеров.
 
 python3 tools/prakt/crop.py N [N ...]    PDF задаётся переменной PRAKT_PDF, страницы и рамки — tools/prakt/crops/N.json:
-  {"вид": {"page": страница PDF с нуля, "box": [x0, y0, x1, y1] в долях листа, "w": ширина webp, "sheet": лист, "hide": [[x0, y0, x1, y1]…] закрыть белым}}
+  {"вид": {"page": страница PDF с нуля, "box": [x0, y0, x1, y1] в долях листа, "w": ширина webp, "sheet": лист, "hide": [[x0, y0, x1, y1]…] закрыть белым,
+  "raster": 1 взять только картинку, без выносок и подписей листа}}
 Печатает найденные кружки: номер (если текст не переведён в кривые, иначе «?»), центр кружка и конец выноски
 в долях фрагмента; то же пишет в tools/prakt/coords/N.json. Для проверки пишет /tmp/prakt/N-<вид>.png с рамками и порядковыми метками #k.
 """
@@ -32,10 +33,23 @@ def discs(g, W):
     return out
 
 
+def only_images(p, box):
+    """Только верхняя картинка листа в этом месте, без выносок и подписей: под ней на листе могут лежать закрытые старые."""
+    R = p.rect; b = pymupdf.Rect(R.width * box[0], R.height * box[1], R.width * box[2], R.height * box[3])
+    q = pymupdf.open().new_page(width=R.width, height=R.height)
+    i = [i for i in p.get_image_info(xrefs=True) if (pymupdf.Rect(i['bbox']) & b).get_area() > .5 * b.get_area()][-1]
+    m = next(m[1] for m in p.get_images(full=True) if m[0] == i['xref']); px = pymupdf.Pixmap(p.parent, i['xref'])
+    if m: px = pymupdf.Pixmap(pymupdf.Pixmap(px, 0) if px.alpha else px, pymupdf.Pixmap(p.parent, m))
+    q.insert_image(i['bbox'], pixmap=px)
+    return q
+
+
 for n in sys.argv[1:]:
     co = {}
     for vid, c in C(n).items():
-        p = DOC[c['page']]; R = p.rect; x0, y0, x1, y1 = c['box']
+        p = DOC[c['page']]
+        if c.get('raster'): p = only_images(p, c['box'])
+        R = p.rect; x0, y0, x1, y1 = c['box']
         clip = pymupdf.Rect(R.width * x0, R.height * y0, R.width * x1, R.height * y1)
         z = 3508 / R.width
         px = p.get_pixmap(matrix=pymupdf.Matrix(z, z), clip=clip, alpha=False)

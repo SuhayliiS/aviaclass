@@ -1,11 +1,10 @@
-P = lambda n, x, y, tx, ty: (n, round(x / 1200, 4), round(y / 633, 4), round(tx / 1200, 4), round(ty / 633, 4))
 W = lambda a, b: [[a, ('Отношение плеч перевёрнуто. Дальний от оси конец проходит больший путь.', 'The arm ratio is upside down. The end farther from the pivot travels more.')], [b, ('Это ход на входе. Плечи разные, поэтому на выходе он другой.', 'This is the input travel. The arms differ, so the output travel is different.')]]
 D = dict(
     cmd=('Найдите распределительную качалку и руль высоты, к которому приходит команда.', 'Find the distribution bellcrank and the elevator that receives the command.'),
     views=[('a', ('Приводы на стабилизаторе', 'Actuators on the stabilizer')), ('b', ('Колонки и проводка под полом', 'Columns and linkage under the floor')), ('c', ('Секции на самолёте', 'Sections on the aircraft'))],
-    min={'b': 700},
+    min={'b': 520},
     tg={'a': {'3': (.905, .925)}},
-    marks={'b': [P('1', 620, 330, 620, 330), P('1', 858, 240, 858, 240), P('2', 655, 592, 604, 578), P('2', 890, 455, 840, 485), P('3', 640, 175, 640, 175)], 'c': [('10', .18, .25, .382, .362), ('11', .18, .92, .317, .404)]},
+    marks={'b': [('1', .682, .453, .682, .453), ('1', .786, .2575, .786, .2575), ('2', .56, .33, .486, .464), ('2', .4, .8, .473, .632), ('2', .59, .93, .681, .853)], 'c': [('10', .18, .25, .382, .362), ('11', .18, .92, .317, .404)]},
     pts={
         '1': (('Штурвальные колонки', 'Control columns'), ('Лётчик наклоняет колонку вперёд или назад.', 'The pilot tilts the column fore or aft.')),
         '2': (('Качалки и тяги под полом кабины', 'Bellcranks and rods under the floor'), ('Принимают движение нижних концов колонок.', 'Take the motion of the lower ends of the columns.')),
@@ -26,7 +25,7 @@ D = dict(
     ],
     steps=dict(nonum=1, h=('Канал руля высоты', 'The elevator channel'), list=[
         dict(v='b', hl=['1', '2'], t=('Колонка', 'Column'), x=('Лётчик наклоняет колонку (1). Её нижний конец двигает качалки и тяги под полом (2).', 'The pilot tilts the column (1). Its lower end moves the bellcranks and rods under the floor (2).')),
-        dict(v='b', hl=['3'], t=('Тяги к хвосту', 'Rods to the tail'), x=('Тяги (3) уносят движение к стабилизатору. Опорные качалки не дают длинным тягам прогибаться.', 'Rods (3) carry the motion to the stabilizer. Support bellcranks keep the long rods from bending.')),
+        dict(v='a', hl=['3'], t=('Тяги к хвосту', 'Rods to the tail'), x=('Тяги (3) уносят движение к стабилизатору. Опорные качалки не дают длинным тягам прогибаться.', 'Rods (3) carry the motion to the stabilizer. Support bellcranks keep the long rods from bending.')),
         dict(v='a', hl=['5', '6', '7'], t=('Деление команды', 'Splitting the command'), x=('Распределительная качалка (5) отдаёт команду двум секциям. На пути к каждой стоит своя предохранительная тяга (6, 7).', 'The distribution bellcrank (5) gives the command to two sections. Each branch has its own safety rod (6, 7).')),
         dict(v='a', hl=['8', '9', '10', '11'], t=('Приводы и руль', 'Actuators and elevator'), x=('Приводы (8, 9) поворачивают секции руля высоты (10, 11). У каждой секции приводы свои.', 'Actuators (8, 9) turn the elevator sections (10, 11). Each section has its own actuators.')),
     ]),
