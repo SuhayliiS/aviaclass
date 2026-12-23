@@ -158,7 +158,39 @@ function bindKat(){
 }
 
 // ---------- карточка записи ----------
-function summary(o){
+// английская версия сводки: та же логика, слова через словарь i18n (имена и марки переводит i18n.js сам)
+function summary(o){if(window.LANG==='en'){try{const x=summaryEN(o);if(x)return x}catch(e){}}return summaryRU(o)}
+function summaryEN(o){
+  const tr=x=>{x=String(x==null?'':x);try{return (window.__i18nT&&window.__i18nT(x))||x}catch(e){return x}};
+  const nm=x=>tr(x),num=x=>String(fmtN(x)).replace(/[\u00a0\u202f ]/g,','),pn=(n,a,b)=>n===1?a:b;const p=[];
+  if(o.t==='a'||o.t==='h'||o.t==='g'){
+    const r=(o.r||[]).map(RL).slice(0,2).map(x=>tr(x).toLowerCase());
+    const noun=(o.r||[]).slice(0,2).length>0&&(o.r||[]).slice(0,2).every(x=>['ist','ib','bom','sht','raz','gidro'].includes(x));
+    p.push(`${nm(o.n)}: ${r.length?r.join(', ')+(noun?'':' '+tr(T[o.t][0]).toLowerCase()):tr(T[o.t][0]).toLowerCase()}${o.k?` (${tr(o.k)})`:''}.`);
+    if(o.y) p.push(`First flight ${o.y}${o.y2?`, in service from ${o.y2}`:''}${o.y3?`, retired in ${o.y3}`:''}.`);
+    else if(o.y2) p.push(`In service from ${o.y2}.`);
+    if(o.b&&!o.bn) p.push(`Built: ${num(o.b)}.`);
+    if((o.g||[]).length) p.push(`${pn(o.g.length,'Engine','Engines')}: ${o.g.map(g=>nm(E(g).n)).join(', ')}.`);
+    if((o.d||[]).length) p.push(`${pn(o.d.length,'Designer','Designers')}: ${o.d.map(g=>nm(E(g).n)).join(', ')}.`);
+  } else if(o.t==='e'){
+    p.push(`${nm(o.n)}: ${o.ec?tr(ECL[o.ec].replace(/ \(.*\)/,'')).toLowerCase()+' engine':'engine'}${o.k?` (${tr(o.k)})`:''}${o.y?`, ${o.y}`:''}.`);
+    if(o.fa) p.push(`A variant or development of the ${nm(E(o.fa).n)}.`);
+    if(o.fam.length) p.push(`The catalogue lists ${o.fam.length} ${pn(o.fam.length,'variant','variants')} of this engine.`);
+    if((o.m||[]).length) p.push(`Developer or manufacturer: ${o.m.map(g=>nm(E(g).n)).join(', ')}.`);
+    if(o.used.length) p.push(`The catalogue lists ${o.used.length} ${pn(o.used.length,'aircraft','aircraft')} with this engine.`);
+  } else if(o.t==='p'){
+    p.push(`${nm(o.n)}${o.y?` (${yrs(o)})`:''}.`);
+    if(o.des.length) p.push(`The catalogue lists ${o.des.length} ${pn(o.des.length,'aircraft','aircraft')} with this person as designer.`);
+  } else if(o.t==='o'){
+    p.push(`${nm(o.n)}${o.k?` (${tr(o.k)})`:''}${o.y?`, founded in ${o.y}`:''}${o.y2?`, ceased to exist in ${o.y2}`:''}.`);
+    if(o.made.length) p.push(`The catalogue lists ${o.made.length} ${pn(o.made.length,'product','products')} of this organisation.`);
+  } else if(o.t==='m'){
+    p.push(`${nm(o.n)}${o.loc?`, ${tr(o.loc)}`:''}${o.k?` (${tr(o.k)})`:''}${o.y?`, opened in ${o.y}`:''}.`);
+    if(o.exh.length) p.push(`The catalogue lists ${o.exh.length} aircraft ${pn(o.exh.length,'type','types')} from its collection.`);
+  } else return '';
+  return p.join(' ');
+}
+function summaryRU(o){
   const p=[];
   const r=(o.r||[]).map(RL);
   if(o.t==='a'||o.t==='h'||o.t==='g'){
