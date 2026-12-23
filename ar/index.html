@@ -18,7 +18,7 @@ body.run{overflow:hidden}
 #ar video{object-fit:cover}
 a{color:inherit}
 button,.btn{font:600 15px "Golos Text",sans-serif;border:1px solid var(--rule);border-radius:4px;min-height:44px;padding:0 14px;background:#fff;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
-.pri{background:var(--red);border-color:var(--red);color:#fff}
+.pri{background:var(--ink);border-color:var(--ink);color:#fff}
 .top{position:fixed;left:0;right:0;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;background:#22231fcc;color:#fff;font-size:14px}
 .top button{margin-left:auto;background:transparent;color:#fff;border-color:#ffffff55;min-height:38px}
 /* стартовый экран */
@@ -27,12 +27,12 @@ button,.btn{font:600 15px "Golos Text",sans-serif;border:1px solid var(--rule);b
 #start h1{font-size:28px;line-height:1.15;margin:0 0 12px}
 #start p{margin:0 0 12px}
 #start .back{display:inline-block;margin-bottom:18px;font-size:14px;color:var(--mute)}
-#want{border-left:3px solid var(--red);padding:8px 12px;background:#fff;display:none}
+#want{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:8px 0;display:none}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:12px 0 18px}
-.grid figure{margin:0;background:#fff;border:1px solid var(--rule);border-radius:4px;overflow:hidden}
-.grid figure.hl{outline:2px solid var(--red)}
+.grid figure{margin:0;overflow:hidden}
+.grid figure.hl{outline:2px solid var(--ink)}
 .grid img{display:block;width:100%;aspect-ratio:10/7;object-fit:cover}
-.grid figcaption{font-size:13px;padding:6px 8px}
+.grid figcaption{font-size:13px;padding:6px 0}
 .note{font-size:14px;color:var(--mute)}
 h2{font-size:19px;margin:26px 0 6px}
 /* рамка наведения */
@@ -54,7 +54,7 @@ h2{font-size:19px;margin:26px 0 6px}
 #card .x{position:absolute;right:8px;top:6px;border:0;min-height:36px;padding:0 10px;font-size:20px;background:none}
 #parts{display:none;margin:0 0 10px;padding:0;list-style:none;counter-reset:p}
 #parts li{padding:6px 0;border-top:1px solid var(--rule);font-size:14px}
-#msg{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;background:#fff;border-left:3px solid var(--red);padding:12px;display:none}
+#msg{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;background:#fff;border:1px solid var(--rule);border-radius:4px;padding:12px;display:none}
 #load{position:fixed;left:50%;top:16%;transform:translateX(-50%);z-index:15;background:#22231fdd;color:#fff;padding:6px 12px;font-size:14px;display:none}
 </style>
 </head>
