@@ -350,28 +350,42 @@
   });
 
   /* ---------- печать A4 ---------- */
+  // рисунки и задания одного плаката для печати: из них собираются и отдельный лист, и лист занятия (ulist.js)
+  // o.lvl — только задания этого курса, o.start — номер первого задания
+  function sheet(n, d, s, key, o = {}) {
+    const keep = cur; cur = { n, d, s };
+    try {
+      const out = [], F = d.find || [], Q = (d.tasks || []).filter(q => !o.lvl || q.lvl === o.lvl); let k = (o.start || 1) - 1;
+      const line = n => '<p class="prl"></p>'.repeat(n);
+      const used = [...new Set(F.map(f => pt(f.p).at[0].v).concat(Q.map(q => q.v).filter(Boolean)))].slice(0, 3); if (!used.length && d.views[0]) used.push(d.views[0].id);
+      const rows = []; used.forEach(id => { const v = view(id), r = v.w / v.h, l = rows[rows.length - 1]; if (l && l.s + r < 3.5) { l.s += r; l.v.push(id); } else rows.push({ s: r, v: [id] }); });
+      rows.forEach(l => { l.h = Math.min(rows.length > 1 ? 66 : l.s < .7 ? 110 : 84, (176 - 6 * (l.v.length - 1)) / l.s, l.v.length < 2 && l.s > 2.7 ? 34 : 99); }); // общая высота рисунков ряда, мм
+      const pic = (id, h) => { const v = view(id), ps = (d.pts || []).filter(p => p.at.some(a => a.v === id) && (p.mark || p.at.some(a => a.mark))); return `<div class="prpp" style="height:${h.toFixed(1)}mm;width:${(h * v.w / v.h).toFixed(1)}mm"><img src="${v.img}" alt="">${lines(id, [])}${ps.map(p => p.at.filter(a => a.v === id).map(a => `<i class="prn" style="left:${a.x * 100}%;top:${a.y * 100}%">${E(numOf(p))}</i>`).join('')).join('')}</div>`; };
+      F.forEach(f => { k++; const p = pt(f.p); out.push(`<li><p>${f.q ? T(f.q) : (EN() ? 'Find the number of: ' : 'Найдите номер: ') + low(p.t)}${key ? '' : ' ______'}</p>${key ? `<p class="prk">${u('ans')}: ${E(numOf(p))}, ${low(p.t)}. ${T(f.why || p.d)}</p>` : ''}</li>`); });
+      Q.forEach(q => {
+        k++; const a = cur.s.t[q.id] || {}, S = setOf(q, a), us = units(q); let b = '', an = '';
+        if (q.k === 'choice') { b = q.o.map(o => `<div>□ ${T(o)}</div>`).join(''); an = T(q.o[q.a]); }
+        if (q.k === 'num') { b = key ? '' : `<p>${T(q.ans)} ____________ ${us.length ? E(us[0][0]) : ''}</p>` + line(2); an = `${dec(S.a)} ${us.length ? E(us[0][0]) : ''}, ${u('tol')} ±${dec(S.tol != null ? S.tol : q.tol)}`; }
+        if (q.k === 'order') { b = q.mix.map(j => `<div>___ ${T(q.items[j])}</div>`).join(''); an = q.items.map((x, i) => `${i + 1}) ${T(x)}`).join('; '); }
+        if (q.k === 'match') { b = q.l.map(x => `<div>${T(x)}: ____________________</div>`).join('') + `<p>${q.r.map(T).join(' · ')}</p>`; an = q.l.map((x, i) => `${T(x)}: ${T(q.r[q.a[i]])}`).join('; '); }
+        out.push(`<li><p>${fill(q.q, S.p)}</p>${q.data ? `<p class="prs">${u('data')}</p>` : ''}${b}${key ? `<p class="prk">${u('ans')}: ${an}. ${S.sol ? fill(S.sol, S.p) : fill(q.why, S.p)}</p>` : ''}</li>`);
+      });
+      return { pics: rows.map(l => `<div class="prps">${l.v.map(id => pic(id, l.h)).join('')}</div>`).join(''), list: `<ol start="${o.start || 1}">${out.join('')}</ol>`, n: out.length, src: d.src ? `<p class="prs">${u('src')}: ${T(d.src)}</p>` : '' };
+    } finally { cur = keep; }
+  }
+  const FIO = () => `<p>${u('fio')}: ______________________________ ${u('date')}: ____________</p>`;
+  const AIR = { Ту: 'Tu', Ил: 'Il', Ан: 'An', Су: 'Su', Як: 'Yak', МиГ: 'MiG', В: 'V' };
+  const air = t => EN() ? String(t || '').replace(/[А-Яа-я]+/g, w => AIR[w] || w) : t || '';
+  function out(html, title) {
+    const o = document.createElement('div'), t = document.title; o.id = 'prprint'; o.setAttribute('data-noi18n', ''); o.innerHTML = html;
+    document.body.appendChild(o); document.body.classList.add('prprinting'); if (title) document.title = title;
+    const end = () => { document.body.classList.remove('prprinting'); o.remove(); if (title) document.title = t; removeEventListener('afterprint', end); }; addEventListener('afterprint', end);
+    return Promise.all([...o.querySelectorAll('img')].map(i => i.decode ? i.decode().catch(() => { }) : 0)).then(() => window.print());
+  }
   function print(key) {
-    const d = cur.d, P = (window.SITE.posters || []).find(p => p[0] === cur.n) || [], out = [], F = d.find || [], Q = d.tasks || []; let k = 0;
-    const line = n => '<p class="prl"></p>'.repeat(n);
-    const used = [...new Set(F.map(f => pt(f.p).at[0].v).concat(Q.map(q => q.v).filter(Boolean)))].slice(0, 3);
-    const rows = []; used.forEach(id => { const v = view(id), r = v.w / v.h, l = rows[rows.length - 1]; if (l && l.s + r < 3.5) { l.s += r; l.v.push(id); } else rows.push({ s: r, v: [id] }); });
-    rows.forEach(l => { l.h = Math.min(rows.length > 1 ? 66 : l.s < .7 ? 110 : 84, (176 - 6 * (l.v.length - 1)) / l.s, l.v.length < 2 && l.s > 2.7 ? 34 : 99); }); // общая высота рисунков ряда, мм
-    const pic = (id, h) => { const v = view(id), ps = (d.pts || []).filter(p => p.at.some(a => a.v === id) && (p.mark || p.at.some(a => a.mark))); return `<div class="prpp" style="height:${h.toFixed(1)}mm;width:${(h * v.w / v.h).toFixed(1)}mm"><img src="${v.img}" alt="">${lines(id, [])}${ps.map(p => p.at.filter(a => a.v === id).map(a => `<i class="prn" style="left:${a.x * 100}%;top:${a.y * 100}%">${E(numOf(p))}</i>`).join('')).join('')}</div>`; };
-    F.forEach(f => { k++; const p = pt(f.p); out.push(`<li><p>${f.q ? T(f.q) : (EN() ? 'Find the number of: ' : 'Найдите номер: ') + low(p.t)}${key ? '' : ' ______'}</p>${key ? `<p class="prk">${u('ans')}: ${E(numOf(p))}, ${low(p.t)}. ${T(f.why || p.d)}</p>` : ''}</li>`); });
-    Q.forEach(q => {
-      k++; const a = cur.s.t[q.id] || {}, S = setOf(q, a), us = units(q); let b = '', an = '';
-      if (q.k === 'choice') { b = q.o.map(o => `<div>□ ${T(o)}</div>`).join(''); an = T(q.o[q.a]); }
-      if (q.k === 'num') { b = key ? '' : `<p>${T(q.ans)} ____________ ${us.length ? E(us[0][0]) : ''}</p>` + line(2); an = `${dec(S.a)} ${us.length ? E(us[0][0]) : ''}, ${u('tol')} ±${dec(S.tol != null ? S.tol : q.tol)}`; }
-      if (q.k === 'order') { b = q.mix.map(j => `<div>___ ${T(q.items[j])}</div>`).join(''); an = q.items.map((x, i) => `${i + 1}) ${T(x)}`).join('; '); }
-      if (q.k === 'match') { b = q.l.map(x => `<div>${T(x)}: ____________________</div>`).join('') + `<p>${q.r.map(T).join(' · ')}</p>`; an = q.l.map((x, i) => `${T(x)}: ${T(q.r[q.a[i]])}`).join('; '); }
-      out.push(`<li><p>${fill(q.q, S.p)}</p>${q.data ? `<p class="prs">${u('data')}</p>` : ''}${b}${key ? `<p class="prk">${u('ans')}: ${an}. ${S.sol ? fill(S.sol, S.p) : fill(q.why, S.p)}</p>` : ''}</li>`);
-    });
-    const o = document.createElement('div'); o.id = 'prprint'; o.setAttribute('data-noi18n', '');
+    const d = cur.d, P = (window.SITE.posters || []).find(p => p[0] === cur.n) || [], S = sheet(cur.n, d, cur.s, key);
     const nm = EN() ? (document.querySelector('.uhero h1') || {}).textContent || P[1] : P[1];
-    o.innerHTML = `<h1>${u('poster')} ${cur.n}. ${E(nm || '')}${P[3] && !d.notype ? ` · ${E(P[3])}` : ''}${key ? ` · ${u('key')}` : ''}</h1>${key ? '' : `<p>${u('fio')}: ______________________________ ${u('date')}: ____________</p>`}${rows.map(l => `<div class="prps">${l.v.map(id => pic(id, l.h)).join('')}</div>`).join('')}<ol>${out.join('')}</ol>${key && d.src ? `<p class="prs">${u('src')}: ${T(d.src)}</p>` : ''}<p class="prs">suhayliis.github.io/aviaclass/p/${cur.n}/</p>`;
-    document.body.appendChild(o); document.body.classList.add('prprinting');
-    const end = () => { document.body.classList.remove('prprinting'); o.remove(); removeEventListener('afterprint', end); }; addEventListener('afterprint', end);
-    Promise.all([...o.querySelectorAll('img')].map(i => i.decode ? i.decode().catch(() => { }) : 0)).then(() => window.print());
+    out(`<h1>${u('poster')} ${cur.n}. ${E(nm || '')}${P[3] && !d.notype ? ` · ${E(air(P[3]))}` : ''}${key ? ` · ${u('key')}` : ''}</h1>${key ? '' : FIO()}${S.pics}${S.list}${key ? S.src : ''}<p class="prs">suhayliis.github.io/aviaclass/p/${cur.n}/</p>`);
   }
 
   const st = document.createElement('style'); st.textContent = `
@@ -402,6 +416,6 @@
   const run = () => place();
   new MutationObserver(run).observe(app, { childList: true });
   addEventListener('hashchange', () => { run(); setTimeout(run, 80); });
-  window.UPRAKT = { data, strict, judge, get cur() { return cur; } };
+  window.UPRAKT = { data, strict, judge, sheet: (n, d, key, o) => sheet(n, d, fresh(d), key, o), out, air, FIO, get cur() { return cur; } };
   run();
 })();
