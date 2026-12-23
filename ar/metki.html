@@ -1,5 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="i18n-ar.js"></script>
+<script src="../i18n.js"></script>
 <title>AR-метки — плакаты для проверки</title>
 <style>
 /* Проверка AR без класса: плакат на весь экран, телефон наводится на монитор. */
@@ -9,7 +11,7 @@ img{position:fixed;inset:0;margin:auto;max-width:100%;max-height:calc(100% - 60p
 button{font:600 15px system-ui;min-height:44px;padding:0 18px;border:0;border-radius:4px;background:#fff;color:#22231f;cursor:pointer}
 </style></head><body>
 <img id="im" alt="">
-<div class="bar"><button id="p">Назад</button><span id="t"></span><button id="n">Дальше</button></div>
+<div class="bar"><button id="p">Назад</button><span id="t"></span><a data-lng href="#" style="color:#fff"></a><button id="n">Дальше</button></div>
 <script src="../data.js"></script><script src="posters.js"></script>
 <script>
 {const AC=Object.fromEntries(SITE.aircraft.map(a=>[a.slug,a]));const AR=AR_POSTERS.map(p=>({...p,title:p.title||(AC[p.slug]||{}).name||p.slug}));let i=0;const show=()=>{const a=AR[i];im.src='targets/'+a.poster+'.jpg';t.textContent='№'+a.poster+' · '+a.title+' ('+(i+1)+'/'+AR.length+')';};

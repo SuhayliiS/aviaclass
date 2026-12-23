@@ -6,6 +6,8 @@
 <title>VR-ангар — Самолётный класс</title>
 <link rel="icon" href="../favicon.svg">
 <link rel="stylesheet" href="../vendor/golos.css">
+<script src="i18n-ar.js"></script>
+<script src="../i18n.js"></script>
 <style>
 /* VR-ангар: самолёты сайта в натуральную величину и стол разборки моделей со съёмной обшивкой.
    Браузер ПК и телефона — мышь, клавиши, касания; VR-очки (Quest, Pico, WMR через SteamVR) — WebXR; Quest 3 — режим AR со сквозным видом. */
@@ -39,7 +41,7 @@ canvas{display:block;touch-action:none}
   <p class="m"><b>Компьютер:</b> <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> или стрелки — идти, тянуть мышью — смотреть, щелчок по полу — перейти туда, <kbd>Shift</kbd> — быстрее.<br><b>Телефон:</b> вести пальцем — смотреть, касание пола — перейти, кнопки справа — шаги.<br><b>VR-очки:</b> «Войти в VR» внизу. Курок — переместиться в точку на полу или нажать кнопку на табличке; левый стик — идти, правый — поворот на 30°.</p>
   <h2>Перейти к самолёту</h2><div class="row" id="go"></div>
   <h2>Стол разборки</h2><div class="row" id="ws"></div>
-  <p class="m" style="margin-top:8px">Модели учебные: размеры по справочным данным, мелкие детали упрощены. Не для снятия размеров. <a href="../">Сайт класса</a> · <a href="./">AR по плакатам</a></p>
+  <p class="m" style="margin-top:8px">Модели учебные: размеры по справочным данным, мелкие детали упрощены. Не для снятия размеров. <a href="../">Сайт класса</a> · <a href="./">AR по плакатам</a> · <a data-lng href="#"></a></p>
 </div>
 <button id="show" class="hud" style="width:auto;padding:6px 12px">Меню</button>
 <div id="pad"><span></span><button data-k="KeyW" aria-label="Вперёд">▲</button><span></span><button data-k="KeyA" aria-label="Влево">◀</button><button data-k="KeyS" aria-label="Назад">▼</button><button data-k="KeyD" aria-label="Вправо">▶</button></div>
@@ -58,6 +60,10 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {XRControllerModelFactory} from 'three/addons/webxr/XRControllerModelFactory.js';
 
 const $=id=>document.getElementById(id);
+// английская версия: строки табличек переводит тот же словарь, что и сайт
+try{await Promise.race([window.__i18nReady||0,new Promise(r=>setTimeout(r,4000))])}catch(e){}
+const EN=window.LANG==='en';const T1=s=>(window.LANG==='en'&&window.__i18nT&&window.__i18nT(s))||null;
+const tx=s=>{s=String(s);return T1(s)||s.split(' · ').map(p=>T1(p)||(p.includes(': ')?p.split(': ').map(q=>T1(q)||q).join(': '):p)).join(' · ')};
 try{await Promise.race([Promise.all(['600 70px "Golos Text"','400 36px "Golos Text"','500 52px "Golos Text"'].map(f=>document.fonts.load(f,'Ангар'))),new Promise(r=>setTimeout(r,3000))])}catch(e){}
 const S=window.SITE||{}, AC=Object.fromEntries((S.aircraft||[]).map(a=>[a.slug,a]));
 const glb=src=>'../'+String(src).replace(/\.json$/,'.glb');
@@ -112,6 +118,7 @@ for(const z of [ZN,ZS]){const m=new THREE.Mesh(new THREE.PlaneGeometry(HW*2-8,.1
 function board(lines,w=2.6,h0=0,post=true){
   // высота таблички — по тексту
   const W=1024,c=document.createElement('canvas'),g=c.getContext('2d'),rows=[];let y=86;
+  lines=lines.map(tx);
   lines.forEach((t,i)=>{const big=i===0;g.font=big?'600 70px "Golos Text",sans-serif':'400 36px "Golos Text",sans-serif';
     let line='';for(const wd of String(t).split(' ')){const tt=line?line+' '+wd:wd;if(g.measureText(tt).width>W-110){rows.push([line,i,y]);y+=big?78:46;line=wd}else line=tt}
     rows.push([line,i,y]);y+=big?64:48});
@@ -128,14 +135,14 @@ const buttons=[];
 function button3d(label,w,onClick){
   const c=document.createElement('canvas');c.width=Math.round(256*w/.3);c.height=128;const g=c.getContext('2d');
   const draw=on=>{g.fillStyle=on?'#1c1b19':'#ffffff';g.fillRect(0,0,c.width,c.height);g.strokeStyle='#1c1b19';g.lineWidth=6;g.strokeRect(3,3,c.width-6,c.height-6);
-    g.fillStyle=on?'#ffffff':'#1c1b19';g.font='500 52px "Golos Text",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(label,c.width/2,c.height/2+2);tex.needsUpdate=true};
+    g.fillStyle=on?'#ffffff':'#1c1b19';g.font='500 52px "Golos Text",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(tx(label),c.width/2,c.height/2+2);tex.needsUpdate=true};
   const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;
   const m=new THREE.Mesh(new THREE.PlaneGeometry(w,.125),new THREE.MeshBasicMaterial({map:tex}));
   m.userData={onClick,setOn:draw,label};draw(false);buttons.push(m);return m;
 }
 
 const loader=new GLTFLoader().setDRACOLoader(new DRACOLoader().setDecoderPath('../vendor/draco/')); /* модели сжаты Draco */const prog=$('prog');let done=0;
-const tick=()=>{done++;if(!prog.isConnected)return;prog.textContent=`Загружено самолётов: ${done} из ${PLANES.length}`;if(done>=PLANES.length||(!QUEUE.length&&!LOADING))setTimeout(()=>prog.remove(),400)};
+const tick=()=>{done++;if(!prog.isConnected)return;prog.textContent=EN?`Aircraft loaded: ${done} of ${PLANES.length}`:`Загружено самолётов: ${done} из ${PLANES.length}`;if(done>=PLANES.length||(!QUEUE.length&&!LOADING))setTimeout(()=>prog.remove(),400)};
 const spots={},QUEUE=[];let LOADING=0;
 // модели, у которых нос смотрит не в проход после поворота (проверено на скриншотах)
 const FLIP={mozhaysky:1};
@@ -232,13 +239,13 @@ function wsMode(m){W.mode=m;wsApply()}
 function wsEx(){W.target=W.target>0?0:1;wsApply()}
 const wsCache={};
 function wsLoad(i){
-  if(!WS.length)return;i=(i+WS.length)%WS.length;W.i=i;const it=WS[i];wsTitleSet(`${it.t} (${i+1} из ${WS.length}). Загружаю…`);W.busy=true;
+  if(!WS.length)return;i=(i+WS.length)%WS.length;W.i=i;const it=WS[i];wsTitleSet(`${tx(it.t)} (${i+1} ${EN?'of':'из'} ${WS.length}). ${EN?'Loading…':'Загружаю…'}`);W.busy=true;
   (wsCache[it.id]||(wsCache[it.id]=new Promise((res,rej)=>loader.load(glb(it.src),g=>res(g.scene),undefined,rej)))).then(sc=>{
     if(W.i!==i)return;wsHold.clear();const o=sc;o.removeFromParent();o.scale.setScalar(1);o.position.set(0,0,0);o.rotation.set(0,0,0);
     const box=new THREE.Box3().setFromObject(o),sz=box.getSize(new THREE.Vector3());const k=(W.scale>1?W.scale:7)/Math.max(sz.x,sz.z);
     const piv=new THREE.Group();o.position.set(-(box.min.x+box.max.x)/2,-box.min.y,-(box.min.z+box.max.z)/2);piv.add(o);piv.scale.setScalar(k);wsHold.add(piv);
-    W.st=wsSetup(o);W.t=0;W.target=0;wsApply();wsTitleSet(`${it.t} (${i+1} из ${WS.length})`);W.busy=false;
-  }).catch(()=>{wsTitleSet(`${it.t}: модель не загрузилась`);W.busy=false});
+    W.st=wsSetup(o);W.t=0;W.target=0;wsApply();wsTitleSet(`${tx(it.t)} (${i+1} ${EN?'of':'из'} ${WS.length})`);W.busy=false;
+  }).catch(()=>{wsTitleSet(`${tx(it.t)}: ${EN?'the model did not load':'модель не загрузилась'}`);W.busy=false});
 }
 function syncHtml(){document.querySelectorAll('#ws button[data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===W.mode));const e=document.querySelector('#ws button[data-x]');if(e)e.classList.toggle('on',W.target>0)}
 
@@ -249,7 +256,7 @@ spots.vhod={name:'Вход',at:new THREE.Vector3(-HW+5,0,0),look:new THREE.Vecto
 
 // Меню HTML
 const goRow=$('go');
-PLANES.forEach(s=>{const b=document.createElement('button');b.textContent=AC[s].name.replace(/ «.*»/,'');b.onclick=()=>goTo(s);goRow.appendChild(b)});
+PLANES.forEach(s=>{const b=document.createElement('button');b.textContent=tx(AC[s].name.replace(/ «.*»/,''));b.onclick=()=>goTo(s);goRow.appendChild(b)});
 {const b=document.createElement('button');b.textContent='Вход';b.onclick=()=>goTo('vhod');goRow.prepend(b)}
 const wsRow=$('ws');
 [['Подойти',()=>goTo('ws')],['◀',()=>wsLoad(W.i-1)],['▶',()=>wsLoad(W.i+1)]].forEach(([t,f])=>{const b=document.createElement('button');b.textContent=t;b.onclick=f;wsRow.appendChild(b)});
@@ -309,7 +316,7 @@ async function enter(kind){
   const opt={optionalFeatures:['local-floor','bounded-floor','hand-tracking','layers']};
   try{const s=await navigator.xr.requestSession(kind==='ar'?'immersive-ar':'immersive-vr',opt);mode=kind;
     s.addEventListener('end',onEnd);renderer.xr.setReferenceSpaceType('local-floor');await renderer.xr.setSession(s);onStart()}
-  catch(e){console.error('XR',e);alert('Не удалось войти: '+(e&&e.message||e))}
+  catch(e){console.error('XR',e);alert((EN?'Could not enter: ':'Не удалось войти: ')+(e&&e.message||e))}
 }
 const saved={};
 function onStart(){camera.position.set(0,0,0);
@@ -322,7 +329,7 @@ function onEnd(){if(mode==='ar'){scene.remove(wsG);env.add(wsG);wsG.position.set
     env.visible=true;scene.background=BG;scene.fog=new THREE.Fog(0x30312c,110,320);rig.position.copy(saved.rig);wsLoad(W.i)}
   mode='';rig.rotation.set(0,0,0);camera.position.set(0,1.65,0)}
 (async()=>{const box=$('xr');
-  const mk=(t,kind,ok,why)=>{const b=document.createElement('button');b.textContent=t;if(!ok){b.disabled=true;b.title=why}else b.onclick=()=>enter(kind);box.appendChild(b)};
+  const mk=(t,kind,ok,why)=>{const b=document.createElement('button');b.textContent=t;if(!ok){b.disabled=true;b.title=tx(why)}else b.onclick=()=>enter(kind);box.appendChild(b)};
   const xr=navigator.xr;let vr=false,ar=false;
   if(xr){try{vr=await xr.isSessionSupported('immersive-vr')}catch(e){}try{ar=await xr.isSessionSupported('immersive-ar')}catch(e){}}
   const why=!isSecureContext?'Нужен адрес https':!xr?'Браузер без WebXR: откройте страницу в браузере очков или в Chrome/Edge на ПК с подключёнными очками':'Очки не найдены';

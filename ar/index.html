@@ -6,6 +6,8 @@
 <title>AR по плакатам — Самолётный класс</title>
 <link rel="icon" href="../favicon.svg">
 <link rel="stylesheet" href="../vendor/golos.css">
+<script src="i18n-ar.js"></script>
+<script src="../i18n.js"></script>
 <style>
 /* AR по плакатам самолётного класса: камера телефона узнаёт плакат на стене, над ним встаёт 3D-модель. */
 :root{--hero:#22231f;--ink:#1c1b19;--mute:#6b675f;--rule:#dcd6ca;--red:#b5401d;--soft:#f4f1ea}
@@ -58,7 +60,7 @@ h2{font-size:19px;margin:26px 0 6px}
 </head>
 <body>
 <div id="start"><div class="w">
-  <a class="back" href="../">Сайт самолётного класса</a>
+  <a class="back" href="../">Сайт самолётного класса</a> · <a class="back" data-lng href="#"></a>
   <h1>AR по плакатам</h1>
   <p>Наведите камеру телефона на плакат самолёта в аудитории 117. Над плакатом появится 3D-модель, внизу — карточка с данными и частями самолёта. Метками служат сами плакаты, печатать ничего не нужно.</p>
   <p id="want"></p>
@@ -91,19 +93,21 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
 
 const $=id=>document.getElementById(id);
+try{await Promise.race([window.__i18nReady||0,new Promise(r=>setTimeout(r,4000))])}catch(e){}
+const EN=window.LANG==='en',TN=s=>(EN&&window.__i18nT&&window.__i18nT(s))||s;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const strip=s=>String(s||'').replace(/<[^>]+>/g,'');
 const S=window.SITE||{}, AC=Object.fromEntries((S.aircraft||[]).map(a=>[a.slug,a]));
 const P=window.AR_POSTERS.map(p=>{const a=AC[p.slug]||{},m=(S.models||{})[p.slug]||{};
   return {...p,name:p.title||a.name||p.slug,type:a.type||'',lead:a.lead||'',specs:(a.specs||[]).slice(0,6),hot:(m.hotspots||[]).map(h=>[h[0],h[2]]),
-    credit:[((S.modelVer||{})[p.slug]||{}).p,strip(m.credit)].filter(Boolean).join(' ')||'3D-модель самолёта. Без масштаба, не для снятия размеров.',src:'../'+String(m.src||`models/${p.slug}.json`).replace(/\.json$/,'.glb')}});
+    credit:[((S.modelVer||{})[p.slug]||{}).p,strip(m.credit)].filter(Boolean).map(x=>TN(x)).join(' ')||'3D-модель самолёта. Без масштаба, не для снятия размеров.',src:'../'+String(m.src||`models/${p.slug}.json`).replace(/\.json$/,'.glb')}});
 
 // с какого плаката или самолёта пришли: ?p=06 или ?s=il-28 (кнопки на сайте и QR)
 const q=new URLSearchParams(location.search), wantP=q.get('p'), wantS=q.get('s');
 const want=P.filter(p=>p.poster===wantP||p.slug===wantS);
-if(want.length){$('want').style.display='block';$('want').textContent=`Наведите камеру на плакат ${want.map(p=>'№'+p.poster+' «'+p.name+'»').join(' или ')}.`}
-else if(wantS&&AC[wantS]){$('want').style.display='block';$('want').innerHTML=`У самолёта ${esc(AC[wantS].name.replace(/ «.*»/,""))} нет плаката с AR-меткой, распознавать нечего. Модель можно поставить на пол в любой комнате кнопкой AR на <a href="../#${esc(wantS)}-3d">странице 3D-модели</a> или посмотреть в натуральную величину в <a href="vr.html#${esc(wantS)}">VR-ангаре</a>.`;$('go').closest('p').hidden=true}
-$('list').innerHTML=P.map(p=>`<figure class="${want.includes(p)?'hl':''}"><img src="targets/${p.poster}.jpg" alt="Плакат №${p.poster}" loading="lazy"><figcaption>№${p.poster} · ${esc(p.name)}</figcaption></figure>`).join('');
+if(want.length){$('want').style.display='block';$('want').textContent=EN?`Point the camera at poster ${want.map(p=>'No. '+p.poster+' "'+TN(p.name)+'"').join(' or ')}.`:`Наведите камеру на плакат ${want.map(p=>'№'+p.poster+' «'+p.name+'»').join(' или ')}.`}
+else if(wantS&&AC[wantS]){$('want').style.display='block';$('want').innerHTML=EN?`${esc(TN(AC[wantS].name.replace(/ «.*»/,'')))} has no poster with an AR marker, so there is nothing to recognise. You can place the model on the floor of any room with the AR button on the <a href="../#${esc(wantS)}-3d">3D model page</a> or see it full-size in the <a href="vr.html#${esc(wantS)}">VR hangar</a>.`:`У самолёта ${esc(AC[wantS].name.replace(/ «.*»/,""))} нет плаката с AR-меткой, распознавать нечего. Модель можно поставить на пол в любой комнате кнопкой AR на <a href="../#${esc(wantS)}-3d">странице 3D-модели</a> или посмотреть в натуральную величину в <a href="vr.html#${esc(wantS)}">VR-ангаре</a>.`;$('go').closest('p').hidden=true}
+$('list').innerHTML=P.map(p=>`<figure class="${want.includes(p)?'hl':''}"><img src="targets/${p.poster}.jpg" alt="${EN?'Poster No. ':'Плакат №'}${p.poster}" loading="lazy"><figcaption>${EN?'No. ':'№'}${p.poster} · ${esc(TN(p.name))}</figcaption></figure>`).join('');
 
 let mind=null, cur=-1, big=false;
 const loader=new GLTFLoader().setDRACOLoader(new DRACOLoader().setDecoderPath('../vendor/draco/')), cache={}, holders=[]; // модели сжаты Draco
@@ -114,7 +118,7 @@ function fit(obj){ // модель по ширине плаката, чуть п
 function load(src){if(!cache[src])cache[src]=new Promise((res,rej)=>loader.load(src,g=>res(g.scene),undefined,rej));return cache[src]}
 function showCard(i){
   const a=P[i];
-  $('ck').textContent=`Плакат №${a.poster}${a.type?' · '+a.type:''}`;
+  $('ck').textContent=`${EN?'Poster No. ':'Плакат №'}${a.poster}${a.type?' · '+TN(a.type):''}`;
   $('cn').textContent=a.name;$('cl').textContent=a.lead;
   $('cs').innerHTML=a.specs.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('');
   $('parts').innerHTML=a.hot.map(h=>`<li><b>${esc(h[0])}.</b> ${esc(h[1])}</li>`).join('');
@@ -128,7 +132,7 @@ $('bparts').onclick=()=>{const p=$('parts');p.style.display=p.style.display==='b
 $('bbig').onclick=()=>{big=!big;$('bbig').textContent=big?'Как было':'Крупнее';holders.forEach(h=>h.scale.setScalar(big?1.8:1))};
 $('cx').onclick=()=>$('card').classList.remove('on');
 const back3d=(want[0]&&want[0].slug)||(AC[wantS]&&wantS)||'';
-function fail(t){$('msg').style.display='block';$('msg').textContent=t+' ';if(back3d){const a=document.createElement('a');a.href=`../#${back3d}-3d`;a.textContent='Открыть 3D-модель без камеры';$('msg').appendChild(a)}else{const a=document.createElement('a');a.href='vr.html';a.textContent='Открыть VR-ангар';$('msg').appendChild(a)}}
+function fail(t){$('msg').style.display='block';$('msg').textContent=TN(t)+' ';if(back3d){const a=document.createElement('a');a.href=`../#${back3d}-3d`;a.textContent='Открыть 3D-модель без камеры';$('msg').appendChild(a)}else{const a=document.createElement('a');a.href='vr.html';a.textContent='Открыть VR-ангар';$('msg').appendChild(a)}}
 
 async function start(){
   if(!isSecureContext||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){fail('Камера доступна только на странице, открытой по https. Откройте адрес сайта из QR-кода заново.');return}
@@ -143,7 +147,7 @@ async function start(){
     P.forEach((a,i)=>{
       const an=mind.addAnchor(i),h=new THREE.Group();h.position.set(0,0.1,0.25);an.group.add(h);holders.push(h);
       an.onTargetFound=async()=>{
-        cur=i;$('st').textContent=`Плакат №${a.poster}: ${a.name}`;$('scan').style.display='none';showCard(i);
+        cur=i;$('st').textContent=`${EN?'Poster No. ':'Плакат №'}${a.poster}: ${TN(a.name)}`;$('scan').style.display='none';showCard(i);
         if(!h.children.length){$('load').style.display='block';
           try{const m=await load(a.src);if(!h.children.length)h.add(fit(m.clone()))}catch(e){$('st').textContent='Модель не загрузилась, проверьте интернет'}
           $('load').style.display='none'}
@@ -159,7 +163,7 @@ async function start(){
     const n=e&&e.name;
     fail(n==='NotAllowedError'?'Доступ к камере запрещён. Разрешите камеру для этого сайта в настройках браузера и нажмите кнопку ещё раз.'
       :n==='NotFoundError'?'Камера не найдена. Откройте страницу на телефоне.'
-      :'Камера не запустилась.'+(e&&e.message?' '+e.message:' Проверьте, что браузеру разрешён доступ к камере и её не занимает другая программа, и попробуйте ещё раз.'));
+      :TN('Камера не запустилась.')+(e&&e.message?' '+e.message:' '+TN('Проверьте, что браузеру разрешён доступ к камере и её не занимает другая программа, и попробуйте ещё раз.')));
   }
 }
 $('go').onclick=start;

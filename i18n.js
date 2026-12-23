@@ -9,6 +9,9 @@
   var lang = 'ru';
   try { lang = localStorage.getItem(KEY) === 'en' ? 'en' : 'ru'; } catch (e) {}
   window.LANG = lang;
+  // словарь ищется рядом с этим файлом: так i18n.js работает и со страниц во вложенных папках (ar/)
+  var BASE = (document.currentScript && document.currentScript.src || location.href).replace(/[^\/]*([?#].*)?$/, '');
+  var readyR; window.__i18nReady = new Promise(function (r) { readyR = r; });
 
   // Выпадающий список языков. Готовы русский и английский, остальные помечены «в разработке».
   var LANGS = [['ru', 'RU', 'Русский', 1], ['en', 'EN', 'English', 1], ['tg', 'TG', 'Тоҷикӣ'], ['uz', 'UZ', 'Oʻzbekcha'],
@@ -59,7 +62,7 @@
     bar.insertBefore(w, s ? s.nextSibling : null);
   }
 
-  if (lang !== 'en') { document.addEventListener('DOMContentLoaded', btns); return; }
+  if (lang !== 'en') { readyR(); document.addEventListener('DOMContentLoaded', btns); return; }
 
   document.documentElement.lang = 'en';
   var D = null, CY = /[А-Яа-яЁё]/;
@@ -276,7 +279,9 @@
   document.head.appendChild(hide);
   var unhide = function () { if (hide.parentNode) hide.parentNode.removeChild(hide); };
   setTimeout(unhide, 1500);
-  fetch('i18n/en.json').then(function (r) { return r.json(); }).catch(function () { return {}; }).then(function (d) {
-    D = d; return ready;
+  fetch(BASE + 'i18n/en.json').then(function (r) { return r.json(); }).catch(function () { return {}; }).then(function (d) {
+    // страница может добавить свои строки: window.I18N_EXTRA = {'русский текст': 'English text'}
+    var x = window.I18N_EXTRA || {}; for (var k in x) if (d[k] == null) d[k] = x[k];
+    D = d; readyR(); return ready;
   }).then(function () { start(); unhide(); });
 })();
