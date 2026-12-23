@@ -44,9 +44,9 @@ function maps(m) {
     m.pn ? ext(`https://yandex.ru/maps/?ll=${m.pn[1]}%2C${m.pn[0]}&z=17&l=stv%2Csta&panorama%5Bpoint%5D=${m.pn[1]}%2C${m.pn[0]}&panorama%5Bdirection%5D=${m.pn[2]}%2C0&panorama%5Bspan%5D=120%2C70`, T('Панорама','Panorama')) : ''].filter(Boolean).join('');
 }
 function card(m) {
-  const u = m.w || m.i;
+  const u = m.w || m.d || m.i;
   return `<article class="mcard"><span class="et">${esc(m.place)}</span><h3>${u ? ext(u, esc(m.name)) : esc(m.name)}</h3><p>${esc(m.ex)}</p>
-  <p class="mzl">${[m.w && ext(m.w, T('Сайт музея','Museum website')), m.t && ext(m.t, T('Виртуальный тур','Virtual tour')), m.i && ext(m.i, T('О музее','About the museum')),
+  <p class="mzl">${[m.w && ext(m.w, T('Сайт музея','Museum website')), m.t && ext(m.t, T('Виртуальный тур','Virtual tour')), m.d && ext(m.d, T('Материал об экспозиции','About the exhibition')), m.i && ext(m.i, T('О музее','About the museum')),
     m.k && `<a href="#e-${m.k}">${T('Экспонаты в энциклопедии','Exhibits in the encyclopedia')}</a>`].filter(Boolean).join('')}</p>
   <p class="mzl"><span>${T('На карте:','On the map:')}</span>${maps(m)}</p>
   ${m.note ? `<p class="small mute">${esc(m.note[0].toUpperCase() + m.note.slice(1))}</p>` : ''}</article>`;
