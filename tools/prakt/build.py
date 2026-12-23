@@ -39,6 +39,26 @@ def glb_parts(f):
     return {x['extras']['part'] for x in json.loads(b[20:20 + n])['nodes'] if x.get('extras', {}).get('part')}
 
 
+def apart(f, order):
+    """Разбирается ли модель на самом деле: каждая деталь из порядка снятия есть в файле и отходит в сторону."""
+    b = open(f, 'rb').read(); n = struct.unpack('<I', b[12:16])[0]
+    v = {x['extras']['part']: x['extras'].get('explode') or [0] for x in json.loads(b[20:20 + n])['nodes'] if x.get('extras', {}).get('part')}
+    return bool(order) and all(any(abs(c) > 1e-4 for c in v.get(i, [0])) for i in order)
+
+
+def podbor(ready):
+    """prakt/podbor.json: признаки для подбора практикума в #uzly. Берутся только из заданий и модели, вручную не правятся.
+    k: для каких курсов есть задания (1 и 2 = 2–4 курс); r: на каких из них есть расчётная задача; d: узел разбирается в 3D; en: заголовок по-английски."""
+    names = {int(a): b for a, b in re.findall(r'\[(\d+), ?"((?:[^"\\]|\\.)*)", ?"(?:gear|control|wing|body|sys)"', open(R('data.js'), encoding='utf-8').read())}
+    en, out = J(R('i18n/en.json')), {}
+    for n in ready:
+        d = J(R(f'prakt/{n}.json')); m = d.get('m3d')
+        out[n] = {'k': sorted({q['lvl'] for q in d['tasks']}), 'r': sorted({q['lvl'] for q in d['tasks'] if q['k'] == 'num' and not q.get('count')}),
+                  'd': int(bool(m) and apart(R(m['src']), m['order'])), 'en': en.get(json.loads(f'"{names[n]}"'), '')}
+        if not out[n]['en']: print(f'№ {n}: в i18n/en.json нет перевода заголовка')
+    json.dump(out, open(R('prakt/podbor.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+
+
 def link(e, h, where):
     m = re.fullmatch(r'#uzly-(\d+)', h)
     if m:
@@ -166,6 +186,7 @@ def build(n):
             have, ids = glb_parts(R(f)), [p['id'] for p in m['parts']]
             if set(ids) - have or have - set(ids): e.append(f'модель: в файле {sorted(have)}, в списке {ids}')
             if set(m['order']) - set(ids) or not m['order']: e.append('модель: порядок содержит лишнее')
+            elif not apart(R(f), m['order']): e.append('модель: в порядке снятия есть деталь, которая не отходит')
             b = os.path.getsize(R(f)) / 1e6; t = f'{b:.1f}' if b >= .095 else f'{max(b, .01):.2f}'; m['mb'] = [t.replace('.', ','), t]
             if b > 6: e.append(f'модель тяжёлая: {b:.1f} МБ')
         for p in m['parts']:
@@ -198,6 +219,6 @@ if __name__ == '__main__':
         print(f'№ {n}: ' + ('готово' if not er else f'{len(er)} ошибок'))
         for x in er: print('   ', x)
     ready = sorted(int(f[:-5]) for f in os.listdir(R('prakt')) if re.fullmatch(r'\d+\.json', f))
-    json.dump(ready, open(R('prakt/index.json'), 'w'))
+    json.dump(ready, open(R('prakt/index.json'), 'w')); podbor(ready)
     print(f'Готовых номеров: {len(ready)} из {len(POSTERS)}. Осталось: {", ".join(str(p) for p in POSTERS if p not in ready) or "нет"}')
     sys.exit(1 if bad else 0)
