@@ -357,22 +357,27 @@
     try {
       const out = [], F = d.find || [], Q = (d.tasks || []).filter(q => !o.lvl || q.lvl === o.lvl); let k = (o.start || 1) - 1;
       const line = n => '<p class="prl"></p>'.repeat(n);
-      const used = [...new Set(F.map(f => pt(f.p).at[0].v).concat(Q.map(q => q.v).filter(Boolean)))].slice(0, 3); if (!used.length && d.views[0]) used.push(d.views[0].id);
-      const rows = []; used.forEach(id => { const v = view(id), r = v.w / v.h, l = rows[rows.length - 1]; if (l && l.s + r < 3.5) { l.s += r; l.v.push(id); } else rows.push({ s: r, v: [id] }); });
-      rows.forEach(l => { l.h = Math.min(rows.length > 1 ? 66 : l.s < .7 ? 110 : 84, (176 - 6 * (l.v.length - 1)) / l.s, l.v.length < 2 && l.s > 2.7 ? 34 : 99); }); // общая высота рисунков ряда, мм
-      const pic = (id, h) => { const v = view(id), ps = (d.pts || []).filter(p => p.at.some(a => a.v === id) && (p.mark || p.at.some(a => a.mark))); return `<div class="prpp" style="height:${h.toFixed(1)}mm;width:${(h * v.w / v.h).toFixed(1)}mm"><img src="${v.img}" alt="">${lines(id, [])}${ps.map(p => p.at.filter(a => a.v === id).map(a => `<i class="prn" style="left:${a.x * 100}%;top:${a.y * 100}%">${E(numOf(p))}</i>`).join('')).join('')}</div>`; };
+      const used = [...new Set(F.map(f => pt(f.p).at[0].v).concat(Q.map(q => q.v).filter(Boolean)))]; if (!used.length && d.views[0]) used.push(d.views[0].id);
+      // деталь, названная в задании номером, должна быть видна хотя бы на одном рисунке бланка
+      Q.forEach(q => [q.q, ...(q.o || []), ...(q.items || []), ...(q.l || []), ...(q.r || [])].forEach(t => (L(t).match(/\([^()]*\)/g) || []).forEach(g => g.slice(1, -1).split(/[\s,–]+/).forEach(x => { const p = (d.pts || []).find(p => String(L(numOf(p))) === x); if (p && !p.at.some(a => used.includes(a.v))) used.push(p.at[0].v); }))));
+      // высота рисунка, мм: не меньше lo, при которой кружок с номером листа на бумаге около 2,8 мм, и по возможности обычная hi
+      const size = id => { const v = view(id), r = v.w / v.h, m = Math.min(176 / r, 150), h = Math.min(used.length > 2 ? 52 : used.length > 1 ? 66 : r < .7 ? 110 : r > 2.7 ? 34 : 84, m), lo = Math.min(v.ring ? Math.max(2.8 / v.ring, 42) : h * .8, m); return { id, r, lo, hi: Math.max(h, lo) }; };
+      const wide = (l, k) => l.reduce((s, x) => s + x.r * x[k], 6 * (l.length - 1)), rows = [];
+      used.map(size).forEach(x => { const l = rows[rows.length - 1]; if (l && wide([...l, x], 'lo') <= 176) l.push(x); else rows.push([x]); });
+      rows.forEach(l => { const a = wide(l, 'lo'), b = wide(l, 'hi'), t = b > 176 ? Math.max(0, (176 - a) / (b - a)) : 1; l.forEach(x => { x.h = x.lo + t * (x.hi - x.lo); }); });
+      const pic = (id, h) => { const v = view(id), ps = (d.pts || []).filter(p => p.at.some(a => a.v === id) && (p.mark || p.at.some(a => a.mark))); const W = (h * v.w / v.h).toFixed(1); return `<div class="prpf" style="width:${W}mm"><div class="prpp" style="height:${h.toFixed(1)}mm;width:${W}mm"><img src="${v.img}" alt="">${lines(id, [])}${ps.map(p => p.at.filter(a => a.v === id).map(a => `<i class="prn" style="left:${a.x * 100}%;top:${a.y * 100}%">${E(numOf(p))}</i>`).join('')).join('')}</div>${used.length > 1 ? `<p class="prs">${T(v.cap)}</p>` : ''}</div>`; };
       F.forEach(f => { k++; const p = pt(f.p); out.push(`<li><p>${f.q ? T(f.q) : (EN() ? 'Find the number of: ' : 'Найдите номер: ') + low(p.t)}${key ? '' : ' ______'}</p>${key ? `<p class="prk">${u('ans')}: ${E(numOf(p))}, ${low(p.t)}. ${T(f.why || p.d)}</p>` : ''}</li>`); });
       // в листе без ответов номер искомой детали не повторяется в других заданиях: «Кронштейн (3)» печатается как «Кронштейн»
       const asked = F.map(f => String(L(numOf(pt(f.p))))), mask = h => key ? h : h.replace(/\s*\(([^()]*)\)/g, (m, g) => { const t = g.split(/[\s,–]+|и|and/).filter(Boolean); return t.every(x => /^(\d+[а-яa-z]?|[IVX]+|[A-ZА-Я])$/.test(x)) && t.some(x => asked.includes(x)) ? '' : m; });
       Q.forEach(q => {
         k++; const a = cur.s.t[q.id] || {}, S = setOf(q, a), us = units(q); let b = '', an = '';
         if (q.k === 'choice') { b = q.o.map(o => `<div>□ ${T(o)}</div>`).join(''); an = T(q.o[q.a]); }
-        if (q.k === 'num') { b = key ? '' : `<p>${T(q.ans)} ____________ ${us.length ? E(us[0][0]) : ''}</p>` + line(2); an = `${dec(S.a)} ${us.length ? E(us[0][0]) : ''}, ${u('tol')} ±${dec(S.tol != null ? S.tol : q.tol)}`; }
+        if (q.k === 'num') { b = key ? '' : `<p>${T(q.ans)} ____________ ${us.length ? E(us[0][0]) : ''}</p>` + line(2); an = `${dec(S.a)}${us.length && us[0][0] ? (us[0][0] === '°' ? '' : ' ') + E(us[0][0]) : ''}, ${u('tol')} ±${dec(S.tol != null ? S.tol : q.tol)}`; }
         if (q.k === 'order') { b = q.mix.map(j => `<div>___ ${T(q.items[j])}</div>`).join(''); an = q.items.map((x, i) => `${i + 1}) ${T(x)}`).join('; '); }
         if (q.k === 'match') { b = q.l.map(x => `<div>${T(x)}: ____________________</div>`).join('') + `<p>${q.r.map(T).join(' · ')}</p>`; an = q.l.map((x, i) => `${T(x)}: ${T(q.r[q.a[i]])}`).join('; '); }
         out.push(`<li><p>${mask(fill(q.q, S.p))}</p>${q.data ? `<p class="prs">${u('data')}</p>` : ''}${mask(b)}${key ? `<p class="prk">${u('ans')}: ${an}. ${S.sol ? fill(S.sol, S.p) : fill(q.why, S.p)}</p>` : ''}</li>`);
       });
-      return { pics: rows.map(l => `<div class="prps">${l.v.map(id => pic(id, l.h)).join('')}</div>`).join(''), list: `<ol start="${o.start || 1}">${out.join('')}</ol>`, n: out.length, src: d.src ? `<p class="prs">${u('src')}: ${T(d.src)}</p>` : '' };
+      return { pics: rows.map(l => `<div class="prps">${l.map(x => pic(x.id, x.h)).join('')}</div>`).join(''), list: `<ol start="${o.start || 1}">${out.join('')}</ol>`, n: out.length, src: d.src ? `<p class="prs">${u('src')}: ${T(d.src)}</p>` : '' };
     } finally { cur = keep; }
   }
   const FIO = () => `<p>${u('fio')}: ______________________________ ${u('date')}: ____________</p>`;
@@ -412,7 +417,7 @@
 .pror{margin:0 0 10px;padding-left:1.6em}.prlinks{display:flex;flex-wrap:wrap;gap:8px 24px;margin:20px 0 8px}
 .pr3w{position:relative}.pr3l{position:absolute;left:12px;top:8px;z-index:1;margin:0!important}[data-sec=dis]{scroll-margin-top:72px}@media(max-width:760px){[data-sec=dis]{scroll-margin-top:112px}}.pr3{width:100%;height:min(62vh,520px);background:var(--soft)}
 #prprint{display:none}
-@media print{body.prprinting>*:not(#prprint){display:none!important}body.prprinting #prprint{display:block!important;font:10.5pt/1.32 "Golos Text",sans-serif;color:#000;background:#fff}#prprint h1{font-size:15pt;margin:0 0 6pt}#prprint p{margin:3pt 0;text-align:left;hyphens:manual}#prprint li{margin:0 0 6pt;break-inside:avoid}#prprint .prps{display:flex;gap:6mm;margin:3mm 0}#prprint .prpp{position:relative;flex:none}#prprint .prpp img{display:block;width:100%;height:100%;filter:grayscale(1) contrast(1.1)}#prprint .prn{background:#fff;color:#000;border:1.5pt solid #000;min-width:20px;height:20px;font-size:11px;line-height:17px;padding:0 3px}#prprint .prs{font-size:9pt}#prprint .prk{border-left:0;font-size:10pt;font-weight:500}#prprint .prl{border-bottom:.6pt solid #000;height:7mm;margin:0}@page{size:A4;margin:12mm 14mm}}
+@media print{body.prprinting>*:not(#prprint){display:none!important}body.prprinting #prprint{display:block!important;font:10.5pt/1.32 "Golos Text",sans-serif;color:#000;background:#fff}#prprint h1{font-size:15pt;margin:0 0 6pt}#prprint p{margin:3pt 0;text-align:left;hyphens:manual}#prprint li{margin:0 0 6pt;break-inside:avoid}#prprint .prps{display:flex;gap:6mm;margin:3mm 0;break-inside:avoid;align-items:flex-end}#prprint .prpf{flex:none}#prprint .prpf .prs{margin:1mm 0 0}#prprint .prpp{position:relative;flex:none}#prprint .prpp img{display:block;width:100%;height:100%;filter:grayscale(1) contrast(1.1)}#prprint .prn{background:#fff;color:#000;border:1.5pt solid #000;min-width:20px;height:20px;font-size:11px;line-height:17px;padding:0 3px}#prprint .prs{font-size:9pt}#prprint .prk{border-left:0;font-size:10pt;font-weight:500}#prprint .prl{border-bottom:.6pt solid #000;height:7mm;margin:0}@page{size:A4;margin:12mm 14mm}}
 @media(prefers-reduced-motion:no-preference){.prlist button{transition:background .12s}}`;
   document.head.appendChild(st);
   const run = () => place();

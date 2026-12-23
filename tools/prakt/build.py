@@ -12,6 +12,7 @@ python3 tools/prakt/build.py [N ...]     без номеров собирает 
 """
 import json, math, os, re, runpy, struct, sys
 import cv2
+import statistics
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 R = lambda *p: os.path.join(ROOT, *p)
@@ -120,6 +121,23 @@ def task(e, q, D, views, pid, where):
     else: e.append(w + ': неизвестный вид задания')
 
 
+def ring(img, pts):
+    """Диаметр кружков с номерами на рисунке листа в долях его высоты: по нему печать выбирает размер рисунка."""
+    g = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY); h, w = g.shape; out = []
+    for x, y in pts:
+        ls = []
+        for i in range(21):
+            t = i * .3; last = 0
+            for k in range(2, 70):
+                X, Y = int(x * w + k * math.cos(t)), int(y * h + k * math.sin(t))
+                if not (0 <= X < w and 0 <= Y < h): break
+                if g[Y, X] < 90: last = k
+                elif k - last > 9 and last > 3: break
+            ls.append(last)
+        out.append(2 * statistics.median(ls))
+    return round(statistics.median(out) / h, 4) if out else 0
+
+
 def build(n):
     e = []; D = runpy.run_path(R(f'tools/prakt/src/{n}.py'))['D']
     crops, co = J(R(f'tools/prakt/crops/{n}.json')), J(R(f'tools/prakt/coords/{n}.json'))
@@ -141,6 +159,8 @@ def build(n):
             at.setdefault(no, []).append(a)
         for no, (x, y, tx, ty) in D.get('drawn', {}).get(vid, {}).items():
             at.setdefault(no, []).append(dict(v=vid, x=x, y=y, tx=tx, ty=ty))
+        c = ring(cv2.imread(R(f)), [(p['x'], p['y']) for l in at.values() for p in l if p['v'] == vid])
+        if c: views[-1]['ring'] = c
         for m in D.get('marks', {}).get(vid, []):
             a = dict(v=vid, x=m[1], y=m[2], mark=1)
             if len(m) > 3: a.update(tx=m[3], ty=m[4])
