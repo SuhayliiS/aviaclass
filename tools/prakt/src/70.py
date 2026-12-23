@@ -28,7 +28,7 @@ D = dict(
         dict(v='d', t=('Загрузка и центровка', 'Loading and balance'), x=('Груз в носу сдвигает центр масс вперёд, груз в хвосте назад. Поэтому у загрузки есть предел по центровке, а не только по массе.', 'Load in the nose moves the centre of mass forward, load in the tail moves it back. So loading is limited by balance as well as by mass.')),
     ]),
     tasks=[
-        dict(id='seats', k='num', lvl=1, sheet=1, v='a', q=('Сосчитайте по плану места в рядах {r}.', 'Use the plan to count the seats in rows {r}.'),
+        dict(id='seats', k='num', lvl=1, count=1, sheet=1, v='a', q=('Сосчитайте по плану места в рядах {r}.', 'Use the plan to count the seats in rows {r}.'),
              ans=('Число мест', 'Number of seats'), nounit=1, tol=.4,
              sets=[dict(t=('Общая кабина', 'Main cabin'), p={'r': '7–14'}, a=32, sol=('8 рядов по 4 кресла: 8 · 4 = 32 места.', '8 rows of 4 seats: 8 · 4 = 32 seats.'), wrong=[[28, ('Рядов восемь: от 7 до 14 включительно.', 'There are eight rows: from 7 to 14 inclusive.')], [16, ('Посчитаны кресла только с одной стороны прохода.', 'Only the seats on one side of the aisle were counted.')]]),
                    dict(t=('Весь самолёт', 'Whole aircraft'), p={'r': '1–14'}, a=56, sol=('14 рядов по 4 кресла: 14 · 4 = 56 мест. То же дают кабины: 12 + 12 + 32 = 56.', '14 rows of 4 seats: 14 · 4 = 56 seats. The cabins give the same: 12 + 12 + 32 = 56.'), wrong=[[28, ('Посчитаны кресла только с одной стороны прохода.', 'Only the seats on one side of the aisle were counted.')], [64, ('Столько мест на плакате 78. Здесь 14 рядов.', 'This is the number of seats on poster 78. Here there are 14 rows.')]])],
