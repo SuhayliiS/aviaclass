@@ -53,7 +53,7 @@ D = dict(
              r=[('С обшивкой фюзеляжа', 'Fuselage skin'), ('С панелью средней части крыла', 'Panel of the middle part of the wing'), ('Со шпангоутом № 28', 'Frame 28')], a=[1, 2, 0],
              hint=('Боковой торец обращён к крылу. Передняя и задняя границы обращены к фюзеляжу.', 'The side end faces the wing. The front and rear edges face the fuselage.'),
              why=('К крылу центроплан присоединён по боковым торцам. С фюзеляжем его связывают узлы и угольники на передней и задней границах.', 'The centre section is joined to the wing at its side ends. Fittings and angles at the front and rear edges connect it to the fuselage.')),
-        dict(id='bays', k='num', lvl=1, sheet=1, v='a', q=('Сосчитайте нервюры центроплана вместе с двумя торцевыми. Сколько отсеков между ними?', 'Count the ribs of the centre section, including the two end ones. How many bays are between them?'),
+        dict(id='bays', k='num', lvl=1, count=1, sheet=1, v='a', q=('Сосчитайте нервюры центроплана вместе с двумя торцевыми. Сколько отсеков между ними?', 'Count the ribs of the centre section, including the two end ones. How many bays are between them?'),
              ans=('Число отсеков', 'Number of bays'), nounit=1, tol=.4,
              sets=[dict(a=4, wrong=[[5, ('Это число нервюр. Отсеков на один меньше.', 'This is the number of ribs. There is one bay less.')], [3, ('Посчитаны только внутренние нервюры. Торцевые тоже ограничивают отсеки.', 'Only the inner ribs were counted. The end ribs also bound the bays.')]])],
              hint=('Нервюр пять: осевая, две промежуточные и две разъёмные.', 'There are five ribs: the centreline one, two intermediate ones and two joint ones.'),

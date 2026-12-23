@@ -32,7 +32,7 @@ D = dict(
         parts=[dict(id=i, no=no, t=t, c=c) for i, no, t, c in [
             ('9', '9', ('Рулевой агрегат РА-56Б', 'РА-56Б servo unit'), '#7d8a86'), ('p', '·', ('Поводок', 'Driving link'), '#b5533a'), ('k', '·', ('Качалка с кронштейном', 'Bellcrank with its bracket'), '#c9a23c'), ('s', '·', ('Пружинная тяга', 'Spring rod'), '#d98a3a'),
             ('r', '5', ('Тяги', 'Rods'), '#e0b95a'), ('10', '10', ('Качалка на I лонжероне киля', 'Bellcrank on the first spar of the fin'), '#6f9a5b'), ('l', '·', ('Лонжерон и нервюра киля', 'Fin spar and rib'), '#a9b3ae'), ('f', '·', ('Балка пола', 'Floor beam'), '#a9b3ae')]],
-        order=['r', '10', 'l', 'p', '9', 's', 'k']),
+        order=['r', '10', 'l', 'p', '9', 's']),
     tasks=[
         dict(id='path', k='order', lvl=1, v='c', q=('Расставьте звенья по пути команды от пилота к рулю.', 'Put the links in order along the command path from the pilot to the rudder.'),
              items=[('Педали (1)', 'Pedals (1)'), ('Двуплечая качалка (7)', 'Two-arm bellcrank (7)'), ('Гермоузел (8)', 'Pressure seal (8)'), ('Рулевой привод РП-56 (11)', 'РП-56 actuator (11)'), ('Руль направления (12)', 'Rudder (12)')], mix=[3, 1, 4, 0, 2],

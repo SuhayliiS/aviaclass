@@ -719,6 +719,7 @@ function pkURL(u){return Promise.resolve(u)}
 <script src="revers.js"></script>
 <script src="uch.js"></script>
 <script src="uzly26.js"></script>
+<script src="upodbor.js"></script>
 <script src="hpilot.js"></script>
 <script src="klass.js"></script>
 <script src="aircraft2.js"></script>
@@ -1126,10 +1127,9 @@ function srcBlock(a){
   return `<section class="band srcband"><div class="wrap"><h2>Источники</h2><p class="atlink"><a href="aircraft-sources.html#${a.slug}">Библиография: ${esc(a.name)}</a></p><dl class="srcdl">${Object.entries(G).map(([k,v])=>`<dt>${esc(k)}</dt><dd><ul>${v.map(x=>`<li>${x}</li>`).join('')}</ul></dd>`).join('')}</dl></div></section>`;
 }
 
-let sys='all', q='';
 // фильтры списков переживают смену языка (страница при ней перезагружается)
-{const v=qGet('flt');qSet('flt',null);if(v&&v.h===location.hash){sys=v.sys;q=v.q;flt=v.flt;FS=v.FS;GRP=v.GRP}}
-document.addEventListener('click',e=>{if(e.target.closest('.lng-l button'))qSet('flt',{h:location.hash,sys,q,flt,FS,GRP})},true);
+{const v=qGet('flt');qSet('flt',null);if(v&&v.h===location.hash){flt=v.flt;FS=v.FS;GRP=v.GRP}}
+document.addEventListener('click',e=>{if(e.target.closest('.lng-l button'))qSet('flt',{h:location.hash,flt,FS,GRP})},true);
 let UZ=null,UZP=null;const UZB={};
 function uzLoad(){return UZP||(UZP=fetch('uzly-idx.json').then(r=>r.json()).then(d=>{UZ=window.UZ=d;return d}))}
 const uzOrd=k=>{const t=k.split('-')[1]||'';return /^\d+$/.test(t)?+t:/^3d(\d+)/.test(t)?100+ +t.slice(2):200};
@@ -1139,18 +1139,10 @@ const uzURL=k=>(UZ&&UZ.f&&UZ.f[k])||`img/sch/${k}.svg`;
 const UZTH={18:'operenie',21:'operenie',23:'obshchie'};
 function uth(n){const t=UZ&&UZ.th[n];if(t==null)return `<div class="uth uph"><img ${PS(`img/uzly/${n}.jpg`)} alt="" loading="lazy"></div>`;const C=UZ.c,R=Math.ceil(Object.keys(UZ.th).length/C);return `<div class="uth" style="background-position:${(t%C)/(C-1)*100}% ${R>1?Math.floor(t/C)/(R-1)*100:0}%;background-size:${C*100}% ${R*100}%"></div>`}
 const ucard=p=>{const k=uzKeys(p[0]).length;return `<a class="ucard" href="#uzly-${p[0]}">${uth(p[0])}<div class="ub"><span class="pn">Плакат ${p[0]}</span><h3>${esc(p[1])}</h3><span class="ut">${p[3]?esc(p[3])+' · ':''}${esc(S.systems[p[2]])}${uzSheets(p[0])>1?` · ${PLW(uzSheets(p[0]),'лист','листа','листов')}`:''}${k>1?` · ${PLW(k,'схема','схемы','схем')}`:''}</span></div></a>`};
+// каталог плакатов: поиск, темы и признаки практикума, ссылка на подборку — upodbor.js
 function uzly(){
-  if(!UZ)uzLoad().then(()=>{if(/^#?uzly/.test(location.hash.slice(1))||location.hash==='#uzly')route()});
-  const list=S.posters.filter(p=>(sys==='all'||p[2]===sys)&&(!q||(p[0]+' '+p[1]+' '+p[3]).toLowerCase().includes(q)));
-  const ac=new Set(S.posters.map(p=>p[3]).filter(Boolean)).size, nsch=UZ?Object.keys(UZ.sch).length:115;
-  const grp=sys==='all'&&!q?Object.keys(S.systems).map(k=>[k,list.filter(p=>p[2]===k)]).filter(g=>g[1].length):[[sys,list]];
-  const chap=k=>(S.course||[]).find(c=>c.sys===k);
-  return `<section class="band uhero"><div class="wrap"><span class="ueb">Технические плакаты самолётного класса</span><h1>Узлы и системы</h1>
-  </div></section>
-  <section class="band"><div class="wrap"><div class="ubar"><input class="search" id="q" type="search" placeholder="Поиск: шасси, Ту-154, 24…" value="${esc(q)}" aria-label="Поиск по плакатам">
-  <div class="chips" role="group" aria-label="Система">${Object.entries({all:'Все',...S.systems}).map(([k,v])=>`<button class="chip${k===sys?' on':''}" data-s="${k}" aria-pressed="${k===sys}">${v} <span class="mute small">${k==='all'?S.posters.length:S.posters.filter(p=>p[2]===k).length}</span></button>`).join('')}</div></div>
-  ${list.length?grp.map(([k,L])=>`<div class="usys"><div class="ushead"><h2>${k==='all'?'Все плакаты':esc(S.systems[k])}</h2><span class="mute">${L.length} ${L.length%10===1&&L.length%100!==11?'плакат':L.length%10>=2&&L.length%10<=4&&(L.length%100<10||L.length%100>=20)?'плаката':'плакатов'}</span>${chap(k)?`<a class="small" href="#kurs-${chap(k).slug}">Теория: ${esc(chap(k).title)}</a>`:''}</div><div class="ugrid">${L.map(ucard).join('')}</div></div>`).join(''):'<p class="mute">Ничего не найдено.</p>'}
-  </div></section>`;
+  if(!UZ)uzLoad().then(()=>{if(location.hash==='#uzly')UPODBOR.paint()});
+  return UPODBOR.html({S,ucard,esc,chap:k=>(S.course||[]).find(c=>c.sys===k)});
 }
 const parts24=['Амортизационная стойка (траверса-цилиндр)','Узлы крепления на заднем лонжероне крыла','Выдвижные цапфы','Болты фиксации цапф','Шаровые подшипники','Маслёнки','Трёхосная тележка','Ось тележки','Шток амортизатора','Шлиц-шарнир','Подкос-цилиндр уборки и выпуска','Качалка','Стабилизирующий амортизатор'];
 let UZI=0,UZN=0;
@@ -1307,7 +1299,7 @@ function route(){
   if(window.__atl){const add=window.__atl,hh=h;window.__atl='';setTimeout(()=>{if(location.hash.slice(1)!==hh&&!(hh==='kurs'&&!location.hash))return;app.querySelectorAll('.atlink').forEach(x=>x.remove());const ph=app.querySelector(':scope > section.phero')||(app.firstElementChild&&app.firstElementChild.nextElementSibling&&getComputedStyle(app.firstElementChild).backgroundColor!=='rgba(0, 0, 0, 0)'&&!app.firstElementChild.querySelector('.uz26svg')?app.firstElementChild:null);const sec=(ph?ph.nextElementSibling:app.firstElementChild);const w=sec&&(sec.querySelector(':scope > .wrap')||sec);if(!w)return;const kc=w.querySelector(':scope > .kcover');(kc||null)?kc.insertAdjacentHTML('afterend',add):w.insertAdjacentHTML('afterbegin',add)},120)}
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.n===sec));
   {const on=document.querySelector('#nav a.on'),nv=document.getElementById('nav');if(on&&nv&&nv.scrollWidth>nv.clientWidth)nv.scrollTo({left:on.offsetLeft-nv.clientWidth/2+on.offsetWidth/2,behavior:'smooth'})}
-  window.scrollTo(0,0); qRestore(); if(sec==='testy'&&document.getElementById('quiz'))document.getElementById('tbody').scrollIntoView(); qBack(); reveal(); onScroll(); if(document.getElementById('hcut')) homeInit(); if(document.getElementById('mz')) MUZEI.init(h.slice(6)); const bpx=document.querySelector('[data-bp]'); if(bpx) loadBP(bpx,`img/${bpx.dataset.bp}-3v.svg`); if(document.getElementById('mv')) mvLoad().then(()=>customElements.whenDefined('model-viewer')).then(()=>{if(document.getElementById('mv'))viewerInit()}); liftInit(); vtInit(); if(window.ENC){delete app.dataset.kb;ENC.after(h)}
+  window.scrollTo(0,0); UPODBOR.after(h); qRestore(); if(sec==='testy'&&document.getElementById('quiz'))document.getElementById('tbody').scrollIntoView(); qBack(); reveal(); onScroll(); if(document.getElementById('hcut')) homeInit(); if(document.getElementById('mz')) MUZEI.init(h.slice(6)); const bpx=document.querySelector('[data-bp]'); if(bpx) loadBP(bpx,`img/${bpx.dataset.bp}-3v.svg`); if(document.getElementById('mv')) mvLoad().then(()=>customElements.whenDefined('model-viewer')).then(()=>{if(document.getElementById('mv'))viewerInit()}); liftInit(); vtInit(); if(window.ENC){delete app.dataset.kb;ENC.after(h)}
   const pk=[...document.querySelectorAll('img[data-src]')]; if(pk.length){const grp={};pk.forEach(i=>{const k=i.dataset.pack||h.slice(5);(grp[k]=grp[k]||[]).push(i)});Object.entries(grp).forEach(([k,L])=>fetch(`img/kurs-${k}.json`).then(r=>r.json()).then(P=>L.forEach(i=>{i.src=P[i.dataset.src]||i.dataset.src})).catch(()=>L.forEach(i=>i.src=i.dataset.src)))}
 }
 if(window.ENC) ENC.rerender=()=>route();
@@ -1321,7 +1313,6 @@ app.addEventListener('click',e=>{
   const sg=e.target.closest('[data-spgo]');if(sg){const t=document.getElementById('spsec-'+sg.dataset.spgo);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});return}
   const fnl=e.target.closest('[data-fn]');if(fnl){e.preventDefault();const t=document.getElementById('spfn-'+fnl.dataset.fn);if(t){t.scrollIntoView({behavior:'smooth',block:'center'});t.classList.add('hl');setTimeout(()=>t.classList.remove('hl'),1600)}return}
   const ui=e.target.closest('[data-uzi]');if(ui){UZI=+ui.dataset.uzi;app.innerHTML=poster(UZN);return}
-  const s=e.target.closest('[data-s]'); if(s){sys=s.dataset.s;app.innerHTML=uzly();return}
   const u=e.target.closest('[data-u]'); if(u){UNITS=u.dataset.u;localStorage.setItem('units',UNITS);const y=scrollY;route();scrollTo(0,y);return}
   const cm=e.target.closest('[data-cmp]'); if(cm){const k=cm.dataset.cmp;CMP=CMP.includes(k)?CMP.filter(x=>x!==k):[...CMP,k].slice(-4);if(/-sravnenie$/.test(location.hash)){const y=scrollY;route();scrollTo(0,y)}else app.innerHTML=sravnenie();return}
   const zs=e.target.closest('[data-zsrc]');if(zs){e.preventDefault();const t=document.getElementById('zsrc-'+zs.dataset.zsrc);if(t){t.scrollIntoView({behavior:'smooth',block:'center'});t.classList.add('hl');setTimeout(()=>t.classList.remove('hl'),1600)}return}
@@ -1338,7 +1329,6 @@ app.addEventListener('click',e=>{
   const z=e.target.closest('[data-zoom]'); if(z){const g=z.dataset.zg||'',all=[...document.querySelectorAll('img[data-zoom]')].filter(i=>i.getAttribute('src')&&(i.dataset.zg||'')===g);openLB(all.map(i=>[i.dataset.full||i.getAttribute('src'),i.dataset.cap||'']),Math.max(0,all.indexOf(z)));return}
   const g=e.target.closest('[data-g]'); if(g){const el=document.getElementById('gal');el.scrollBy({left:+g.dataset.g*el.clientWidth*.8,behavior:'smooth'});return}
 });
-app.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value.trim().toLowerCase();const pos=e.target.selectionStart;app.innerHTML=uzly();const i=document.getElementById('q');i.focus();i.setSelectionRange(pos,pos)}});
 addEventListener('keydown',e=>{const el=document.getElementById('gal');if(el&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){el.scrollBy({left:(e.key==='ArrowRight'?1:-1)*el.clientWidth*.8,behavior:'smooth'})}});
 // ---------- 3D-просмотрщик в духе Sketchfab ----------
 const IC={
