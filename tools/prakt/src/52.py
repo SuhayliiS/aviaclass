@@ -41,7 +41,7 @@ D = dict(
         orbit='0deg 75deg 88%', far=1.5,
         parts=[dict(id='4', no='4', t=('Тросы стопорения', 'Lock cables'), c='#55605e'), dict(id='14', no='14', t=('Тяга-тандер', 'Turnbuckle rod'), c='#c9a23c'), dict(id='10', no='10', t=('Качалка стопорения', 'Lock crank'), c='#d98a3a'), dict(id='16', no='16', t=('Двухушковый поводок', 'Two-lug link'), c='#c07a35'), dict(id='15', no='15', t=('Пружина штыря', 'Pin spring'), c='#6f9a5b'), dict(id='h', no='К', t=('Корпус штыря', 'Pin housing'), c='#8fa3a0'), dict(id='9', no='9', t=('Стопорный штырь', 'Locking pin'), c='#b5533a'),
                dict(id='13', no='13', t=('Щека с конусным пазом', 'Cheek with a tapered groove'), c='#4a5a68'), dict(id='r', no='Т', t=('Тяги руля высоты', 'Elevator rods'), c='#9bb4d6'), dict(id='12', no='12', t=('Качалка руля высоты', 'Elevator crank'), c='#7f9fcb'), dict(id='3', no='3', t=('Ролик', 'Pulley'), c='#4a4f52'), dict(id='11', no='11', t=('Литой кронштейн', 'Cast bracket'), c='#b8bfc0'), dict(id='c', no='Ц', t=('Центроплан стабилизатора', 'Stabilizer centre section'), c='#cfd4d4')],
-        order=['4', '14', '10', '16', '15', 'h', '9', '13', 'r', '12', '3']),
+        order=['4', '14', '10', '16', '15', 'h', '13', 'r', '3']),
     tasks=[
         dict(id='state', k='choice', lvl=1, v='b', q=('Штырь (9) вошёл в паз щеки (13). Что теперь с рулём высоты?', 'The pin (9) has entered the groove of the cheek (13). What about the elevator now?'),
              o=[('Он свободно отклоняется', 'It deflects freely'), ('Он сам возвращается в нейтраль', 'It returns to neutral by itself'), ('Он заперт и не отклоняется', 'It is locked and does not deflect')], a=2,

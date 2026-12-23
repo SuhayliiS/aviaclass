@@ -35,7 +35,7 @@ D = dict(
         parts=[dict(id=i, no=no, t=t, c=C[i]) for i, no, t in [
             ('к', '', ('Колёса', 'Wheels')), ('6', '6', ('Стабилизирующий амортизатор', 'Bogie trim damper')), ('ш', '', ('Шлиц-шарнир', 'Torque links')), ('5', '5', ('Рама тележки', 'Bogie beam')), ('8', '8', ('Электромеханизм МПШ-18МТ', 'MPSh-18MT electric drive')), ('3', '3', ('Подъёмник', 'Jack')),
             ('4', '4', ('Замковый подкос', 'Lock brace')), ('р', '', ('Рычаг', 'Lever')), ('2', '2', ('Передний подкос', 'Front brace')), ('7', '7', ('Амортизационная стойка', 'Shock strut')), ('о', '', ('Узлы крепления к самолёту', 'Fittings on the aircraft'))]],
-        order=['к', '6', '5', 'ш', '8', '3', '4', 'р', '2', '7']),
+        order=['к', '6', '5', 'ш', '8', '3', '4', 'р', '2']),
     tasks=[
         dict(id='hold', k='choice', lvl=1, v='a', q=('Что держит ногу в выпущенном положении?', 'What holds the leg in the extended position?'),
              o=[('Стабилизирующий амортизатор (6)', 'The bogie trim damper (6)'), ('Передний и замковый подкосы (2, 4)', 'The front and lock braces (2, 4)'), ('Электромеханизм МПШ-18МТ (8)', 'The MPSh-18MT electric drive (8)')], a=1,

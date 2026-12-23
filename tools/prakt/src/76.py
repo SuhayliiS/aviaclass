@@ -48,7 +48,7 @@ D = dict(
             ('h', ('Качалка элерона', 'Aileron bellcrank'), ('Превращает ход штока в поворот элерона.', 'Turns the stroke of the rod into rotation of the aileron.')),
             ('b', ('Кронштейн', 'Bracket'), ('Крепит узел к лонжерону.', 'Fixes the group to the spar.')),
             ('s', ('Лонжерон', 'Spar'), ('Опора всего узла.', 'Supports the whole group.'))]],
-        order=['w', 'i', 'f', 'v', 'r', 'h', 'a', 'b']),
+        order=['w', 'i', 'f', 'v', 'r', 'h', 'a']),
     tasks=[
         dict(id='lift', k='choice', lvl=1, q=('Спойлеры подняты только на правом полукрыле. Что произойдёт?', 'The spoilers are raised on the right wing only. What happens?'),
              o=[('Подъёмная сила справа вырастет, правое крыло пойдёт вверх', 'Lift on the right grows and the right wing goes up'), ('Подъёмная сила справа уменьшится, правое крыло пойдёт вниз', 'Lift on the right falls and the right wing goes down'), ('Самолёт только затормозит, крена не будет', 'The aircraft only slows down, there is no roll')], a=1,
