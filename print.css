@@ -5,7 +5,7 @@
 @page{margin:10mm}
 :root,:root[data-theme=dark]{color-scheme:light!important}
 html,body{background:#fff!important}
-.skip,#readprog,.lb,.prl,.psnap{display:none!important}
+.skip,#readprog,.prog,.lb,.prl,.psnap{display:none!important}
 /* миниатюры сделаны фоном: без этого при выключенном фоне на листе остаются пустые места */
 .eth,.uth{print-color-adjust:exact;-webkit-print-color-adjust:exact}
 
