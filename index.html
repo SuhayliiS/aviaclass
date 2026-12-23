@@ -589,6 +589,8 @@ header{background:var(--hero);backdrop-filter:none}
 @media(min-width:1280px){.bar{flex-wrap:nowrap}#nav{flex-wrap:nowrap}#nav a{padding:10px 8px;white-space:nowrap}}
 #nav a{white-space:nowrap}
 main p,main li,main dd,main figcaption,main blockquote{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.mverr{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;background:var(--bg,#0b1626);color:var(--ink,#fff);text-align:center}.mverr img{max-width:80%;max-height:55%;object-fit:contain}.mverr p{margin:0}
+@media(max-width:760px){main p,main li,main dd,main figcaption,main blockquote{text-align:left}}
 main .chip,main button,main .btn,main .tn,main .stats span{text-align:center}
 .logo span{white-space:nowrap}.sbtn{white-space:nowrap}
 @media(min-width:1280px){.sbt{display:none}.sbtn{width:40px;justify-content:center;padding:0;font-size:18px}}
@@ -671,7 +673,13 @@ h2::before,.sec-h h2::before{content:none!important;display:none!important}
 const MVC={};
 function b64blob(u){const i=u.indexOf(',');const mt=u.slice(5,u.indexOf(';'))||'application/octet-stream';const b=atob(u.slice(i+1));const a=new Uint8Array(b.length);for(let k=0;k<b.length;k++)a[k]=b.charCodeAt(k);return URL.createObjectURL(new Blob([a],{type:mt}))}
 function mvURL(src){if(/^models\/.+\.json$/.test(src))return Promise.resolve(src.replace(/\.json$/,'.glb'));return MVC[src]||(MVC[src]=fetch(src).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(g=>{(g.buffers||[]).forEach(b=>{if(b.uri&&b.uri.startsWith('data:'))b.uri=b64blob(b.uri)});(g.images||[]).forEach(m=>{if(m.uri&&m.uri.startsWith('data:'))m.uri=b64blob(m.uri)});return URL.createObjectURL(new Blob([JSON.stringify(g)],{type:'model/gltf+json'}))}).catch(e=>{delete MVC[src];throw e}))}
-function mvSet(mv,src){if(!mv||!src)return;mv.dataset.src=src;mvURL(src).then(u=>{if(mv.dataset.src===src)mv.src=u}).catch(()=>{const p=mv.parentElement;if(p&&!p.querySelector('.mverr'))p.insertAdjacentHTML('beforeend','<p class="mverr small mute">3D-модель не загрузилась. Обновите страницу.</p>')})}
+// если GLB не загрузился (сеть, обрыв): сообщение, рендер самолёта, если есть, и повтор без перезагрузки страницы
+function mvFail(mv){const p=mv&&mv.parentElement;if(!p||p.querySelector('.mverr'))return;const sl=mv.id==='mv'?(location.hash.match(/^#(.+)-3d$/)||[])[1]:mv.id==='hmv'?((document.querySelector('[data-hm].on')||{dataset:{}}).dataset.hm):'';const ac=sl&&((window.SITE||{}).aircraft||[]).find(x=>x.slug===sl);
+  const img=ac&&ac.img?`<img src="img/${sl}-cut-1080.webp" alt="${String(ac.name).replace(/[<>"&]/g,'')}" onerror="this.remove()">`:'';
+  if(getComputedStyle(p).position==='static')p.style.position='relative';
+  p.insertAdjacentHTML('beforeend',`<div class="mverr" role="alert">${img}<p>3D-модель не загрузилась. Проверьте соединение.</p><button type="button" class="btn" data-mvretry>Загрузить ещё раз</button></div>`);
+  p.querySelector('[data-mvretry]').addEventListener('click',()=>{p.querySelector('.mverr').remove();const src=mv.dataset.src;mv.removeAttribute('src');mvSet(mv,src)})}
+function mvSet(mv,src){if(!mv||!src)return;mv.dataset.src=src;if(!mv.dataset.eh){mv.dataset.eh=1;mv.addEventListener('error',()=>mvFail(mv))}mvURL(src).then(u=>{if(mv.dataset.src===src)mv.src=u}).catch(()=>mvFail(mv))}
 let MVL=null;const mvLoad=()=>MVL||(MVL=(self.ModelViewerElement=Object.assign(self.ModelViewerElement||{},{dracoDecoderLocation:new URL('vendor/draco/',document.baseURI).href}),import('./vendor/model-viewer.min.js')));
 new MutationObserver(()=>{if(!MVL&&document.querySelector('model-viewer'))mvLoad();document.querySelectorAll('model-viewer[data-src]:not([src])').forEach(mv=>{if(!mv.dataset.ld){mv.dataset.ld=1;mvSet(mv,mv.dataset.src)}})}).observe(document.documentElement,{childList:true,subtree:true});
 </script>
@@ -725,7 +733,7 @@ const LZ={texts:['texts.js'],diploma:['diploma.js'],konspekt:['konspekt.js'],spr
 const lzJS=src=>new Promise(ok=>{const e=document.createElement('script');e.src=src;e.onload=e.onerror=ok;document.head.appendChild(e)});
 const lzOne=k=>LZP[k]||(LZP[k]=(prev=>LZ[k].reduce((p,src)=>p.then(()=>lzJS(src)),Promise.resolve()).then(()=>{if(prev&&S[k]&&S[k]!==prev)for(const x in prev)if(!(x in S[k]))S[k][x]=prev[x]}))(S[k]).then(()=>{ /* записи, которые другие скрипты (aircraft2.js) добавили до догрузки, сохраняются */LZD[k]=1;if((k==='diploma'||k==='muzei')&&typeof SIDX!=='undefined'&&SIDX)SIDX=searchIndex()}));
 const lzAll=()=>Object.keys(LZ).reduce((p,k)=>p.then(()=>lzOne(k)),Promise.resolve());
-function lzNeed(h){if(h==='home'||h==='samolety')return [];
+function lzNeed(h){if(h==='home'||h==='samolety'||/^uzly-\d+$/.test(h))return []; // страница плаката: хватает uzly-idx и prakt/N.json, остальное догрузится в фоне
   const m=h.match(/^([a-z0-9-]+?)(?:-(opisanie|konstr|3d|chertezhi|foto|sravnenie))?$/);
   if(m&&S.aircraft.some(a=>a.slug===m[1])){const n=['texts'];if(m[2]==='konstr'||m[2]==='chertezhi')n.push('diploma');try{if(sessionStorage.getItem('qr')==='1')n.push('tests2')}catch(e){}return n}
   return Object.keys(LZ).filter(k=>(k==='muzei')===/^muzei(-|$)/.test(h))}
