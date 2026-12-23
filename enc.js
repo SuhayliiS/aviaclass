@@ -442,7 +442,7 @@ function tema(slug){
 const canCmp=o=>(AIR(o)&&o.sp)||(o.t==='e'&&o.es);
 let CMP=[];
 const cmpAdd=id=>[...new Set([...CMP.filter(x=>x!==id),id])].slice(-4).join('-');
-const CROW={air:[['Первый полёт',o=>o.y,v=>v,0],['Построено',o=>o.b,v=>fmtN(v)+' экз.',1],['Размах крыла',o=>o.sp&&o.sp[0],v=>fmtN(+v.toFixed(1))+' м',1],['Длина',o=>o.sp&&o.sp[1],v=>fmtN(+v.toFixed(1))+' м',1],['Высота',o=>o.sp&&o.sp[2],v=>fmtN(+v.toFixed(1))+' м',1],['Макс. скорость',o=>o.sp&&o.sp[3],v=>fmtN(Math.round(v*3.6))+' км/ч',1],['Масса (наибольшая)',o=>o.sp&&o.sp[4],v=>fmtN(Math.round(v))+' кг',1],['Дальность',o=>o.sp&&o.sp[5],v=>fmtN(Math.round(v/1000))+' км',1]],
+const CROW={air:[['Первый полёт',o=>o.y,v=>v,0],['Построено',o=>o.b,v=>fmtN(v)+' экз.',1],['Размах крыла',o=>o.sp&&o.sp[0],v=>fmtN(+v.toFixed(1))+' м',1],['Длина',o=>o.sp&&o.sp[1],v=>fmtN(+v.toFixed(1))+' м',1],['Высота',o=>o.sp&&o.sp[2],v=>fmtN(+v.toFixed(1))+' м',1],['Макс. скорость',o=>o.sp&&o.sp[3],v=>fmtN(Math.round(v*3.6))+' км/ч',1],['Масса (наибольшая)',o=>o.sp&&o.sp[4],v=>fmtN(Math.round(v))+' кг',1],['Дальность, условия не указаны',o=>o.sp&&o.sp[5],v=>fmtN(Math.round(v/1000))+' км',0]],
  eng:[['Тип',o=>o.ec&&ECL[o.ec],v=>esc(v),0],['Год',o=>o.y,v=>v,0],['Тяга',o=>o.es&&o.es[0],v=>`${fmtN(+(v/1000).toFixed(1))} кН (${fmtN(Math.round(v/N2KGF))} кгс)`,1],['Мощность',o=>o.es&&o.es[1],v=>`${fmtN(Math.round(v/1000))} кВт (${fmtN(Math.round(v/HPW))} л. с.)`,1],['Масса',o=>o.es&&o.es[2],v=>fmtN(Math.round(v))+' кг',1],['Длина',o=>o.es&&o.es[3],v=>fmtN(+v.toFixed(2))+' м',1],['Диаметр',o=>o.es&&o.es[4],v=>fmtN(+v.toFixed(2))+' м',1]]};
 function sravnenie(arg){
   CMP=(arg||'').split('-').filter(id=>E(id)&&canCmp(E(id))).slice(0,4);

@@ -258,7 +258,7 @@ footer{background:var(--deep);color:var(--on-hero-m);margin-top:0}
 .cmp tbody th{position:sticky;left:0;background:var(--bg);z-index:1}.cmp tr.cg th{position:static;background:var(--soft);font:600 15px "Golos Text";color:var(--ink);padding:10px 12px}.chd{position:relative}.cx{position:absolute;top:0;right:0;width:32px;height:32px;border-radius:50%;border:1px solid var(--rule);background:var(--bg);color:var(--mute);font-size:18px;cursor:pointer}.cmp td:not(.n){font:400 15px "Golos Text",system-ui;color:var(--ink)}
 .cmpw{overflow-x:auto}.cmp{border-collapse:collapse;width:100%;min-width:560px}.cmp th,.cmp td{padding:10px 12px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:bottom}
 .cmp thead th{font-weight:400}.cmp thead img{display:block;width:180px;max-width:100%;height:auto}.cmp thead a{text-decoration:none}.cmp .ac{font-size:20px}
-.cmp tbody th{font:500 14px "Golos Text";color:var(--mute);width:28%}.cmp td{font:400 17px "Golos Text";color:var(--blue)}.cmp td.best{color:var(--red)}.cmp td.best::after{content:none}
+.cmp tbody th{font:500 14px "Golos Text";color:var(--mute);width:28%}.cmp td{font:400 17px "Golos Text";color:var(--blue)}.cmp tbody th,.cmp tbody td{vertical-align:top}.cmp td .nw{white-space:nowrap}.cmp td small{display:block;font-size:14px;line-height:1.35;color:var(--mute)}
 .srch{position:fixed;inset:0;background:rgba(5,12,24,.6);backdrop-filter:blur(4px);z-index:90;display:flex;justify-content:center;align-items:flex-start;padding:10vh 16px}.srch[hidden]{display:none}
 .sbox{width:min(640px,100%);background:var(--bg);color:var(--ink);border-radius:4px;padding:16px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
 .sbox input{width:100%;font:18px "Golos Text";padding:12px 14px;border-radius:4px;border:1px solid var(--rule);background:var(--soft);color:var(--ink)}
@@ -498,7 +498,7 @@ nav.tour a span{color:var(--mute)}
 .tile .n,.pn,.specs .num,.dtoc button,.tile .go,.ttile .tn,.cmp td,.okbc .small,.vtf .big,.part summary::after,
 .uphoto summary,.kn,.spcard .small,.srcs summary,.crumbs a,.ecard .et,.etag,.et,.evl .d,.evl .evt:hover,
 .evl .evt::after,.ky,.hff summary,.hffl b{color:var(--blue-t)}
-.vcard .n,.dtoc button:hover,.tile:hover .go,.sec-h .k,.cmp td.best,.kru .kn,.splist li.on a,.kff a.cls,.hffl a.cls{color:var(--red-t)}
+.vcard .n,.dtoc button:hover,.tile:hover .go,.sec-h .k,.kru .kn,.splist li.on a,.kff a.cls,.hffl a.cls{color:var(--red-t)}
 .ac-cover .crumbs a{color:var(--on-hero-m)}                 /* was var(--blue) on the dark-blue aircraft cover ≈ 2:1 (both themes) */
 .badge{color:light-dark(#b3231a,var(--red-l))}             /* light: 4.02 → 5.3:1 on its pink pill */
 .hist .sec-h .k{color:#ffd2cc!important}   /* inline style="color:var(--red-l)" on var(--blue) = 3.8:1 → 4.7:1 */
@@ -894,23 +894,21 @@ function specsHTML(a){ if(!a.specs) return '';
 function similar(a){ const l=S.aircraft.filter(x=>x.group===a.group&&x.slug!==a.slug).slice(0,4); return l.length?`<h2 style="margin-top:36px">Похожие самолёты</h2><div class="grid">${l.map(card).join('')}</div>`:'' }
 // сравнение
 let CMP=['il-28','mig-15','tu-154'];
-const NUMK=['Макс. скорость','Крейсерская скорость','Практический потолок','Дальность','Макс. взлётная масса','Боевая нагрузка'];
-const numOf=v=>{const m=String(v).replace(/[\s ]/g,'').match(/\d+(?:,\d+)?/);return m?parseFloat(m[0].replace(',','.'))*(/\d\s*т(?![а-яё])/.test(String(v))?1000:1):NaN};
 let CMPSEED='';
 let CMPD=false;
 function sravnenie(first,emb){ if(first&&A(first)&&first!==CMPSEED){CMPSEED=first; if(!CMP.includes(first)) CMP=[first,...CMP].slice(0,4)}
   const L=CMP.map(A).filter(Boolean);
   const base=[['Тип',a=>a.type],['ОКБ, фирма',a=>(CLS[a.slug]||[])[0]||a.okb],['Страна',a=>(CLS[a.slug]||[])[1]],['Крыло',a=>(CLS[a.slug]||[])[2]],['Оперение',a=>(CLS[a.slug]||[])[3]],['Двигатели',a=>(CLS[a.slug]||[])[4]]];
   const sp=[...new Set(L.flatMap(a=>(a.specs||[]).map(s=>s[0])))].map(k=>[k,a=>((a.specs||[]).find(s=>s[0]===k)||[])[1],1]);
-  const groups=[['Общие сведения',base],['Лётно-технические характеристики',sp]];
-  const row=([k,get,isSp])=>{const vals=L.map(a=>get(a)||'');if(CMPD&&L.length>1&&new Set(vals).size<2)return '';// без выделения «лучшего»: дальность, скорость и потолок даны при разных нагрузках, высотах и для разных версий
-    const nums=vals.map(numOf);const mx=NaN;
-    return `<tr><th scope="row">${esc(k)}</th>${vals.map((v,i)=>`<td class="${isSp?'n ':''}${nums[i]===mx&&L.length>1?'best':''}">${v?esc(isSp?conv(v):v):'<span class="mute">—</span>'}</td>`).join('')}</tr>`};
+  const RG=S.rng||[], isR=r=>/дальность/i.test(r[0]), ix=r=>{const i=RG.indexOf(r[0]);return i<0?99:i};
+  const groups=[['Общие сведения',base],['Лётно-технические характеристики',sp.filter(r=>!isR(r))],['Дальность при разных условиях полёта',sp.filter(isR).sort((a,b)=>ix(a)-ix(b))]];
+  const row=([k,get,isSp])=>{const vals=L.map(a=>get(a)||'');if(CMPD&&L.length>1&&new Set(vals).size<2)return '';
+    return `<tr><th scope="row">${esc(k)}</th>${vals.map(v=>`<td class="${isSp?'n':''}">${v?isSp&&/дальность/i.test(k)?String(v).replace(/^([^(]+?)(?: \((.+)\))?$/,(m,x,c)=>`<span class="nw">${esc(x)}</span>${c?`<small>${esc(c)}</small>`:''}`):esc(isSp?conv(v):v):'<span class="mute">—</span>'}</td>`).join('')}</tr>`};
   const body=groups.map(([g,rows])=>{const r=rows.map(row).join('');return r?`<tr class="cg"><th colspan="${L.length+1}">${g}</th></tr>${r}`:''}).join('');
   const pick=S.aircraft.filter(a=>a.specs).map(a=>`<button class="cpick${CMP.includes(a.slug)?' on':''}" data-cmp="${a.slug}" aria-pressed="${CMP.includes(a.slug)}">${a.img?`<img src="img/${a.slug}-sm.jpg" alt="" loading="lazy">`:['a-20','p-63'].includes(a.slug)?`<img src="img/photo/${a.slug}-c1.jpg" alt="" loading="lazy">`:'<span class="cph">✈</span>'}<span>${esc(a.name)}</span><i>${CMP.includes(a.slug)?'✓':'+'}</i></button>`).join('');
-  const table=L.length?`<div class="cmpbar"><label class="ctog"><input type="checkbox" id="cmpd"${CMPD?' checked':''}> Только различия</label><span class="mute small">${L.length} из 4 · наибольшее значение в строке выделено цветом; это не оценка «лучше или хуже»</span>${L.length?'<button class="btn" data-cmpclr="1">Очистить</button>':''}</div>
+  const table=L.length?`<div class="cmpbar"><label class="ctog"><input type="checkbox" id="cmpd"${CMPD?' checked':''}> Только различия</label><span class="mute small">${L.length} из 4</span>${L.length?'<button class="btn" data-cmpclr="1">Очистить</button>':''}</div>
    <div class="cmpw"><table class="cmp"><thead><tr><th></th>${L.map(a=>`<th scope="col"><div class="chd"><button class="cx" data-cmp="${a.slug}" aria-label="Убрать ${esc(a.name)}">×</button><a href="#${a.slug}">${a.img?`<img src="img/${a.slug}-cut.webp" srcset="img/${a.slug}-cut-1080.webp 1080w, img/${a.slug}-cut.webp 1912w" sizes="240px" alt="" loading="lazy">`:''}<span class="ac">${esc(a.name)}</span></a></div></th>`).join('')}</tr></thead><tbody>${body}</tbody></table></div>`:`<p class="note">Выберите самолёты выше: до четырёх машин.</p>`;
-  const head=emb?`<h2>Сравнение с другими самолётами</h2>`:`<section class="band"><div class="wrap"><h1>Сравнение самолётов</h1><p class="lead">Отметьте до четырёх машин класса и сравните их по строкам: тип, схема, двигатели и лётные данные. Значения по модификациям, указанным в карточках.</p>`;
+  const head=emb?`<h2>Сравнение с другими самолётами</h2>`:`<section class="band"><div class="wrap"><h1>Сравнение самолётов</h1><p class="lead">Отметьте до четырёх машин класса и сравните их по строкам: тип, схема, двигатели и лётные данные. Значения по модификациям, указанным в карточках. Дальность сравнивайте в пределах одной строки: в разных строках разные условия полёта.</p>`;
   return head+`<div class="cpicks">${pick}</div>${table}${emb?'':`<p class="small mute" style="margin-top:20px">Хотите сравнить машины не из класса? <a href="#enc-sravnenie">Сравнение в энциклопедии</a>: любые самолёты и двигатели из каталога.</p></div></section>`}`; }
 
 // Конструкция по частям: тексты и рисунки из глав диплома + аннотации 3D
