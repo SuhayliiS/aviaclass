@@ -90,6 +90,7 @@
     [/^построено: ([\d\u00a0\u202f ]+)$/, function (m, n) { return 'built: ' + num(n.trim()); }],
     [/^погибли: (\d+)$/, 'killed: $1'], [/^без жертв$/, 'no fatalities'],
     [/^полёт (\d{4})$/, 'first flight $1'],
+    [/^(←|→) (.+)$/, function (m, a, b) { return a + ' ' + (T(b) || b); }], [/^(.+) (←|→)$/, function (m, b, a) { return (T(b) || b) + ' ' + a; }],
     [/^Также впервые поднялись в воздух в (\d{4}) году$/, 'Also first flew in $1'],
     [/^источник \[(\d+)\]$/, 'source [$1]'],
     [/^фото экспоната \((\d+)\)$/, 'exhibit photos ($1)'],

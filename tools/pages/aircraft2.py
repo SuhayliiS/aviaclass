@@ -23,7 +23,7 @@ R = {
  'en-tu124': 'Англ. Википедия, «Tupolev Tu-124» (прочитано 21.12.2026): https://en.wikipedia.org/wiki/Tupolev_Tu-124',
  'en-tu134': 'Англ. Википедия, «Tupolev Tu-134» (прочитано 21.12.2026): https://en.wikipedia.org/wiki/Tupolev_Tu-134',
  'ru-intro': 'Вводные абзацы статей ру-Википедии в энциклопедии сайта (выгрузка 06.12.2026)',
- 'zavody': 'Страница сайта «Авиазаводы» (#zavody): история завода № 1 (РКЦ «Прогресс», niasam.ru), завода № 18 (aviacor.ru/company/history), завода № 135 (Харьков), НАЗ им. Чкалова (dz-nsk.ru)',
+ 'zavody': 'Страница сайта «Авиазаводы» (#aviazavody): история завода № 1 (РКЦ «Прогресс», niasam.ru), завода № 18 (aviacor.ru/company/history), завода № 135 (Харьков), НАЗ им. Чкалова (dz-nsk.ru)',
 }
 
 A = {}

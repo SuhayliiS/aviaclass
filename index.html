@@ -678,8 +678,8 @@ function mvFail(mv){const p=mv&&mv.parentElement;if(!p||p.querySelector('.mverr'
   const img=ac&&ac.img?`<img src="img/${sl}-cut-1080.webp" alt="${String(ac.name).replace(/[<>"&]/g,'')}" onerror="this.remove()">`:'';
   if(getComputedStyle(p).position==='static')p.style.position='relative';
   p.insertAdjacentHTML('beforeend',`<div class="mverr" role="alert">${img}<p>3D-модель не загрузилась. Проверьте соединение.</p><button type="button" class="btn" data-mvretry>Загрузить ещё раз</button></div>`);
-  p.querySelector('[data-mvretry]').addEventListener('click',()=>{p.querySelector('.mverr').remove();const src=mv.dataset.src;mv.removeAttribute('src');mvSet(mv,src)})}
-function mvSet(mv,src){if(!mv||!src)return;mv.dataset.src=src;if(!mv.dataset.eh){mv.dataset.eh=1;mv.addEventListener('error',()=>mvFail(mv))}mvURL(src).then(u=>{if(mv.dataset.src===src)mv.src=u}).catch(()=>mvFail(mv))}
+  p.querySelector('[data-mvretry]').addEventListener('click',()=>{p.querySelector('.mverr').remove();const src=mv.dataset.src;mv.dataset.retry=(+mv.dataset.retry||0)+1;mv.removeAttribute('src');mvSet(mv,src)})}
+function mvSet(mv,src){if(!mv||!src)return;mv.dataset.src=src;if(!mv.dataset.eh){mv.dataset.eh=1;mv.addEventListener('error',()=>mvFail(mv))}mvURL(src).then(u=>{if(mv.dataset.src===src)mv.src=u+(mv.dataset.retry&&!/^blob:/.test(u)?(u.includes('?')?'&':'?')+'r='+mv.dataset.retry:'')}).catch(()=>mvFail(mv))}
 let MVL=null;const mvLoad=()=>MVL||(MVL=(self.ModelViewerElement=Object.assign(self.ModelViewerElement||{},{dracoDecoderLocation:new URL('vendor/draco/',document.baseURI).href}),import('./vendor/model-viewer.min.js')));
 new MutationObserver(()=>{if(!MVL&&document.querySelector('model-viewer'))mvLoad();document.querySelectorAll('model-viewer[data-src]:not([src])').forEach(mv=>{if(!mv.dataset.ld){mv.dataset.ld=1;mvSet(mv,mv.dataset.src)}})}).observe(document.documentElement,{childList:true,subtree:true});
 </script>
