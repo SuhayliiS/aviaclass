@@ -362,13 +362,15 @@
       rows.forEach(l => { l.h = Math.min(rows.length > 1 ? 66 : l.s < .7 ? 110 : 84, (176 - 6 * (l.v.length - 1)) / l.s, l.v.length < 2 && l.s > 2.7 ? 34 : 99); }); // общая высота рисунков ряда, мм
       const pic = (id, h) => { const v = view(id), ps = (d.pts || []).filter(p => p.at.some(a => a.v === id) && (p.mark || p.at.some(a => a.mark))); return `<div class="prpp" style="height:${h.toFixed(1)}mm;width:${(h * v.w / v.h).toFixed(1)}mm"><img src="${v.img}" alt="">${lines(id, [])}${ps.map(p => p.at.filter(a => a.v === id).map(a => `<i class="prn" style="left:${a.x * 100}%;top:${a.y * 100}%">${E(numOf(p))}</i>`).join('')).join('')}</div>`; };
       F.forEach(f => { k++; const p = pt(f.p); out.push(`<li><p>${f.q ? T(f.q) : (EN() ? 'Find the number of: ' : 'Найдите номер: ') + low(p.t)}${key ? '' : ' ______'}</p>${key ? `<p class="prk">${u('ans')}: ${E(numOf(p))}, ${low(p.t)}. ${T(f.why || p.d)}</p>` : ''}</li>`); });
+      // в листе без ответов номер искомой детали не повторяется в других заданиях: «Кронштейн (3)» печатается как «Кронштейн»
+      const asked = F.map(f => String(L(numOf(pt(f.p))))), mask = h => key ? h : h.replace(/\s*\(([^()]*)\)/g, (m, g) => { const t = g.split(/[\s,–]+|и|and/).filter(Boolean); return t.every(x => /^(\d+[а-яa-z]?|[IVX]+|[A-ZА-Я])$/.test(x)) && t.some(x => asked.includes(x)) ? '' : m; });
       Q.forEach(q => {
         k++; const a = cur.s.t[q.id] || {}, S = setOf(q, a), us = units(q); let b = '', an = '';
         if (q.k === 'choice') { b = q.o.map(o => `<div>□ ${T(o)}</div>`).join(''); an = T(q.o[q.a]); }
         if (q.k === 'num') { b = key ? '' : `<p>${T(q.ans)} ____________ ${us.length ? E(us[0][0]) : ''}</p>` + line(2); an = `${dec(S.a)} ${us.length ? E(us[0][0]) : ''}, ${u('tol')} ±${dec(S.tol != null ? S.tol : q.tol)}`; }
         if (q.k === 'order') { b = q.mix.map(j => `<div>___ ${T(q.items[j])}</div>`).join(''); an = q.items.map((x, i) => `${i + 1}) ${T(x)}`).join('; '); }
         if (q.k === 'match') { b = q.l.map(x => `<div>${T(x)}: ____________________</div>`).join('') + `<p>${q.r.map(T).join(' · ')}</p>`; an = q.l.map((x, i) => `${T(x)}: ${T(q.r[q.a[i]])}`).join('; '); }
-        out.push(`<li><p>${fill(q.q, S.p)}</p>${q.data ? `<p class="prs">${u('data')}</p>` : ''}${b}${key ? `<p class="prk">${u('ans')}: ${an}. ${S.sol ? fill(S.sol, S.p) : fill(q.why, S.p)}</p>` : ''}</li>`);
+        out.push(`<li><p>${mask(fill(q.q, S.p))}</p>${q.data ? `<p class="prs">${u('data')}</p>` : ''}${mask(b)}${key ? `<p class="prk">${u('ans')}: ${an}. ${S.sol ? fill(S.sol, S.p) : fill(q.why, S.p)}</p>` : ''}</li>`);
       });
       return { pics: rows.map(l => `<div class="prps">${l.v.map(id => pic(id, l.h)).join('')}</div>`).join(''), list: `<ol start="${o.start || 1}">${out.join('')}</ol>`, n: out.length, src: d.src ? `<p class="prs">${u('src')}: ${T(d.src)}</p>` : '' };
     } finally { cur = keep; }
