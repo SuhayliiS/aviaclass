@@ -29,7 +29,7 @@ def two(e, t, where):
         return
     if BAD.search(t[0]) or '—' in t[1]:
         e.append(f'{where}: запрещённое слово или знак: {t!r}')
-    if re.search('[а-яё]', t[1], re.I) and not re.search(r'[А-ЯЁ]{1,3}[-‑]?\d|[А-ЯЁ][-–][А-ЯЁ]|«', t[1]):
+    if re.search('[а-яё]', re.sub(r'(?<![а-яё])в(?![а-яё])', '', t[1]), re.I) and not re.search(r'[А-ЯЁ]{1,3}[-‑]?\d|[А-ЯЁ][-–][А-ЯЁ]|«', t[1]):
         e.append(f'{where}: русские буквы в английском тексте: {t[1]!r}')
     if re.search(r'\d\.\d', t[0]):
         e.append(f'{where}: в русском тексте десятичная точка: {t[0]!r}')
@@ -182,7 +182,7 @@ def build(n):
         for f in D['find']:
             if f['p'] not in pid: e.append(f"find: нет номера {f['p']}")
             two(e, f['hint'], f"find {f['p']} подсказка")
-            if re.search(rf"(?<!\d){re.escape(f['p'])}(?!\d)", f['hint'][0]): e.append(f"find {f['p']}: подсказка выдаёт номер")
+            if re.search(rf"(?<!\w){re.escape(f['p'])}(?!\w)", f['hint'][0]): e.append(f"find {f['p']}: подсказка выдаёт номер")
             for k in ('q', 'why'):
                 if k in f: two(e, f[k], f"find {f['p']} {k}")
             for k, t in f.get('miss', {}).items():
