@@ -2,7 +2,8 @@ P = lambda i, t, d=None: dict(id=i, t=t, **({'d': d} if d else {}))
 D = dict(
     cmd=('Найдите ось вращения стойки и замок, который держит её положение.', 'Find the axis the leg turns about and the lock that holds its position.'),
     views=[('a', ('Опора с номерами', 'Leg with numbers'))],
-    names={'a': {i: str(i + 1) for i in range(8)}}, nofind=1,
+    nofind=1,
+    marks={'a': [('1', 0.1694, 0.0218, 0.4548, 0.0933), ('2', 0.1129, 0.1467, 0.6177, 0.1552), ('3', 0.0806, 0.3091, 0.7274, 0.3697), ('4', 0.1774, 0.3661, 0.3548, 0.4024), ('5', 0.0226, 0.4485, 0.4968, 0.5248), ('6', 0.6129, 0.7212, 0.5468, 0.6133), ('7', 0.5242, 0.7939, 0.4742, 0.6509), ('8', 0.5242, 0.903, 0.3855, 0.7503)]},
     pts={
         '1': (('Верхний щиток', 'Upper door'), ('Створка, связанная с опорой.', 'A door linked to the leg.')),
         '2': (('Механизм верхнего щитка', 'Upper door mechanism'), ('Рычаги и тяги, которые передают движение опоры на щиток.', 'Levers and rods that pass the motion of the leg to the door.')),
@@ -40,9 +41,9 @@ D = dict(
              why=('Индикация и фиксация решают разные задачи. Указатель (7) сообщает об обжатии амортизатора. Запирает опору замок (6).', 'Indication and locking are different jobs. The indicator (7) reports shock absorber compression. The lock (6) locks the leg.')),
     ],
     qr=dict(id='qr', k='choice', q=('Посмотрите на стойку на плакате. Со скольких сторон закреплено колесо?', 'Look at the leg on the poster. From how many sides is the wheel held?'),
-            o=[('С одной стороны, на полувилке (8)', 'From one side, on the half-fork (8)'), ('С двух сторон, в вилке', 'From both sides, in a fork')], a=0,
-            e=['', ('Второй опоры с другой стороны колеса на рисунке нет. Поэтому деталь (8) называется полувилкой.', 'There is no second support on the other side of the wheel. That is why part (8) is called a half-fork.')],
-            hint=('Найдите деталь 8 внизу рисунка.', 'Find part 8 at the bottom of the picture.'),
+            o=[('С одной стороны, на полувилке', 'From one side, on the half-fork'), ('С двух сторон, в вилке', 'From both sides, in a fork')], a=0,
+            e=['', ('Второй опоры с другой стороны колеса на рисунке нет. Поэтому деталь и называется полувилкой.', 'There is no second support on the other side of the wheel. That is why the part is called a half-fork.')],
+            hint=('Проследите, с какой стороны к колесу подходит нижний рычаг.', 'See from which side the lower lever comes to the wheel.'),
             why=('Полувилка (8) держит ось колеса с одной стороны.', 'The half-fork (8) holds the wheel axle from one side.')),
     links=[dict(h='atlas.html#s11', t=('Лист атласа «Схемы шасси»', 'Atlas sheet on landing gear layouts (in Russian)')), dict(h='#uzly-44', t=('Плакат 44: цилиндр подъёма шасси с замком', 'Poster 44: gear retraction cylinder with a lock'))],
     src=('плакат 26 «Основная опора шасси», МиГ-23, лист 1', 'poster 26, main landing gear of the MiG-23, sheet 1'),

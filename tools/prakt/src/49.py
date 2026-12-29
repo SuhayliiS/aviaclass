@@ -2,12 +2,7 @@ D = dict(
     cmd=('Найдите узел «В» и рычаг, который остаётся снаружи герметичного объёма.', 'Find unit «В» and the lever that stays outside the pressurized volume.'),
     views=[('b', ('Узел «В» у шпангоутов № 100–101', 'Unit «В» at frames 100–101')), ('a', ('Проводка в самолёте', 'Linkage in the aircraft')), ('c', ('Узел «Б», элероны', 'Unit «Б», ailerons')), ('d', ('Узел «А» у шпангоута № 12', 'Unit «А» at frame 12'))],
     min={'a': 650, 'd': 520},
-    drawn={
-        'a': {'9': (0.084, 0.495, 0.427, 0.641), '8': (0.084, 0.561, 0.418, 0.656), '4': (0.084, 0.627, 0.403, 0.659), '7': (0.084, 0.692, 0.359, 0.700), '6': (0.084, 0.758, 0.326, 0.740), '3': (0.084, 0.824, 0.225, 0.854), '1': (0.084, 0.890, 0.193, 0.864), '2': (0.084, 0.954, 0.175, 0.870), '12': (0.949, 0.224, 0.700, 0.225), '11': (0.949, 0.288, 0.685, 0.265), '10': (0.949, 0.354, 0.680, 0.309), '5': (0.949, 0.420, 0.624, 0.400), '15': (0.949, 0.522, 0.516, 0.521)},
-        'b': {'13': (0.121, 0.245, 0.278, 0.254), '5': (0.121, 0.830, 0.414, 0.826), '14': (0.886, 0.485, 0.689, 0.487)},
-        'c': {'4': (0.153, 0.437, 0.301, 0.435), '13': (0.898, 0.316, 0.555, 0.313), '14': (0.898, 0.593, 0.492, 0.665)},
-        'd': {'3': (0.474, 0.106, 0.505, 0.359), '15': (0.184, 0.873, 0.185, 0.541)},
-    },
+    marks={'a': [('1', 0.032, 0.6288, 0.0622, 0.7227), ('2', 0.0709, 0.8485, 0.0717, 0.7727), ('3', 0.1616, 0.8788, 0.1659, 0.75), ('7', 0.2697, 0.8788, 0.2316, 0.7167), ('4', 0.4123, 0.2803, 0.363, 0.5106), ('8', 0.4512, 0.3864, 0.4019, 0.5833), ('9', 0.5117, 0.3409, 0.4192, 0.5667), ('15', 0.5981, 0.3106, 0.5851, 0.4803), ('12', 0.7277, 0.1591, 0.7787, 0.3152), ('11', 0.6759, 0.25, 0.7554, 0.3364), ('5', 0.7666, 0.5227, 0.7589, 0.3909), ('10', 0.8315, 0.447, 0.7874, 0.3364), ('6', 0.8747, 0.8258, 0.8228, 0.6439)], 'b': [('13', 0.0625, 0.2308, 0.1917, 0.3282), ('14', 0.9375, 0.1538, 0.7125, 0.2718), ('5', 0.9375, 0.9615, 0.625, 0.6667)], 'c': [('13', 0.8293, 0.0316, 0.6805, 0.1395), ('14', 0.3171, 0.0789, 0.5634, 0.2842), ('4', 0.939, 0.8947, 0.7317, 0.7368)], 'd': [('3', 0.25, 0.1162, 0.4891, 0.3651), ('15', 0.0543, 0.9253, 0.1413, 0.8008)]},
     pts={
         '1': (('Колонки управления', 'Control columns'), ('Начало каналов элеронов и руля высоты.', 'The start of the aileron and elevator channels.')),
         '2': (('Педали', 'Pedals'), ('Начало канала руля направления.', 'The start of the rudder channel.')),
@@ -23,7 +18,7 @@ D = dict(
         '12': (('Гидроусилитель руля направления ГУ-84', 'ГУ-84 rudder booster'), ('Помогает отклонять руль направления.', 'Helps to deflect the rudder.')),
         '13': (('Наружный рычаг', 'Outer lever'), ('Подвижная деталь снаружи корпуса. Закреплён на одном валу с внутренним рычагом.', 'A moving part outside the housing. It is fixed to the same shaft as the inner lever.')),
         '14': (('Внутренний рычаг', 'Inner lever'), ('Подвижная деталь внутри корпуса. Поворачивается вместе с наружным рычагом.', 'A moving part inside the housing. It turns together with the outer lever.')),
-        '15': (('Тяги управления', 'Control rods'), ('На листе элероны оранжевые, руль направления синий, руль высоты красный.', 'On the sheet the ailerons are orange, the rudder is blue and the elevator is red.')),
+        '15': (('Тяги управления', 'Control rods'), ('На листе линии элеронов красные, руля направления зелёные, руля высоты жёлтые.', 'On the sheet the aileron lines are red, the rudder lines are green and the elevator lines are yellow.')),
     },
     find=[
         dict(p='13', q=('Найдите подвижный рычаг снаружи корпуса.', 'Find the moving lever outside the housing.'), hint=('Он стоит сбоку от синего цилиндра, его видно целиком.', 'It is beside the blue cylinder and is fully visible.'), miss={'14': ('Этот рычаг тоже подвижный, но он внутри корпуса, за вырезом.', 'This lever also moves, but it is inside the housing, behind the cut.')}),
@@ -59,9 +54,9 @@ D = dict(
     ],
     qr=dict(id='qr', k='choice', v='d', q=('Посчитайте тяги, которые проходят через узел «А». Почему их столько?', 'Count the rods that pass through unit «А». Why that many?'),
             o=[('Две: для левого и правого лётчика', 'Two: for the left and right pilots'), ('Четыре: по одной на двигатель', 'Four: one for each engine'), ('Три: элероны, руль высоты, руль направления', 'Three: ailerons, elevator, rudder')], a=2,
-            e=[('Посмотрите на цвета труб: их три.', 'Look at the colours of the tubes: there are three.'), ('Этот плакат о рулях, а не о двигателях. Труб три.', 'This poster is about the control surfaces, not the engines. There are three tubes.'), ''],
-            hint=('Каждая тяга окрашена в свой цвет.', 'Each rod has its own colour.'),
-            why=('Три цвета, три канала: оранжевый ведёт к элеронам, красный к рулю высоты, синий к рулю направления.', 'Three colours, three channels: orange goes to the ailerons, red to the elevator, blue to the rudder.')),
+            e=[('Посчитайте трубы ещё раз: их три.', 'Count the tubes again: there are three.'), ('Этот плакат о рулях, а не о двигателях. Труб три.', 'This poster is about the control surfaces, not the engines. There are three tubes.'), ''],
+            hint=('Посмотрите на самолёт: сколько линий разного цвета идёт вдоль фюзеляжа?', 'Look at the aircraft: how many lines of different colours run along the fuselage?'),
+            why=('Три тяги, три канала. На схеме самолёта красная линия ведёт к элеронам, жёлтая к рулю высоты, зелёная к рулю направления.', 'Three rods, three channels. On the aircraft diagram the red line goes to the ailerons, the yellow one to the elevator and the green one to the rudder.')),
     links=[dict(h='atlas.html#s21', t=('Лист атласа «Проводка управления: жёсткая и тросовая»', 'Atlas sheet on rigid and cable linkage (in Russian)')), dict(h='#uzly-47', t=('Плакат 47: канал руля направления отдельно', 'Poster 47: the rudder channel on its own'))],
     src=('плакат 49 «Управление самолётом», Ту-114, лист 1', 'poster 49, flight controls of the Tu-114, sheet 1'),
 )

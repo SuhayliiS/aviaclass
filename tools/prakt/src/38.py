@@ -3,8 +3,7 @@ LEN = ('Это длина обжатой стойки. Ход показывае
 D = dict(
     cmd=('Найдите шток и сравните, где стоит его поршень в четырёх положениях.', 'Find the piston rod and compare where its head stands in the four positions.'),
     views=[('a', ('I. Нейтральное положение', 'I. Neutral position')), ('b', ('II. Прямой ход, первый удар', 'II. Compression, first impact')), ('c', ('III. Прямой ход из обжатого положения', 'III. Compression from a compressed position')), ('d', ('IV. Обратный ход', 'IV. Return stroke'))],
-    names={'a': dict(enumerate(['1', '9', '4', '6', '2'])), 'b': {0: ''}, 'd': dict(enumerate(['8', '3', '5', '7']))},
-    marks={'b': [('4', .30, .537), ('5', .25, .25, .495, .29), ('8', .25, .10)], 'c': [('4', .30, .47), ('5', .25, .25, .495, .225), ('8', .25, .075)], 'd': [('4', .30, .497)]},
+    marks={'a': [('1', 0.0509, 0.476, 0.125, 0.476), ('9', 0.0509, 0.356, 0.25, 0.416), ('4', 0.4769, 0.8267), ('6', 0.0509, 0.9827, 0.1551, 0.94), ('2', 0.0509, 0.796, 0.2431, 0.9667)], 'b': [('4', 0.2995, 0.644), ('5', 0.2995, 0.3293, 0.4831, 0.2893), ('8', 0.2633, 0.0627)], 'c': [('4', 0.3382, 0.6427), ('5', 0.2899, 0.3227, 0.4758, 0.2827), ('8', 0.2415, 0.0693)], 'd': [('8', 0.9525, 0.076, 0.7981, 0.076), ('3', 0.9525, 0.2093, 0.6105, 0.2093), ('5', 0.9525, 0.3027, 0.5154, 0.296), ('7', 0.9525, 0.476, 0.6793, 0.476), ('4', 0.3112, 0.6427)]},
     pts={
         '1': (('Цилиндр амортизатора', 'Shock absorber cylinder'), ('Наружная часть. В ней движется шток (2).', 'The outer part. The piston rod (2) moves inside it.')),
         '2': (('Шток', 'Piston rod'), ('Подвижная нижняя часть. При ударе входит в цилиндр (1).', 'The movable lower part. It enters the cylinder (1) on impact.')),
@@ -19,7 +18,7 @@ D = dict(
     find=[
         dict(p='2', hint=('Он выступает из цилиндра снизу.', 'It sticks out of the cylinder at the bottom.'), miss={'1': ('Это наружная часть. Нужная деталь входит в неё.', 'This is the outer part. The part you need moves into it.'), '6': ('Букса направляет нужную деталь, но сама стоит.', 'The bushing guides the part you need but does not move.')}),
         dict(p='4', hint=('Толстая поперечная стенка внутри цилиндра, на ней стоит игла.', 'The thick cross wall inside the cylinder with the pin standing on it.')),
-        dict(p='7', q=('Найдите рабочую жидкость.', 'Find the working fluid.'), hint=('На рисунке она голубая.', 'It is blue in the picture.'), miss={'8': ('Это газ, он жёлтый и стоит выше.', 'This is the gas, yellow and higher up.')}),
+        dict(p='7', q=('Найдите рабочую жидкость.', 'Find the working fluid.'), hint=('На рисунке она жёлтая.', 'It is yellow in the picture.'), miss={'8': ('Это газ, он показан серым со штриховкой и стоит выше.', 'This is the gas, grey with hatching and higher up.')}),
     ],
     steps=dict(nonum=1, h=('Четыре положения', 'Four positions'), list=[
         dict(v='a', hl=['4', '2'], t=('I. Самолёт в воздухе', 'I. In the air'), x=('Амортизатор разжат. Шток (2) выдвинут, поршень (4) стоит низко, газ занимает много места вверху цилиндра.', 'The shock absorber is extended. The rod (2) is out, its head (4) is low, and the gas takes much room at the top of the cylinder.')),
@@ -43,9 +42,9 @@ D = dict(
              hint=('Какая часть иглы стоит в отверстии в положении I, а какая в положении III?', 'Which part of the pin is in the opening in position I, and which in position III?'),
              why=('В положении I в отверстии тонкий конец иглы, в положении III толстая часть. Щель становится уже, и при той же скорости штока сопротивление растёт.', 'In position I the thin end of the pin is in the opening, in position III the thick part. The gap gets narrower, and at the same rod speed the resistance grows.')),
     ],
-    qr=dict(id='qr', k='choice', q=('Сравните жёлтую полость с газом в положениях I и III. Когда газ сжат сильнее?', 'Compare the yellow gas space in positions I and III. When is the gas compressed more?'),
+    qr=dict(id='qr', k='choice', q=('Сравните серую полость с газом в положениях I и III. Когда газ сжат сильнее?', 'Compare the grey gas space in positions I and III. When is the gas compressed more?'),
             o=[('В положении I, самолёт в воздухе', 'In position I, in the air'), ('В положении III, при ударе', 'In position III, on impact'), ('Одинаково в обоих положениях', 'Equally in both positions')], a=1,
-            e=[('В положении I газ занимает больше места, значит он сжат слабее.', 'In position I the gas takes more room, so it is compressed less.'), '', ('Высота жёлтой полости на двух рисунках разная.', 'The height of the yellow space differs in the two pictures.')],
+            e=[('В положении I газ занимает больше места, значит он сжат слабее.', 'In position I the gas takes more room, so it is compressed less.'), '', ('Высота серой полости на двух рисунках разная.', 'The height of the grey space differs in the two pictures.')],
             hint=('Чем меньше места осталось газу, тем сильнее он сжат.', 'The less room the gas has, the more it is compressed.'),
             why=('Шток вошёл в цилиндр, и газу осталось меньше места. Сжатый газ затем вытолкнет шток обратно.', 'The rod entered the cylinder and left less room for the gas. The compressed gas will then push the rod back.')),
     links=[dict(h='atlas.html#s11', t=('Лист атласа «Схемы шасси»', 'Atlas sheet on landing gear layouts (in Russian)')), dict(h='#uzly-40', t=('Плакат 40: основная нога шасси Ту-114', 'Poster 40: Tu-114 main landing gear'))],
