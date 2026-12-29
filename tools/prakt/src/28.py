@@ -3,7 +3,7 @@ D = dict(
     cmd=('Найдите на разрезе то, что вращается, и то, что стоит.', 'Find what rotates and what stays still in the section.'),
     views=[('c', ('Колесо и тормоз в разрезе', 'Section of the wheel and the brake')), ('a', ('Опора в сборе', 'The whole leg')), ('b', ('Червячный механизм', 'Worm mechanism'))],
     min={'b': 620},
-    tg={'a': {'1': (.382, .252), '12': (.848, .228), '2': (.548, .403), '4': (.157, .809)}},
+    marks={'c': [('4', 0.1865, 0.0397, 0.2428, 0.245), ('5', 0.0257, 0.4967, 0.1069, 0.5457), ('6', 0.5482, 0.6821, 0.4518, 0.4305), ('7', 0.8055, 0.6689, 0.8473, 0.3815)], 'a': [('1', 0.1618, 0.2362, 0.4118, 0.2259), ('2', 0.7941, 0.3838, 0.6382, 0.3838), ('3', 0.1471, 0.5828, 0.4441, 0.5789), ('4', 0.1765, 0.6662, 0.4118, 0.7497), ('8', 0.9265, 0.2234, 0.7647, 0.1207)], 'b': [('8', 0.0701, 0.0501, 0.1144, 0.0989), ('9', 0.059, 0.2084, 0.1048, 0.2388), ('10', 0.0701, 0.3206, 0.121, 0.3522), ('11', 0.3838, 0.3272, 0.3358, 0.3945), ('12', 0.4133, 0.5515, 0.4435, 0.4538), ('1', 0.0812, 0.8681, 0.0339, 0.8522), ('13', 0.6199, 0.3997, 0.7284, 0.4301)]},
     pts={
         '1': (('Амортизатор', 'Shock strut'), ('Смягчает удар при посадке. Наверху соединён со шпинделем (11).', 'Softens the landing impact. The top is joined to the spindle (11).')),
         '2': (('Двухзвенник', 'Torque links'), ('Не даёт нижней части амортизатора повернуться вокруг своей оси.', 'Keeps the lower part of the shock strut from rotating about its axis.')),
@@ -22,7 +22,7 @@ D = dict(
     find=[
         dict(p='4', q=('Найдите деталь, которая вращается вместе с шиной.', 'Find the part that rotates with the tyre.'), hint=('На её обод надевают шину.', 'The tyre is fitted on its rim.'),
              miss={'7': ('Фланец стоит со стороны стойки и не вращается.', 'The flange is on the leg side and does not rotate.'), '5': ('Гайка стоит на неподвижной полуоси.', 'The nut is on the fixed stub axle.')}),
-        dict(p='7', q=('Найдите неподвижный диск со стороны стойки.', 'Find the fixed disc on the leg side.'), hint=('Большой тёмный диск справа от пакета тормоза.', 'The large dark disc to the right of the brake stack.'),
+        dict(p='7', q=('Найдите неподвижный диск со стороны стойки.', 'Find the fixed disc on the leg side.'), hint=('На рисунке справа он стоит за пакетом тормоза, ближе к стойке.', 'In the picture on the right it is behind the brake stack, closer to the leg.'),
              miss={'6': ('Это пакет дисков, часть из них вращается с колесом.', 'This is the disc stack; some of the discs rotate with the wheel.'), '4': ('Колесо вращается.', 'The wheel rotates.')}),
         dict(p='9', hint=('Деталь с винтовой нарезкой над зубчатым сектором.', 'The part with a screw thread above the toothed sector.'),
              miss={'10': ('Это сектор с зубьями, его червяк поворачивает.', 'This is the toothed sector turned by the worm.')}),
@@ -55,11 +55,11 @@ D = dict(
              hint=('Вращение начинается у мотора. Найдите, какие детали касаются друг друга зубьями.', 'The rotation starts at the motor. Find the parts that touch each other with teeth.'),
              why=('Мотор, червяк (9), сектор (10), шпиндель (11), опора (1, 4). Червяк делает много оборотов, а сектор поворачивается на небольшой угол, зато момент на нём большой.', 'Motor, worm (9), sector (10), spindle (11), leg (1, 4). The worm makes many turns while the sector turns through a small angle, but its torque is large.')),
     ],
-    qr=dict(id='qr', k='choice', v='a', q=('Найдите сектор с зубьями у верха опоры. Почему это часть круга, а не целое колесо?', 'Find the toothed sector near the top of the leg. Why is it a part of a circle and not a full gear?'),
+    qr=dict(id='qr', k='choice', v='b', q=('Найдите сектор с зубьями у верха опоры. Почему это часть круга, а не целое колесо?', 'Find the toothed sector near the top of the leg. Why is it a part of a circle and not a full gear?'),
             o=[('Опора поворачивается меньше чем на оборот', 'The leg turns through less than one revolution'), ('Целое колесо вращалось бы слишком медленно', 'A full gear would turn too slowly'), ('Остальные зубья спрятаны внутри амортизатора', 'The other teeth are hidden in the shock strut')], a=0,
             e=['', ('Скорость зависит от размера зубчатки, а не от того, целая она или нет.', 'The speed depends on the size of the gear, not on whether it is full.'), ('Амортизатор стоит отдельно, зубьев в нём нет.', 'The shock strut is separate and has no such teeth.')],
             hint=('Подумайте, на какой угол нужно повернуть опору, чтобы убрать её.', 'Think through what angle the leg must turn to be retracted.'),
             why=('Для уборки хватает части оборота. Остальные зубья не понадобились бы и только добавили бы массу.', 'A part of a revolution is enough for retraction. The other teeth would never be used and would only add mass.')),
     links=[dict(h='atlas.html#s11', t=('Лист атласа «Схемы шасси»', 'Atlas sheet on landing gear layouts (in Russian)')), dict(h='#uzly-39', t=('Плакат 39: тормозное колесо КТ-85/2', 'Poster 39: KT-85/2 brake wheel'))],
-    src=('плакат 28 «Основная опора шасси», P-63, лист 1', 'poster 28, main landing gear of the P-63, sheet 1'),
+    src=('плакат 28 «Основная опора шасси», P-63, листы 1 и 2', 'poster 28, main landing gear of the P-63, sheets 1 and 2'),
 )

@@ -2,8 +2,7 @@ D = dict(
     cmd=('Найдите кронштейн и болты, которые держат его на лонжероне.', 'Find the bracket and the bolts that hold it on the spar.'),
     views=[('a', ('Узел крыла', 'Wing joint'))],
     min={'a': 650},
-    names={'a': {0: ''}},
-    marks={'a': [('1', .025, .268, .279, .268), ('2', .025, .606, .438, .606), ('3', .025, .737, .216, .737), ('4', .974, .172, .574, .196), ('5', .974, .250, .620, .227), ('6', .974, .334, .683, .334), ('7', .974, .746, .740, .746), ('8', .43, .5, .374, .42)]},
+    marks={'a': [('1', 0.0711, 0.2914, 0.1594, 0.3691), ('2', 0.0711, 0.5086, 0.1563, 0.5337), ('3', 0.0761, 0.6857, 0.1513, 0.7246), ('4', 0.7157, 0.1086, 0.6457, 0.2286), ('5', 0.8985, 0.2, 0.6629, 0.3577), ('6', 0.9289, 0.4286, 0.8274, 0.3669), ('7', 0.8579, 0.8171, 0.7858, 0.752), ('8', 0.5127, 0.7371, 0.3858, 0.792)]},
     pts={
         '1': (('Пояс лонжерона', 'Spar cap'), ('Полки по краям лонжерона. Работают на растяжение и сжатие при изгибе.', 'Flanges at the edges of the spar. They work in tension and compression in bending.')),
         '2': (('Стенка лонжерона', 'Spar web'), ('К ней прикреплён кронштейн. Стенка работает на сдвиг.', 'The bracket is attached to it. The web works in shear.')),
@@ -16,7 +15,7 @@ D = dict(
     },
     find=[
         dict(p='3', hint=('Треугольная деталь с окном и проушиной на конце.', 'A triangular part with a window and a lug at the end.')),
-        dict(p='8', q=('Найдите крепёж кронштейна.', 'Find the fasteners of the bracket.'), hint=('Шестигранные головки у стенки лонжерона.', 'Hexagonal heads at the spar web.'), miss={'1': ('В поясе видны отверстия под заклёпки. Кронштейн держат болты ниже.', 'The cap has rivet holes. The bracket is held by the bolts below.')}),
+        dict(p='8', q=('Найдите крепёж кронштейна.', 'Find the fasteners of the bracket.'), hint=('Шестигранные головки у стенки лонжерона.', 'Hexagonal heads at the spar web.'), miss={'1': ('В поясе видны заклёпки. Кронштейн держат болты ниже.', 'The cap has rivets. The bracket is held by the bolts below.')}),
         dict(p='2', q=('Найдите деталь лонжерона, на которую болты передают силу.', 'Find the part of the spar that receives the force from the bolts.'), hint=('Вертикальный лист между верхней и нижней полками.', 'The vertical sheet between the upper and lower flanges.'), miss={'1': ('Это полка лонжерона. Фланцы кронштейна прижаты к листу между полками.', 'This is the flange of the spar. The bracket is pressed to the sheet between the flanges.'), '5': ('Это лист нервюры, он стоит за лонжероном.', 'This is the sheet of the rib, behind the spar.')}),
     ],
     steps=dict(h=('Путь силы', 'Path of the force'), list=[

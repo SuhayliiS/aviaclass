@@ -2,11 +2,9 @@ HALF = ('Вес разделился бы пополам, если бы цент
 MAIN = ('Это реакция основных колёс вместе. Хвостовое колесо дальше от центра масс и несёт меньше.', 'This is the reaction of the main wheels together. The tail wheel is farther from the centre of mass and carries less.')
 D = dict(
     cmd=('Найдите узел, на котором висит стойка, и точку, где колесо касается земли.', 'Find the fitting that holds the leg and the point where the wheel touches the ground.'),
-    views=[('b', ('Вид сбоку', 'Side view')), ('a', ('Общий вид', 'General view')), ('k', ('Нога выпущена и убрана', 'Leg extended and retracted')), ('s', ('Ил-10 на стоянке', 'Il-10 on the ground'))],
-    names={'a': {0: '3', 1: '4', 2: '8', 3: '5', 4: '2', 5: '14', 6: '1'}, 'b': {0: '9', 1: '10', 2: '11', 3: '12', 4: '13', 5: '6', 6: '7', 7: '15'}, 'k': {0: '4', 1: '3', 2: '5', 3: '2', 4: '6', 5: '7', 6: '1', 7: '6', 8: '7'}},
-    tg={'a': {'8': (.289, .305)}},
-    drawn={'k': {'1': (.943, .889, .568, .839)}},
-    marks={'b': [('M', .5, .955, .3156, .985)], 's': [('M', .46, .93, .360, .945), ('T', .92, .70, .834, .61)]},
+    views=[('a', ('Опора в сборе', 'The leg assembled')), ('k', ('Нога выпущена и убрана', 'Leg extended and retracted')), ('s', ('Ил-10 на стоянке', 'Il-10 on the ground'))],
+    names={'k': {0: '', 11: ''}},
+    marks={'b': [('M', 0.5, 0.955, 0.3156, 0.985)], 'a': [('M', 0.5736, 0.9853, 0.3008, 0.9865)], 's': [('M', 0.4432, 0.9504, 0.3422, 0.9818), ('T', 0.9293, 0.9091, 0.8497, 0.7917)]},
     pts={
         '1': (('Стойка', 'Strut'), ('Телескопическая стойка с амортизатором. Несёт колесо.', 'A telescopic strut with a shock absorber. It carries the wheel.')),
         '2': (('Стакан', 'Sleeve'), ('Охватывает верхнюю часть стойки у узла крепления.', 'Surrounds the upper part of the strut at the attachment.')),
@@ -27,16 +25,16 @@ D = dict(
         'T': (('Точка опоры хвостового колеса', 'Tail wheel contact point'), ('Третья точка опоры самолёта на стоянке.', 'The third support point of the parked aircraft.')),
     },
     find=[
-        dict(p='M', hint=('Самая нижняя точка на виде сбоку.', 'The lowest point of the side view.')),
+        dict(p='M', hint=('Самая нижняя точка колеса.', 'The lowest point of the wheel.')),
         dict(p='8', q=('Найдите узел, на котором нога висит под крылом.', 'Find the fitting that holds the leg under the wing.'), hint=('Он охватывает верх стойки и закреплён на стенке лонжерона.', 'It surrounds the top of the strut and is fixed to the spar web.'),
              miss={'5': ('Это цапфы, ось поворота. Узел держит их.', 'These are the trunnions, the axis of rotation. The fitting holds them.'), '2': ('Стакан относится к самой ноге.', 'The sleeve belongs to the leg itself.')}),
         dict(p='13', q=('Найдите место, в котором подкос складывается.', 'Find the place where the brace folds.'), hint=('Это шарнир между двумя звеньями подкоса.', 'It is the joint between the two links of the brace.'),
              miss={'7': ('Хомут соединяет подкос со стойкой. Складывается подкос посередине.', 'The clamp joins the brace to the strut. The brace folds in the middle.')}),
     ],
     steps=dict(h=('От колеса до крыла, затем уборка', 'From the wheel to the wing, then retraction'), list=[
-        dict(v='b', hl=['M'], t=('Земля давит на колесо', 'The ground pushes the wheel'), x=('На стоянке реакция земли действует на колесо снизу вверх. Она приложена в точке касания M.', 'On the ground the reaction acts on the wheel from below. It is applied at the contact point M.')),
+        dict(v='a', hl=['M'], t=('Земля давит на колесо', 'The ground pushes the wheel'), x=('На стоянке реакция земли действует на колесо снизу вверх. Она приложена в точке касания M.', 'On the ground the reaction acts on the wheel from below. It is applied at the contact point M.')),
         dict(v='a', hl=['1', '5', '8'], t=('Нагрузка идёт в крыло', 'The load goes to the wing'), x=('Стойка (1) сжимается и передаёт силу через цапфы (5) на узел крепления (8). Оттуда нагрузка идёт на передний лонжерон центроплана.', 'The strut (1) is compressed and passes the force through the trunnions (5) to the fitting (8). From there the load goes to the front spar of the centre section.')),
-        dict(v='b', hl=['6', '13'], t=('Подкос держит ногу', 'The brace holds the leg'), x=('Сила торможения тянет колесо назад. Стойку удерживает подкос (6). Его средний шарнир (13) заперт, поэтому подкос работает как одно звено.', 'The braking force pulls the wheel backwards. The brace (6) holds the strut. Its middle joint (13) is locked, so the brace works as one link.')),
+        dict(v='a', hl=['6', '13'], t=('Подкос держит ногу', 'The brace holds the leg'), x=('Сила торможения тянет колесо назад. Стойку удерживает подкос (6). Его средний шарнир (13) заперт, поэтому подкос работает как одно звено.', 'The braking force pulls the wheel backwards. The brace (6) holds the strut. Its middle joint (13) is locked, so the brace works as one link.')),
         dict(v='k', hl=['6', '1'], t=('Уборка', 'Retraction'), x=('Замок открыт, подкос (6) складывается, нога уходит назад. Стойка (1) одновременно поворачивается на 90° вокруг своей оси, и колесо ложится в крыле плашмя.', 'The lock is open, the brace (6) folds and the leg swings back. The strut (1) also turns 90° about its own axis, so the wheel lies flat in the wing.')),
     ]),
     m3d=dict(lead=('Модель этой опоры. Снимайте детали по одной и смотрите, что с чем соединено.', 'A model of this gear leg. Remove the parts one by one and see what is joined to what.'),
@@ -70,11 +68,11 @@ D = dict(
              hint=('Представьте, что шток выдвинут на 10 см. Может ли подкос при этом стоять по-разному?', 'Imagine the rod is out by 10 cm. Can the brace then be in different positions?'),
              why=('Достаточно знать одну величину, ход штока, и положение каждого звена определено.', 'One value, the stroke of the rod, is enough to find the position of every link.')),
     ],
-    qr=dict(id='qr', k='choice', q=('Посмотрите на самолёт внизу листа. Где у Ил-10 третья опора?', 'Look at the aircraft at the bottom of the sheet. Where is the third support of the Il-10?'),
+    qr=dict(id='qr', k='choice', q=('Посмотрите на самолёт на листе 2. Где у Ил-10 третья опора?', 'Look at the aircraft on sheet 2. Where is the third support of the Il-10?'),
             o=[('Под носом, за винтом', 'Under the nose, behind the propeller'), ('Под центропланом', 'Under the centre section'), ('Под хвостом', 'Under the tail')], a=2,
             e=[('Под носом колеса нет: основные опоры стоят под крылом.', 'There is no wheel under the nose: the main legs are under the wing.'), ('Под крылом стоят две основные опоры.', 'The two main legs are under the wing.'), ''],
             hint=('Найдите самое маленькое колесо.', 'Find the smallest wheel.'),
             why=('У Ил-10 шасси с хвостовым колесом: две основные опоры впереди и маленькое колесо под хвостом.', 'The Il-10 has a tail-wheel gear: two main legs in front and a small wheel under the tail.')),
     links=[dict(h='atlas.html#s11', t=('Лист атласа «Схемы шасси»', 'Atlas sheet on landing gear layouts (in Russian)')), dict(h='#uzly-83', t=('Плакат 83: хвостовая опора Ил-10', 'Poster 83: Il-10 tail gear'))],
-    src=('плакат 31 «Основная опора шасси», Ил-10, лист 1', 'poster 31, Il-10 main landing gear, sheet 1'),
+    src=('плакат 31 «Основная опора шасси», Ил-10, листы 1 и 2', 'poster 31, Il-10 main landing gear, sheets 1 and 2'),
 )
