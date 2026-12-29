@@ -65,9 +65,9 @@ D = dict(
     ],
     qr=dict(id='qr', k='choice', v='c', q=('Проследите тросы от кабины. Сколько узлов стопорения они обслуживают?', 'Follow the cables from the cockpit. How many lock units do they serve?'),
             o=[('Один, только руль высоты', 'One, the elevator only'), ('Три: элероны, руль высоты, руль направления', 'Three: ailerons, elevator, rudder'), ('Четыре, по числу двигателей', 'Four, one per engine')], a=1,
-            e=[('У крыла от тросов отходит ветвь, а в хвосте узлов два.', 'A branch leaves the cables at the wing, and there are two units in the tail.'), '', ('Тросы к двигателям не идут. Посчитайте узлы (6), (7) и (8).', 'The cables do not go to the engines. Count units (6), (7) and (8).')],
+            e=[('У крыла от тросов отходит ветвь, а в хвосте узлов два.', 'A branch leaves the cables at the wing, and there are two units in the tail.'), '', ('Тросы к двигателям не идут. Посчитайте узлы «А», «Б» и «В».', 'The cables do not go to the engines. Count units «А», «Б» and «В».')],
             hint=('Один узел у крыла, остальные в хвосте.', 'One unit is at the wing, the others are in the tail.'),
-            why=('Узел (6) для элеронов, (7) для руля высоты, (8) для руля направления. Одна рукоятка запирает всё сразу.', 'Unit (6) for the ailerons, (7) for the elevator, (8) for the rudder. One handle locks them all at once.')),
+            why=('Узел «А» для элеронов, «Б» для руля высоты, «В» для руля направления. Одна рукоятка запирает всё сразу.', 'Unit «А» is for the ailerons, «Б» for the elevator, «В» for the rudder. One handle locks them all at once.')),
     links=[dict(h='atlas.html#s20', t=('Лист атласа «Органы управления самолётом»', 'Atlas sheet on aircraft controls (in Russian)')), dict(h='#uzly-71', t=('Плакат 71: центрирующие пружинные тяги', 'Poster 71: centring spring rods'))],
-    src=('плакат 52 «Управление стопорением рулей и элеронов», Ту-114, лист 1', 'poster 52, gust lock control of the Tu-114, sheet 1'),
+    src=('плакат 52 «Управление стопорением рулей и элеронов», Ту-114', 'poster 52, gust lock control of the Tu-114'),
 )

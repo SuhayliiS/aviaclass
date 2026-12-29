@@ -77,6 +77,7 @@
   var MON2 = {'январь': 'January', 'февраль': 'February', 'март': 'March', 'апрель': 'April', 'май': 'May', 'июнь': 'June', 'июль': 'July', 'август': 'August', 'сентябрь': 'September', 'октябрь': 'October', 'ноябрь': 'November', 'декабрь': 'December'};
   function num(s) { return s.replace(/(\d)[\u00a0\u202f ](?=\d{3}\b)/g, '$1,'); }
   var RULES = [
+    [/^Википедия, «(.+)»( ↗)?$/, 'Wikipedia (in Russian), «$1»$2'],
     [/^([~≈]?[\d\u00a0\u202f ,.–±×()-]+)\s*(км\/ч|км|мм|м\/с|кгс\/см²|кгс·см|°C|м³|кг\/см²|кг\/м²|м²|см²|см³|м|кгм|кгс|кг|кН·м|кН|кВт|МПа|Н|т|э\. л\. с\.|л\. с\.|л|ч|мин|шт\.)$/, function (m, n, u) { return num(n.trim().replace(/(\d),(\d)/g, '$1.$2')) + ' ' + UNIT[u]; }],
     [/^([\d–-]+) чел\.$/, function (m, n) { return n; }],
     [/^(\d{4}) \(РФ\)$/, '$1 (Russia)'], [/^(\d{4}) \(СССР\)$/, '$1 (USSR)'], [/^(\d{4}) \(США\)$/, '$1 (USA)'],
@@ -179,7 +180,7 @@
   window.__i18nT = function (x) { return T(x); };
   function T(s) {
     var k = s.replace(/\s+/g, ' ').trim();
-    if (/^[−-]?\d{1,3}(?:[\u00a0\u202f ]\d{3})*,\d+$/.test(k)) return k.replace(',', '.').replace(/[\u00a0\u202f ]/g, ',');
+    if (/^[±+−-]?\d{1,3}(?:[\u00a0\u202f ]\d{3})*,\d+$/.test(k)) return k.replace(',', '.').replace(/[\u00a0\u202f ]/g, ',');
     if (!k || !CY.test(k)) return null;
     var v = D[k];
     if (v != null) return v;
@@ -259,7 +260,7 @@
     // название вкладки браузера: patches.js ставит его после каждой отрисовки, иногда до загрузки словаря
     var fixTitle = function () {
       var t0 = document.title; if (!t0 || !CY.test(t0)) return;
-      var t = T(t0) || t0.split(' — ').map(function (a) { return a.split(' · ').map(function (b) { return T(b) || b; }).join(' · '); }).join(' — ');
+      var t = T(t0) || t0.split(' — ').map(function (a) { var pm = /^(Poster \d+\. )(.+)$/.exec(a); if (pm) return pm[1] + (T(pm[2]) || pm[2]); return a.split(' · ').map(function (b) { return T(b) || b; }).join(' · '); }).join(' — ');
       if (t && t !== t0) document.title = t;
     };
     fixTitle();

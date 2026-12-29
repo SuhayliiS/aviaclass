@@ -6,7 +6,7 @@ D = dict(
     cmd=('Найдите элерон и элерон-интерцептор и сравните, куда они отклоняются.', 'Find the aileron and the aileron-spoiler and compare which way they move.'),
     views=[('b', ('Отклонения', 'Deflections')), ('a', ('Проводка в самолёте', 'Linkage in the aircraft')), ('c', ('Пост управления', 'Flight deck controls'))],
     min={'b': 620},
-    marks={'b': [('13', *b(148, 450, 170, 487)), ('14', *b(256, 451, 272, 474))],
+    marks={'b': [('13', 0.4061, 0.1134, 0.4444, 0.1995), ('14', 0.7739, 0.1655, 0.8429, 0.3469)],
            'a': [('13', *a(318, 222, 282, 214)), ('14', *a(226, 212, 265, 237))],
            'c': [('1', *c(664, 660, 631, 680)), ('2', *c(666, 700, 632, 699)), ('3', *c(676, 734, 637, 749)), ('5', *c(752, 728, 742, 760)), ('4', *c(722, 805, 703, 782))]},
     drawn={'a': {'5': a(155, 419, 155, 301), '6': a(187, 419, 180, 301), '8': a(219, 419, 205, 301), '7': a(250, 419, 221, 305)}},
@@ -63,5 +63,5 @@ D = dict(
             hint=('Посчитайте голубые положения у каждой поверхности.', 'Count the blue positions of each surface.'),
             why=('Элерон-интерцептор лежит на верхней поверхности крыла и поднимается вверх, до 45°.', 'The aileron-spoiler lies on the upper surface of the wing and rises by up to 45°.')),
     links=[dict(h='atlas.html#s25', t=('Лист атласа «Ту-154: элероны и интерцепторы»', 'Atlas sheet on Tu-154 ailerons and spoilers (in Russian)')), dict(h='#uzly-60', t=('Плакат 60: средние интерцепторы Ту-154', 'Poster 60: middle spoilers of the Tu-154'))],
-    src=('плакат 77 «Управление элеронами и элерон-интерцепторами», Ту-154, лист 1', 'poster 77, Tu-154 aileron and aileron-spoiler control, sheet 1'),
+    src=('плакат 77 «Управление элеронами и элерон-интерцепторами», Ту-154', 'poster 77, Tu-154 aileron and aileron-spoiler control'),
 )

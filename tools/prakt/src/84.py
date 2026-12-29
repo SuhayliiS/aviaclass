@@ -56,7 +56,7 @@ D = dict(
              hint=('Момент силы P относительно болтов уравновешивает пара сил r1 на плече h.', 'The moment of P about the bolts is balanced by the pair of forces r1 on the arm h.'),
              why=('P · a = r1 · h, поэтому r1 = 400 · 150 / 200 = 300 Н. Чем больше расстояние h, тем меньше усилие в болтах.', 'P · a = r1 · h, so r1 = 400 · 150 / 200 = 300 N. The greater the distance h, the smaller the bolt force.')),
     ],
-    qr=dict(id='qr', k='choice', v='a', q=('Посмотрите на синие стрелки r1 справа от кронштейна (3). Как они направлены сверху и снизу?', 'Look at the blue arrows r1 to the right of the bracket (3). Which way do they point at the top and at the bottom?'),
+    qr=dict(id='qr', k='choice', v='a', q=('Посмотрите на синие стрелки r1 справа от кронштейна. Как они направлены сверху и снизу?', 'Look at the blue arrows r1 to the right of the bracket. Which way do they point at the top and at the bottom?'),
             o=[('В разные стороны', 'In opposite directions'), ('Обе вправо', 'Both to the right'), ('Обе вверх', 'Both up')], a=0,
             e=['', ('Сравните ещё раз: верхние стрелки смотрят влево.', 'Compare again: the upper arrows point to the left.'), ('Вверх направлена внешняя сила P.', 'It is the external force P that points up.')],
             hint=('Найдите обозначение r1 у верхнего и у нижнего болта.', 'Find the label r1 at the upper and the lower bolt.'),

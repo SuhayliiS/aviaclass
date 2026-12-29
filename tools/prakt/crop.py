@@ -2,6 +2,7 @@
 
 python3 tools/prakt/crop.py N [N ...]    PDF задаётся переменной PRAKT_PDF, страницы и рамки — tools/prakt/crops/N.json:
   {"вид": {"page": страница PDF с нуля, "box": [x0, y0, x1, y1] в долях листа, "w": ширина webp, "sheet": лист, "hide": [[x0, y0, x1, y1]…] закрыть белым,
+  "pdf": путь от папки posters (новый лист, папка в PRAKT_BASE), "disc": радиус кружка в pt, если номера на листе остались текстом (без него номера ставит сайт, marks),
   "raster": 1 взять только картинку, без выносок и подписей листа}}
 Печатает найденные кружки: номер (если текст не переведён в кривые, иначе «?»), центр кружка и конец выноски
 в долях фрагмента; то же пишет в tools/prakt/coords/N.json. Для проверки пишет /tmp/prakt/N-<вид>.png с рамками и порядковыми метками #k.
@@ -12,7 +13,7 @@ import pymupdf
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 C = lambda n: json.load(open(os.path.join(ROOT, f'tools/prakt/crops/{n}.json'), encoding='utf-8'))
-DOC = pymupdf.open(os.environ.get('PRAKT_PDF', '/tmp/w/all.pdf'))
+DOC = pymupdf.open(os.environ.get('PRAKT_PDF', '/tmp/w/all.pdf')) if os.path.exists(os.environ.get('PRAKT_PDF', '/tmp/w/all.pdf')) else None
 os.makedirs('/tmp/prakt', exist_ok=True); os.makedirs(os.path.join(ROOT, 'img/prakt'), exist_ok=True)
 
 
@@ -45,9 +46,11 @@ def only_images(p, box):
 
 
 for n in sys.argv[1:]:
+    f0 = os.path.join(ROOT, f'tools/prakt/coords/{n}.json'); was = json.load(open(f0)) if os.path.exists(f0) else {}
     co = {}
     for vid, c in C(n).items():
-        p = DOC[c['page']]
+        if not c.get('pdf') and DOC is None: co[vid] = was.get(vid, []); continue  # прежнего PDF нет: рисунок и координаты остаются
+        p = pymupdf.open(os.path.join(os.environ.get('PRAKT_BASE', '/mnt/project-files/posters'), c['pdf']))[c['page']] if c.get('pdf') else DOC[c['page']]
         if c.get('raster'): p = only_images(p, c['box'])
         R = p.rect; x0, y0, x1, y1 = c['box']
         clip = pymupdf.Rect(R.width * x0, R.height * y0, R.width * x1, R.height * y1)
@@ -62,8 +65,9 @@ for n in sys.argv[1:]:
         small = cv2.resize(im, (w, h), interpolation=cv2.INTER_AREA)
         f = os.path.join(ROOT, 'img/prakt', f'{n}-{vid}.webp')
         cv2.imwrite(f, small, [cv2.IMWRITE_WEBP_QUALITY, 84])
-        ds = discs(cv2.cvtColor(im, cv2.COLOR_BGR2GRAY), 3508)
         words = [((a + c2) / 2, (b + d) / 2, t) for a, b, c2, d, t, *_ in p.get_text('words') if len(t) <= 3]
+        ds = [((a - clip.x0) * z, (b - clip.y0) * z, c['disc'] * z) for a, b, t in dict.fromkeys(words) if t.isdigit()] if c.get('disc') else [] if c.get('pdf') else discs(cv2.cvtColor(im, cv2.COLOR_BGR2GRAY), 3508)  # новый лист без disc: номера рисует сайт (marks)
+        ds = [d for d in ds if 0 < d[0] < px.w and 0 < d[1] < px.h and not any(a * px.w < d[0] < c_ * px.w and b_ * px.h < d[1] < e_ * px.h for a, b_, c_, e_ in c.get('hide', []))]
         L = []
         for d in p.get_drawings():
             for it in d['items']:

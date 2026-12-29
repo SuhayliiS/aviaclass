@@ -46,7 +46,8 @@ S.acsrc={
 'p-63':[
  ['Military Aviation Museum','Bell P-63A Kingcobra','https://www.militaryaviationmuseum.org/aircraft/bell-p-63-kingcobra/','Экспонат P-63A: двигатель V-1710-93, 1 325 л. с., построено 3 303 машины.'],
  ['Национальный музей ВВС США','Bell P-63E Kingcobra','https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/196305/bell-p-63e-kingcobra/','Версия E: построено 3 305 машин всех версий, 2 456 передано СССР.'],
- ['Авиация Второй мировой','P-63 Kingcobra','https://airpages.ru/eng/us/p63.shtml','Взлётная масса P-63: 4 763 кг.']],
+ ['Авиация Второй мировой','P-63 Kingcobra','https://airpages.ru/eng/us/p63.shtml','Взлётная масса P-63: 4 763 кг.'],
+ ['NACA, отчёт L4J19, 1944','Resume of NACA Stability and Control Tests of the Bell P-63 Series Airplane','https://ntrs.nasa.gov/citations/19930092605','Чертёж P-63A-1 в трёх видах, размеры крыла, оперения и винта.']],
 'su-15':[
  ['Парк «Патриот»','Самолёт Су-15','https://parkpatriot.ru/o-parke/tekhnika-parka/samolet-su-15/','450 Су-15ТМ в 1971–1975 годах, около 1 300 машин всех версий.'],
  ['Уголок неба','Су-15ТМ','http://www.airwar.ru/enc/fighter/su15tm.html','Су-15ТМ: 2 230 км/ч, 18 100 м, 17 900 кг.'],

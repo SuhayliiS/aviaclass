@@ -126,20 +126,20 @@
       s: [P('kom', 23, 'с. 23–25'), P('kom', 33, 'с. 33'), P('kom', 63, 'с. 63–65')], a: [14, 15, 16, 17],
     },
     console: {
-      ru: ['Консоль — внешняя часть крыла. Воздушная нагрузка с облицовки (6) собирается на стрингеры (5), со стрингеров — на нервюры (3), с нервюр — на стенки лонжеронов (1, 2). Лонжероны несут её к корню, к стыку со следующей частью крыла. Изгибающий момент у законцовки мал и растёт к корню.',
-        'Элерон (10–12) навешен на задний лонжерон (2). Каждый узел навески (14) передаёт на крыло сосредоточенную силу. В таких местах ставят усиленные нервюры: они распределяют силу по конструкции крыла. Качалка (15) поворачивает элерон. Триммер-флетнер (13) стоит на его корневой части.',
-        'Носок (7) съёмный, он крепится винтами к полке переднего лонжерона: это видно на сечении Б-Б. Концевой обтекатель крепится к нервюре № 41, сечение А-А.'],
-      en: ['This is the outer part of the wing. The air load is collected from the skin (6) by the stringers (5), passes to the ribs (3) and then to the webs of the spars (1, 2). The spars carry it to the root, to the joint with the next part of the wing. The bending moment is small near the tip and grows towards the root.',
-        'The aileron (10–12) is hinged on the rear spar (2). Each hinge fitting (14) puts a concentrated force on the wing. Reinforced ribs are used at such places to spread the force through the wing structure. The bellcrank (15) turns the aileron. The servo trim tab (13) is on its root section.',
-        'The leading edge (7) is detachable and is screwed to the flange of the front spar, as section Б-Б shows. The tip fairing is attached to rib 41, section А-А.'],
+      ru: ['Консоль — внешняя часть крыла. Воздушная нагрузка с облицовки собирается на стрингеры, со стрингеров — на нервюры, с нервюр — на стенки лонжеронов. Лонжероны несут её к корню, к стыку со следующей частью крыла. Изгибающий момент у законцовки мал и растёт к корню.',
+        'Элерон навешен на задний лонжерон. Каждый узел навески передаёт на крыло сосредоточенную силу. В таких местах ставят усиленные нервюры: они распределяют силу по конструкции крыла. Качалка поворачивает элерон. Триммер-флетнер стоит на его корневой части.',
+        'Носок съёмный, он крепится винтами к полке переднего лонжерона: это видно на сечении Б-Б. Концевой обтекатель крепится к нервюре № 41, сечение А-А.'],
+      en: ['This is the outer part of the wing. The air load is collected from the skin by the stringers, passes to the ribs and then to the webs of the spars. The spars carry it to the root, to the joint with the next part of the wing. The bending moment is small near the tip and grows towards the root.',
+        'The aileron is hinged on the rear spar. Each hinge fitting puts a concentrated force on the wing. Reinforced ribs are used at such places to spread the force through the wing structure. The bellcrank turns the aileron. The servo trim tab is on its root section.',
+        'The leading edge is detachable and is screwed to the flange of the front spar, as section Б-Б shows. The tip fairing is attached to rib 41, section А-А.'],
       s: [P('kom', 24, 'с. 24–26'), P('kom', 34, 'с. 34–35')], a: [14, 15, 16],
     },
     center: {
-      ru: ['Центроплан — средняя часть крыла, к которой с двух сторон пристыкованы следующие части. Между передним (1) и задним (2) лонжеронами стоят нервюры (3), сверху и снизу лежат панели (4, 5). Подъёмная сила изгибает левую и правую половины крыла вверх. Эти изгибающие моменты встречаются в центроплане и уравновешивают друг друга. В фюзеляж уходит в основном перерезывающая сила.',
-        'К этому центроплану крепятся двигатели (9) и главные опоры шасси (10). Их сосредоточенные силы принимают усиленные нервюры и лонжероны. С соседней частью крыла центроплан соединён профилями разъёма (8) и стыковочными болтами (11).',
+      ru: ['Центроплан — средняя часть крыла, к которой с двух сторон пристыкованы следующие части. Между передним и задним лонжеронами стоят нервюры, сверху и снизу лежат панели. Подъёмная сила изгибает левую и правую половины крыла вверх. Эти изгибающие моменты встречаются в центроплане и уравновешивают друг друга. В фюзеляж уходит в основном перерезывающая сила.',
+        'К этому центроплану крепятся двигатели и главные опоры шасси. Их сосредоточенные силы принимают усиленные нервюры и лонжероны. С соседней частью крыла центроплан соединён профилями разъёма и стыковочными болтами.',
         'Центроплан намного жёстче фюзеляжа. В пособии В. А. Комарова для тяжёлого самолёта названа разница примерно в десять раз: панели центроплана толщиной 20–25 мм, обшивка фюзеляжа 2–3 мм. Из-за этого шпангоуты, жёстко связанные с центропланом, вынуждены деформироваться вместе с ним, и напряжения в стыке растут.'],
-      en: ['The centre section is the middle part of the wing, with the next parts joined to it on both sides. Ribs (3) stand between the front (1) and rear (2) spars, and panels (4, 5) cover the top and bottom. Lift bends the left and right halves of the wing upwards. These bending moments meet in the centre section and balance each other. It is mainly the shear force that passes to the fuselage.',
-        'The engines (9) and the main landing gear (10) are attached to this centre section. Their concentrated forces are taken by reinforced ribs and by the spars. Joint profiles (8) and bolts (11) connect the centre section to the next part of the wing.',
+      en: ['The centre section is the middle part of the wing, with the next parts joined to it on both sides. Ribs stand between the front and rear spars, and panels cover the top and bottom. Lift bends the left and right halves of the wing upwards. These bending moments meet in the centre section and balance each other. It is mainly the shear force that passes to the fuselage.',
+        'The engines and the main landing gear are attached to this centre section. Their concentrated forces are taken by reinforced ribs and by the spars. Joint profiles and bolts connect the centre section to the next part of the wing.',
         'A centre section is much stiffer than the fuselage. V. A. Komarov’s textbook gives a difference of about ten times for a heavy aircraft: centre section panels 20–25 mm thick, fuselage skin 2–3 mm. Frames rigidly joined to the centre section therefore have to deform together with it, and stresses at the joint rise.'],
       s: [P('kom', 35, 'с. 35'), P('kom', 63, 'с. 63–64')], a: [17],
     },
@@ -291,13 +291,13 @@
   const st = document.createElement('style');
   st.textContent = '.uexpl p{text-align:left;hyphens:manual}.uexpl summary{cursor:pointer}';
   document.head.appendChild(st);
-  /* Новые листы плакатов (22.12.2026, «Было и стало» v9): img/uzly3/N.webp */
+  /* Листы плакатов: img/uzly4/ (альбом 28.12.2026) у номеров из uzly-idx.json «a», у остальных прежние img/uzly3/. Замена и возврат: tools/posters/sheets.py */
   const NEW = [10,18,21,23,24,25,26,27,28,29,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,68,69,70,71,72,73,74,75,76,77,78,79,80,81,83,84];
-  const idx = () => window.UZ || {}; // uzly-idx.json: s — число листов, h — плакаты с крупным листом img/uzly3/full/
+  const idx = () => window.UZ || {}; // uzly-idx.json: a — новые листы {n: сколько, p: 1 книжный}; для прежних s — число листов, h — есть крупный лист full/
   // index.html из кэша браузера может быть старее этого файла и не отдать window.UZ: тогда читаем список сами
   let idxP = null;
   const idxLoad = () => { idxP = idxP || fetch('uzly-idx.json').then(r => r.json()).then(d => { window.UZ = window.UZ || d; sheet(); }).catch(() => { idxP = null; }); };
-  // отдельные исходные схемы, которые показываем рядом с листом
+  // отдельные исходные схемы, которые показываем рядом с прежним листом (на новом листе 39-2 эта схема уже есть)
   const SRC = { 39: ['39-iznos', 1620, 1800, 'Схема действия указателя износа дисков с исходного плаката', 'Brake disc wear indicator, diagram from the original poster'] };
   // выбор другой схемы перерисовывает страницу: открытый список исходных схем оставляем открытым
   let keep = false;
@@ -308,11 +308,12 @@
     if (!app || !NEW.includes(n) || app.querySelector('.unew')) return;
     const en = window.LANG === 'en';
     if (!idx().th) { idxLoad(); return; }
-    const cnt = (idx().s || {})[n] || 1, hi = (idx().h || []).includes(n);
-    const pic = (f, w, h, cap, btn, zg, full, lazy) => `<figure class="${zg === 'sheet' && !lazy ? 'unew' : 'unew2'}" data-noi18n style="margin:0 0 18px"><img src="img/uzly3/${f}.webp" width="${w}" height="${h}" alt="${cap}" data-zoom data-zg="${zg}" data-cap="${cap}"${full ? ` data-full="img/uzly3/full/${f}.webp"` : ''}${lazy ? ' loading="lazy"' : ''} style="width:100%;height:auto;border:1px solid var(--rule)"><figcaption class="small" style="margin-top:6px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center"><button type="button" class="btn small" data-enl>${btn}</button>${zg === 'src' || cnt > 1 ? `<span>${zg === 'src' ? cap : (en ? `Sheet ${f.split('-')[1] || 1} of ${cnt}` : `Лист ${f.split('-')[1] || 1} из ${cnt}`)}</span>` : ''}</figcaption></figure>`;
+    const a = (idx().a || {})[n], dir = a ? 'uzly4' : 'uzly3', cnt = a ? a.n : (idx().s || {})[n] || 1, hi = !!a || (idx().h || []).includes(n);
+    const [sw, sh] = a && a.p ? [1132, 1600] : [1600, 1132];
+    const pic = (f, w, h, cap, btn, zg, full, lazy) => `<figure class="${zg === 'sheet' && !lazy ? 'unew' : 'unew2'}" data-noi18n style="margin:0 0 18px"><img src="img/${zg === 'src' ? 'uzly3' : dir}/${f}.webp" width="${w}" height="${h}" alt="${cap}" data-zoom data-zg="${zg}" data-cap="${cap}"${full ? ` data-full="img/${dir}/full/${f}.webp"` : ''}${lazy ? ' loading="lazy"' : ''} style="width:100%;height:auto;border:1px solid var(--rule)"><figcaption class="small" style="margin-top:6px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center"><button type="button" class="btn small" data-enl>${btn}</button>${zg === 'src' || cnt > 1 ? `<span>${zg === 'src' ? cap : (en ? `Sheet ${f.split('-')[1] || 1} of ${cnt}` : `Лист ${f.split('-')[1] || 1} из ${cnt}`)}</span>` : ''}</figcaption></figure>`;
     let fig = '';
-    for (let k = 1; k <= cnt; k++) fig += pic(k > 1 ? `${n}-${k}` : `${n}`, 1600, 1131, (en ? `Poster ${n}` : `Плакат ${n}`) + (cnt > 1 ? (en ? `, sheet ${k} of ${cnt}` : `, лист ${k} из ${cnt}`) : ''), en ? 'Enlarge poster' : 'Увеличить плакат', 'sheet', hi, k > 1);
-    if (SRC[n]) fig += pic(SRC[n][0], SRC[n][1], SRC[n][2], SRC[n][en ? 4 : 3], en ? 'Enlarge diagram' : 'Увеличить схему', 'src', false, true);
+    for (let k = 1; k <= cnt; k++) fig += pic(k > 1 ? `${n}-${k}` : `${n}`, sw, sh, (en ? `Poster ${n}` : `Плакат ${n}`) + (cnt > 1 ? (en ? `, sheet ${k} of ${cnt}` : `, лист ${k} из ${cnt}`) : ''), en ? 'Enlarge poster' : 'Увеличить плакат', 'sheet', hi, k > 1);
+    if (SRC[n] && !a) fig += pic(SRC[n][0], SRC[n][1], SRC[n][2], SRC[n][en ? 4 : 3], en ? 'Enlarge diagram' : 'Увеличить схему', 'src', false, true);
     const st = app.querySelector('.ustage');
     if (st) {
       const col = st.parentElement, d = document.createElement('details');

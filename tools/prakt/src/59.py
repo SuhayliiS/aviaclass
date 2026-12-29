@@ -70,5 +70,5 @@ D = dict(
             hint=('Коробка приводов стоит внизу рисунка. Насосы торчат из неё вправо.', 'The gearbox is at the bottom of the picture. The pumps stick out to the right.'),
             why=('На коробке приводов один над другим стоят два насоса. Если один откажет, второй продолжит работать.', 'Two pumps sit on the gearbox, one above the other. If one fails, the other keeps working.')),
     links=[dict(h='atlas.html#s23', t=('Лист атласа «Гидроусилитель»', 'Atlas sheet on hydraulic boosters (in Russian)')), dict(h='#uzly-76', t=('Плакат 76: приводы элеронов и спойлеров Ил-86', 'Poster 76: aileron and spoiler actuators of the Il-86'))],
-    src=('плакат 59 «Размещение гидроагрегатов на самолёте», Ил-86, лист 1', 'poster 59, location of the hydraulic units on the Il-86, sheet 1'),
+    src=('плакат 59 «Размещение гидроагрегатов на самолёте», Ил-86', 'poster 59, location of the hydraulic units on the Il-86'),
 )

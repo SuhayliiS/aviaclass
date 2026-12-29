@@ -857,7 +857,16 @@ function testy(arg){
     body=`<h2>${esc(T2.t[slug].title)}</h2>${lvbar(slug)}<p class="mute">${lv==='nach'?'Определения и названия частей.':lv==='sred'?'Как работают узлы и почему выбрана та или иная схема.':'Пути нагрузки, компромиссы конструкции, разбор конкретных самолётов.'}${kc?` Перед тестом можно открыть <a href="#kurs-${slug}">главу курса</a>.`:''}</p>`+QZ(key)}
   return `<section class="band"><div class="wrap"><h1>Тестирование</h1>${tiles}<div id="tbody">${body?body+'<p class="small prl" style="text-align:left"><a href="#" data-print="all">Распечатать тест</a></p>':'<p class="note">Выберите главу или итоговый тест.</p>'}</div></div></section>`;
 }
-function ptx(t){const m=t.match(/^(Натурн(?:ый аппарат|ая компоновка)|Проект и предположения|Предположение):\s*/);if(!m)return `<p>${esc(t)}</p>`;const f=/^Натурн/.test(m[1]);return `<p class="fr ${f?'fact':'rec'}"><span class="frl">${f?'Факт':'Предположение'}</span>${esc(t.slice(m[0].length))}</p>`}
+function srcSplit(t){ // «…текст. Источник · источник» → [текст, источники]; конец без точки и есть признак подписи источника
+  if(/[.!?…:;]$/.test(t)||t.length<60||(/\)$/.test(t)&&!/абзац\)$|introduction\)$|lead\)$/.test(t)))return null;
+  const R=/[.!?»)]\s+(?=[A-ZА-ЯЁ«“"])/g;let m,b=null;
+  while(m=R.exec(t)){const pre=t.slice(0,m.index+1),w=pre.match(/(\S+)$/)[1].replace(/^[(«"]+/,'');
+    if(/^(разд|англ|ру|им|стр|кн|гл|рис|фиг|табл|vol|No|Sec|sec|fig|Fig|Ch|ch|pp?|vs|St)\.$/i.test(w)||(/^[A-ZА-ЯЁ]\.$/.test(w)))continue;
+    if(/^[А-ЯЁA-Za-zа-я]\.$/.test(w)&&!/\d\s\S+$/.test(pre))continue;
+    if(!/[.!?]/.test(w.slice(-2)))continue;b=[pre,t.slice(m.index+1).trim()]}
+  return b&&b[1].length<230?b:null}
+const psrc=t=>{const s=srcSplit(t);return s?`<span>${esc(s[0])}</span> <span class="srct">${esc(s[1])}</span>`:esc(t)};
+function ptx(t){const m=t.match(/^(Натурн(?:ый аппарат|ая компоновка)|Проект и предположения|Предположение):\s*/);if(!m)return `<p>${psrc(t)}</p>`;const f=/^Натурн/.test(m[1]);return `<p class="fr ${f?'fact':'rec'}"><span class="frl">${f?'Факт':'Предположение'}</span>${esc(t.slice(m[0].length))}</p>`}
 function home(){
   const nA=S.aircraft.length, nP=S.posters.length, nM=Object.keys(S.models).length, nC=S.course.length;
   const names=S.aircraft.map(a=>`<span>${esc(a.name)}</span>`).join('');
@@ -980,7 +989,7 @@ const NLAT={mig:'миг',il:'ил',tu:'ту',su:'су',yak:'як',an:'ан'},NCH
 const NRM=s=>String(s||'').toLowerCase().replace(/ё/g,'е').replace(/[\s\-–—«»"'.,()/]/g,'').replace(/(mig|il|tu|su|yak|an)(?=\d)/g,m=>NLAT[m]).replace(/[abcehkmoptx]/g,c=>NCH[c]);
 const T2SEC='Раздел',SPG=[['Занятия в классе','урок занятие','#zanyatiya'],['Вертикальное оперение за 3 минуты','экскурсия','#zanyatiya-ekskursiya'],['Оперение: занятие на 45 минут','урок лист студента','#zanyatiya-45'],['План аудитории 117','класс стены','#auditoriya'],['Найди ошибку на схеме','тренажёр','#trenazher-oshibki'],['Путь нагрузки в крыле','лаборатория эпюры','#laboratoriya-nagruzki'],['Практикум: нагрузки на крыло','задачи варианты','#praktikum'],['Расчёты','калькулятор изгиб кручение прочность','#raschet'],['Тестирование','тесты вопросы самопроверка','#testy'],['Схемы и анимации','чертежи диаграммы','#skhemy'],['Словарь терминов','глоссарий','#slovar'],['Учебник кафедры','пособие','#uchebnik'],['Введение в специальность','атлас учебные листы','atlas.html'],['История авиации','эпохи периоды','#istoriya'],['Хронология авиации','события даты','#khronologiya'],['Авиазаводы','производство','#aviazavody'],['Авиамузеи','музей','#muzei'],['AR по плакатам','дополненная реальность камера','ar/'],['VR-ангар','виртуальная реальность очки','ar/vr.html']];
 // строка результата поиска по заголовку главы: после открытия главы прокрутить к этому заголовку; термин показать в словаре
-function goHead(t){const k=NRM(t);let n=0;const go=()=>{const g=document.getElementById('gq');if(g){g.value=t;glFilter();return}const el=[...app.querySelectorAll('h3.dh')].find(x=>x.dataset.h===k);if(el){el.scrollIntoView();O=new ResizeObserver(()=>{if(el.isConnected)el.scrollIntoView();else{O.disconnect();n=0;go()}});O.observe(app);setTimeout(()=>O.disconnect(),8000)}else if(++n<30)setTimeout(go,100)};let O=null;setTimeout(go,150); // рисунки выше заголовка догружаются и сдвигают страницу
+function goHead(t){const k=NRM(t);let n=0;const go=()=>{const g=document.getElementById('gq');if(g){g.value=t;glFilter();return}const el=[...app.querySelectorAll('h3.dh')].find(x=>x.dataset.h===k);if(el){const ds=el.closest('details.dsec');if(ds)ds.open=true;el.scrollIntoView();O=new ResizeObserver(()=>{if(el.isConnected)el.scrollIntoView();else{O.disconnect();n=0;go()}});O.observe(app);setTimeout(()=>O.disconnect(),8000)}else if(++n<30)setTimeout(go,100)};let O=null;setTimeout(go,150); // рисунки выше заголовка догружаются и сдвигают страницу
   ['wheel','touchstart','pointerdown','keydown'].forEach(v=>addEventListener(v,()=>O&&O.disconnect(),{once:true,passive:true}))}
 let SIDX=null;
 function openSearch(){ if(!LZD.diploma)lzOne('diploma'); if(!LZD.muzei)lzOne('muzei'); SIDX=SIDX||searchIndex(); let o=document.getElementById('srch'); if(!o){o=document.createElement('div');o.id='srch';o.className='srch';o.innerHTML=`<div class="sbox" role="dialog" aria-label="Поиск"><input id="sq" type="search" placeholder="Самолёт, узел, двигатель, конструктор: «амортизатор», «МиГ», «Туполев»…" autocomplete="off"><div id="sres"></div><p class="mute small">Esc — закрыть</p></div>`;document.body.appendChild(o);
@@ -1044,14 +1053,14 @@ const CLS={ // классификация для фильтров: ОКБ/фир
  'tu-154':['Туполев','СССР','стреловидное','Т-образное','реактивные'],'su-17':['Сухой','СССР','изменяемой стреловидности','нормальное, цельноповоротный стабилизатор','реактивные'],
  'yak-25':['Яковлев','СССР','стреловидное','крестообразное','реактивные'],'yak-26':['Яковлев','СССР','стреловидное','крестообразное','реактивные'],
  'a-20':['Douglas','США','прямое','нормальное','поршневые'],'su-15':['Сухой','СССР','треугольное','нормальное, цельноповоротный стабилизатор','реактивные'],
- 'mig-23':['Микоян и Гуревич','СССР','изменяемой стреловидности','нормальное, цельноповоротный стабилизатор','реактивные'],'a-27m':['Аэропракт','Россия','прямое, подкосное','нормальное','поршневой'],
+ 'mig-23':['Микоян и Гуревич','СССР','изменяемой стреловидности','нормальное, цельноповоротный стабилизатор','реактивные'],'a-27m':['Аэропракт','Россия','прямое, подкосное','нормальное','поршневые'],
  'p-63':['Bell','США','прямое','нормальное','поршневые'],'an-24':['Антонов','СССР','прямое','нормальное','турбовинтовые'],'mozhaysky':['А. Ф. Можайский','Россия','прямое','','паровые']};Object.assign(CLS,S.cls||{});window.CLS=CLS;
 const FF=[['group','Тип',a=>a.group,k=>S.groups[k]],['okb','ОКБ и фирмы',a=>(CLS[a.slug]||[])[0]],['dec','Годы первого полёта',a=>{const y=yearOf(a);return y?(y<1900?'XIX век':Math.floor(y/10)*10+'-е'):''}],['wing','Крыло',a=>(CLS[a.slug]||[])[2]],['tail','Оперение',a=>((CLS[a.slug]||[])[3]||'').split(',')[0]],['eng','Двигатели',a=>(CLS[a.slug]||[])[4]]];
 let FS={},GRP='none';const decS=(a,b)=>(a==='XIX век'?'0':a).localeCompare(b==='XIX век'?'0':b);
 function yearOf(a){const t=(S.timeline||[]).find(x=>x[3]===a.slug);return t?+(String(t[0]).match(/\d{4}$/)||[0])[0]||null:null}
 const OKBK=()=>Object.keys(S.okb||{});
 function okbOf(slug){const k=(CLS[slug]||[])[0];return k&&(S.okb||{})[k]?k:null}
-function okbList(){return `<section class="band"><div class="wrap"><h1>Конструкторы и фирмы</h1><div class="okbg">${OKBK().map((k,i)=>{const o=S.okb[k],ac=S.aircraft.filter(a=>okbOf(a.slug)===k);return `<a class="okbc rise" href="#okb-${i}"><h3>${esc(o.t)}</h3><p class="small mute">${esc(o.p[0].split(/(?<=\.)\s/).slice(0,2).join(' '))}</p><span class="small">${ac.map(a=>esc(a.name)).join(' · ')}</span></a>`}).join('')}</div></div></section>`}
+function okbList(){return `<section class="band"><div class="wrap"><h1>Конструкторы и фирмы</h1><div class="okbg">${OKBK().map((k,i)=>{const o=S.okb[k],ac=S.aircraft.filter(a=>okbOf(a.slug)===k);return `<a class="okbc rise" href="#okb-${i}"><h3>${esc(o.t)}</h3><p class="small mute">${esc(o.p[0].split(/(?<=\.)(?<![\s.][А-ЯЁA-Z]\.)\s/).slice(0,2).join(' '))}</p><span class="small">${ac.map(a=>esc(a.name)).join(' · ')}</span></a>`}).join('')}</div></div></section>`}
 function okbPage(i){const k=OKBK()[i];if(!k)return notfound();const o=S.okb[k],ac=S.aircraft.filter(a=>okbOf(a.slug)===k);
   return `<section class="band"><div class="wrap"><div class="crumbs" style="color:var(--mute)"><a href="#konstruktory">Конструкторы и фирмы</a> / ${esc(o.t)}</div><h1>${esc(o.t)}</h1><div class="okbt">${o.p.map(p=>`<p>${esc(p)}</p>`).join('')}</div>${o.src.length?`<p class="small mute">Источники: ${o.src.map(esc).join(' · ')}</p>`:''}${ac.length?`<h2 style="margin-top:28px">Самолёты в классе</h2><div class="grid">${ac.map(card).join('')}</div>`:''}</div></section>`}
 const gItem=([t,d,c,en],CT)=>`<div class="gi" data-c="${c}" data-s="${esc((t+' '+en+' '+d).toLowerCase())}"><dt>${esc(t)}<span class="en">${esc(en)}</span></dt><dd>${esc(d)}${CT?` <a class="small" href="#kurs-${c}">${esc(CT[c]||'')}</a>`:''}</dd></div>`;
@@ -1082,7 +1091,7 @@ function aircraft(a,tab){
   let body='';
   if(tab==='opisanie'){
     const rel=(a.posters||[]).map(P).filter(Boolean);
-    body=`${specs}<div class="two"><div>${a.lead?`<p><b>${esc(a.lead)}</b></p>`:''}${dedupLead(a.lead,(S.texts||{})[a.slug]?S.texts[a.slug].desc:(a.text||[])).map(t=>`<p>${esc(t)}</p>`).join('')}
+    body=`${specs}<div class="two"><div>${a.lead?`<p><b>${esc(a.lead)}</b></p>`:''}${dedupLead(a.lead,(S.texts||{})[a.slug]?S.texts[a.slug].desc:(a.text||[])).map(t=>`<p>${psrc(t)}</p>`).join('')}
       ${(S.texts||{})[a.slug]?`<p class="small mute">Подробно по частям — на вкладке <a href="#${a.slug}-konstr">«Конструкция»</a>.</p>`:''}${okbOf(a.slug)?`<div class="okbbox"><h3>${esc(S.okb[okbOf(a.slug)].t)}</h3><p>${esc(S.okb[okbOf(a.slug)].p[0])}</p><a href="#okb-${OKBK().indexOf(okbOf(a.slug))}">Подробнее о создателях</a></div>`:''}
       ${a.variant?`<p class="note">Характеристики приведены для модификации ${esc(a.variant)}.</p>`:''}</div>
       <aside class="aside">${(a.timeline||[]).length?`<h3>Этапы</h3><ul class="tl">${a.timeline.map(([k,v])=>`<li><b>${esc(v)}</b><span class="mute">${esc(k)}</span></li>`).join('')}</ul>`:''}${a.enc?`<p class="small" style="margin-top:12px"><a href="#e-${a.enc}">${esc(a.name)} в энциклопедии</a></p>`:''}</aside></div>
@@ -1135,7 +1144,7 @@ let UZ=null,UZP=null;const UZB={};
 function uzLoad(){return UZP||(UZP=fetch('uzly-idx.json').then(r=>r.json()).then(d=>{UZ=window.UZ=d;return d}))}
 const uzOrd=k=>{const t=k.split('-')[1]||'';return /^\d+$/.test(t)?+t:/^3d(\d+)/.test(t)?100+ +t.slice(2):200};
 const uzKeys=n=>UZ?Object.keys(UZ.sch).filter(k=>+k.split('-')[0]===n).sort((x,y)=>uzOrd(x)-uzOrd(y)):[];
-const uzSheets=n=>(UZ&&UZ.s&&UZ.s[n])||1; // листов у нового плаката
+const uzSheets=n=>UZ&&UZ.a&&UZ.a[n]?UZ.a[n].n:(UZ&&UZ.s&&UZ.s[n])||1; // листов у нового плаката
 const uzURL=k=>(UZ&&UZ.f&&UZ.f[k])||`img/sch/${k}.svg`;
 const UZTH={18:'operenie',21:'operenie',23:'obshchie'};
 function uth(n){const t=UZ&&UZ.th[n];if(t==null)return `<div class="uth uph"><img ${PS(`img/uzly/${n}.jpg`)} alt="" loading="lazy"></div>`;const C=UZ.c,R=Math.ceil(Object.keys(UZ.th).length/C);return `<div class="uth" style="background-position:${(t%C)/(C-1)*100}% ${R>1?Math.floor(t/C)/(R-1)*100:0}%;background-size:${C*100}% ${R*100}%"></div>`}
@@ -1201,12 +1210,13 @@ function chapter(c){
     if(D.length) toc.push(['dip','Примеры конструкций']);}
   const NM=x=>{x=String(x).replace(/\bМИГ-/g,'МиГ-').replace(/\bТУ-(\d)/g,'Ту-$1').replace(/\b[CС]У-(\d)/g,'Су-$1').replace(/\bЯК-(\d)/g,'Як-$1').replace(/\bИЛ-(\d)/g,'Ил-$1').replace(/\bАН-(\d)/g,'Ан-$1');if(x.length>6&&x===x.toUpperCase()&&/[А-Я]{4}/.test(x)){x=x.toLowerCase().replace(/^./,c=>c.toUpperCase()).replace(/«([а-я])/g,(m,c)=>'«'+c.toUpperCase()).replace(/"([а-я])/g,(m,c)=>'"'+c.toUpperCase()).replace(/\b(миг|ту|су|як|ил|ан)-/g,m=>({'миг-':'МиГ-','ту-':'Ту-','су-':'Су-','як-':'Як-','ил-':'Ил-','ан-':'Ан-'})[m])}return x};
   D=D.map(([k,t])=>[k,k==='img'||k==='tab'?t:NM(t)]);
+  let dso=0; // открыт ли свёрнутый раздел
   const body=D.map(([k,t])=>{
     if(k==='tab') return dTab(t);
-    if(k==='h'){const id='h'+(hi++);toc.push([id,t]);return `<h3 class="dh" id="${id}" data-h="${NRM(t)}">${esc(t)}</h3>`}
+    if(k==='h'){const id='h'+(hi++);toc.push([id,t]);const c3=`<h3 class="dh" id="${id}" data-h="${NRM(t)}">${esc(t)}</h3>`;if(!K)return c3;const z=dso?'</details>':'';dso=1;return `${z}<details class="dsec"><summary>${c3}</summary>`}
     if(k==='img') return `<figure class="dfig"><img data-src="${t}" alt="Иллюстрация к главе" data-zoom></figure>`;
     if(k==='li') return `<p class="dli">${esc(t)}</p>`;
-    return `<p>${esc(t)}</p>`}).join('');
+    return `<p>${esc(t)}</p>`}).join('')+(dso?'</details>':'');
   return `<section class="band"><div class="wrap"><div class="crumbs" style="color:var(--mute)"><a href="#kurs">Конструкция</a> / ${esc(c.title)}</div><h1>${esc(c.title)}</h1>${(()=>{const L=toc.filter(([id])=>!/^h\d+$/.test(id));return L.length>1?`<nav class="ktoc" aria-label="Разделы главы">${L.map(([id,t])=>`<button type="button" data-to="${id}">${esc(t)}${id==='dip'?' (дополнительно)':''}</button>`).join('')}</nav>`:''})()}
   <div class="dwrap"><article class="dart">${c.slug==='obshchie'?liftLab():''}${c.slug==='operenie'?vtLab():''}${window.UCH?UCH.link(c.slug):''}${diaBlock(c.slug)}${vidBlock(c.slug)}${TMA}${kon}${terms}${D.length?(K?'<h2 class="diph" id="dip">Примеры конструкций</h2>':'')+body+`<p class="note">${'Источник текста и иллюстраций: выпускная квалификационная работа «<a href="https://project13309195.tilda.ws/" target="_blank" rel="noopener">Виртуальный кабинет конструкции самолётов</a>», Самарский университет.'}</p>`
      :K?'':`<h2>Разделы</h2><ol>${c.parts.map(t=>`<li style="margin:6px 0">${esc(t)}</li>`).join('')}</ol>`}${K?'<p class="note">Конспект подготовлен по учебникам Житомирского, Егера и Шульженко и проверен по самолётам класса.</p>':''}</article>
@@ -1327,7 +1337,7 @@ app.addEventListener('click',e=>{
   const th=e.target.closest('.dtoc .aside h3'); if(th&&innerWidth<=700){th.closest('.dtoc').classList.toggle('open');return}
   const phi=e.target.closest('[data-ph]'); if(phi){const sl=location.hash.slice(1).replace(/-foto$/,'');openLB((S.photos[sl]||[]).map(([f,c,cr])=>['img/photo/'+f,c,cr]),+phi.dataset.ph);return}
   const hsl=e.target.closest('[data-hs]'); if(hsl){sessionStorage.setItem('goHs',hsl.dataset.hs)}
-  const to=e.target.closest('[data-to]'); if(to){const d=to.closest('.dtoc');d&&d.classList.remove('open');document.getElementById(to.dataset.to).scrollIntoView({behavior:'smooth'});return}
+  const to=e.target.closest('[data-to]'); if(to){const d=to.closest('.dtoc');d&&d.classList.remove('open');const el=document.getElementById(to.dataset.to),ds=el.closest('details.dsec');if(ds)ds.open=true;el.scrollIntoView({behavior:'smooth'});return}
   const z=e.target.closest('[data-zoom]'); if(z){const g=z.dataset.zg||'',all=[...document.querySelectorAll('img[data-zoom]')].filter(i=>i.getAttribute('src')&&(i.dataset.zg||'')===g);openLB(all.map(i=>[i.dataset.full||i.getAttribute('src'),i.dataset.cap||'']),Math.max(0,all.indexOf(z)));return}
   const g=e.target.closest('[data-g]'); if(g){const el=document.getElementById('gal');el.scrollBy({left:+g.dataset.g*el.clientWidth*.8,behavior:'smooth'});return}
 });

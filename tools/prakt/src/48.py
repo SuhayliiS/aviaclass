@@ -57,11 +57,11 @@ D = dict(
              hint=('Проводка делится у гидроусилителя (8). Найдите, до или после него разрыв.', 'The linkage splits at the booster (8). See whether the break is before or after it.'),
              why=('У гидроусилителя (8) начинаются две ветви. Разрыв правой тяги отрезает только правый элерон.', 'Two branches start at the booster (8). A break in the right rod cuts off only the right aileron.')),
     ],
-    qr=dict(id='qr', k='choice', v='b', q=('Найдите элероны (13). Почему они стоят ближе к концам крыла, а не у фюзеляжа?', 'Find the ailerons (13). Why are they near the wing tips and not near the fuselage?'),
+    qr=dict(id='qr', k='choice', v='b', q=('Найдите элероны. Почему они стоят ближе к концам крыла, а не у фюзеляжа?', 'Find the ailerons. Why are they near the wing tips and not near the fuselage?'),
             o=[('Там крыло самое толстое', 'The wing is thickest there'), ('Там больше плечо силы', 'The arm of the force is longer there'), ('Там проводка короче', 'The linkage is shorter there')], a=1,
             e=[('Наоборот, к концу крыло тоньше.', 'On the contrary, the wing is thinner towards the tip.'), '', ('К концу крыла проводка длиннее, это видно по рисунку.', 'The linkage to the tip is longer, as the picture shows.')],
             hint=('Крен создаёт момент: сила, умноженная на расстояние до оси самолёта.', 'Roll is caused by a moment: force times the distance to the axis of the aircraft.'),
             why=('Момент крена равен силе, умноженной на плечо. Чем дальше элерон от фюзеляжа, тем больше момент от той же силы.', 'The rolling moment is force times arm. The farther the aileron is from the fuselage, the larger the moment from the same force.')),
     links=[dict(h='atlas.html#s21', t=('Лист атласа «Проводка управления: жёсткая и тросовая»', 'Atlas sheet on rigid and cable linkage (in Russian)')), dict(h='#uzly-50', t=('Плакат 50: та же колонка управляет рулём высоты', 'Poster 50: the same column controls the elevator'))],
-    src=('плакат 48 «Схема управления элеронами», Ту-114, лист 1', 'poster 48, aileron control of the Tu-114, sheet 1'),
+    src=('плакат 48 «Схема управления элеронами», Ту-114', 'poster 48, aileron control of the Tu-114'),
 )

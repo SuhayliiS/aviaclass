@@ -9,7 +9,7 @@ let undo=[];
 function before(){
   if(undo.length||own())return;
   // термины, части самолёта, разделы статьи, списки плакатов; ответы на вопросы остаются закрытыми
-  app.querySelectorAll('details.terms:not([open]),details.part:not([open]),details.eart:not([open]),details.wlist:not([open])')
+  app.querySelectorAll('details.terms:not([open]),details.part:not([open]),details.eart:not([open]),details.wlist:not([open]),details.dsec:not([open])')
     .forEach(d=>{d.open=true;undo.push(()=>{d.open=false})});
   app.querySelectorAll('a[href^="http"]').forEach(a=>{
     if(a.closest('.vidc,.gal,.exh')||a.matches('.vidc,.btn')||a.href.includes('/wiki/Category:'))return;

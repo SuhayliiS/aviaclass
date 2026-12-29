@@ -58,5 +58,5 @@ D = dict(
             hint=('Найдите голубой щиток и дугу с углом 50°.', 'Find the light blue panel and the arc marked 50°.'),
             why=('Интерцептор лежит на верхней поверхности перед закрылком. Когда он поднят, подъёмная сила этого участка падает.', 'The spoiler lies on the upper surface ahead of the flap. When it is raised, the lift of this area falls.')),
     links=[dict(h='atlas.html#s25', t=('Лист атласа об элеронах и интерцепторах Ту-154', 'Atlas sheet on the ailerons and spoilers of the Tu-154 (in Russian)')), dict(h='#uzly-77', t=('Плакат 77: элероны и элерон-интерцепторы Ту-154', 'Poster 77: ailerons and aileron-spoilers of the Tu-154'))],
-    src=('плакат 60 «Управление средними интерцепторами», Ту-154, лист 1', 'poster 60, middle spoiler control of the Tu-154, sheet 1'),
+    src=('плакат 60 «Управление средними интерцепторами», Ту-154', 'poster 60, middle spoiler control of the Tu-154'),
 )
