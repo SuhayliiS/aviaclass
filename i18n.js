@@ -260,7 +260,7 @@
     // название вкладки браузера: patches.js ставит его после каждой отрисовки, иногда до загрузки словаря
     var fixTitle = function () {
       var t0 = document.title; if (!t0 || !CY.test(t0)) return;
-      var t = T(t0) || t0.split(' — ').map(function (a) { return a.split(' · ').map(function (b) { return T(b) || b; }).join(' · '); }).join(' — ');
+      var t = T(t0) || t0.split(' — ').map(function (a) { var pm = /^(Poster \d+\. )(.+)$/.exec(a); if (pm) return pm[1] + (T(pm[2]) || pm[2]); return a.split(' · ').map(function (b) { return T(b) || b; }).join(' · '); }).join(' — ');
       if (t && t !== t0) document.title = t;
     };
     fixTitle();
