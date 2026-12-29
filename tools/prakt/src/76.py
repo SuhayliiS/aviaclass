@@ -1,6 +1,6 @@
 S = lambda x, y: (round(x / 664, 4), round(y / 900, 4))
 A = {'1': (131, 43, 131, 287), '3': (188, 43, 181, 284), '2': (137, 533, 137, 293), '4': (194, 533, 181, 296), '5': (251, 533, 217, 290), '6': (308, 533, 262, 296), '7': (365, 533, 349, 290), '8': (307, 861, 307, 753), '9': (364, 861, 322, 762), '13': (421, 861, 325, 752), '11': (478, 861, 352, 775), '10': (535, 861, 426, 805), '12': (592, 861, 444, 806)}
-Q = lambda n, x, y, dx=0, dy=0: (n, round((x + dx) / 1600, 4), round((y + dy) / 1048, 4))
+Q = lambda n, x, y: (n, round((x - 160) / 1065, 4), round((y - 207) / 983, 4))  # точки листа 6 при ширине 2000
 C = dict(w='#8a9099', i='#7fa36b', r='#7fa36b', v='#d98a3a', f='#c9b23c', a='#3f6fa8', h='#b5533a', b='#9aa0a6', s='#c9cdc4')
 D = dict(
     cmd=('Найдите на первом листе элерон и спойлеры, а на шестом проследите, как к ним идёт команда.', 'Find the aileron and the spoilers on sheet 1, then trace the command to them on sheet 6.'),
@@ -8,7 +8,7 @@ D = dict(
     min={'b': 760},
     names={'a': {0: '', 1: '', 2: ''}},
     drawn={'a': {n: S(v[0], v[1]) + S(v[2], v[3]) for n, v in A.items()}},
-    marks={'b': [Q('1', 690, 90), Q('1', 911, 90), Q('2', 992, 140, -26), Q('5', 719, 357, -45), Q('5', 695, 518, -45), Q('6', 800, 326), Q('РП-69', 862, 470), Q('7', 714, 858), Q('8', 417, 932, 28), Q('10', 1090, 1000)]},
+    marks={'b': [Q('1', 631, 238), Q('1', 833, 238), Q('2', 885, 290), Q('5', 672, 511), Q('5', 668, 672), Q('6', 719, 494), Q('РП-69', 813, 649), Q('7', 708, 1000), Q('8', 409, 1080), Q('10', 343, 1158), Q('10', 1064, 1118)]},
     pts={
         '1': (('Штурвалы пилотов', 'Pilots’ control wheels'), ('Поворот штурвала задаёт крен.', 'Turning the wheel commands roll.')),
         '2': (('Ручка «Спойлеры»', '“Spoilers” lever'), ('Ею пилоты выпускают спойлеры при торможении.', 'The pilots use it to extend the spoilers for braking.')),
@@ -34,7 +34,7 @@ D = dict(
         dict(v='b', hl=['1', '5'], t=('От штурвала', 'From the wheel'), x=('Пилот поворачивает штурвал (1). Проводки двух бортов соединены механизмами расцепления (5), поэтому оба штурвала движутся вместе.', 'The pilot turns the wheel (1). The linkages of the two sides are joined by the disconnect mechanisms (5), so both wheels move together.')),
         dict(v='b', hl=['РП-69'], t=('Усиление', 'Boost'), x=('Вспомогательный рулевой привод РП-69 с помощью гидравлики двигает проводку дальше, через пружинную тягу.', 'The RP-69 auxiliary actuator uses hydraulics to move the linkage further, through a spring rod.')),
         dict(v='b', hl=['7', '2'], t=('Сложение команд', 'Mixing'), x=('В смесительный механизм (7) приходят две команды: крен от штурвала и торможение от ручки «Спойлеры» (2).', 'Two commands come to the mixer (7): roll from the wheel and braking from the “Spoilers” lever (2).')),
-        dict(v='b', hl=['8', '10'], t=('К приводам', 'To the actuators'), x=('Распределительные механизмы (8) открывают жидкость приводам спойлеров. Рулевые приводы (10) отклоняют элерон.', 'The distributors (8) supply fluid to the spoiler actuators. Actuators (10) deflect the aileron.')),
+        dict(v='b', hl=['8', '10'], t=('К приводам', 'To the actuators'), x=('Распределительные механизмы (8) открывают жидкость приводам спойлеров. Рулевые приводы (10) отклоняют элерон. Команда к ним идёт от штурвалов отдельной тягой, мимо смесительного механизма.', 'The distributors (8) supply fluid to the spoiler actuators. Actuators (10) deflect the aileron. Their command comes from the wheels through a separate rod and bypasses the mixer.')),
         dict(v='c', hl=[], t=('Замок расцепления', 'Disconnect lock'), x=('Замок закрыт: шток пиромеханизма опущен, кулачковый вал не выпускает упор, и проводки связаны. Замок открыт: шток поднят, вал повернулся, и проводки двух бортов движутся отдельно.', 'Lock closed: the rod is down, the cam shaft holds the stop and the linkages are joined. Lock open: the rod is up, the shaft has turned and the two linkages move separately.')),
     ]),
     m3d=dict(lead=('Модель узла рулевых приводов правого элерона с листа 3.', 'A model of the right aileron actuator group from sheet 3.'), orbit='205deg 60deg 85%', t=('Узел рулевых приводов элерона', 'Aileron actuator group'),
@@ -58,7 +58,7 @@ D = dict(
         dict(id='path', k='order', lvl=2, v='b', q=('Соберите путь команды от штурвала к секциям спойлеров по схеме листа 6.', 'Build the path of the command from the wheel to the spoilers, using the diagram on sheet 6.'),
              items=[('Штурвал (1)', 'Control wheel (1)'), ('Механизмы расцепления (5)', 'Disconnect mechanisms (5)'), ('Вспомогательный рулевой привод РП-69', 'RP-69 auxiliary actuator'), ('Пружинная тяга', 'Spring rod'), ('Смесительный механизм (7)', 'Mixer (7)'), ('Распределительные механизмы МР-30ТН (8)', 'MR-30TN distributors (8)'), ('Приводы спойлеров (11)', 'Spoiler actuators (11)')], mix=[4, 0, 6, 2, 5, 3, 1],
              hint=('Команда сначала усиливается, потом складывается с командой ручки, потом раздаётся по крылу.', 'The command is first boosted, then mixed with the lever command, then distributed along the wing.'),
-             why=('Так описано на листе 6: механизмы расцепления, РП-69, пружинная тяга, смесительный механизм, затем МР-30ТН. Последними движутся приводы секций.', 'Sheet 6 gives this order: disconnect mechanisms, RP-69, spring rod, mixer, then MR-30TN. The section actuators move last.')),
+             why=('Так команда идёт на схеме листа 6: механизмы расцепления, РП-69, пружинная тяга, смесительный механизм, затем МР-30ТН. Последними движутся приводы секций.', 'Sheet 6 gives this order: disconnect mechanisms, RP-69, spring rod, mixer, then MR-30TN. The section actuators move last.')),
         dict(id='mode', k='match', lvl=2, q=('Лист 3 даёт три наибольших угла спойлеров. Сопоставьте режимы и углы.', 'Sheet 3 gives three maximum spoiler angles. Match the modes and the angles.'),
              l=[('Элеронный: управляет штурвал', 'Aileron mode: the wheel commands'), ('Тормозной: управляет ручка', 'Braking mode: the lever commands'), ('Смешанный: работают оба', 'Mixed mode: both command')], r=[('38°', '38°'), ('40°', '40°'), ('22°', '22°')], a=[2, 0, 1],
              hint=('В элеронном режиме спойлер только помогает элерону. Угол элерона на листе ±22°.', 'In aileron mode the spoiler only helps the aileron. The aileron angle on the sheet is ±22°.'),
