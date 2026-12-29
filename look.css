@@ -276,3 +276,7 @@ nav.tour a{background:transparent!important;border:0!important;border-top:1px so
 .dsec>summary .dh{margin:0!important;font-size:18px}.dsec[open]{padding-bottom:14px}
 /* схемы узлов на вкладке «Чертежи»: номер плаката под подписью, а не узкой колонкой */
 #app .dgrid figcaption{display:block!important}#app .dgrid figcaption a{display:block;margin-top:2px;white-space:nowrap}
+/* темы истории: сначала название, потом пояснение */
+.etiles .tile p{order:-1}
+/* длинные названия организаций на телефоне не шире экрана */
+#app .ehead h1{overflow-wrap:anywhere;hyphens:auto}@media(max-width:600px){#app .ehead h1{font-size:28px}}
