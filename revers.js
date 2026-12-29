@@ -149,8 +149,10 @@ window.REV=(()=>{
  /* рендеры серии в Blender с реальными материалами (29.12): img/revers/ren/<слаг>-NN.webp */
  const RENV=[['01','Общий вид'],['02','Вид сзади'],['03','Разрез'],['04','Силовая схема'],['05','Разборка на агрегаты'],['06','Кабина экипажа'],['07','Двигатель'],['08','Шасси'],['09','Шпангоуты'],['10','Крыло'],['11','Хвостовая часть']];
  const REN={'tu-134-blender':'tu-134','an-12-blender':'an-12','an-24-blender':'an-24','tu-114-blender':'tu-114','tu-144-blender':'tu-144','mig-17-blender':'mig-17','mig-23-blender':'mig-23','su-9-blender':'su-9'};
+ /* модели tools/3d: 4 вида (общий, сзади, разрез, силовая схема) */
+ const REN4=Object.fromEntries(['mig-9','il-10','mig-15bis','tu-124','tu-104','il-14','il-28','a-20','p-63','yak-25','yak-26','su-15','su-17','tu-154','a-27m','il-18','il-86','an-124'].map(x=>[x+'-blender',x]));
  const RENS={'an-24':{'11':'Пассажирский салон'},'tu-114':{'11':'Пассажирский салон'}};
- function renGal(id){const s=REN[id];if(!s)return '';return `<h2>Рендеры в Blender</h2><p class="small mute">Материалы по сканам настоящих поверхностей: дюраль, эмаль, грунт, сталь, хром, резина, кожа.</p><div class="rvren">${RENV.map(([n,c])=>{c=(RENS[s]||{})[n]||c;return `<figure><img data-zoom src="img/revers/ren/${s}-${n}.webp" alt="${e(c)}" loading="lazy" width="960" height="540"><figcaption class="small mute">${e(c)}</figcaption></figure>`}).join('')}</div>`}
+ function renGal(id){let s=REN[id],nv=11;if(!s){s=REN4[id];nv=4}if(!s)return '';return `<h2>Рендеры в Blender</h2><p class="small mute">Материалы по сканам настоящих поверхностей: дюраль, эмаль, грунт, сталь, хром, резина, кожа.</p><div class="rvren">${RENV.slice(0,nv).map(([n,c])=>{c=(RENS[s]||{})[n]||c;return `<figure><img data-zoom src="img/revers/ren/${s}-${n}.webp" alt="${e(c)}" loading="lazy" width="960" height="540"><figcaption class="small mute">${e(c)}</figcaption></figure>`}).join('')}</div>`}
  function page(id){
   if(id==='fs-il-2')id='il-2';
   const it=R.items.find(i=>i.id===id)||fsItem(id)||scItem(id); if(!it) return null;
