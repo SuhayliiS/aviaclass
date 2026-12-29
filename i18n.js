@@ -180,7 +180,7 @@
   window.__i18nT = function (x) { return T(x); };
   function T(s) {
     var k = s.replace(/\s+/g, ' ').trim();
-    if (/^[−-]?\d{1,3}(?:[\u00a0\u202f ]\d{3})*,\d+$/.test(k)) return k.replace(',', '.').replace(/[\u00a0\u202f ]/g, ',');
+    if (/^[±+−-]?\d{1,3}(?:[\u00a0\u202f ]\d{3})*,\d+$/.test(k)) return k.replace(',', '.').replace(/[\u00a0\u202f ]/g, ',');
     if (!k || !CY.test(k)) return null;
     var v = D[k];
     if (v != null) return v;
