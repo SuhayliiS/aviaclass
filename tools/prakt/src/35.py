@@ -3,8 +3,8 @@ D = dict(
     cmd=('Найдите пружину и две ветви графика: правую и левую.', 'Find the spring and the two branches of the graph, right and left.'),
     views=[('a', ('Вид с окном в цилиндре', 'View with a window in the cylinder')), ('s', ('Продольный разрез', 'Longitudinal section')), ('g', ('График работы', 'Force and travel graph'))],
     min={'a': 740, 's': 740},
-    names={'a': dict(enumerate(['2', '4', '3', '1', '5', '6', '7', '8', '9'])), 's': dict(enumerate(['2', '4', '3', '1', '5', '6', '7', '8', '9'])), 'g': {0: ''}},
-    marks={'g': [('A', .55, .34, .465, .2606), ('B', .93, .24, .859, .1636), ('C', .38, .77, .465, .8485), ('D', .13, .84, .0705, .9455)]},
+    names={'s': {0: '2', 1: '4', 2: '3', 3: '1', 4: '5', 5: '6', 6: '7', 7: '8', 8: '9'}, 'g': {0: ''}},
+    marks={'g': [('A', 0.55, 0.34, 0.465, 0.2606), ('B', 0.93, 0.24, 0.859, 0.1636), ('C', 0.38, 0.77, 0.465, 0.8485), ('D', 0.13, 0.84, 0.0705, 0.9455)]},
     pts={
         '1': (('Крышка с ушками', 'Cover with lugs'), ('Закрывает цилиндр (5), ушки служат для крепления.', 'Closes the cylinder (5); the lugs are used for attachment.')),
         '2': (('Вкладыш', 'Insert'), ('Опора левого конца пружины (4).', 'The seat of the left end of the spring (4).')),
@@ -21,9 +21,9 @@ D = dict(
         'D': (('Конец левой ветви', 'End of the left branch'), ('Ход 51 мм и усилие 128 кгс в другую сторону.', 'Travel 51 mm and force 128 kgf in the other direction.')),
     },
     find=[
-        dict(p='4', hint=('Она стоит между двумя белыми вкладышами.', 'It sits between two white inserts.')),
+        dict(p='4', hint=('Она стоит между двумя вкладышами.', 'It sits between two inserts.')),
         dict(p='7', hint=('Стержень, который выходит из цилиндра через гайку.', 'The bar that leaves the cylinder through the nut.'), miss={'6': ('Это гайка. Нужная деталь проходит через неё.', 'This is the nut. The part you need passes through it.'), '9': ('Это наконечник на конце нужной детали.', 'This is the end fitting on the part you need.')}),
-        dict(p='B', q=('Найдите на графике конец хода при положительном усилии.', 'Find the end of travel on the graph for a positive force.'), hint=('Самая правая точка красной линии.', 'The rightmost point of the red line.'), miss={'D': ('Это конец хода при отрицательном усилии.', 'This is the end of travel for a negative force.')}),
+        dict(p='B', q=('Найдите на графике конец хода при положительном усилии.', 'Find the end of travel on the graph for a positive force.'), hint=('Самая правая точка линии.', 'The rightmost point of the line.'), miss={'D': ('Это конец хода при отрицательном усилии.', 'This is the end of travel for a negative force.')}),
     ],
     steps=dict(h=('Две ветви одной характеристики', 'Two branches of one graph'), list=[
         dict(v='g', hl=['A', 'C'], t=('Начало', 'Start'), x=('По горизонтали ход S в миллиметрах, по вертикали усилие P в килограммах силы. Пока усилие меньше 96 кгс, шток стоит.', 'The horizontal axis is travel S in millimetres, the vertical axis is force P in kilograms-force. While the force is below 96 kgf the rod does not move.')),
@@ -53,11 +53,11 @@ D = dict(
              hint=('Как меняется сила на руле с ростом скорости при том же угле?', 'How does the force on the rudder change with speed at the same angle?'),
              why=('С ростом скорости тот же угол руля даёт намного большую силу на оперении. Большое усилие на педалях предупреждает лётчика и мешает резко отклонить руль.', 'As speed grows, the same rudder angle gives a much larger force on the tail. A large pedal force warns the pilot and prevents a sharp deflection.')),
     ],
-    qr=dict(id='qr', k='choice', q=('Проследите красную линию графика вверх от нуля. При каком усилии шток трогается с места?', 'Follow the red line of the graph up from zero. At what force does the rod start to move?'),
+    qr=dict(id='qr', k='choice', q=('Проследите на графике ось усилия вверх от нуля до начала наклонной линии. При каком усилии шток трогается с места?', 'Follow the force axis of the graph up from zero to the start of the sloping line. At what force does the rod start to move?'),
             o=[('Около 51 кг', 'About 51 kg'), ('Около 96 кг', 'About 96 kg'), ('Около 128 кг', 'About 128 kg')], a=1,
             e=[('51 это ход в миллиметрах, он отложен по горизонтали.', '51 is the travel in millimetres, plotted along the horizontal axis.'), '', ('При 128 кг ход уже закончился.', 'At 128 kg the travel has already ended.')],
-            hint=('Найдите, где вертикальная линия становится наклонной.', 'Find where the vertical line becomes sloping.'),
-            why=('До 96 кг линия вертикальна, ход равен нулю. Дальше шток начинает двигаться.', 'Up to 96 kg the line is vertical and the travel is zero. After that the rod starts to move.')),
+            hint=('Найдите, где от оси отходит наклонная линия.', 'Find where the sloping line leaves the axis.'),
+            why=('До 96 кг ход равен нулю. Дальше шток начинает двигаться.', 'Up to 96 kg the travel is zero. After that the rod starts to move.')),
     links=[dict(h='atlas.html#s24', t=('Лист атласа «Загружатели, триммерный эффект, пружинные тяги»', 'Atlas sheet on feel units, trim effect and spring rods (in Russian)')), dict(h='#uzly-36', t=('Плакат 36: взлётно-посадочный загружатель руля направления', 'Poster 36: take-off and landing rudder feel unit'))],
     src=('плакат 35 «Полётный пружинный загружатель руля направления», лист 1', 'poster 35, in-flight rudder feel unit, sheet 1'),
 )

@@ -1,10 +1,10 @@
 W = lambda z, i: [[z, ('Вы провели линию из нуля. На графике она начинается с 80.', 'You drew the line from zero. On the graph it starts at 80.')], [i, ('Это только прибавка на наклонном участке. К ней надо добавить начальные 80.', 'This is only the increment on the sloping part. Add the initial 80.')]]
 D = dict(
     cmd=('Найдите на узле A шток и вильчатый наконечник.', 'Find the rod and the fork end on detail A.'),
-    views=[('n', ('Узел A, левый конец', 'Detail A, left end')), ('a', ('Продольный разрез', 'Longitudinal section')), ('d', ('Правый конец', 'Right end')), ('g', ('График работы', 'Force and travel graph'))],
+    views=[('n', ('Узел A, левый конец', 'Detail A, left end')), ('a', ('Тяга с окном в цилиндре', 'The rod with a window in the cylinder')), ('d', ('Правый конец', 'Right end')), ('g', ('График работы', 'Force and travel graph'))],
     min={'a': 780},
-    names={'n': dict(enumerate(['3', '5', '1', '2', '4', '6'])), 'a': dict(enumerate(['7', '9', '10', '11', '1', '8', '12'])), 'd': {0: '11', 1: '12'}},
-    marks={'g': [('M', .56, .36, .448, .306), ('N', .93, .05, .828, .0907), ('K', .76, .26, .638, .198), ('S', .638, .60, .638, .523), ('P', .33, .198, .448, .198)]},
+    names={'n': dict(enumerate(['3', '5', '1', '2', '4', '6']))},
+    marks={'g': [('M', 0.56, 0.36, 0.448, 0.306), ('N', 0.93, 0.05, 0.828, 0.0907), ('K', 0.76, 0.26, 0.638, 0.198), ('S', 0.638, 0.6, 0.638, 0.523), ('P', 0.33, 0.198, 0.448, 0.198)]},
     pts={
         '1': (('Вильчатый наконечник', 'Fork end'), ('Левый конец тяги. Соединяет её с проводкой управления.', 'The left end of the unit. It joins the control linkage.')),
         '2': (('Контргайка', 'Lock nut'), ('Стопорит резьбу наконечника (1) на штоке (3).', 'Locks the thread of the fork end (1) on the rod (3).')),
@@ -60,8 +60,8 @@ D = dict(
     ],
     qr=dict(id='qr', k='choice', q=('Сравните два конца тяги. Чем левый отличается от правого?', 'Compare the two ends of the unit. How does the left one differ from the right one?'),
             o=[('Ничем, они одинаковые', 'It does not, they are the same'), ('Слева ушко, справа вилка', 'Eye on the left, fork on the right'), ('Слева вилка, справа ушко', 'Fork on the left, eye on the right')], a=2,
-            e=[('У одного конца есть паз между двумя щеками, у другого нет.', 'One end has a slot between two cheeks, the other has not.'), ('Наоборот: паз между щеками виден слева.', 'The other way round: the slot between the cheeks is on the left.'), ''],
-            hint=('Найдите конец с пазом. Он крупно показан на узле A.', 'Find the end with a slot. Detail A shows it enlarged.'),
+            e=[('У одного конца есть паз между двумя щеками, у другого нет.', 'One end has a slot between two cheeks, the other has not.'), ('Наоборот: вилка стоит слева, это деталь 1.', 'The other way round: the fork is on the left, it is part 1.'), ''],
+            hint=('Прочитайте под рисунком названия деталей 1 и 12.', 'Read the names of parts 1 and 12 under the picture.'),
             why=('Слева вильчатый наконечник (1), справа плоский ушковый (12). В паз вилки входит ушко соседней детали.', 'The fork end (1) is on the left and the flat eye end (12) is on the right. The eye of the next part fits into the slot of a fork.')),
     links=[dict(h='atlas.html#s24', t=('Лист атласа «Загружатели, триммерный эффект, пружинные тяги»', 'Atlas sheet on feel units, trim effect and spring rods (in Russian)')), dict(h='#uzly-32', t=('Плакат 32: пружинная тяга руля высоты', 'Poster 32: elevator spring rod'))],
     src=('плакат 33 «Пружинная тяга элеронов», лист 1', 'poster 33, aileron spring rod, sheet 1'),

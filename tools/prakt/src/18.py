@@ -1,7 +1,7 @@
 D = dict(
     cmd=('Найдите неподвижный стабилизатор и отклоняемый руль высоты.', 'Find the fixed stabilizer and the movable elevator.'),
     views=[('a', ('Оперение на самолёте', 'Tail on the aircraft')), ('b', ('Киль и стабилизатор без рулей', 'Fin and stabilizer without the control surfaces'))],
-    names={'a': {0: '2', 1: '1', 2: '3', 3: '4', 4: '6', 5: '7', 6: '5'}, 'b': {0: '1', 1: '3', 2: '4', 3: '7'}},
+    marks={'a': [('1', 0.3037, 0.1433, 0.5111, 0.2679), ('2', 0.9407, 0.2679, 0.763, 0.2679), ('3', 0.0963, 0.486, 0.3926, 0.5452), ('4', 0.9407, 0.4237, 0.7333, 0.4984), ('5', 0.9407, 0.8676, 0.8548, 0.7741), ('6', 0.9556, 0.7508, 0.923, 0.6277), ('7', 0.3185, 0.9688, 0.3926, 0.8287)], 'b': [('1', 0.9239, 0.2121, 0.7111, 0.3636), ('3', 0.2184, 0.8788, 0.3863, 0.7273), ('4', 0.2184, 0.5303, 0.2296, 0.6788), ('7', 0.5431, 0.9242, 0.7783, 0.8485)]},
     pts={
         '1': (('Киль', 'Fin'), ('Неподвижная часть вертикального оперения. Возвращает самолёт к прежнему курсу, если его развернуло.', 'The fixed part of the vertical tail. It brings the aircraft back to its heading after a disturbance.')),
         '2': (('Руль направления', 'Rudder'), ('Подвижная часть вертикального оперения. Навешен на киль, поворачивает самолёт влево и вправо.', 'The movable part of the vertical tail. It is hinged to the fin and yaws the aircraft left and right.')),
@@ -14,7 +14,7 @@ D = dict(
     find=[
         dict(p='1', hint=('Вертикальная неподвижная поверхность над фюзеляжем.', 'The fixed vertical surface above the fuselage.'),
              miss={'2': ('Это подвижная часть за килем. Нужна неподвижная.', 'This is the movable part behind the fin. Look for the fixed one.'), '3': ('Это горизонтальная поверхность. Киль стоит вертикально.', 'This surface is horizontal. The fin is vertical.')}),
-        dict(p='2', hint=('Подвижная часть за килем. На листе она выделена синим.', 'The movable part behind the fin. It is blue on the sheet.'),
+        dict(p='2', hint=('Подвижная часть за килем. Граница между ними идёт по тёмной линии с узлами навески.', 'The movable part behind the fin. The dark line with the hinges separates them.'),
              miss={'4': ('Руль высоты стоит на горизонтальном оперении и меняет тангаж. Руль направления стоит на киле.', 'The elevator is on the horizontal tail and changes pitch. The rudder is on the fin.')}),
         dict(p='4', hint=('Ищите подвижную часть на горизонтальной поверхности.', 'Look for the movable part of the horizontal surface.'),
              miss={'3': ('Стабилизатор неподвижен. Руль высоты навешен на него сзади.', 'The stabilizer is fixed. The elevator is hinged behind it.'), '2': ('Это руль направления: он стоит на вертикальном оперении.', 'This is the rudder: it is on the vertical tail.')}),
@@ -30,12 +30,12 @@ D = dict(
              r=[('Крен: одно крыло вверх, другое вниз', 'Roll: one wing up, the other down'), ('Тангаж: нос вверх или вниз', 'Pitch: nose up or down'), ('Рыскание: нос влево или вправо', 'Yaw: nose left or right')], a=[1, 2],
              hint=('Посмотрите, как стоит руль. Сила направлена поперёк его поверхности.', 'See how the surface is placed. The force acts across it.'),
              why=('Руль высоты лежит горизонтально, сила на нём направлена вверх или вниз и меняет тангаж. Руль направления стоит вертикально, сила на нём боковая и меняет рыскание. Креном управляют элероны на крыле.', 'The elevator is horizontal, its force acts up or down and changes pitch. The rudder is vertical, its force acts sideways and changes yaw. Roll is controlled by the ailerons on the wing.')),
-        dict(id='taper', k='num', lvl=2, sheet=1, q=('По размерам листа корневая хорда горизонтального оперения 2,37 м, концевая 1,18 м. Найдите сужение.', 'The sheet gives a root chord of 2.37 m and a tip chord of 1.18 m for the horizontal tail. Find the taper ratio.'),
+        dict(id='taper', k='num', lvl=2, sheet=1, q=('Корневая хорда горизонтального оперения 2,37 м, концевая 1,18 м. Найдите сужение.', 'The horizontal tail has a root chord of 2.37 m and a tip chord of 1.18 m. Find the taper ratio.'),
              ans=('Сужение', 'Taper ratio'), nounit=1, tol=.05,
              sets=[dict(a=2.0085, wrong=[[.4979, ('Вы разделили концевую хорду на корневую. На листе сужение дано как отношение корневой хорды к концевой.', 'You divided the tip chord by the root chord. The sheet gives taper as root chord over tip chord.')], [1.19, ('Это разность хорд в метрах. Сужение показывает, во сколько раз одна хорда больше другой.', 'This is the difference of the chords in metres. Taper shows how many times one chord is larger than the other.')]])],
              hint=('Сужение показывает, во сколько раз корневая хорда больше концевой.', 'Taper shows how many times the root chord is larger than the tip chord.'),
              why=('2,37 / 1,18 ≈ 2,0. Единицы сократились, поэтому сужение безразмерно. В таблице листа тоже стоит 2.', '2.37 / 1.18 ≈ 2.0. The units cancel, so taper has no unit. The table on the sheet also gives 2.')),
-        dict(id='aspect', k='num', lvl=2, sheet=1, q=('Размах горизонтального оперения по листу 7,10 м, хорды 2,37 и 1,18 м. Примите форму в плане за две одинаковые трапеции. Найдите удлинение λ = l² / S.', 'The span of the horizontal tail on the sheet is 7.10 m, the chords are 2.37 and 1.18 m. Take the planform as two equal trapezoids. Find the aspect ratio λ = l² / S.'),
+        dict(id='aspect', k='num', lvl=2, sheet=1, q=('Размах горизонтального оперения 7,10 м, хорды 2,37 и 1,18 м. Примите форму в плане за две одинаковые трапеции. Найдите удлинение λ = l² / S.', 'The span of the horizontal tail is 7.10 m, the chords are 2.37 and 1.18 m. Take the planform as two equal trapezoids. Find the aspect ratio λ = l² / S.'),
              ans=('Удлинение λ', 'Aspect ratio λ'), nounit=1, tol=.06,
              sets=[dict(a=4.0, wrong=[[2.0, ('Похоже, площадь получилась вдвое больше. Средняя хорда равна полусумме хорд.', 'The area seems to be twice too large. The mean chord is half the sum of the chords.')], [8.0, ('Похоже, взята площадь одной половины. В формулу входит площадь всего оперения.', 'It looks like the area of one half was used. The formula needs the area of the whole tail.')]])],
              hint=('Сначала найдите площадь: размах, умноженный на среднюю хорду.', 'Find the area first: the span times the mean chord.'),

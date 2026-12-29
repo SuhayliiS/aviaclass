@@ -1,7 +1,7 @@
 D = dict(
     cmd=('Найдите ось колеса на общем виде и на крупном рисунке.', 'Find the wheel axle in the general view and in the enlarged one.'),
     views=[('a', ('Общий вид опоры', 'General view of the leg')), ('b', ('Узел колеса', 'Wheel unit'))],
-    names={'a': {0: '1', 1: '3', 2: '2', 3: '4', 4: '5', 5: '6', 6: '', 7: '7'}, 'b': {0: '8', 1: '10', 2: '9', 3: '11'}},
+    marks={'a': [('1', 0.8039, 0.0461, 0.5275, 0.0513), ('2', 0.8039, 0.1895, 0.5941, 0.2), ('3', 0.049, 0.3355, 0.1765, 0.2039), ('4', 0.9412, 0.3803, 0.8118, 0.5), ('5', 0.3137, 0.6118, 0.5784, 0.6303), ('6', 0.9412, 0.7474, 0.7941, 0.7487), ('7', 0.0784, 0.9013, 0.3275, 0.9487)], 'b': [('8', 0.5748, 0.0855, 0.4551, 0.2145), ('9', 0.7323, 0.2829, 0.685, 0.5118), ('10', 0.9606, 0.3618, 0.8724, 0.4763), ('11', 0.7165, 0.8882, 0.5134, 0.625)]},
     pts={
         '1': (('Траверса', 'Cross-beam'), ('Верх стойки. На ней опора поворачивается при уборке и выпуске.', 'The top of the leg. The leg turns on it during retraction and extension.')),
         '2': (('Стойка (цилиндр амортизатора)', 'Leg (shock strut cylinder)'), ('Несёт нагрузку от колеса к траверсе (1).', 'Carries the load from the wheel to the cross-beam (1).')),
@@ -18,7 +18,7 @@ D = dict(
     find=[
         dict(p='11', hint=('Она проходит через центр колеса, снаружи на ней гайка.', 'It passes through the centre of the wheel and has a nut on the end.'),
              miss={'10': ('Гайка только удерживает колесо. Ось проходит внутри неё.', 'The nut only keeps the wheel in place. The axle goes through it.'), '8': ('Это корпус тормоза, он больше и стоит вокруг оси.', 'This is the brake housing. It is larger and sits around the axle.')}),
-        dict(p='9', q=('Найдите соединение, через которое тормозной момент переходит на ось.', 'Find the joint that passes the brake torque to the axle.'), hint=('Мелкие зубья рядом с гайкой.', 'Small teeth next to the nut.'),
+        dict(p='9', q=('Найдите соединение, через которое тормозной момент переходит на ось.', 'Find the joint that passes the brake torque to the axle.'), hint=('Продольные выступы на оси рядом с гайкой.', 'Lengthwise ridges on the axle next to the nut.'),
              miss={'10': ('Гайка держит колесо вдоль оси. Момент передают зубья.', 'The nut holds the wheel along the axle. The teeth pass the torque.')}),
         dict(p='6', hint=('Массивная деталь между амортизатором и колесом.', 'The massive part between the shock strut and the wheel.'),
              miss={'4': ('Это короткое звено между рычагом и стойкой.', 'This is the short link between the lever and the leg.')}),
@@ -50,10 +50,10 @@ D = dict(
              hint=('Момент начинается там, где есть трение. Дальше ищите соединения, которые не проворачиваются.', 'The torque starts where there is friction. Then look for joints that cannot turn.'),
              why=('Трение в колесе, корпус тормоза (8), шлицы (9), ось (11), рычаг (6). Здесь начало пути внутри колеса, а не на земле под его центром.', 'Friction in the wheel, brake housing (8), splines (9), axle (11), lever (6). This path starts inside the wheel and not at the ground under its centre.')),
     ],
-    qr=dict(id='qr', k='choice', v='a', q=('Посмотрите, как закреплено колесо. С скольких сторон его держит рычаг?', 'See how the wheel is held. On how many sides does the lever support it?'),
+    qr=dict(id='qr', k='choice', v='a', q=('Посмотрите, как ось колеса закреплена в рычаге. С скольких сторон его держит рычаг?', 'See how the wheel axle is fixed in the lever. On how many sides does the lever support it?'),
             o=[('С двух сторон, как вилка велосипеда', 'On both sides, like a bicycle fork'), ('С одной стороны', 'On one side'), ('Рычаг колеса не касается, его держит цилиндр', 'The lever does not hold it, actuator does')], a=1,
-            e=[('Снаружи колеса видны только тормоз и гайка. Второй щеки рычага там нет.', 'Only the brake and the nut are seen outside the wheel. There is no second arm.'), '', ('Цилиндр присоединён к стойке и поворачивает всю опору.', 'Actuator is joined to the leg and turns the whole leg.')],
-            hint=('Сравните наружную сторону колеса с внутренней.', 'Compare the outer side of the wheel with the inner one.'),
+            e=[('На наружном конце оси стоит только гайка. Второй щеки рычага там нет.', 'Only the nut sits on the outer end of the axle. There is no second arm.'), '', ('Цилиндр присоединён к стойке и поворачивает всю опору.', 'Actuator is joined to the leg and turns the whole leg.')],
+            hint=('Проследите, где ось выходит из рычага. Есть ли опора на другом её конце?', 'See where the axle leaves the lever. Is there a support at its other end?'),
             why=('Рычаг держит ось только с внутренней стороны. Поэтому он назван полувилкой, а колесо снимают наружу, отвернув гайку.', 'The lever holds the axle only on the inner side. That is why it is called a half-fork, and the wheel comes off outwards after nut is removed.')),
     links=[dict(h='atlas.html#s11', t=('Лист атласа «Схемы шасси»', 'Atlas sheet on landing gear layouts (in Russian)')), dict(h='#uzly-39', t=('Плакат 39: тормозное колесо КТ-85/2', 'Poster 39: KT-85/2 brake wheel'))],
     src=('плакат 27 «Основная опора шасси», Су-9, лист 1', 'poster 27, main landing gear of the Su-9, sheet 1'),

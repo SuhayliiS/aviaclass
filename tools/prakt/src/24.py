@@ -2,8 +2,7 @@ W = lambda ax, two: [[ax, ('Вы разделили на три. Три оси, 
 D = dict(
     cmd=('Найдите колёса, тележку и место, где стойка крепится к крылу.', 'Find the wheels, the bogie and the place where the leg is attached to the wing.'),
     views=[('a', ('Общий вид опоры', 'General view of the leg')), ('b', ('Крепление стойки к заднему лонжерону', 'Attachment of the leg to the rear spar')), ('c', ('Б–Б: верхний узел подкоса-цилиндра', 'Section Б–Б: upper joint of the brace actuator'))],
-    names={'b': {6: ''}}, min={'a': 600, 'b': 520},
-    drawn={'a': {'9': (.5946, .6231, .5034, .6175), '13': (.2962, .7163, .4291, .7107), '8': (.2511, .9499, .3209, .8387)}},
+    min={'a': 600, 'b': 520},
     pts={
         '1': (('Амортизационная стойка', 'Shock strut'), ('Траверса и цилиндр одной деталью. Внутри цилиндра ходит шток (9).', 'The cross-beam and the cylinder in one piece. The piston (9) slides inside the cylinder.')),
         '2': (('Узлы крепления на заднем лонжероне', 'Fittings on the rear spar'), ('Два соосных узла. Через них сила уходит в крыло.', 'Two coaxial fittings. The force goes into the wing through them.')),
@@ -48,7 +47,7 @@ D = dict(
              ans=('Сила на колесо', 'Load per wheel'), units=[[('кН', 'kN'), 1], [('Н', 'N'), .001]], tol=.2,
              sets=[dict(t=('240 кН', '240 kN'), p={'r': '240'}, a=40, sol=('Три оси по два колеса дают 6 колёс. 240 / 6 = 40 кН.', 'Three axles with two wheels each make 6 wheels. 240 / 6 = 40 kN.'), wrong=W(80, 20)),
                    dict(t=('300 кН', '300 kN'), p={'r': '300'}, a=50, sol=('Три оси по два колеса дают 6 колёс. 300 / 6 = 50 кН.', 'Three axles with two wheels each make 6 wheels. 300 / 6 = 50 kN.'), wrong=W(100, 25))],
-             hint=('Посчитайте колёса на общем виде. За передними стоят задние.', 'Count the wheels in the general view. There are more behind the front ones.')),
+             hint=('Посчитайте оси на общем виде: колёса показаны окружностями. На каждой оси стоит пара колёс.', 'Count the axles in the general view: the wheels are shown as circles. Each axle carries a pair of wheels.')),
         dict(id='twist', k='choice', lvl=2, v='a', q=('Что удерживает шток амортизатора (9) от проворота вокруг своей оси?', 'What keeps the shock strut piston (9) from rotating about its axis?'),
              o=[('Стабилизирующий амортизатор (13)', 'Bogie damper (13)'), ('Подкос-цилиндр (11)', 'Brace actuator (11)'), ('Шлиц-шарнир (10)', 'Torque links (10)')], a=2,
              e=[('Он удерживает тележку от качания вверх и вниз.', 'It keeps the bogie from pitching up and down.'), ('Он держит всю стойку, но со штоком напрямую не связан.', 'It holds the whole leg but is not joined directly to the piston.'), ''],
