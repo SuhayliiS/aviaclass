@@ -47,7 +47,7 @@ D = dict(
              hint=('У силы появилось плечо относительно центра группы.', 'The force now has an arm about the centre of the group.'),
              why=('Момент равен силе, умноженной на плечо. Болты уравновешивают и силу, и момент, поэтому к доле F/n добавляется вторая сила. Самый нагруженный болт получает больше F/n.', 'The moment is force times arm. The bolts balance both the force and the moment, so a second force adds to the F/n share. The most loaded bolt takes more than F/n.')),
     ],
-    qr=dict(id='qr', k='choice', q=('Посмотрите, что стоит за лонжероном напротив кронштейна (3). Зачем там нервюра?', 'See what stands behind the spar opposite the bracket (3). Why is there a rib?'),
+    qr=dict(id='qr', k='choice', q=('Посмотрите, что стоит за лонжероном напротив кронштейна. Зачем там нервюра?', 'See what stands behind the spar opposite the bracket. Why is there a rib?'),
             o=[('Она разносит силу кронштейна на обшивку', 'It spreads the force of the bracket to the skin'), ('Она закрывает болты от воздуха', 'It shields the bolts from the air'), ('Она стоит там случайно', 'It is there by chance')], a=0,
             e=['', ('Болты и так внутри крыла, поток до них не доходит.', 'The bolts are inside the wing anyway and the flow does not reach them.'), ('Место выбрано намеренно: тонкий лист плохо держит силу в одной точке.', 'The place is chosen on purpose: a thin sheet is bad at taking a force at one point.')],
             hint=('Тонкая стенка плохо выдерживает силу в одной точке.', 'A thin web is bad at taking a force at one point.'),

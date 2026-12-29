@@ -47,7 +47,7 @@ D = dict(
              hint=('Проверьте оба условия по очереди. Силы лежат на разных линиях.', 'Check both conditions in turn. The forces act along different lines.'),
              why=('Сумма сил равна нулю, но остаётся момент P · a. Пропущена горизонтальная пара с плечом h: на листе её дают усилия N в поясах нервюры (8).', 'The sum of forces is zero, but the moment P · a remains. The horizontal couple with arm h is missing: on the sheet it is given by forces N in the rib caps (8).')),
     ],
-    qr=dict(id='qr', k='choice', q=('Сравните стрелки N у верхнего и нижнего поясов нервюры (8). Что сжато, а что растянуто?', 'Compare the N arrows at the upper and lower rib caps (8). Which is in compression and which in tension?'),
+    qr=dict(id='qr', k='choice', q=('Сравните стрелки N у верхнего и нижнего поясов нервюры. Что сжато, а что растянуто?', 'Compare the N arrows at the upper and lower rib caps. Which is in compression and which in tension?'),
             o=[('Оба пояса сжаты', 'Both caps are in compression'), ('Верхний растянут, нижний сжат', 'The upper is in tension, the lower in compression'), ('Верхний сжат, нижний растянут', 'The upper is in compression, the lower in tension')], a=2,
             e=[('Стрелки направлены в разные стороны, значит и работают пояса по-разному.', 'The arrows point in opposite directions, so the caps work differently.'), ('Наоборот. Стрелка к стержню сжимает его, стрелка от стержня растягивает.', 'The other way round. An arrow towards the rod compresses it, an arrow away from it stretches it.'), ''],
             hint=('Стрелка к стержню сжимает, стрелка от стержня растягивает.', 'An arrow towards a rod compresses it, an arrow away stretches it.'),

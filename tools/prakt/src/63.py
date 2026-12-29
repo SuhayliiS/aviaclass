@@ -58,8 +58,8 @@ D = dict(
     qr=dict(id='qr', k='choice', q=('Посмотрите на рисунок стабилизатора. На сколько секций разделён правый руль высоты?', 'Look at the stabilizer picture. Into how many sections is the right elevator divided?'),
             o=[('На две', 'Two'), ('На четыре', 'Four'), ('На восемь', 'Eight')], a=0,
             e=['', ('Посчитайте крупные серые поверхности, между ними видна щель.', 'Count the large grey surfaces. There is a gap between them.'), ('Не считайте приводы. Нужны сами поверхности.', 'Do not count the actuators. Count the surfaces.')],
-            hint=('Найдите номера 10 и 11.', 'Find numbers 10 and 11.'),
-            why=('Секций две: внутренняя (10) и внешняя (11). У каждой свои приводы, поэтому отказ одной секции не лишает самолёт управления.', 'There are two sections: inner (10) and outer (11). Each has its own actuators, so a failure of one section does not leave the aircraft without control.')),
+            hint=('Найдите подписи «внутренняя секция» и «внешняя секция».', 'Find the labels of the inner («внутренняя») and outer («внешняя») sections.'),
+            why=('Секций две: внутренняя и внешняя. У каждой свои приводы, поэтому отказ одной секции не лишает самолёт управления.', 'There are two sections: inner and outer. Each has its own actuators, so a failure of one section does not leave the aircraft without control.')),
     links=[dict(h='atlas.html#s21', t=('Лист атласа «Проводка управления»', 'Atlas sheet on control linkage (in Russian)')), dict(h='#uzly-62', t=('Плакат 62: штурвальная колонка Ан-124', 'Poster 62: An-124 control column'))],
     src=('плакат 63 «Схема управления рулём высоты», Ан-124', 'poster 63, elevator control of the An-124'),
 )
