@@ -1135,7 +1135,7 @@ let UZ=null,UZP=null;const UZB={};
 function uzLoad(){return UZP||(UZP=fetch('uzly-idx.json').then(r=>r.json()).then(d=>{UZ=window.UZ=d;return d}))}
 const uzOrd=k=>{const t=k.split('-')[1]||'';return /^\d+$/.test(t)?+t:/^3d(\d+)/.test(t)?100+ +t.slice(2):200};
 const uzKeys=n=>UZ?Object.keys(UZ.sch).filter(k=>+k.split('-')[0]===n).sort((x,y)=>uzOrd(x)-uzOrd(y)):[];
-const uzSheets=n=>(UZ&&UZ.s&&UZ.s[n])||1; // листов у нового плаката
+const uzSheets=n=>UZ&&UZ.a&&UZ.a[n]?UZ.a[n].n:(UZ&&UZ.s&&UZ.s[n])||1; // листов у нового плаката
 const uzURL=k=>(UZ&&UZ.f&&UZ.f[k])||`img/sch/${k}.svg`;
 const UZTH={18:'operenie',21:'operenie',23:'obshchie'};
 function uth(n){const t=UZ&&UZ.th[n];if(t==null)return `<div class="uth uph"><img ${PS(`img/uzly/${n}.jpg`)} alt="" loading="lazy"></div>`;const C=UZ.c,R=Math.ceil(Object.keys(UZ.th).length/C);return `<div class="uth" style="background-position:${(t%C)/(C-1)*100}% ${R>1?Math.floor(t/C)/(R-1)*100:0}%;background-size:${C*100}% ${R*100}%"></div>`}
