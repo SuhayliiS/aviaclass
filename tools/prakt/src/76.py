@@ -69,7 +69,7 @@ D = dict(
              hint=('Найдите деталь, которая на двух рисунках стоит на разной высоте.', 'Find the part that stands at a different height in the two pictures.'),
              why=('В открытом замке шток поднят, вал повёрнут и не держит упор. Если проводку одного борта заклинило, второй пилот управляет своей.', 'In the open lock the rod is up and the shaft is turned, so it does not hold the stop. If the linkage of one side jams, the other pilot controls through theirs.')),
     ],
-    qr=dict(id='qr', k='choice', q=('Посчитайте на первом листе: сколько приводов отклоняют один элерон?', 'Count on sheet 1: how many actuators deflect one aileron?'),
+    qr=dict(id='qr', k='choice', q=('Посчитайте на третьем листе: сколько приводов отклоняют один элерон?', 'Count on sheet 3: how many actuators deflect one aileron?'),
             o=[('Один', 'One'), ('Два', 'Two'), ('Три', 'Three')], a=2,
             e=[('Посмотрите на рисунок узла приводов правого элерона: одинаковых агрегатов несколько.', 'Look at the picture of the right aileron actuator group: there are several identical units.'), ('Пересчитайте одинаковые агрегаты на рисунке узла.', 'Count the identical units in the picture again.'), ''],
             hint=('Найдите рисунок «Узел рулевых приводов правого элерона».', 'Find the picture of the right aileron actuator group.'),
