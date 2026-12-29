@@ -1,10 +1,9 @@
-S = lambda *p: tuple(round((v - (178 if i % 2 else 36)) / (430 if i % 2 else 1236), 4) for i, v in enumerate(p))
 D = dict(
     cmd=('Пройдите по плану от носа к хвосту и посчитайте места в салоне.', 'Walk along the plan from nose to tail and count the seats in the cabin.'),
     views=[('a', ('Разрез и план', 'Section and plan')), ('b', ('Размеры и нагрузки', 'Dimensions and loads')), ('c', ('Установка кресел', 'Seat installation'))],
     min={'a': 900, 'b': 760},
-    tg={'a': {'4': S(330, 436), '9': S(370, 496), '7': S(943, 508), '1': S(150, 475), '2': S(282, 500), '3': S(354, 510), '5': S(637, 475), '8': S(1024, 475)}},
-    drawn={'a': {'6': S(931, 439, 931, 439)}},
+    names={'a': {0: '4', 1: '6', 2: '9', 3: '8', 4: '2', 5: '1', 6: '3', 7: '5', 8: '7'}},
+    tg={'a': {'4': (0.2092, 0.5605), '9': (0.2628, 0.7158), '7': (0.7331, 0.75), '1': (0.0787, 0.6579), '2': (0.1908, 0.7289), '3': (0.2502, 0.7368), '5': (0.4837, 0.6579), '8': (0.8033, 0.6605)}},
     pts={
         '1': (('Кабина экипажа', 'Flight deck'), ('Самый нос самолёта.', 'The very front of the aircraft.')),
         '2': (('Передний багажник, 5,5 м³', 'Front baggage hold, 5.5 m³'), ('Стоит между кабиной экипажа и входом. Площадь пола 3,00 м².', 'Located between the flight deck and the entrance. Floor area 3.00 m².')),
@@ -47,7 +46,7 @@ D = dict(
              o=[('Объём багажников', 'The volume of the baggage holds'), ('Больше ничего, где мест меньше, там и просторнее', 'Nothing else, fewer seats always mean more room'), ('Шаг кресел и размеры сидений', 'The seat pitch and the seat dimensions')], a=2,
              e=[('Багажники не меняют расстояние между рядами.', 'The holds do not change the distance between the rows.'), ('Салоны разной длины. При меньшем числе мест ряды могут стоять так же близко.', 'The cabins differ in length. With fewer seats the rows may still be just as close.'), ''],
              hint=('Посмотрите на рисунок с креслами. Какой размер там подписан внизу?', 'Look at the seat drawing. Which dimension is given at the bottom?'),
-             why=('Место для ног задаёт шаг кресел. На листе 2 для этой компоновки указан шаг 750 мм.', 'Legroom depends on the seat pitch. Sheet 2 gives a pitch of 750 mm for this layout.')),
+             why=('Место для ног задаёт шаг кресел. На листе 1 для этой компоновки указан шаг 750 мм.', 'Legroom depends on the seat pitch. Sheet 1 gives a pitch of 750 mm for this layout.')),
     ],
     qr=dict(id='qr', k='choice', v='a', q=('Посмотрите на план салона. Сколько кресел в одном ряду?', 'Look at the cabin plan. How many seats are in one row?'),
             o=[('Два', 'Two'), ('Четыре', 'Four'), ('Шесть', 'Six')], a=1,
