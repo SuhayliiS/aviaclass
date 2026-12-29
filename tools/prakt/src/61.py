@@ -53,5 +53,5 @@ D = dict(
             hint=('Красная полоса на плане это проход. Буквы обозначают места.', 'The red strip on the plan is the aisle. The letters mark the seats.'),
             why=('По одну сторону прохода места А и Б, по другую В, Г и Д. Всего пять мест в ряду.', 'There are two seats on one side of the aisle and three on the other. Five seats in a row.')),
     links=[dict(h='atlas.html#s7', t=('Лист атласа «Поперечные сечения фюзеляжа»', 'Atlas sheet on fuselage cross-sections (in Russian)')), dict(h='#uzly-70', t=('Плакат 70: компоновка Ту-124 на 56 мест', 'Poster 70: Tu-124 layout with 56 seats'))],
-    src=('плакат 61 «Компоновка пассажирских кабин и багажных помещений», Ил-18В, лист 1', 'poster 61, cabin and baggage layout of the Il-18V, sheet 1'),
+    src=('плакат 61 «Компоновка пассажирских кабин и багажных помещений», Ил-18В', 'poster 61, cabin and baggage layout of the Il-18V'),
 )

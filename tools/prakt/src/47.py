@@ -70,5 +70,5 @@ D = dict(
             hint=('Посмотрите, что изменилось: положение педали или всей качалки.', 'See what has changed: the position of the pedal or of the whole crank.'),
             why=('Фиксатор вынимают, педаль ставят ближе или дальше и снова закрепляют. Качалка при этом стоит на месте.', 'The catch is pulled out, the pedal is set nearer or farther and fixed again. The crank stays in place.')),
     links=[dict(h='atlas.html#s22', t=('Лист атласа «Командные рычаги и кинематика»', 'Atlas sheet on flight controls and kinematics (in Russian)')), dict(h='#uzly-48', t=('Плакат 48: управление элеронами того же самолёта', 'Poster 48: aileron control of the same aircraft'))],
-    src=('плакат 47 «Управление рулём направления», Ту-114, лист 1', 'poster 47, rudder control of the Tu-114, sheet 1'),
+    src=('плакат 47 «Управление рулём направления», Ту-114', 'poster 47, rudder control of the Tu-114'),
 )

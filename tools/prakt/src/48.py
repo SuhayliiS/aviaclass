@@ -63,5 +63,5 @@ D = dict(
             hint=('Крен создаёт момент: сила, умноженная на расстояние до оси самолёта.', 'Roll is caused by a moment: force times the distance to the axis of the aircraft.'),
             why=('Момент крена равен силе, умноженной на плечо. Чем дальше элерон от фюзеляжа, тем больше момент от той же силы.', 'The rolling moment is force times arm. The farther the aileron is from the fuselage, the larger the moment from the same force.')),
     links=[dict(h='atlas.html#s21', t=('Лист атласа «Проводка управления: жёсткая и тросовая»', 'Atlas sheet on rigid and cable linkage (in Russian)')), dict(h='#uzly-50', t=('Плакат 50: та же колонка управляет рулём высоты', 'Poster 50: the same column controls the elevator'))],
-    src=('плакат 48 «Схема управления элеронами», Ту-114, лист 1', 'poster 48, aileron control of the Tu-114, sheet 1'),
+    src=('плакат 48 «Схема управления элеронами», Ту-114', 'poster 48, aileron control of the Tu-114'),
 )

@@ -63,5 +63,5 @@ D = dict(
             hint=('Посчитайте голубые положения у каждой поверхности.', 'Count the blue positions of each surface.'),
             why=('Элерон-интерцептор лежит на верхней поверхности крыла и поднимается вверх, до 45°.', 'The aileron-spoiler lies on the upper surface of the wing and rises by up to 45°.')),
     links=[dict(h='atlas.html#s25', t=('Лист атласа «Ту-154: элероны и интерцепторы»', 'Atlas sheet on Tu-154 ailerons and spoilers (in Russian)')), dict(h='#uzly-60', t=('Плакат 60: средние интерцепторы Ту-154', 'Poster 60: middle spoilers of the Tu-154'))],
-    src=('плакат 77 «Управление элеронами и элерон-интерцепторами», Ту-154, лист 1', 'poster 77, Tu-154 aileron and aileron-spoiler control, sheet 1'),
+    src=('плакат 77 «Управление элеронами и элерон-интерцепторами», Ту-154', 'poster 77, Tu-154 aileron and aileron-spoiler control'),
 )

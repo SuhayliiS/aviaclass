@@ -69,5 +69,5 @@ D = dict(
             hint=('Один узел у крыла, остальные в хвосте.', 'One unit is at the wing, the others are in the tail.'),
             why=('Узел (6) для элеронов, (7) для руля высоты, (8) для руля направления. Одна рукоятка запирает всё сразу.', 'Unit (6) for the ailerons, (7) for the elevator, (8) for the rudder. One handle locks them all at once.')),
     links=[dict(h='atlas.html#s20', t=('Лист атласа «Органы управления самолётом»', 'Atlas sheet on aircraft controls (in Russian)')), dict(h='#uzly-71', t=('Плакат 71: центрирующие пружинные тяги', 'Poster 71: centring spring rods'))],
-    src=('плакат 52 «Управление стопорением рулей и элеронов», Ту-114, лист 1', 'poster 52, gust lock control of the Tu-114, sheet 1'),
+    src=('плакат 52 «Управление стопорением рулей и элеронов», Ту-114', 'poster 52, gust lock control of the Tu-114'),
 )
