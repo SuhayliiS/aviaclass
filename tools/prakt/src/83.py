@@ -2,8 +2,8 @@ C = {'5': '#c23b32', '8': '#4a4f52', '6': '#4d8fb8', '7': '#a9b3ae', '9': '#d98a
 D = dict(
     cmd=('Найдите хвостовое колесо и точку, где оно касается земли.', 'Find the tail wheel and the point where it touches the ground.'),
     views=[('b', ('Самолёт сбоку: шасси выпущено и убрано', 'Side views: gear down and up')), ('a', ('Хвостовая опора', 'The tail gear'))],
-    min={'a': 760},
-    marks={'b': [('10', .18, .47, .258, .508), ('11', .78, .42, .712, .367)]},
+    min={'a': 760, 'b': 760},
+    marks={'b': [('10', 0.0489, 0.7356, 0.1102, 0.8702), ('11', 0.3022, 0.75, 0.3431, 0.6154)]},
     pts={
         '1': (('Колесо 400×150 мм', 'Wheel 400×150 mm'), ('Нетормозное. При рулении само встаёт по направлению движения.', 'It has no brake. While taxiing it lines up with the motion by itself.')),
         '2': (('Крепление оси к вилке', 'Axle attachment'), ('Держит ось колеса в вилке (3).', 'Holds the wheel axle in fork (3).')),
@@ -51,8 +51,8 @@ D = dict(
     ],
     qr=dict(id='qr', k='choice', q=('Сравните два вида сбоку: с выпущенным и с убранным шасси. Хвостовое колесо в убранном положении видно?', 'Compare the side views with the gear down and up. Can the tail wheel be seen when it is retracted?'),
             o=[('Нет, ниша закрывает его полностью', 'No, the well hides it completely'), ('Да, оно частично выступает', 'Yes, it sticks out partly'), ('Да, оно вообще не убирается', 'Yes, it does not retract at all')], a=1,
-            e=[('Посмотрите под хвост на нижнем виде: край колеса остался снаружи.', 'Look below the tail in the lower view: the edge of the wheel is still outside.'), '', ('Сравните виды: на нижнем колесо заметно поднято.', 'Compare the views: in the lower one the wheel is clearly raised.')],
-            hint=('Смотрите под стабилизатор на самом нижнем виде.', 'Look below the tailplane in the lowest view.'),
+            e=[('Посмотрите под хвост на виде с убранным шасси: край колеса остался снаружи.', 'Look below the tail in the view with the gear up: the edge of the wheel is still outside.'), '', ('Сравните виды: с убранным шасси колесо заметно поднято.', 'Compare the views: with the gear up the wheel is clearly raised.')],
+            hint=('Смотрите под стабилизатор на виде с убранным шасси.', 'Look below the tailplane in the view with the gear up.'),
             why=('Колесо убирается назад в нишу, но не целиком. Если опора не вышла, самолёт сядет на этот выступ, а не на обшивку.', 'The wheel goes back into its well, but not completely. If the gear fails to extend, the aircraft lands on this part and not on its skin.')),
     links=[dict(h='atlas.html#s11', t=('Лист атласа: носовая и хвостовая опоры', 'Atlas sheet on nose-wheel and tail-wheel layouts (in Russian)')), dict(h='#uzly-31', t=('Плакат 31: основная опора шасси Ил-10', 'Poster 31: main gear of the Il-10')), dict(h='#uzly-25', t=('Плакат 25: передняя стойка шасси', 'Poster 25: a nose gear strut'))],
     src=('плакат 83 «Хвостовая опора шасси», Ил-10, лист 1', 'poster 83, tail gear of the Il-10, sheet 1'),
