@@ -4,7 +4,7 @@ python3 tools/prakt/crop.py N [N ...]    PDF задаётся переменно
   {"вид": {"page": страница PDF с нуля, "box": [x0, y0, x1, y1] в долях листа, "w": ширина webp, "sheet": лист, "hide": [[x0, y0, x1, y1]…] закрыть белым,
   "pdf": путь от папки posters (новый лист, папка в PRAKT_BASE), "disc": радиус кружка в pt, если номера на листе остались текстом (без него номера ставит сайт, marks),
   "scan": 1 искать на новом листе напечатанные кружки по картинке,
-  "raster": 1 взять только картинку, без выносок и подписей листа, "clean": 1 картинки и контуры листа без подписей и выносок (sheet.py), "hold": номера линий, которые оставить}}
+  "raster": 1 взять только картинку, без выносок и подписей листа, "clean": 1 картинки и контуры листа без подписей и выносок (sheet.py), "hold": номера линий, которые оставить, "cuts": 1 убрать метки сечений}}
 Печатает найденные кружки: номер (если текст не переведён в кривые, иначе «?»), центр кружка и конец выноски
 в долях фрагмента; то же пишет в tools/prakt/coords/N.json. Для проверки пишет /tmp/prakt/N-<вид>.png с рамками и порядковыми метками #k.
 """
@@ -54,7 +54,7 @@ for n in sys.argv[1:]:
         if not c.get('pdf') and DOC is None: co[vid] = was.get(vid, []); continue  # прежнего PDF нет: рисунок и координаты остаются
         p = pymupdf.open(os.path.join(os.environ.get('PRAKT_BASE', '/mnt/project-files/posters'), c['pdf']))[c['page']] if c.get('pdf') else DOC[c['page']]
         if c.get('raster'): p = only_images(p, c['box'])
-        if c.get('clean'): p = sheet.page(p, None, hold=c.get('hold', ()))[0]
+        if c.get('clean'): p = sheet.page(p, None, hold=c.get('hold', ()), cuts=c.get('cuts'))[0]
         R = p.rect; x0, y0, x1, y1 = c['box']
         clip = pymupdf.Rect(R.width * x0, R.height * y0, R.width * x1, R.height * y1)
         z = 3508 / R.width
