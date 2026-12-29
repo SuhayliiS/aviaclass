@@ -63,5 +63,5 @@ D = dict(
             hint=('Они лежат в резьбе, как в шариковом подшипнике.', 'They lie in the thread, as in a ball bearing.'),
             why=('Шарики катятся по резьбе между винтом и гайкой. Трение меньше, и мотору легче сдвинуть стабилизатор.', 'The balls roll in the thread between the screw and the nut. Friction is lower, so the motor moves the stabilizer more easily.')),
     links=[dict(h='atlas.html#s18', t=('Лист атласа «Оперение: схемы и крепление»', 'Atlas sheet on tail layouts and attachment (in Russian)')), dict(h='#uzly-50', t=('Плакат 50: руль высоты того же самолёта', 'Poster 50: the elevator of the same aircraft'))],
-    src=('плакат 51 «Управление стабилизатором», Ту-114, лист 1', 'poster 51, stabilizer control of the Tu-114, sheet 1'),
+    src=('плакат 51 «Управление стабилизатором», Ту-114', 'poster 51, stabilizer control of the Tu-114'),
 )

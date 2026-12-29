@@ -66,5 +66,5 @@ D = dict(
             hint=('Найдите красную ось и посмотрите, держит ли её крюк.', 'Find the red pin and see whether the hook holds it.'),
             why=('На левом рисунке крюк охватывает красную ось кронштейна.', 'In the left picture the hook grips the red pin of the bracket.')),
     links=[dict(h='atlas.html#s11', t=('Лист атласа «Схемы шасси»', 'Atlas sheet on landing gear layouts (in Russian)')), dict(h='#uzly-41', t=('Плакат 41: тележка главной ноги шасси', 'Poster 41: main landing gear bogie'))],
-    src=('плакат 64 «Створки отсеков шасси», Ил-86, лист 1', 'poster 64, landing gear doors of the Il-86, sheet 1'),
+    src=('плакат 64 «Створки отсеков шасси», Ил-86', 'poster 64, landing gear doors of the Il-86'),
 )

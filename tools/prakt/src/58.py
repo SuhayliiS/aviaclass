@@ -60,5 +60,5 @@ D = dict(
             hint=('Посмотрите обозначение 5.', 'See item 5 in the legend.'),
             why=('Проводка жёсткая: тяги на роликовых направляющих. Тяга передаёт движение в обе стороны, а трос только тянет.', 'The linkage is rigid: rods in roller guides. A rod passes motion both ways, while a cable can only pull.')),
     links=[dict(h='atlas.html#s24', t=('Лист атласа о загружателях и пружинных тягах', 'Atlas sheet on feel units and spring rods (in Russian)')), dict(h='#uzly-57', t=('Плакат 57: тот же канал с рулём из двух секций', 'Poster 57: the same channel with a two-section rudder'))],
-    src=('плакат 58 «Управление рулём направления», Ту-154, лист 1', 'poster 58, rudder control of the Tu-154, sheet 1'),
+    src=('плакат 58 «Управление рулём направления», Ту-154', 'poster 58, rudder control of the Tu-154'),
 )

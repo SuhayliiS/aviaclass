@@ -52,5 +52,5 @@ D = dict(
             hint=('Центробежный насос на схеме обозначен кругом с лопастями.', 'A centrifugal pump is shown as a circle with blades.'),
             why=('В каждом расходном отсеке нарисованы два насоса. Линии от них сходятся в одну линию к двигателю.', 'Each collector bay has two pumps. Their lines join into one line to the engine.')),
     links=[dict(h='atlas.html#s31', t=('Лист атласа «Топливная система»', 'Atlas sheet on the fuel system (in Russian)')), dict(h='#uzly-59', t=('Плакат 59: гидроагрегаты Ил-86', 'Poster 59: hydraulic units of the Il-86'))],
-    src=('плакат 55 «Топливная система», Ил-86, лист 1', 'poster 55, fuel system of the Il-86, sheet 1'),
+    src=('плакат 55 «Топливная система», Ил-86', 'poster 55, fuel system of the Il-86'),
 )

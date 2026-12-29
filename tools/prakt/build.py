@@ -18,7 +18,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 R = lambda *p: os.path.join(ROOT, *p)
 J = lambda p: json.load(open(p, encoding='utf-8'))
 POSTERS = [int(x) for x in re.findall(r'\d+', re.search(r'const NEW = \[([^\]]+)\]', open(R('uzlytx.js'), encoding='utf-8').read())[1])]
-SHEETS = J(R('uzly-idx.json')).get('s', {})
+IDX = J(R('uzly-idx.json')); SHEETS = {**IDX.get('s', {}), **{n: x['n'] for n, x in IDX.get('a', {}).items()}}
 CALC = open(R('calc.js'), encoding='utf-8').read()
 BAD = re.compile(r'реконструк|(?<![а-яё])наш(а|и|е|его|ей|у)?(?![а-яё])|уточня|не подтвержд|→|—|данные отсутств|нет данных', re.I)
 

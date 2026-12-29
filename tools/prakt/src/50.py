@@ -70,5 +70,5 @@ D = dict(
             hint=('Посмотрите, куда ведёт каждая из трёх тяг.', 'See where each of the three rods leads.'),
             why=('Две тяги идут к колонкам, третья к остальной проводке. Так любой из двух пилотов отклоняет один и тот же руль.', 'Two rods go to the columns, the third to the rest of the linkage. So either pilot moves the same elevator.')),
     links=[dict(h='atlas.html#s22', t=('Лист атласа «Командные рычаги и кинематика»', 'Atlas sheet on flight controls and kinematics (in Russian)')), dict(h='#uzly-48', t=('Плакат 48: поворот штурвала и элероны', 'Poster 48: wheel rotation and the ailerons'))],
-    src=('плакат 50 «Управление рулём высоты», Ту-114, лист 1', 'poster 50, elevator control of the Tu-114, sheet 1'),
+    src=('плакат 50 «Управление рулём высоты», Ту-114', 'poster 50, elevator control of the Tu-114'),
 )
