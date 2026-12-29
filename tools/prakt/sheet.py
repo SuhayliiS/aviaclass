@@ -27,7 +27,8 @@ def leaders(p, limit=9):
     D = p.get_drawings()
     for i, d in enumerate(D):
         its = d['items']; c = d.get('color') or d.get('fill') or (0, 0, 0); b = d['rect']
-        if max(c) < .35 and len(its) >= 3 and all(x[0] == 'c' for x in its) and max(b.width, b.height) < 4.2: skip.add(i); continue  # точка на конце выноски
+        k = d.get('fill') or c  # у точки может быть белая обводка
+        if max(k) < .35 and len(its) >= 3 and all(x[0] == 'c' for x in its) and max(b.width, b.height) < 4.2: skip.add(i); continue  # точка на конце выноски
         if d.get('fill') and max(d['fill']) < .3 and 7 < b.width < 17 and abs(b.width - b.height) < 1.5 and any(t.isdigit() and near(r, b.tl + (b.br - b.tl) * .5, 1) for t, r in T): skip.add(i); continue  # кружок номера
         if d['type'] != 's' or not its or len(its) > 3 or any(x[0] != 'l' for x in its) or d.get('dashes', '[] 0') not in ('[] 0', '') or (d.get('width') or 1) > 1.3 or max(c) > .35: continue
         ends = [its[0][1], its[-1][2]]; best = None
@@ -42,8 +43,14 @@ def leaders(p, limit=9):
     return D, L, skip
 
 
-def page(p, box=None, keep=(), hold=()):
-    """hold — номера линий, похожих на выноски, которые нужно оставить."""
+def cut_mark(d):
+    """Метка сечения: короткий толстый штрих, линия стрелки и её наконечник."""
+    b = d['rect']; its = d['items']; c = d.get('color') or d.get('fill') or (1,)
+    return max(c) < .1 and max(b.width, b.height) < 9 and all(x[0] == 'l' for x in its) and (len(its) == 1 and (d.get('width') or 0) > .55 or len(its) in (2, 3) and d['type'] == 'f')
+
+
+def page(p, box=None, keep=(), hold=(), cuts=False):
+    """hold — номера линий, похожих на выноски, которые нужно оставить; cuts — убрать метки сечений."""
     R = p.rect; o = pymupdf.open(); q = o.new_page(width=R.width, height=R.height); q.doc = o  # документ держим, пока жива страница
     ims = {m[0]: m[1] for m in p.get_images(full=True)}
     for i in p.get_image_info(xrefs=True):
@@ -53,7 +60,7 @@ def page(p, box=None, keep=(), hold=()):
         q.insert_image(i['bbox'], pixmap=px)
     D, L, skip = leaders(p)
     for i, d in enumerate(D):
-        if i in skip and i not in hold: continue
+        if (i in skip or cuts and cut_mark(d)) and i not in hold: continue
         if d['rect'].get_area() > .8 * R.get_area(): continue  # белый фон листа закрыл бы картинки
         s = q.new_shape()
         for x in d['items']:
