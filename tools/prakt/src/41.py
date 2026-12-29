@@ -57,10 +57,10 @@ D = dict(
              why=('Без тяг тормозной момент поворачивал бы балку: одна пара колёс прижималась бы к полосе, другая разгружалась. Тяги создают уравновешивающий момент, и нагрузка остаётся почти равной.', 'Without the rods the braking torque would turn the beam: one pair of wheels would be pressed down and the other unloaded. The rods give a balancing moment and the load stays nearly even.')),
     ],
     qr=dict(id='qr', k='choice', v='b', q=('Посмотрите на тележку сбоку. Что будет с балкой, если передние колёса наедут на бугорок?', 'Look at the bogie from the side. What happens to the beam when the front wheels roll over a bump?'),
-            o=[('Повернётся на оси подвески (2)', 'It turns on the pivot (2)'), ('Останется параллельной земле', 'It stays parallel to the ground'), ('Поднимется целиком, не наклоняясь', 'It rises as a whole without tilting')], a=0,
+            o=[('Повернётся на оси подвески', 'It turns on the pivot'), ('Останется параллельной земле', 'It stays parallel to the ground'), ('Поднимется целиком, не наклоняясь', 'It rises as a whole without tilting')], a=0,
             e=['', ('Передняя ось поднялась, задняя осталась. Балка соединяет их, значит она наклонится.', 'The front axle rose and the rear one did not. The beam joins them, so it tilts.'), ('Задние колёса стоят на ровном месте и подниматься им незачем.', 'The rear wheels are on level ground and have no reason to rise.')],
             hint=('Найдите круглую втулку в середине балки.', 'Find the round bushing in the middle of the beam.'),
-            why=('Балка качается на оси (2) как коромысло. Все колёса остаются на полосе, а толчок для самолёта меньше.', 'The beam rocks on the pivot (2). All wheels stay on the runway and the aircraft feels a smaller jolt.')),
+            why=('Балка качается на оси как коромысло. Все колёса остаются на полосе, а толчок для самолёта меньше.', 'The beam rocks on the pivot. All wheels stay on the runway and the aircraft feels a smaller jolt.')),
     links=[dict(h='atlas.html#s11', t=('Лист атласа «Схемы шасси»', 'Atlas sheet on landing gear layouts (in Russian)')), dict(h='#uzly-46', t=('Плакат 46: амортизатор, который держит угол тележки', 'Poster 46: the damper that holds the bogie angle'))],
     src=('плакат 41 «Тележка главной ноги шасси», Ту-124, лист 1', 'poster 41, main gear bogie of the Tu-124, sheet 1'),
 )

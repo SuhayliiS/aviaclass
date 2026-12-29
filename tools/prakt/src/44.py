@@ -58,7 +58,7 @@ D = dict(
             o=[('Шарики замка', 'The balls of the lock'), ('Только давление масла', 'Oil pressure alone'), ('Трение в сальнике', 'Friction in the gland')], a=0,
             e=['', ('Если бы держало только масло, при утечке нога могла бы сложиться. Для этого и поставлен механический замок.', 'If only oil held it, the leg could fold after a leak. That is why there is a mechanical lock.'), ('Сальник уплотняет шток. Такую нагрузку трением он не удержит.', 'The gland seals the rod. Its friction cannot hold such a load.')],
             hint=('Найдите круглые детали, которые заклинили между обоймой и корпусом.', 'Find the round parts wedged between the cage and the body.'),
-            why=('Шарики сидят в гнёздах и упираются в профилированное кольцо (6). Нагрузка идёт на корпус цилиндра, а не на масло.', 'The balls sit in their seats and bear against the profiled ring (6). The load goes to the body of the actuator, not to the oil.')),
+            why=('Шарики сидят в гнёздах и упираются в профилированное кольцо. Нагрузка идёт на корпус цилиндра, а не на масло.', 'The balls sit in their seats and bear against the profiled ring. The load goes to the body of the actuator, not to the oil.')),
     links=[dict(h='atlas.html#s11', t=('Лист атласа «Схемы шасси»', 'Atlas sheet on landing gear layouts (in Russian)')), dict(h='#uzly-43', t=('Плакат 43: другой способ удержать выпущенную ногу', 'Poster 43: another way to hold an extended leg'))],
     src=('плакат 44 «Цилиндр подъёма и выпуска основного шасси», Ту-104, лист 1', 'poster 44, retraction and extension actuator of the Tu-104 main gear, sheet 1'),
 )

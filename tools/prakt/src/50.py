@@ -64,7 +64,7 @@ D = dict(
              hint=('Проследите тяги (6) и (21) до качалки (3).', 'Follow rods (6) and (21) to the crank (3).'),
              why=('Тяги (6) и (21) подходят к плечам одной качалки (3). Она поворачивается целиком, поэтому колонки движутся вместе.', 'Rods (6) and (21) are attached to arms of one crank (3). It turns as a whole, so the columns move together.')),
     ],
-    qr=dict(id='qr', k='choice', v='c', q=('Посчитайте плечи качалки (3). Зачем ей третье плечо?', 'Count the arms of the crank (3). Why does it need the third one?'),
+    qr=dict(id='qr', k='choice', v='c', q=('Посчитайте плечи качалки. Зачем ей третье плечо?', 'Count the arms of the crank. Why does it need the third one?'),
             o=[('Два плеча для двух колонок, третье для общей проводки', 'Two arms for the two columns, the third for the common linkage'), ('Третье плечо запасное, на случай поломки', 'The third arm is a spare in case of failure'), ('Третье плечо управляет элеронами', 'The third arm controls the ailerons')], a=0,
             e=['', ('К третьему плечу тоже подходит тяга, оно работает всегда.', 'A rod is attached to the third arm too, so it always works.'), ('Элеронами управляет поворот штурвала, это другая проводка.', 'The ailerons are controlled by turning the wheel, through another linkage.')],
             hint=('Посмотрите, куда ведёт каждая из трёх тяг.', 'See where each of the three rods leads.'),

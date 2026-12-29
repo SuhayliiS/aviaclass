@@ -55,7 +55,7 @@ D = dict(
              hint=('Подумайте, что возвращает звенья, когда давления в цилиндре нет.', 'Think what brings the links back when there is no pressure in the actuator.'),
              why=('Давление нужно в одну сторону: вытолкнуть шарнир через прямую линию. При выпуске звенья ставят на упор пружины (2), даже если давления в этом цилиндре нет.', 'Pressure is needed one way only: to push the hinge back through the line. On extension the springs (2) bring the links onto the stop even with no pressure in this actuator.')),
     ],
-    qr=dict(id='qr', k='choice', v='a', q=('Найдите красный флажок (7). Зачем он, если есть световой сигнал?', 'Find the red flag (7). Why is it there if there is a light signal?'),
+    qr=dict(id='qr', k='choice', v='a', q=('Найдите красный флажок. Зачем он, если есть световой сигнал?', 'Find the red flag. Why is it there if there is a light signal?'),
             o=[('Он уравновешивает вес пружин', 'It balances the weight of the springs'), ('Показывает положение ноги без электричества', 'It shows the leg position without electricity'), ('Закрывает цилиндр от пыли', 'It protects the actuator from dust')], a=1,
             e=[('Флажок лёгкий и уравновесить пружины не может.', 'The flag is light and cannot balance the springs.'), '', ('Цилиндр стоит у другого конца механизма, флажок его не закрывает.', 'The actuator is at the other end of the mechanism, and the flag does not cover it.')],
             hint=('Подумайте, что останется, если перегорит лампа.', 'Think what is left if the lamp burns out.'),

@@ -57,7 +57,7 @@ D = dict(
              hint=('Проводка делится у гидроусилителя (8). Найдите, до или после него разрыв.', 'The linkage splits at the booster (8). See whether the break is before or after it.'),
              why=('У гидроусилителя (8) начинаются две ветви. Разрыв правой тяги отрезает только правый элерон.', 'Two branches start at the booster (8). A break in the right rod cuts off only the right aileron.')),
     ],
-    qr=dict(id='qr', k='choice', v='b', q=('Найдите элероны (13). Почему они стоят ближе к концам крыла, а не у фюзеляжа?', 'Find the ailerons (13). Why are they near the wing tips and not near the fuselage?'),
+    qr=dict(id='qr', k='choice', v='b', q=('Найдите элероны. Почему они стоят ближе к концам крыла, а не у фюзеляжа?', 'Find the ailerons. Why are they near the wing tips and not near the fuselage?'),
             o=[('Там крыло самое толстое', 'The wing is thickest there'), ('Там больше плечо силы', 'The arm of the force is longer there'), ('Там проводка короче', 'The linkage is shorter there')], a=1,
             e=[('Наоборот, к концу крыло тоньше.', 'On the contrary, the wing is thinner towards the tip.'), '', ('К концу крыла проводка длиннее, это видно по рисунку.', 'The linkage to the tip is longer, as the picture shows.')],
             hint=('Крен создаёт момент: сила, умноженная на расстояние до оси самолёта.', 'Roll is caused by a moment: force times the distance to the axis of the aircraft.'),

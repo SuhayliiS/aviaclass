@@ -59,7 +59,7 @@ D = dict(
     ],
     qr=dict(id='qr', k='choice', v='a', q=('Посмотрите на голубую полосу с болтами на ближнем торце. Что здесь соединяют?', 'Look at the blue strip with bolts at the near end. What is joined here?'),
             o=[('Крыло с закрылком', 'The wing with the flap'), ('Среднюю часть крыла с центропланом', 'The middle part of the wing with the centre section'), ('Носок с передним лонжероном', 'The leading edge with the front spar')], a=1,
-            e=[('Закрылок (10) стоит у задней кромки, в стороне от этой полосы.', 'The flap (10) is at the trailing edge, away from this strip.'), '', ('Носок (7) крепится вдоль лонжерона, а полоса идёт поперёк крыла.', 'The leading edge (7) is attached along the spar, while the strip runs across the wing.')],
+            e=[('Закрылок стоит у задней кромки, в стороне от этой полосы.', 'The flap is at the trailing edge, away from this strip.'), '', ('Носок крепится вдоль лонжерона, а полоса идёт поперёк крыла.', 'The leading edge is attached along the spar, while the strip runs across the wing.')],
             hint=('Этот торец закрыт нервюрой № 1.', 'This end is closed by rib 1.'),
             why=('По нервюре № 1 проходит стык с центропланом. Другой стык, с отъёмной частью крыла, стоит у нервюры № 6.', 'The joint with the centre section is at rib 1. The other joint, with the outer wing panel, is at rib 6.')),
     links=[dict(h='atlas.html#s16', t=('Лист атласа «Элементы крыла»', 'Atlas sheet on wing elements (in Russian)')), dict(h='#uzly-66', t=('Плакат 66: стыковка центроплана со средней частью крыла', 'Poster 66: joint of the centre section and the middle part of the wing'))],
