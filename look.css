@@ -268,3 +268,11 @@ nav.tour a{background:transparent!important;border:0!important;border-top:1px so
 #app .rvcard>.rvth,#app .rvcard>.rvph,#app .rvcard>model-viewer{width:128px!important;height:92px!important;min-height:0!important;aspect-ratio:auto}
 #app .rvcard .rvb{padding:0 0 8px!important}#app .rvcard h3{font-size:17px!important}
 #app .rvcard p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-size:14px}}
+/* источник после абзаца: отдельной строкой, мелко */
+.srct{display:block;margin-top:4px;font-size:14px;color:var(--mute);hyphens:manual}
+/* главы курса: примеры конструкций свёрнуты по заголовкам */
+.dsec{border-top:1px solid var(--rule)}.dsec>summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:baseline;padding:12px 0}
+.dsec>summary::-webkit-details-marker{display:none}.dsec>summary::before{content:"+";flex:0 0 14px;color:var(--mute);font-size:20px;line-height:1}.dsec[open]>summary::before{content:"−"}
+.dsec>summary .dh{margin:0!important;font-size:18px}.dsec[open]{padding-bottom:14px}
+/* схемы узлов на вкладке «Чертежи»: номер плаката под подписью, а не узкой колонкой */
+#app .dgrid figcaption{display:block!important}#app .dgrid figcaption a{display:block;margin-top:2px;white-space:nowrap}
