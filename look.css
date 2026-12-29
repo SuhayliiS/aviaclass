@@ -262,3 +262,9 @@ nav.tour a{background:transparent!important;border:0!important;border-top:1px so
 #app table.pdat,#app table.pans{border-left:0!important;border-right:0!important;border-top:0!important;background:none!important}
 #app .pdat td,#app .pans td,#app .pdat th,#app .pans th{border-left:0!important;border-right:0!important;padding-left:0!important}
 #app table.pdat{margin-bottom:8px!important}
+/* реверс-инжиниринг на телефоне: карточки строкой, иначе список экспонатов длиной в полсотни экранов */
+@media(max-width:600px){#app .rvgrid{gap:12px}#app .rvgrid.fs{grid-template-columns:1fr}
+#app .rvcard{display:grid!important;grid-template-columns:128px minmax(0,1fr);align-items:start;gap:0 14px;padding-top:12px}
+#app .rvcard>.rvth,#app .rvcard>.rvph,#app .rvcard>model-viewer{width:128px!important;height:92px!important;min-height:0!important;aspect-ratio:auto}
+#app .rvcard .rvb{padding:0 0 8px!important}#app .rvcard h3{font-size:17px!important}
+#app .rvcard p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-size:14px}}
